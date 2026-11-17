@@ -74,7 +74,6 @@ const MOTIFS = {
   }).join(""),
 };
 
-export const THEMES = { dikkat: "Dikkat", baslama: "Başlama", hazirlik: "Hazırlık", zihin: "Zihin", planlama: "Planlama" };
 const THEME_BY_CATEGORY = {
   "odaklanma": "dikkat", "disiplin": "baslama", "zaman-yonetimi": "planlama",
   "karar-verme": "hazirlik", "ogrenme": "zihin", "yaraticilik": "zihin",
@@ -88,3 +87,23 @@ export function cover(theme, className = "cover-art", fit = "xMidYMid slice") {
   return raw(`<svg class="${className}" viewBox="0 0 240 120" preserveAspectRatio="${fit}" aria-hidden="true"`
     + ` fill="none" stroke="currentColor" stroke-width="1.8">${LABEL}${MOTIFS[theme] ?? MOTIFS.dikkat}</svg>`);
 }
+
+// ---------------------------------------------------------------- imza renkleri
+// Each strategy carries its own vivid accent (content: accentColor). Covers are a CSS gradient
+// from a deep shade of it (where the white type sits) to the full colour (where the motif sits),
+// so white text stays readable even on orange and gold.
+const THEME_ACCENT = { dikkat: "#2563EB", baslama: "#F97316", hazirlik: "#B91C1C", zihin: "#7C3AED", planlama: "#0D9488" };
+
+export const accentOf = item => item.accentColor ?? THEME_ACCENT[themeOf(item)];
+
+/** `hex` darkened towards black by `amount` (0–1). */
+function shade(hex, amount) {
+  const channels = [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - amount)));
+  return `#${channels.map(c => c.toString(16).padStart(2, "0")).join("")}`;
+}
+
+/** Inline custom properties for a strategy's cover: --accent and its deep shade. */
+export const accentStyle = item => {
+  const accent = accentOf(item);
+  return `--accent-c:${accent};--accent-deep:${shade(accent, .5)}`;
+};

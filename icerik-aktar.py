@@ -27,6 +27,7 @@ STEP_KEYS = ("discover", "understand", "adapt", "try")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 COVER_NAME = re.compile(r"kapak-[a-z0-9-]+-[a-f0-9]{12}\.(?:jpg|png|webp)")
 TIME = re.compile(r"(?:[01]\d|2[0-3]):[0-5]\d")
+HEX_COLOR = re.compile(r"#[0-9A-Fa-f]{6}")
 
 # Yönetim ekranında "Otomatik" seçildiğinde kategoriye göre kullanılan Dene aksiyonu.
 DEFAULT_ACTION = {"odaklanma": ("focus", 25), "zaman-yonetimi": ("calendar", 15)}
@@ -93,7 +94,7 @@ def validate_action(action, where):
 
 def validate_strategy(item, where, content_dir):
     keys(item, where, ("id", "slug", "title", "category", "summary", "minutes", "person",
-                       "source", "intents", "cover", "sample", "steps"), optional=("theme",))
+                       "source", "intents", "cover", "sample", "steps"), optional=("theme", "accentColor"))
     text(item["id"], f"{where}.id", 64)
     check(isinstance(item["slug"], str) and SLUG.fullmatch(item["slug"]), f"{where}.slug",
           "küçük harf, rakam ve tire içermeli.")
@@ -101,6 +102,9 @@ def validate_strategy(item, where, content_dir):
     check(item["category"] in CATEGORIES, f"{where}.category", f"şunlardan biri olmalı: {', '.join(CATEGORIES)}.")
     if "theme" in item:
         check(item["theme"] in THEMES, f"{where}.theme", f"şunlardan biri olmalı: {', '.join(THEMES)}.")
+    if "accentColor" in item:
+        check(isinstance(item["accentColor"], str) and HEX_COLOR.fullmatch(item["accentColor"]),
+              f"{where}.accentColor", "#RRGGBB biçiminde bir renk olmalı (ör. #2563EB).")
     text(item["summary"], f"{where}.summary", 600)
     integer(item["minutes"], f"{where}.minutes", 1, 120)
     text(item["person"], f"{where}.person", 120, required=False)

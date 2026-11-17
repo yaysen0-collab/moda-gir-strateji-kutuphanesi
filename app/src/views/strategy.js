@@ -1,6 +1,7 @@
 import { html } from "../html.js";
 import { CATEGORIES, STEPS, bySlug, paragraphs, strategies } from "../content.js";
-import { THEMES, cover, icon, themeOf } from "../art.js";
+import { accentStyle, cover, icon, themeOf } from "../art.js";
+import { strategyNumber } from "../cards.js";
 import { clearAnswers, getState, markDone, setAnswer, visit } from "../store.js";
 import { currentSession, finishSession, startSession } from "../timer.js";
 import { haptic, platform, saveCalendarEvent } from "../device.js";
@@ -81,9 +82,7 @@ export function strategyView(slug, startStep = 1) {
   const primary = primaryAction(item, state);
   const tryStep = item.steps.try;
   const theme = themeOf(item);
-  const position = strategies.indexOf(item);
-  const next = strategies[(position + 1) % strategies.length]; // the last one leads back to the first
-  const pad = number => String(number).padStart(2, "0");
+  const next = strategies[(strategies.indexOf(item) + 1) % strategies.length]; // the last one leads back to the first
 
   return {
     immersive: true,
@@ -103,10 +102,11 @@ export function strategyView(slug, startStep = 1) {
         <div class="reader-scroll" data-scroll>
           <header class="reader-hero">
             ${item.coverUrl ? html`<img class="reader-cover" src="${item.coverUrl}" alt="${item.cover.alt}">` : html`
-              <div class="hero-label" data-theme="${theme}" aria-hidden="true">
+              <div class="hero-label accent-cover" style="${accentStyle(item)}" aria-hidden="true">
                 ${cover(theme, "cover-art", "xMaxYMid meet")}
-                <span class="label-side">A · ${THEMES[theme]}</span>
-                <span class="label-no">No. ${pad(position + 1)}</span>
+                <span class="cover-cat">A · ${CATEGORIES[item.category]}</span>
+                <span class="cover-no">${strategyNumber(item)}</span>
+                ${item.person ? html`<span class="cover-person">${item.person}</span>` : ""}
               </div>`}
             <p class="issue">${CATEGORIES[item.category]} · ${item.minutes} dk okuma</p>
             <h1 tabindex="-1" data-autofocus>${item.title}</h1>
@@ -145,8 +145,11 @@ export function strategyView(slug, startStep = 1) {
               ${item.source.url ? html`<a href="${item.source.url}" target="_blank" rel="noopener">Kaynağı aç ↗</a>` : ""}
             </aside>` : ""}
           ${next !== item ? html`
-            <a class="next-card" href="#/strateji/${next.slug}" data-theme="${themeOf(next)}">
-              <span class="next-art">${cover(themeOf(next), "cover-art", "xMaxYMid slice")}</span>
+            <a class="next-card" href="#/strateji/${next.slug}" style="${accentStyle(next)}">
+              <span class="next-art accent-cover">
+                ${cover(themeOf(next), "cover-art", "xMaxYMid slice")}
+                <span class="cover-no">${strategyNumber(next)}</span>
+              </span>
               <span class="next-body">
                 <small>Sıradaki strateji</small>
                 <strong>${next.title}</strong>

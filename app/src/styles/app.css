@@ -56,12 +56,6 @@
 [data-category="zaman-yonetimi"] { --cat: #d9edaf; }
 [data-category="disiplin"] { --cat: #f9c7b6; }
 [data-category="yaraticilik"] { --cat: #f7d6ee; }
-/* Kapak temaları (kaset etiketi). Kartta kategori renginin yerini alır. */
-[data-theme="dikkat"] { --cat: #d8ccff; }
-[data-theme="baslama"] { --cat: #f9c7b6; }
-[data-theme="hazirlik"] { --cat: #e2fc83; }
-[data-theme="zihin"] { --cat: #f7d6ee; }
-[data-theme="planlama"] { --cat: #d9edaf; }
 
 /* ---------------------------------------------------------------- temel */
 *, *::before, *::after { box-sizing: border-box; }
@@ -219,7 +213,15 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .tile-grid .tile-art { height: 104px; }
 .pattern { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .22; }
 .tile-cover { width: 100%; height: 100%; object-fit: cover; }
+/* İmza rengi kapak: koyu tonun üstünde beyaz yazı, tam renkte beyaz motif (görsel dosyası yok) */
+.accent-cover { background: linear-gradient(105deg, var(--accent-deep) 12%, var(--accent-c) 78%); color: #fff; }
 .cover-art { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .62; }
+.accent-cover .cover-art { opacity: .78; }
+.cover-cat, .cover-no, .cover-person { position: absolute; left: 14px; }
+.cover-cat { top: 22px; font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.cover-no { bottom: 8px; font: 800 2.6rem/1 var(--display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.tile-grid .cover-cat { left: 12px; top: 20px; max-width: 54%; font-size: .62rem; line-height: 1.35; }
+.tile-grid .cover-no { left: 12px; font-size: 2.1rem; }
 .tile-icon {
   position: absolute; left: 14px; bottom: 14px;
   display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #ffffffc2;
@@ -395,14 +397,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .reader-hero .person { color: #c9c2f2; font-size: .92rem; font-weight: 600; }
 .reader-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; margin-bottom: 6px; }
 /* Kaset etiketi kapak: düz renk + tek satır içi SVG */
-.hero-label {
-  position: relative; height: 128px; margin-bottom: 6px; overflow: hidden; border-radius: 14px;
-  background: var(--cat); color: var(--tile-ink); box-shadow: 0 0 0 5px #ffffff14;
-}
-.hero-label .cover-art { opacity: .7; overflow: visible; } /* header rules span the label */
-.label-side, .label-no { position: absolute; left: 16px; font-weight: 800; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
-.label-side { top: 26px; }
-.label-no { bottom: 14px; font-variant-numeric: tabular-nums; opacity: .7; }
+.hero-label { position: relative; height: 150px; margin-bottom: 6px; overflow: hidden; border-radius: 16px; box-shadow: 0 0 0 5px #ffffff14; }
+.hero-label .cover-art { overflow: visible; } /* header rules span the label */
+.hero-label .cover-cat { left: 18px; top: 28px; font-size: .74rem; }
+.hero-label .cover-no { left: 16px; bottom: 12px; font-size: 3.6rem; }
+.hero-label .cover-person { left: auto; right: 16px; top: 28px; font-size: .78rem; font-weight: 700; opacity: .9; }
 
 /* Sıradaki strateji: kaynak bilgisinin altında, okumaya devam */
 .next-card {
@@ -410,12 +409,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   margin: 22px var(--pad-r) 0 var(--pad-l); padding: 10px 16px 10px 10px;
   border: 1px solid var(--flow-border); border-radius: 20px; background: var(--flow-bg); color: var(--flow-ink); text-decoration: none;
 }
-.next-art { position: relative; height: 76px; overflow: hidden; border-radius: 12px; background: var(--cat); color: var(--tile-ink); }
+.next-art { position: relative; height: 76px; overflow: hidden; border-radius: 12px; }
+.next-art .cover-no { left: 9px; bottom: 6px; font-size: 1.7rem; }
 .next-body { display: grid; gap: 2px; min-width: 0; }
 .next-body small { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--purple-ink); }
 .next-body strong { font: 700 1.05rem/1.2 var(--display); letter-spacing: -.02em; }
 .next-body span { font-size: .82rem; font-weight: 600; color: var(--muted); }
-.next-arrow { width: 22px; height: 22px; color: var(--purple-ink); }
+.next-arrow { width: 22px; height: 22px; color: var(--accent-c); }
 .reader[data-kind="hikaye"] .topbar.reader-bar { background: #241a4a; }
 .reader[data-kind="hikaye"] .reader-hero { background: var(--tape-bg); }
 .hero-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #ffffff1c; color: var(--lime); }
