@@ -1,0 +1,4 @@
+.moda-gir/
+__pycache__/
+node_modules/
+app/dist/

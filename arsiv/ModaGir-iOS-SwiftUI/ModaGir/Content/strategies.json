@@ -1,0 +1,66 @@
+[
+  {
+    "id": "ornek-iki-yonlu-kapi",
+    "title": "İki Yönlü Kapı Kararları",
+    "category": "karar-verme",
+    "summary": "Geri döndürülebilir kararları küçük denemelerle ilerlet.",
+    "minutes": 4,
+    "person": "Jeff Bezos",
+    "discover": "Amazon’un 2015 hissedar mektubunda kararlar, geri dönüşü kolay ve geri dönüşü zor olanlar diye ayrılır.",
+    "understand": "Kararı geri almanın ne kadar zaman ve kaynak gerektirdiğini düşün. Etkisi sınırlı bir seçimi küçük bir denemeyle değerlendirebilirsin.",
+    "adapt": "Ekip toplantısının saatini değiştirmek istiyorsan yeni saati bir hafta dene ve katılımı karşılaştır.",
+    "practice": "Ertelediğin bir kararı seç. Deneme süresini ve geri dönme koşulunu yaz.",
+    "source": "Amazon · 2015 Hissedar Mektubu",
+    "sourceURL": "https://s2.q4cdn.com/299287126/files/doc_financials/annual/2015-Letter-to-Shareholders.PDF",
+    "intents": "Daha hızlı karar vermek, kararsız kalmak, bir seçim yapmak",
+    "image": null,
+    "imageDescription": "",
+    "worksheet": [
+      "Vermek istediğim karar ne?",
+      "Kararı nasıl geri alabilirim?",
+      "Denemeyi ne zaman gözden geçireceğim?"
+    ],
+    "sample": true
+  },
+  {
+    "id": "ornek-zaman-yonetimi",
+    "title": "Zamanı Bilinçli Kullanmak",
+    "category": "zaman-yonetimi",
+    "summary": "Önemli bir işe takviminde yer aç.",
+    "minutes": 5,
+    "person": "Peter Drucker",
+    "discover": "Peter Drucker, zamanımızı yönetmeye onu nereye harcadığımızı kaydederek başlamayı önerir.",
+    "understand": "Yaklaşık sürelerle tuttuğun bir kayıt, gününü dolduran işleri ve önceliklerinden hangisine az zaman ayırdığını görünür kılar.",
+    "adapt": "Dünün üç işini ve sürelerini yaz. Bunlardan hangisini kısaltabileceğini düşün.",
+    "practice": "Önceliklerinden birini seç ve yarın için on beş dakikalık bir zaman aralığı ayır.",
+    "source": "Peter F. Drucker · The Effective Executive",
+    "sourceURL": "https://www.routledge.com/The-Effective-Executive/Drucker/p/book/9780080549354",
+    "intents": "Zamanımı planlamak, öncelik belirlemek, takvim",
+    "image": null,
+    "imageDescription": "",
+    "worksheet": [
+      "Hangi işlere zaman ayırdım?",
+      "Hangi işe yer açmak istiyorum?"
+    ],
+    "sample": true
+  },
+  {
+    "id": "ornek-zinciri-kirma",
+    "title": "Zinciri Kırma Yöntemi",
+    "category": "disiplin",
+    "summary": "Kolayca tekrar edebileceğin küçük bir adımla başla.",
+    "minutes": 3,
+    "person": "",
+    "discover": "Yeni bir davranışı, başlangıcı mümkün olduğunca kolay bir adıma böl.",
+    "understand": "Küçük bir adım, zor bir günde bile ne yapacağını belirler. Aksadığında kaldığın yerden dönmek için aynı adımı kullanabilirsin.",
+    "adapt": "Kahveni hazırladıktan sonra bir cümle yazmayı ya da defterine küçük bir eskiz çizmeyi dene.",
+    "practice": "Bir eylem seç ve bugün ilk tekrarını yap. Bir hafta sonra başlamak için en uygun anı not al.",
+    "source": "Moda Gir editoryal örneği",
+    "sourceURL": null,
+    "intents": "Düzenli başlamak, rutin kurmak, ilk adımı atmak",
+    "image": null,
+    "imageDescription": "",
+    "worksheet": [],
+    "sample": true
+  }
+]

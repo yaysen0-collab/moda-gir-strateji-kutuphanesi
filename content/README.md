@@ -1,0 +1,49 @@
+# Uygulama içeriği · `strategies.json` (şema 1)
+
+Mobil uygulamanın tek veri kaynağı bu klasördür. Dosyayı elle düzenleyebilir ya da yerel yönetimden üretebilirsin.
+
+```text
+python icerik-aktar.py            # yönetimde "Yayın paketine dahil et" işaretli yazıları aktarır
+python icerik-aktar.py --kontrol  # dosyayı değiştirmeden doğrular
+```
+
+Aktarım, yazmadan önce içeriği doğrular. Hata varsa mevcut dosya olduğu gibi kalır. Kapaklar `kapaklar/` klasörüne yazılır.
+
+## Strateji
+
+| Alan | Tür | Not |
+|---|---|---|
+| `id` | metin | Değişmez kimlik. Kullanıcının ilerlemesi ve notları buna bağlanır. |
+| `slug` | metin | `kucuk-harf-ve-tire`, web sayfasının adresiyle aynı |
+| `title`, `summary` | metin | |
+| `category` | metin | `odaklanma`, `karar-verme`, `ogrenme`, `zaman-yonetimi`, `disiplin`, `yaraticilik` |
+| `minutes` | tam sayı | Tahmini okuma süresi |
+| `person` | metin | Boş olabilir |
+| `source` | `{note, url}` veya `null` | `url` yalnızca `https://` ya da `null` |
+| `intents` | metin listesi | Arama ifadeleri |
+| `cover` | `{src, alt}` veya `null` | `src` → `kapaklar/…` |
+| `sample` | true/false | Örnek içerik işareti |
+| `steps` | nesne | `discover` (01 Keşfet), `understand` (02 Anla), `adapt` (03 Kendine Uyarla), `try` (04 Dene). Her biri `{title, body}`. `body` içindeki her satır bir paragraftır. |
+
+`steps.try.actions` en fazla 3 aksiyon içerir. Uygulama bunları Dene adımında düğme olarak gösterir.
+
+## Dene aksiyonları
+
+```json
+{"type": "focus", "label": "25 dakikalık odak başlat", "minutes": 25, "silence": true, "keepAwake": true}
+```
+Odak sayacı. `silence`: Android'de Rahatsız Etme modunu açmayı, iOS'ta Odak kestirmesini önerir. `keepAwake`: oturum boyunca ekranı açık tutar. Süre 1–180 dk.
+
+```json
+{"type": "calendar", "label": "Takvime ekle", "title": "Zaman kaydını gözden geçir", "minutes": 15, "dayOffset": 1, "time": "18:00"}
+```
+Takvim hatırlatıcısı. `dayOffset` gün sonra, `time` saatinde başlayan bir öneri sunar. Kullanıcı tarihi değiştirebilir.
+
+```json
+{"type": "reflect", "label": "Çalışma kartını doldur", "prompts": ["Vermek istediğim karar ne?"]}
+```
+Cihazda saklanan not soruları (1–5 soru). Yönetimdeki "Yazdırılabilir çalışma kartı" alanından üretilir.
+
+Yönetim ekranında "Uygulamadaki Dene düğmesi" **Otomatik** bırakılırsa: Odaklanma için 25 dk odak, Zaman Yönetimi için takvim, diğer kategoriler için 10 dk odak kullanılır.
+
+Bilinmeyen ya da yazım hatası olan alanlar doğrulamada hata verir. Yeni bir alan eklemek için önce `icerik-aktar.py` dosyasındaki şemayı güncelle ve `schemaVersion` değerini artır.

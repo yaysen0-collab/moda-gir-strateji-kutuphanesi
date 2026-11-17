@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "strategies": [
+    {
+      "id": "ornek-iki-yonlu-kapi",
+      "slug": "iki-yonlu-kapi-kararlari",
+      "title": "İki Yönlü Kapı Kararları",
+      "category": "karar-verme",
+      "summary": "Geri döndürülebilir kararları küçük denemelerle ilerlet.",
+      "minutes": 1,
+      "person": "Jeff Bezos",
+      "source": {
+        "note": "Amazon · 2015 Hissedar Mektubu",
+        "url": "https://s2.q4cdn.com/299287126/files/doc_financials/annual/2015-Letter-to-Shareholders.PDF"
+      },
+      "intents": ["daha hızlı karar vermek", "kararsız kalmak", "bir seçim yapmak"],
+      "cover": null,
+      "sample": true,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Amazon’un 2015 hissedar mektubunda kararlar, geri dönüşü kolay ve geri dönüşü zor olanlar diye ayrılır."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Kararı geri almanın ne kadar zaman ve kaynak gerektirdiğini düşün. Etkisi sınırlı bir seçimi küçük bir denemeyle değerlendirebilirsin."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Ekip toplantısının saatini değiştirmek istiyorsan yeni saati bir hafta dene ve katılımı karşılaştır."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Ertelediğin bir kararı seç. Deneme süresini ve geri dönme koşulunu yaz. Ardından 10 dakika içinde ilk adımı at.",
+          "actions": [
+            {"type": "focus", "label": "10 dakikalık odak başlat", "minutes": 10, "silence": true, "keepAwake": true},
+            {"type": "reflect", "label": "Çalışma kartını doldur", "prompts": [
+              "Vermek istediğim karar ne?",
+              "Kararı nasıl geri alabilirim?",
+              "Denemeyi ne zaman gözden geçireceğim?"
+            ]}
+          ]
+        }
+      }
+    },
+    {
+      "id": "ornek-zaman-yonetimi",
+      "slug": "zaman-yonetimi",
+      "title": "Zamanı Bilinçli Kullanmak",
+      "category": "zaman-yonetimi",
+      "summary": "Önemli bir işe takviminde yer aç.",
+      "minutes": 1,
+      "person": "Peter Drucker",
+      "source": {
+        "note": "Peter F. Drucker · The Effective Executive",
+        "url": "https://www.routledge.com/The-Effective-Executive/Drucker/p/book/9780080549354"
+      },
+      "intents": ["zamanımı planlamak", "öncelik belirlemek", "takvim"],
+      "cover": null,
+      "sample": true,
+      "steps": {
+        "discover": {
+          "title": "Zamanın nereye gidiyor?",
+          "body": "Peter Drucker, zamanımızı yönetmeye onu nereye harcadığımızı kaydederek başlamayı önerir."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Yaklaşık sürelerle tuttuğun bir kayıt, gününü dolduran işleri ve önceliklerinden hangisine az zaman ayırdığını görünür kılar."
+        },
+        "adapt": {
+          "title": "Takviminde yer aç.",
+          "body": "Dünün üç işini ve sürelerini yaz. Bunlardan hangisini kısaltabileceğini düşün."
+        },
+        "try": {
+          "title": "15 dakikalık bir gözden geçirme planla.",
+          "body": "Önceliklerinden birini seç ve yarın için on beş dakikalık bir zaman aralığı ayır.",
+          "actions": [
+            {"type": "calendar", "label": "Takvime ekle", "title": "Zaman kaydını gözden geçir", "minutes": 15, "dayOffset": 1, "time": "18:00"},
+            {"type": "reflect", "label": "Çalışma kartını doldur", "prompts": [
+              "Hangi işlere zaman ayırdım?",
+              "Hangi işe yer açmak istiyorum?"
+            ]}
+          ]
+        }
+      }
+    },
+    {
+      "id": "ornek-zinciri-kirma",
+      "slug": "zinciri-kirma",
+      "title": "Zinciri Kırma Yöntemi",
+      "category": "disiplin",
+      "summary": "Kolayca tekrar edebileceğin küçük bir adımla başla.",
+      "minutes": 1,
+      "person": "",
+      "source": {"note": "Moda Gir editoryal örneği", "url": null},
+      "intents": ["düzenli başlamak", "rutin kurmak", "ilk adımı atmak"],
+      "cover": null,
+      "sample": true,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Yeni bir davranışı, başlangıcı mümkün olduğunca kolay bir adıma böl."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Küçük bir adım, zor bir günde bile ne yapacağını belirler. Aksadığında kaldığın yerden dönmek için aynı adımı kullanabilirsin."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Kahveni hazırladıktan sonra bir cümle yazmayı ya da defterine küçük bir eskiz çizmeyi dene."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Bir eylem seç ve bugün ilk tekrarını yap. Bir hafta sonra başlamak için en uygun anı not al.",
+          "actions": [
+            {"type": "focus", "label": "5 dakikalık ilk tekrarı başlat", "minutes": 5, "silence": true, "keepAwake": true}
+          ]
+        }
+      }
+    }
+  ]
+}
