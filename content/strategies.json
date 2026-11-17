@@ -336,6 +336,103 @@
           ]
         }
       }
+    },
+    {
+      "id": "sureyi-sikistir-odagi-keskinlestir",
+      "slug": "sureyi-sikistir-odagi-keskinlestir",
+      "title": "Süreyi Sıkıştır, Odağı Keskinleştir (Parkinson Yasası)",
+      "category": "zaman-yonetimi",
+      "summary": "Bir işe gereğinden fazla zaman ayırdığında zihnin gevşer ve oyalanır; işe yapay ama gerçekçi bir bitiş sınırı koyarak derin odağı tetikle.",
+      "minutes": 1,
+      "person": "Cyril Northcote Parkinson",
+      "source": {
+        "note": "Zaman ve Örgüt Psikolojisi — Cyril Northcote Parkinson (1955)",
+        "url": null
+      },
+      "intents": [
+        "işler uzuyor",
+        "son tarih koymak",
+        "oyalanmak"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Bütün gün varken işler neden yetişmiyor? Önünde tüm bir öğleden sonra varken basit bir görevin bile saatlerce uzamasının sebebi zaman sınırının belirsiz olmasıdır.\nGenişleme tuzağı: Zihnin önünde ucu açık bir süre gördüğünde ayrıntılarda boğulur ve dikkat dağıtıcılara kapı açar."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Parkinson Yasası gerçeği: Bir iş, tamamlanması için ayrılan sürenin tamamını dolduracak şekilde genişler.\nYapay aciliyet derin odak yaratır: Normalde 3 saat ayırdığın bir işe 60 dakikalık kesin bir bitiş çizgisi koyduğunda beynin gereksiz pürüzleri otomatik olarak eler."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Tahmin ettiğin süreyi yarıya indir: Bugün yapacağın bir iş için aklından geçen süreyi yarıya düşür ve takviminde yalnızca o kadarlık pencere aç.\nBitiş çizgisini kilitle: Takvim bloğunun bitiş saatine başka bir aktivite veya mola koy."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Bugün tamamlayacağın bir işi normalde ayıracağın sürenin yarısıyla takvimine blokla ve bitiş çizgisini kesinleştir.",
+          "actions": [
+            {
+              "type": "calendar",
+              "label": "Takvime Sıkıştırılmış Odak Bloğu Ekle",
+              "title": "Sıkıştırılmış odak bloğu",
+              "minutes": 60,
+              "dayOffset": 0,
+              "time": "14:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "irade-enerjini-sabaha-sakla",
+      "slug": "irade-enerjini-sabaha-sakla",
+      "title": "İrade Enerjini Sabaha Sakla (Karar Yorgunluğu)",
+      "category": "odaklanma",
+      "summary": "Gün içinde ne giyeceğin, ne yiyeceğin veya hangi mesaja döneceğin gibi küçük kararlar zihinsel pilini tüketir; rutin kararları sabitleyip zihnini asıl işine sakla.",
+      "minutes": 1,
+      "person": "Roy Baumeister",
+      "source": {
+        "note": "Sosyal Psikoloji & Nöroekonomi — Roy Baumeister & Jonathan Levav",
+        "url": null
+      },
+      "intents": [
+        "karar yorgunluğu",
+        "sabah rutini",
+        "öğleden sonra enerjim düşüyor"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Öğleden sonra neden en basit işe bile başlayamıyorsun? Gün içinde verdiğin her küçük karar beyninin ön lobundaki irade yakıtını tüketir.\nKarar yorgunluğu sızıntısı: Zihinsel pilin boşaldığında beynin zor işlerden kaçar, bunun yerine zahmetsiz olan ertelemeye sığınır."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "İrade sınırlı bir kaynaktır: Roy Baumeister'in deneyleri, arka arkaya karar veren kişilerin özdenetim ve odaklanma gücünün hızla düştüğünü kanıtladı.\nKüçük kararları önceden dondur: Günün başlangıcını ve ilk yapacağın görevi bir gece önceden sabitlediğinde sabah zihnini hiç harcamadan derin çalışmaya girersin."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "İlk 90 dakikayı kararsız bırak: Sabah uyandığında 'bugün ne yapsam?' diye düşünme; bir akşam önceden belirlediğin tek görevi masanda hazır beklet.\nSabah rutini sürtünmesini sıfırla: Masayı toplamak, dosyayı açmak ve telefonu sessize almak gibi hazırlıkları geceden tamamla."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Oturuma başlamadan önce aşağıdaki soruları kendine sor.",
+          "actions": [
+            {
+              "type": "reflect",
+              "label": "Karar Yorgunluğu Kartını Gözden Geçir",
+              "prompts": [
+                "Bugün gün içinde enerjimi gizlice tüketen gereksiz küçük kararlar neler?",
+                "Yarın sabah masaya oturduğum ilk saniyede hiç düşünmeden başlayacağım tek görev belli mi?",
+                "Çalışma öncesi hazırlıklarımı (dosya, masa, sessiz mod) bir gece önceden sabitleyebilir miyim?"
+              ]
+            }
+          ]
+        }
+      }
     }
   ]
 }
