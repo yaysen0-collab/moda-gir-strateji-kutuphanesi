@@ -1,0 +1,121 @@
+// Silencing the phone during focus sessions ("04 Dene" → one tap).
+//   Android: our FocusMode plugin switches Do Not Disturb on (priority only) and
+//            restores it when the session pauses or ends, even if the app is closed.
+//   iOS:     no public API exists. We run the user's "Moda Gir Odak" shortcut via
+//            x-callback-url, and a Focus filter can start a session when a Focus turns on.
+//   Web:     the user is asked to switch it on by hand.
+import { registerPlugin } from "@capacitor/core";
+import { App } from "@capacitor/app";
+import { getState, update } from "./store.js";
+import { platform } from "./device.js";
+
+const FocusMode = registerPlugin("FocusMode", {
+  web: () => ({ getStatus: async () => ({ platform: "web" }) }),
+});
+
+export const SHORTCUT_NAME = "Moda Gir Odak";
+const RETURN_URL = "modagir://odak";
+const FILTER_WINDOW_MS = 15 * 60_000;
+
+export async function getSilenceStatus() {
+  try {
+    return await FocusMode.getStatus();
+  } catch {
+    return { platform: "web" };
+  }
+}
+
+/** Shows `state` on the running session's card, unless a newer session replaced it meanwhile. */
+function report(startedAt, state) {
+  update(s => {
+    if (s.session?.startedAt === startedAt) s.session.silenceState = state;
+  });
+  window.dispatchEvent(new Event("modagir:silence"));
+}
+
+/** Called when a session starts (`resumed: false`) or continues after a pause. */
+export async function silenceOn(session, { resumed = false } = {}) {
+  if (!session?.silence) return;
+  const { startedAt } = session;
+
+  if (platform === "android") {
+    try {
+      const { state } = await FocusMode.enable({ until: session.endAt });
+      report(startedAt, state); // "on" | "already-on" | "needs-permission"
+    } catch {
+      report(startedAt, "manual");
+    }
+  } else if (platform === "ios") {
+    if (resumed) return; // the shortcut already set the Focus for the whole session
+    if (!getState().settings.iosShortcut) return report(startedAt, "ios-setup");
+    try {
+      await FocusMode.runShortcut({ name: SHORTCUT_NAME, input: String(session.minutes), returnUrl: RETURN_URL });
+      report(startedAt, "shortcut");
+    } catch {
+      report(startedAt, "shortcut-error");
+    }
+  } else {
+    report(startedAt, "manual");
+  }
+}
+
+/** Called when a session pauses or ends. Android only undoes what the app itself switched on. */
+export async function silenceOff() {
+  if (platform === "android") await FocusMode.restore().catch(() => {});
+}
+
+export async function requestSilencePermission() {
+  if (platform === "android") await FocusMode.requestPermission().catch(() => {});
+}
+
+/** Runs the shortcut once, for testing it from the setup screen. */
+export function testShortcut() {
+  return FocusMode.runShortcut({ name: SHORTCUT_NAME, input: "1", returnUrl: `${RETURN_URL}/sessiz` });
+}
+
+export function setShortcutInstalled(installed) {
+  update(s => { s.settings.iosShortcut = installed; });
+}
+
+/**
+ * iOS Focus filter: if a Focus with the Moda Gir filter turned on in the last 15 minutes,
+ * returns the session length to start (once per activation). Otherwise null.
+ */
+async function focusFilterRequest() {
+  if (platform !== "ios") return null;
+  const { filter } = await getSilenceStatus();
+  const state = getState();
+  if (!filter?.autoStart || state.session) return null;
+  if (filter.changedAt <= state.filterConsumedAt || Date.now() - filter.changedAt > FILTER_WINDOW_MS) return null;
+  update(s => { s.filterConsumedAt = filter.changedAt; });
+  return filter.minutes;
+}
+
+/**
+ * Wires app events. `startFocus(minutes)` starts a session and shows it.
+ * @param {{ navigate: Function, render: Function, startFocus: (minutes: number) => void }} app
+ */
+export async function connectSilence(app) {
+  if (platform === "web") return;
+
+  const onForeground = async () => {
+    const session = getState().session;
+    // Android: the user may just have granted access in system settings.
+    if (session?.silenceState === "needs-permission") await silenceOn(session, { resumed: true });
+    const minutes = await focusFilterRequest();
+    if (minutes) app.startFocus(minutes);
+    else app.render({ keepScroll: true });
+  };
+  App.addListener("resume", onForeground);
+
+  // Coming back from Shortcuts: modagir://odak[/sessiz][?errorMessage=…]
+  App.addListener("appUrlOpen", ({ url }) => {
+    const parsed = new URL(url);
+    const session = getState().session;
+    if (parsed.searchParams.has("errorMessage") && session) report(session.startedAt, "shortcut-error");
+    app.navigate(parsed.pathname === "/sessiz" ? "/odak/sessiz" : "/odak");
+  });
+
+  const minutes = await focusFilterRequest();
+  if (minutes) app.startFocus(minutes);
+}

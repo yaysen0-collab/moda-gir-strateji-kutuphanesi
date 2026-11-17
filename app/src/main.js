@@ -3,7 +3,9 @@ import "@fontsource-variable/dm-sans";
 import "./styles/app.css";
 
 import { html, raw } from "./html.js";
-import { currentSession } from "./timer.js";
+import { currentSession, finishSession, startSession } from "./timer.js";
+import { connectSilence } from "./silence.js";
+import { silenceSetupView } from "./views/silence-setup.js";
 import { loadState } from "./store.js";
 import { connectApp, setSystemBars } from "./device.js";
 import { libraryView } from "./views/library.js";
@@ -19,6 +21,7 @@ const ROUTES = [
   [/^\/strateji\/([a-z0-9-]+)\/([1-4])$/, (slug, step) => strategyView(slug, Number(step))],
   [/^\/strateji\/([a-z0-9-]+)\/kart$/, slug => reflectView(slug)],
   [/^\/odak$/, () => focusView()],
+  [/^\/odak\/sessiz$/, () => silenceSetupView()],
   [/^\/notlar$/, () => notebookView()],
 ];
 
@@ -102,3 +105,15 @@ connectApp({ navigate, render, currentPath });
 // Reopen a running focus session when the app is launched again.
 if (currentSession() && currentPath() === "/") history.replaceState(null, "", "#/odak");
 render();
+
+connectSilence({
+  navigate,
+  render,
+  // iOS Focus filter: a Focus turned on → start a session when the app opens.
+  startFocus(minutes) {
+    if (currentSession()) finishSession(false);
+    startSession({ minutes, silence: false, keepAwake: true });
+    if (currentPath() === "/odak") render();
+    else navigate("/odak");
+  },
+});

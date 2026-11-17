@@ -3,6 +3,7 @@
 import { getState, update } from "./store.js";
 import { byId } from "./content.js";
 import { cancelFocusEnd, scheduleFocusEnd } from "./device.js";
+import { silenceOff, silenceOn } from "./silence.js";
 
 function remind(session) {
   const title = session.strategyId ? byId.get(session.strategyId)?.title : null;
@@ -23,10 +24,12 @@ export function startSession({ minutes, strategyId = null, silence = false, keep
   update(s => {
     s.session = {
       strategyId, minutes, silence, keepAwake,
-      startedAt: now, endAt: now + minutes * 60_000, pausedRemaining: null, silenceSeen: false,
+      startedAt: now, endAt: now + minutes * 60_000, pausedRemaining: null,
+      silenceState: null, silenceSeen: false,
     };
   });
   remind(currentSession());
+  silenceOn(currentSession());
 }
 
 export function pauseSession() {
@@ -34,6 +37,7 @@ export function pauseSession() {
     if (s.session && !isPaused(s.session)) s.session.pausedRemaining = remainingMs(s.session);
   });
   cancelFocusEnd();
+  silenceOff();
 }
 
 export function resumeSession() {
@@ -42,7 +46,9 @@ export function resumeSession() {
     s.session.endAt = Date.now() + s.session.pausedRemaining;
     s.session.pausedRemaining = null;
   });
-  if (currentSession()) remind(currentSession());
+  if (!currentSession()) return;
+  remind(currentSession());
+  silenceOn(currentSession(), { resumed: true });
 }
 
 export function acknowledgeSilence() {
@@ -66,6 +72,7 @@ export function finishSession(completed) {
     s.session = null;
   });
   cancelFocusEnd();
+  silenceOff();
   return entry;
 }
 

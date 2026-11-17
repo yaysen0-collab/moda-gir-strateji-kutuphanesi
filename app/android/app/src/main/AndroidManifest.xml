@@ -21,6 +21,11 @@
             </intent-filter>
         </activity>
 
+        <!-- Turns Do Not Disturb back off when a focus session ends in the background. -->
+        <receiver
+            android:name=".FocusModeRestoreReceiver"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -33,4 +38,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Lets the user allow Moda Gir to switch Do Not Disturb on during focus sessions. -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
 </manifest>

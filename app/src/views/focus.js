@@ -6,13 +6,46 @@ import {
   pauseSession, remainingMs, resumeSession, startSession,
 } from "../timer.js";
 import { haptic, keepAwake, platform } from "../device.js";
+import { requestSilencePermission } from "../silence.js";
 
 const PRESETS = [5, 10, 25, 50];
 const RING = 2 * Math.PI * 46;
-const SILENCE_HINT = {
+const MANUAL_HINT = {
   ios: "Sağ üst köşeden aşağı kaydırıp Kontrol Merkezi'ni aç ve Odak › Rahatsız Etme'yi seç.",
   android: "Ekranın üstünden aşağı kaydırıp hızlı ayarlardan Rahatsız Etme'yi aç.",
   web: "Telefonunda Rahatsız Etme ya da Odak modunu aç.",
+};
+
+// silenceState (set by silence.js) → what the card says and offers.
+const SILENCE_CARDS = {
+  "on": { title: "Rahatsız Etme açık", text: "Oturum bitince ya da duraklatınca kendiliğinden kapanır. Rahatsız Etme ayarlarındaki istisnalar (ör. alarmlar) geçerli kalır.", ok: "Tamam" },
+  "already-on": { title: "Rahatsız Etme zaten açık", text: "Sen açtığın için oturum bitince de açık kalacak.", ok: "Tamam" },
+  "needs-permission": { title: "Tek dokunuşla sessize al", text: "Moda Gir'in oturum boyunca Rahatsız Etme'yi açıp kapatmasına bir kez izin ver. Açılan ekranda Moda Gir'i işaretleyip geri dön.", action: "İzin ver", ok: "Şimdi değil" },
+  "ios-setup": { title: "Bildirimleri sessize al", text: MANUAL_HINT.ios + " Bunu her oturumda otomatik yapmak için bir kez kestirme kurabilirsin.", link: "Nasıl kurulur?", ok: "Açtım" },
+  "shortcut": { title: "Odak kestirmen çalıştı", text: "Rahatsız Etme oturum süresince açık kalır.", ok: "Tamam" },
+  "shortcut-error": { title: "Kestirme çalışmadı", text: "“Moda Gir Odak” kestirmesi bulunamadı ya da tamamlanamadı. Rahatsız Etme'yi Kontrol Merkezi'nden açabilirsin.", link: "Kurulumu göster", ok: "Tamam" },
+  "manual": { title: "Bildirimleri sessize al", text: MANUAL_HINT[platform] ?? MANUAL_HINT.web, ok: "Açtım" },
+};
+
+function silenceCard(session) {
+  const card = !isPaused(session) && session.silence && !session.silenceSeen && SILENCE_CARDS[session.silenceState];
+  if (!card) return "";
+  return html`
+    <aside class="silence-card" role="status">
+      <strong>${card.title}</strong>
+      <p>${card.text}</p>
+      <div class="row-actions">
+        ${card.action ? html`<button type="button" class="button small" data-silence-permission>${card.action}</button>` : ""}
+        ${card.link ? html`<a class="button small" href="#/odak/sessiz">${card.link}</a>` : ""}
+        <button type="button" class="button small ${card.action || card.link ? "ghost" : ""}" data-silence-ok>${card.ok}</button>
+      </div>
+    </aside>`;
+}
+
+const SETUP_LABEL = {
+  android: "Oturum başlarken otomatik aç",
+  ios: "Kestirme ve Odak Filtresi kurulumu",
+  web: "Telefonda nasıl çalışır?",
 };
 
 // The result of the session that just ended, shown once on the finish screen.
@@ -52,6 +85,11 @@ function idleView() {
             </button>`)}
         </section>
 
+        <a class="setting-row" href="#/odak/sessiz">
+          <span><strong>Rahatsız Etme</strong><small>${SETUP_LABEL[platform] ?? SETUP_LABEL.web}</small></span>
+          <span aria-hidden="true">›</span>
+        </a>
+
         <section class="stat">
           <p class="label">Bugün</p>
           <p><strong>${today}</strong> dakika odak · ${state.history.filter(e => e.endedAt >= new Date().setHours(0, 0, 0, 0)).length} oturum</p>
@@ -88,12 +126,7 @@ function runningView(session) {
           <p class="focus-length">${session.minutes} dakikalık oturum</p>
         </header>
 
-        ${session.silence && !session.silenceSeen ? html`
-          <aside class="silence-card">
-            <strong>Bildirimleri sessize al</strong>
-            <p>${SILENCE_HINT[platform] ?? SILENCE_HINT.web}</p>
-            <button type="button" class="button small" data-silence-ok>Açtım</button>
-          </aside>` : ""}
+        ${silenceCard(session)}
 
         <div class="timer" role="timer" aria-label="Kalan süre">
           <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -149,12 +182,17 @@ function runningView(session) {
       });
       root.querySelector("[data-silence-ok]")?.addEventListener("click", () => {
         acknowledgeSilence();
-        app.render();
+        app.render({ keepScroll: true });
       });
+      // Once the user returns from system settings, silence.js retries and updates the card.
+      root.querySelector("[data-silence-permission]")?.addEventListener("click", requestSilencePermission);
+      const onSilence = () => app.render({ keepScroll: true });
+      window.addEventListener("modagir:silence", onSilence);
 
       return () => {
         clearInterval(interval);
         document.removeEventListener("visibilitychange", onVisible);
+        window.removeEventListener("modagir:silence", onSilence);
         keepAwake(false);
       };
     },

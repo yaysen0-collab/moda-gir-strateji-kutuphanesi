@@ -114,7 +114,7 @@ export async function cancelFocusEnd() {
 
 /**
  * Connects native app events to the router.
- * @param {{ navigate: Function, render: Function, currentPath: () => string }} app
+ * @param {{ navigate: Function, currentPath: () => string }} app
  */
 export function connectApp(app) {
   if (!isNative) return;
@@ -126,9 +126,6 @@ export function connectApp(app) {
     else if (canGoBack) history.back();
     else app.navigate("/", { replace: true });
   });
-
-  // Returning to the app: refresh the timer and anything time-dependent.
-  App.addListener("resume", () => app.render({ keepScroll: true }));
 
   LocalNotifications.addListener("localNotificationActionPerformed", ({ notification }) => {
     const route = notification.extra?.route;

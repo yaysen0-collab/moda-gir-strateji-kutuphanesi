@@ -419,6 +419,29 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .focus-controls .ghost { color: #fff; border-color: #ffffff55; }
 .focus-controls .primary { background: var(--lime); color: var(--lime-ink); }
 
+.silence-card .row-actions { margin-top: 6px; }
+.silence-card .button { margin-top: 0; }
+.silence-card .button.ghost { background: transparent; color: #fff; border-color: #ffffff55; }
+
+/* ---------------------------------------------------------------- rahatsız etme kurulumu */
+.setting-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 64px; padding: 12px 18px;
+  border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line);
+  text-decoration: none;
+}
+.setting-row small { display: block; color: var(--muted); font-size: .86rem; }
+.setting-row > span:last-child { font-size: 1.5rem; color: var(--muted); }
+.setup { padding-top: 16px; }
+.setup .group > p { color: var(--ink); }
+.setup-steps { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.setup-steps em { font-style: normal; font-weight: 600; color: var(--purple-ink); }
+.hint { color: var(--muted); font-size: .9rem; }
+.status-line { font-weight: 700; color: var(--muted); }
+.status-line.ok { color: #2f7d32; }
+.check { display: flex; align-items: flex-start; gap: 12px; min-height: var(--tap); padding: 10px 0; font-weight: 600; }
+.check input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--purple); flex: none; }
+
 /* ---------------------------------------------------------------- notlar */
 .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .stat-grid p { display: grid; gap: 2px; padding: 14px 12px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }

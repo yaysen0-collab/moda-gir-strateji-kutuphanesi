@@ -13,11 +13,15 @@ const empty = () => ({
   favorites: [],  // strategyId[]
   history: [],    // finished focus sessions, newest first
   session: null,  // the running focus session, see timer.js
+  settings: { iosShortcut: false }, // see silence.js
+  filterConsumedAt: 0, // last iOS Focus filter activation that already started a session
 });
 
 const parse = text => {
   try {
-    return { ...empty(), ...JSON.parse(text) };
+    const stored = JSON.parse(text) ?? {};
+    const base = empty();
+    return { ...base, ...stored, settings: { ...base.settings, ...stored.settings } };
   } catch {
     return empty();
   }

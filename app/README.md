@@ -35,3 +35,13 @@ Tarayıcıda telefon görünümüyle denemek için geliştirici araçlarında ci
 | `src/device.js` | Cihaz özellikleri. Uygulamada Capacitor eklentilerini, tarayıcıda web API'lerini kullanır |
 | `src/views/` | Ekranlar |
 | `src/html.js` | Ekrana yazılan her değeri HTML'e karşı güvenli hâle getiren şablon yardımcısı |
+
+## Rahatsız Etme (odak oturumunda sessize alma)
+
+`src/silence.js` platforma göre karar verir. Kullanıcı tarafındaki kurulum ekranı: **Odak › Rahatsız Etme** (`#/odak/sessiz`).
+
+| | Nasıl çalışır | Yerel kod |
+|---|---|---|
+| Android | Kullanıcı bir kez "Rahatsız Etme erişimi" izni verir. Sonra her oturum başlarken Rahatsız Etme **öncelikli** modda açılır. Duraklatınca ya da bitince eski hâline döner. Uygulama kapalıysa bunu bir alarm yapar. Kullanıcı Rahatsız Etme'yi zaten açtıysa ya da oturum sırasında değiştirdiyse uygulama dokunmaz. | `android/.../FocusMode.java`, `FocusModePlugin.java`, `FocusModeRestoreReceiver.java` |
+| iOS | Apple, uygulamaların Odak modunu açmasına izin vermiyor. (1) Kullanıcının kurduğu **“Moda Gir Odak”** kestirmesi oturum başında `shortcuts://x-callback-url` ile çalıştırılır. Kestirme bitince `modagir://odak` adresiyle uygulamaya dönülür. (2) **Odak Filtresi** (iOS 16+): Kullanıcı bir Odak açınca uygulama sonraki 15 dakika içinde açılırsa oturum otomatik başlar. | `ios/App/App/FocusModePlugin.swift`, `ModaGirFocusFilter.swift`, `MainViewController.swift` |
+| Web | Kullanıcıya elle açmasını hatırlatır. | — |
