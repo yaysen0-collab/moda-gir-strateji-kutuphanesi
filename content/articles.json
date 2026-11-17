@@ -24,7 +24,7 @@
         }
       ],
       "source": { "note": "The Wall Street Journal · \"In Secret Hideaway, Bill Gates Ponders Microsoft's Future\" (2005)", "url": null },
-      "relatedStrategy": "zaman-yonetimi",
+      "relatedStrategy": "dusunme-ve-uygulamayi-ayirma",
       "sample": true
     },
     {
@@ -50,7 +50,7 @@
         }
       ],
       "source": { "note": "Cal Newport · Deep Work: Rules for Focused Success in a Distracted World (2016)", "url": null },
-      "relatedStrategy": "zinciri-kirma",
+      "relatedStrategy": "surekli-yari-dikkat-tuzagi",
       "sample": true
     }
   ]

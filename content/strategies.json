@@ -2,118 +2,337 @@
   "schemaVersion": 1,
   "strategies": [
     {
-      "id": "ornek-iki-yonlu-kapi",
-      "slug": "iki-yonlu-kapi-kararlari",
-      "title": "İki Yönlü Kapı Kararları",
-      "category": "karar-verme",
-      "summary": "Geri döndürülebilir kararları küçük denemelerle ilerlet.",
+      "id": "surekli-yari-dikkat-tuzagi",
+      "slug": "surekli-yari-dikkat-tuzagi",
+      "title": "Sürekli Yarı Dikkat Tuzağı",
+      "category": "odaklanma",
+      "summary": "Ekrandaki bildirimleri takip ederken elindeki işe odaklanamama halini fark et ve zihnini tek bir merkeze topla.",
       "minutes": 1,
-      "person": "Jeff Bezos",
+      "person": "Linda Stone",
       "source": {
-        "note": "Amazon · 2015 Hissedar Mektubu",
-        "url": "https://s2.q4cdn.com/299287126/files/doc_financials/annual/2015-Letter-to-Shareholders.PDF"
+        "note": "Farklı Düşün İyi Yaşa (İnsan ve Hayat Kitaplığı, s. 45) — Linda Stone & Londra Üniversitesi Araştırması",
+        "url": null
       },
-      "intents": ["daha hızlı karar vermek", "kararsız kalmak", "bir seçim yapmak"],
+      "intents": [
+        "bildirimler dikkatimi dağıtıyor",
+        "telefon bağımlılığı",
+        "odaklanamamak"
+      ],
       "cover": null,
-      "sample": true,
+      "sample": false,
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Amazon’un 2015 hissedar mektubunda kararlar, geri dönüşü kolay ve geri dönüşü zor olanlar diye ayrılır."
+          "body": "Zihnin neden çabuk yoruluyor? Farkında olmadan 'acaba önemli bir gelişme ya da mesaj kaçırıyor muyum' düşüncesiyle sürekli çevreni ve ekranını tarıyor olabilirsin.\nBölünmüş dikkatin bedeli: Araştırmalar, sürekli e-posta ve mesaj akışına maruz kalmanın zihinsel kapasiteyi geçici olarak 10 IQ puanına kadar düşürdüğünü gösteriyor."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Kararı geri almanın ne kadar zaman ve kaynak gerektirdiğini düşün. Etkisi sınırlı bir seçimi küçük bir denemeyle değerlendirebilirsin."
+          "body": "Tek bir işi merkeze al: Gerçek ustalık ve hızlı karar alma becerisi, zihnin o alandaki parçaları kesintisiz pratikle birleştirmesiyle gelişir.\nUlaşılabilirlik dürtüsünü kapat: İletişim kanallarını aynı anda takip etmek yerine günün belirli saatlerinde toplu olarak kontrol etmelisin."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Ekip toplantısının saatini değiştirmek istiyorsan yeni saati bir hafta dene ve katılımı karşılaştır."
+          "body": "Fiziksel ve dijital sınır çiz: Çalışmaya başlamadan önce telefonunu Rahatsız Etme moduna al ve mesajlaşma sekmelerini tamamen kapat.\nOrtamını sadeleştir: Telefonunu ekranı aşağı bakacak şekilde uzağa koy."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Ertelediğin bir kararı seç. Deneme süresini ve geri dönme koşulunu yaz. Ardından 10 dakika içinde ilk adımı at.",
+          "body": "Telefonunu şimdi Rahatsız Etme moduna al ve 45 dakikalık kesintisiz odaklanma oturumunu başlat.",
           "actions": [
-            {"type": "focus", "label": "10 dakikalık odak başlat", "minutes": 10, "silence": true, "keepAwake": true},
-            {"type": "reflect", "label": "Çalışma kartını doldur", "prompts": [
-              "Vermek istediğim karar ne?",
-              "Kararı nasıl geri alabilirim?",
-              "Denemeyi ne zaman gözden geçireceğim?"
-            ]}
+            {
+              "type": "focus",
+              "label": "Odaklanmaya Başla (45 dk)",
+              "minutes": 45,
+              "silence": true,
+              "keepAwake": true
+            }
           ]
         }
       }
     },
     {
-      "id": "ornek-zaman-yonetimi",
-      "slug": "zaman-yonetimi",
-      "title": "Zamanı Bilinçli Kullanmak",
-      "category": "zaman-yonetimi",
-      "summary": "Önemli bir işe takviminde yer aç.",
-      "minutes": 1,
-      "person": "Peter Drucker",
-      "source": {
-        "note": "Peter F. Drucker · The Effective Executive",
-        "url": "https://www.routledge.com/The-Effective-Executive/Drucker/p/book/9780080549354"
-      },
-      "intents": ["zamanımı planlamak", "öncelik belirlemek", "takvim"],
-      "cover": null,
-      "sample": true,
-      "steps": {
-        "discover": {
-          "title": "Zamanın nereye gidiyor?",
-          "body": "Peter Drucker, zamanımızı yönetmeye onu nereye harcadığımızı kaydederek başlamayı önerir."
-        },
-        "understand": {
-          "title": "Neden işe yarar?",
-          "body": "Yaklaşık sürelerle tuttuğun bir kayıt, gününü dolduran işleri ve önceliklerinden hangisine az zaman ayırdığını görünür kılar."
-        },
-        "adapt": {
-          "title": "Takviminde yer aç.",
-          "body": "Dünün üç işini ve sürelerini yaz. Bunlardan hangisini kısaltabileceğini düşün."
-        },
-        "try": {
-          "title": "15 dakikalık bir gözden geçirme planla.",
-          "body": "Önceliklerinden birini seç ve yarın için on beş dakikalık bir zaman aralığı ayır.",
-          "actions": [
-            {"type": "calendar", "label": "Takvime ekle", "title": "Zaman kaydını gözden geçir", "minutes": 15, "dayOffset": 1, "time": "18:00"},
-            {"type": "reflect", "label": "Çalışma kartını doldur", "prompts": [
-              "Hangi işlere zaman ayırdım?",
-              "Hangi işe yer açmak istiyorum?"
-            ]}
-          ]
-        }
-      }
-    },
-    {
-      "id": "ornek-zinciri-kirma",
-      "slug": "zinciri-kirma",
-      "title": "Zinciri Kırma Yöntemi",
+      "id": "iyi-giderken-durma-teknigi",
+      "slug": "iyi-giderken-durma-teknigi",
+      "title": "İyi Giderken Durma Tekniği (İki Dakika Kuralı)",
       "category": "disiplin",
-      "summary": "Kolayca tekrar edebileceğin küçük bir adımla başla.",
+      "summary": "İşin zahmetli ve sıkıcı hale gelmesini beklemeden, tam keyifli giderken durarak zihninde ertesi gün için başlama isteği bırak.",
       "minutes": 1,
-      "person": "",
-      "source": {"note": "Moda Gir editoryal örneği", "url": null},
-      "intents": ["düzenli başlamak", "rutin kurmak", "ilk adımı atmak"],
+      "person": "Ernest Hemingway",
+      "source": {
+        "note": "Atomik Alışkanlıklar (James Clear, s. 180) — Ernest Hemingway & Greg McKeown",
+        "url": null
+      },
+      "intents": [
+        "başlamakta zorlanmak",
+        "erteleme",
+        "alışkanlık kurmak"
+      ],
       "cover": null,
-      "sample": true,
+      "sample": false,
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Yeni bir davranışı, başlangıcı mümkün olduğunca kolay bir adıma böl."
+          "body": "Neden ertesi gün masaya oturmak zor geliyor? Bir işi tükenene kadar sürdürdüğünde, zihnin o görevi zahmetli bir yük olarak kodlar.\nMükemmeliyetçilik tuzağı: Her seferinde büyük hedeflere ulaşmaya çalışmak yerine, her gün çok küçük de olsa oy kullanmak asıl farkı yaratır."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Küçük bir adım, zor bir günde bile ne yapacağını belirler. Aksadığında kaldığın yerden dönmek için aynı adımı kullanabilirsin."
+          "body": "İyi giderken dur: Ernest Hemingway'in de benimsediği gibi, çalışmaya iş zahmetli gelmeye başlamadan önce son ver.\nUmduğundan azını yap: Liderlik danışmanı Greg McKeown'ın yaptığı gibi, günlük pratiğini içinde enerjin varken bitir."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Kahveni hazırladıktan sonra bir cümle yazmayı ya da defterine küçük bir eskiz çizmeyi dene."
+          "body": "Kısa bir zaman sınırı koy: Büyük bir işe başlarken kendine saatlerce çalışmayı değil, sadece 5 dakikalık küçük bir başlangıç hedefi koy.\nZirvede bırak: Süre dolduğunda ve iş hâlâ keyifli giderken masadan kalk; ertesi gün için bir sonraki adımı not al."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Bir eylem seç ve bugün ilk tekrarını yap. Bir hafta sonra başlamak için en uygun anı not al.",
+          "body": "Şimdi 5 dakikalık kısa bir 'İyi Giderken Dur' odak oturumu başlat; süre bittiğinde iş keyifli giderken dur.",
           "actions": [
-            {"type": "focus", "label": "5 dakikalık ilk tekrarı başlat", "minutes": 5, "silence": true, "keepAwake": true}
+            {
+              "type": "focus",
+              "label": "Kısa Odak Oturumunu Başlat (5 dk)",
+              "minutes": 5,
+              "silence": true,
+              "keepAwake": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "en-kuvvetli-aninda-hamle-yap",
+      "slug": "en-kuvvetli-aninda-hamle-yap",
+      "title": "En Kuvvetli Anında Hamle Yap (Tetkik Kuralı)",
+      "category": "odaklanma",
+      "summary": "Hazırlıksız ve yorgun bir zihinle işe atılmak yerine, işin tüm detaylarını önceden tetkik et ve enerjinin en yüksek olduğu anda harekete geç.",
+      "minutes": 1,
+      "person": "Fatih Sultan Mehmed",
+      "source": {
+        "note": "Osmanlı Dâhileri (Çamlıca Yayınları, s. 74–75) — Fatih Sultan Mehmed Han'ın Sefer Disiplini",
+        "url": null
+      },
+      "intents": [
+        "hazırlık yapmak",
+        "enerjimi doğru kullanmak",
+        "işe başlamadan önce"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Neden çabuk tıkanıyorsun? Yapacağın işin zorluklarını ve olası engellerini önceden analiz etmeden masaya oturduğunda ilk pürüzde dikkatin dağılır.\nYanlış zamanlama hatası: Zihninin en yorgun olduğu saatlerde en kritik işlere kalkışmak, elindeki işi olduğundan ağır gösterir."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "En ince noktasına kadar tetkik et: Fatih Sultan Mehmed, gideceği yeri, engelleri ve kendi kuvvetini önceden en ince detayına kadar planlardı.\nTam zamanı gelince atıl: Aceleyle dağılmak yerine koşulları olgunlaştırır ve en kuvvetli olduğu anda kararlı hamle yapardı."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "İşe başlamadan önce 3 dakikalık keşif yap: Görevin engellerini ve kendi enerji seviyeni dürüstçe kontrol et.\nKuvvetli saatini belirle: En derin odak gerektiren işini zihninin en berrak olduğu saate yerleştir."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Oturuma başlamadan önce aşağıdaki soruları kendine sor.",
+          "actions": [
+            {
+              "type": "reflect",
+              "label": "Hazırlık Kartını Gözden Geçir",
+              "prompts": [
+                "Yapacağım işin engellerini ve ihtiyaçlarını en ince noktasına kadar tetkik ettim mi?",
+                "Şu an zihnen gerçekten kuvvetli bir zamanımda mıyım, yoksa dağınık ve yorgun bir anımda mıyım?",
+                "Beni bu oturumda en çok ne bölebilir ve onu şu an nasıl ortadan kaldırabilirim?"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dusunme-ve-uygulamayi-ayirma",
+      "slug": "dusunme-ve-uygulamayi-ayirma",
+      "title": "Düşünme ve Uygulamayı Ayırma (Kurgu Kuralı)",
+      "category": "odaklanma",
+      "summary": "Masanın başına oturup hem plan yapmaya hem üretmeye çalışmak yerine, önce ekranlardan uzaklaşıp işi zihninde kurgula, sonra uygulamaya geç.",
+      "minutes": 1,
+      "person": "Agatha Christie",
+      "source": {
+        "note": "Agatha Christie — Otobiyografi & Çalışma Alışkanlıkları",
+        "url": null
+      },
+      "intents": [
+        "boş sayfaya bakmak",
+        "tıkanmak",
+        "plan yapmak"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Boş ekrana bakıp neden tıkanıyorsun? Masaya oturduğun anda hem planlamaya hem üretmeye çalıştığında zihnin iki görev arasında bölünür.\nErken uygulama hatası: Zihinsel çerçevesi netleşmemiş bir işe doğrudan başlamak sürekli duraksamana yol açar."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Düşünme ile yazmayı ayır: Agatha Christie, romanlarını daktilonun başında değil; yürüyüş yaparken zihninde tamamen kurgulardı.\nNetleşince masaya otur: Tüm düğümler zihninde çözüldükten sonra masaya geçer ve yalnızca hazır olanı kağıda dökerdi."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "10 dakikalık ekransız kurgu molası ver: Önemli bir işe başlamadan önce ekranlardan uzaklaş ve adımlarını zihninde tasarla.\nHazır olduğunda masaya geç: Kafandaki plan netleştiği an masaya otur ve sadece uygulamaya odaklan."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Şimdi 10 dakikalık ekransız Zihinsel Kurgu oturumu başlat; ekrandan uzaklaş ve yapacağın işi zihninde netleştir.",
+          "actions": [
+            {
+              "type": "focus",
+              "label": "Ekransız Düşünme Oturumu (10 dk)",
+              "minutes": 10,
+              "silence": true,
+              "keepAwake": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "once-malzemeyi-topla-sonra-yola-cik",
+      "slug": "once-malzemeyi-topla-sonra-yola-cik",
+      "title": "Önce Malzemeyi Topla, Sonra Yola Çık (Arşiv Kuralı)",
+      "category": "odaklanma",
+      "summary": "Çalışma ortasında bilgi aramak için sekmeler arasında kaybolmak yerine, tüm kaynak ve notlarını önceden tek yerde topla.",
+      "minutes": 1,
+      "person": "Jules Verne",
+      "source": {
+        "note": "Jules Verne — Çalışma Disiplini & 20.000 Fişlik Bilimsel Arşiv Yöntemi",
+        "url": null
+      },
+      "intents": [
+        "sekmeler arasında kaybolmak",
+        "kaynak toplamak",
+        "araştırma"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Odak akışın neden saniyeler içinde kopuyor? Üretmeye başladığın anda 'şuna da bir bakayım' diyerek tarayıcıya uzandığında beynin yüzeysel arama moduna geçer.\nHazırlıksız başlama tuzağı: Eksik veriyle masaya oturmak her iki dakikada bir duraksamana yol açar."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Bilgiyi toplama ile üretimi ayır: Jules Verne, gazete kupürlerini ve bilimsel notlarını 20.000'den fazla fişten oluşan kutularda önceden biriktirirdi.\nMalzeme tamamlanınca yola çık: Tüm veriler önünde hazır olduğunda masaya geçer ve dışarıya bakmadan yalnızca kurgulardı."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Çalışma öncesi malzeme masası kur: Gereken tüm belgeleri, linkleri ve notları tek bir klasörde yan yana hazırla.\nÜretim sırasında aramayı yasakla: Oturum başladığında yeni sekme açmayı durdur; eksikleri oturum sonrasına not et."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Oturuma başlamadan önce aşağıdaki soruları kendine sor.",
+          "actions": [
+            {
+              "type": "reflect",
+              "label": "Malzeme Kartını Gözden Geçir",
+              "prompts": [
+                "Bu işe başlamak için ihtiyacım olan tüm kaynak, dosya ve bilgiler şu an önümde hazır mı?",
+                "Çalışma sırasında beni internet aramasına itebilecek eksik bir bilgi kaldı mı?",
+                "Şu an sadece elimdeki malzemeyle üretmeye mi hazırım, yoksa hâlâ hazırlık aşamasında mıyım?"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "acik-donguleri-kapat-zeigarnik-etkisi",
+      "slug": "acik-donguleri-kapat-zeigarnik-etkisi",
+      "title": "Açık Döngüleri Kapat (Zeigarnik Etkisi)",
+      "category": "odaklanma",
+      "summary": "Yarım kalmış işlerin zihnini arka planda meşgul edip odak kapasiteni tüketmesini önlemek için, masaya oturmadan önce açık döngüleri kağıda dök.",
+      "minutes": 1,
+      "person": "Bluma Zeigarnik",
+      "source": {
+        "note": "Bilişsel Psikoloji Literatürü — Bluma Zeigarnik & 1927 Garson Deneyi",
+        "url": null
+      },
+      "intents": [
+        "aklım dağınık",
+        "yarım kalan işler",
+        "zihnimi boşaltmak"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Çalışırken aklına neden alakasız işler üşüşüyor? Yarım kalmış görevlerin zihninde sürekli belirmesi tesadüf değildir.\nZihinsel RAM sızıntısı: Beynin, tamamlanmamış görevleri unutmamak için arka planda sürekli açık tutar ve odak enerjini tüketir."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Garson deneyi gerçeği: Bluma Zeigarnik, garsonların hesabı ödenmemiş siparişleri kusursuz hatırladığını, hesap kapandığı anda ise sildiğini keşfetti.\nBeyne güvende sinyali ver: Bir görevi net bir yere not edip zamanını belirlediğinde beynin o açık döngüyü kapatır."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Başlamadan önce 2 dakikalık zihin boşaltımı yap: Kafanda dönen tüm yarım işleri ve dikkat dağıtıcı düşünceleri tek bir kağıda yaz.\nOturum boyunca yalnızca tek görevi seç: Diğer her şeyi oturum sonrası olarak işaretle."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Oturuma başlamadan önce aşağıdaki soruları kendine sor.",
+          "actions": [
+            {
+              "type": "reflect",
+              "label": "Zihin Boşaltma Kartını Gözden Geçir",
+              "prompts": [
+                "Şu an zihnimin arka planında beni rahatsız eden, yarım kalmış hangi açık döngüler var?",
+                "Bunları bir yere not edip oturum sonrasına ertelediğimde şu anki işime tam olarak odaklanabilir miyim?",
+                "Önümüzdeki çalışma bloğunda kapatacağım tek bir ana görev hangisi?"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eger-o-zaman-tetikleyicisi-kur",
+      "slug": "eger-o-zaman-tetikleyicisi-kur",
+      "title": "\"Eğer-O Zaman\" Tetikleyicisi Kur (Uygulama Niyeti)",
+      "category": "zaman-yonetimi",
+      "summary": "Belirsiz niyetler yerine, görevi günün belirli bir saatine ve fiziksel bir tetikleyiciye bağlayarak ertelemeyi ortadan kaldır.",
+      "minutes": 1,
+      "person": "Peter Gollwitzer",
+      "source": {
+        "note": "Bilişsel Planlama Araştırmaları — Prof. Peter Gollwitzer (Implementation Intentions)",
+        "url": null
+      },
+      "intents": [
+        "erteleme",
+        "takvime eklemek",
+        "plan yapmak"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Bugün kesin yaparım dediğin işler neden akşama kalıyor? Bir görevi sadece niyet olarak tuttuğunda beynin sürekli 'şimdi mi başlasam?' kararı vermek zorunda kalır.\nBelirsizlik erteleme doğurur: Ne zaman ve nerede başlayacağı net olmayan bir iş en ufak dikkat dağıtıcıda ertelenir."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Karar verme yükünü sıfırla: Prof. Peter Gollwitzer'in araştırmaları, hedeflerini 'Eğer X olursa, Y yapacağım' formülüyle planlayanların tamamlama oranının iki kat arttığını gösteriyor.\nOtomatik pilot tetikleyicisi: Zaman ve mekan önceden kilitlendiğinde o an geldiğinde beynin pazarlık etmeden doğrudan eyleme geçer."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Görevi takvimde bir saate mühürle: Yapacağın işi yapılacaklar listesinden çıkarıp takviminde net bir başlangıç saatine yerleştir.\nFiziksel tetikleyici ekle: Takvim bloğunun içine başlamak için ilk fiziksel adımını yaz."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Yapacağın kritik işi bugün veya yarın için takviminde net bir saate blokla ve o saat geldiğinde başlatacağın tetikleyiciyi kilitle.",
+          "actions": [
+            {
+              "type": "calendar",
+              "label": "Takvime Odak Bloğu Ekle",
+              "title": "Odak bloğu",
+              "minutes": 45,
+              "dayOffset": 1,
+              "time": "09:00"
+            }
           ]
         }
       }
