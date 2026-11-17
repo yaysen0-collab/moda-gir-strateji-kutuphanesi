@@ -433,6 +433,54 @@
           ]
         }
       }
+    },
+    {
+      "id": "90-dakika-calis-20-dakika-dinlendir",
+      "slug": "90-dakika-calis-20-dakika-dinlendir",
+      "title": "90 Dakika Çalış, 20 Dakika Zihnini Dinlendir (Ultradian Ritim)",
+      "category": "odaklanma",
+      "summary": "Saatlerce aralıksız masada oturmak verimi artırmaz; beynin doğal 90 dakikalık biyolojik enerji dalgasına uyum sağlayarak tükenmeden odaklan.",
+      "minutes": 1,
+      "person": "Nathaniel Kleitman",
+      "source": {
+        "note": "Uyku ve Biyolojik Ritim Araştırmaları — Nathaniel Kleitman (Ultradian Ritimler)",
+        "url": null
+      },
+      "intents": [
+        "mola vermek",
+        "tükenmişlik",
+        "uzun süre çalışmak"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Masada 4 saat oturup neden 1 saatlik bile iş çıkaramıyorsun? Beynin kesintisiz saatlerce yüksek frekansta çalışacak şekilde tasarlanmamıştır.\nSahte mola tuzağı: Yorulduğunda masadan kalkmayıp telefonda veya haber sitelerinde gezinmek beyni dinlendirmez; zihinsel yorgunluğu katlar."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Biyolojik enerji dalgası (Ultradian Ritim): Nathaniel Kleitman, insan beyninin uyanıkken de 90 dakikalık yüksek odak ve 20 dakikalık yenilenme döngüleriyle çalıştığını keşfetti.\nDalgayla savaşma, ona uyum sağla: 90 dakikalık odak zirvesinin sonunda ekrandan uzaklaşıp 20 dakika gerçek bir dinlenme verdiğinde zihnin yeniden ilk saatteki berraklığına döner."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Günü 90 dakikalık bloklara böl: En önemli çalışmalarını takviminde en fazla 90 dakikalık tekil odak blokları halinde planla.\nEkransız gerçek mola koy: Her 90 dakikalık bloğun hemen arkasına takviminde 20 dakikalık boşluk bırak."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Takviminde bugünün en verimli saatine 90 dakikalık derin odak bloğu ve hemen arkasına 20 dakikalık ekransız yenilenme molası ekle.",
+          "actions": [
+            {
+              "type": "calendar",
+              "label": "Takvime 90+20 Dakikalık Döngü Ekle",
+              "title": "90 dk derin odak + 20 dk ekransız mola",
+              "minutes": 110,
+              "dayOffset": 0,
+              "time": "10:00"
+            }
+          ]
+        }
+      }
     }
   ]
 }
