@@ -293,11 +293,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   padding: 5px 11px; border-radius: 999px; background: #0d081a99; color: var(--lime);
   font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
 }
-/* Strategy screen: a compact deck beside its caption */
-.reader-deck { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 4px; }
-.reader-deck .deck-button { border-radius: 16px; }
-.reader-deck-copy strong { display: block; font: 700 1.05rem/1.2 var(--display); }
-.reader-deck-copy small { display: block; color: #d9d0f5; font-size: .82rem; line-height: 1.35; margin-top: 2px; }
+/* Strategy screen: the same full-width deck as on the home screen */
+.reader-deck { margin-top: 8px; }
 .random-button {
   display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px;
   padding: 10px 20px 10px 10px; border: 0; border-radius: 999px; background: var(--lime); color: var(--lime-ink); text-align: left;
@@ -565,7 +562,16 @@ body.ambience {
 .cassette { transition: transform .5s cubic-bezier(.3, .7, .25, 1); will-change: transform; }
 .deck-lid, .deck-trim { transition: opacity .2s ease .42s; }
 .deck-led { transition: opacity .25s ease .55s; }
-.deck[data-state="open"] .cassette { transform: translateY(118%) scale(1.06); transition-delay: .15s; }
+/* Ejected: the cassette lies flat on the floor in front of the deck (tilted back, like the
+   website's .tape-cartridge). One transform on one element, so it stays on the GPU. */
+.cassette { transform: translate(0, 0) perspective(600px) rotateX(0deg) scale(1); transform-origin: 50% 60%; }
+.deck[data-state="open"] .cassette { transform: translate(-7%, 168%) perspective(600px) rotateX(64deg) scale(1.08); transition-delay: .15s; }
+.deck-floor-shadow {
+  position: absolute; left: 33%; top: 80%; width: 31%; height: 8%;
+  background: radial-gradient(ellipse, #0b0712e0 15%, #0e091466 50%, transparent 75%);
+  opacity: 0; transition: opacity .25s ease;
+}
+.deck[data-state="open"] .deck-floor-shadow { opacity: 1; transition-delay: .4s; }
 .deck[data-state="open"] .deck-lid, .deck[data-state="open"] .deck-trim, .deck[data-state="open"] .deck-led { opacity: 0; transition-delay: 0s; }
 @keyframes reel-spin { to { transform: rotate(-360deg); } }
 

@@ -12,10 +12,6 @@ export function progressDots(progress) {
   </span>`;
 }
 
-export const stepFor = (item, state) => {
-  const progress = state.progress[item.id];
-  return progress && !progress.done ? progress.step : 1;
-};
 
 const focusMinutes = item => item.steps.try.actions.find(a => a.type === "focus")?.minutes;
 
@@ -23,7 +19,7 @@ const focusMinutes = item => item.steps.try.actions.find(a => a.type === "focus"
 export function strategyTile(item, state, variant = "grid") {
   const minutes = focusMinutes(item);
   return html`
-    <a class="tile tile-${variant}" data-category="${item.category}" href="#/strateji/${item.slug}/${stepFor(item, state)}">
+    <a class="tile tile-${variant}" data-category="${item.category}" href="#/strateji/${item.slug}">
       <span class="tile-art">
         ${item.coverUrl ? html`<img class="tile-cover" src="${item.coverUrl}" alt="" loading="lazy">` : pattern(patternFor(item.slug))}
         <span class="tile-icon">${icon(item.category)}</span>

@@ -8,7 +8,7 @@ import { getState } from "../store.js";
 import { currentSession, formatClock, isPaused, remainingMs } from "../timer.js";
 import { haptic } from "../device.js";
 import { refreshSilenceReady } from "../silence.js";
-import { deck, isAmbience, playTapeSound, toggleAmbience } from "../cassette.js";
+import { deck, isAmbience, playTapeSound, setAmbience, toggleAmbience } from "../cassette.js";
 import { articleCard } from "../cards.js";
 import { icon, pattern } from "../art.js";
 
@@ -113,17 +113,32 @@ export function stationView() {
       const timers = [];
       let leaving = false;
 
+      // Back on the home screen = the session with that cassette is over: it ejects by itself
+      // (shown in, then slides out onto the floor) and the page returns to the paper look.
+      if (app.arrived && isAmbience()) {
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        timers.push(setTimeout(() => {
+          setAmbience(false);
+          root.querySelector("[data-tape-toggle]")?.setAttribute("aria-pressed", "false");
+        }, reduce ? 0 : 350));
+      }
+
       const goRandom = () => {
         if (leaving) return;
         const pick = randomStrategy();
         if (!pick) return;
         leaving = true;
-        haptic();
-        playTapeSound();
-        // The cassette goes in and the reels spin briefly, then into the strategy.
-        root.querySelector(".deck").dataset.state = "playing";
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        timers.push(setTimeout(() => app.navigate(`/strateji/${pick.slug}`), reduce ? 0 : 600));
+        // Entering a mode = inserting the cassette: it stays in (saved), so the strategy
+        // opens in the "Moda Gir" ambience and the deck is still loaded when you come back.
+        if (!isAmbience()) {
+          setAmbience(true);
+          timers.push(setTimeout(() => app.navigate(`/strateji/${pick.slug}`), reduce ? 0 : 750));
+        } else {
+          haptic();
+          playTapeSound("insert");
+          timers.push(setTimeout(() => app.navigate(`/strateji/${pick.slug}`), reduce ? 0 : 450));
+        }
       };
       root.querySelectorAll("[data-random]").forEach(button => button.addEventListener("click", goRandom));
       const tapeButton = root.querySelector("[data-tape-toggle]");

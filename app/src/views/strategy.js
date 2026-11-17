@@ -90,18 +90,11 @@ export function strategyView(slug, startStep = 1) {
             <h1 tabindex="-1" data-autofocus>${item.title}</h1>
             <p class="summary">${item.summary}</p>
             ${item.person ? html`<p class="person">Kaynak kişi · ${item.person}</p>` : ""}
-            <div class="reader-deck">
-              <button type="button" class="deck-button" data-ambience-deck data-tape-toggle
-                aria-pressed="${inserted}" aria-label="Kaseti tak ya da çıkar: Moda Gir ambiyansı">
-                ${deck({ state: inserted ? "playing" : "open", label: "Kaset çalar" })}
-              </button>
-              <p class="reader-deck-copy">
-                <strong data-ambience-label data-on="Kaset takılı" data-off="Kaseti tak">${inserted ? "Kaset takılı" : "Kaseti tak"}</strong>
-                <small data-ambience-label data-on="Dokun, kaset çıksın ve sayfa aydınlansın." data-off="Dokun, sayfa Moda Gir ambiyansına geçsin.">${inserted
-                  ? "Dokun, kaset çıksın ve sayfa aydınlansın."
-                  : "Dokun, sayfa Moda Gir ambiyansına geçsin."}</small>
-              </p>
-            </div>
+            <button type="button" class="deck-button reader-deck" data-ambience-deck data-tape-toggle
+              aria-pressed="${inserted}" aria-label="Kaseti tak ya da çıkar: Moda Gir ambiyansı">
+              ${deck({ state: inserted ? "playing" : "open", label: "Kaset çalar" })}
+              <span class="deck-hint" data-ambience-label data-on="Kaseti çıkar" data-off="Kaseti tak">${inserted ? "Kaseti çıkar" : "Kaseti tak"}</span>
+            </button>
           </header>
 
           <ol class="flow">

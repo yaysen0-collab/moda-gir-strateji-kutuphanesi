@@ -1,9 +1,8 @@
 // Builds the mobile cassette-deck assets from the website's originals (../assets).
 //   node scripts/kaset-gorselleri.mjs
-// Output: src/assets/kaset/ — small WebP files the app bundles for offline use.
+// Output: src/assets/kaset/ — small WebP images the app bundles for offline use.
 import sharp from "sharp";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { Mp3Encoder } from "@breezystack/lamejs";
+import { mkdir, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const IN = new URL("../../assets/", import.meta.url);
@@ -40,31 +39,7 @@ const circle = Buffer.from(`<svg width="${R * 2}" height="${R * 2}"><circle cx="
 await face.clone().extract({ left: 224 - R, top: 169 - R, width: R * 2, height: R * 2 })
   .composite([{ input: circle, blend: "dest-in" }]).webp({ quality: 85, alphaQuality: 95 }).toFile(out("reel.webp"));
 
-// Sound: the website's WAV opens with ~1.5 s of silence (timed to its lid animation).
-// The app only plays the click-and-roll part, so trim it and encode a small MP3.
-const wav = await readFile(src("audio/moda-gir-kaset.wav"));
-const view = new DataView(wav.buffer, wav.byteOffset, wav.byteLength);
-let offset = 12, rate = 0, channels = 0, bits = 0, data = null;
-while (offset < wav.length - 8) {
-  const id = wav.toString("ascii", offset, offset + 4);
-  const size = view.getUint32(offset + 4, true);
-  if (id === "fmt ") {
-    channels = view.getUint16(offset + 10, true);
-    rate = view.getUint32(offset + 12, true);
-    bits = view.getUint16(offset + 22, true);
-  } else if (id === "data") {
-    data = wav.subarray(offset + 8, offset + 8 + size);
-  }
-  offset += 8 + size + (size % 2);
-}
-if (channels !== 1 || bits !== 16 || !data) throw new Error("Beklenen ses biçimi: mono, 16 bit WAV.");
-const samples = new Int16Array(data.buffer.slice(data.byteOffset, data.byteOffset + data.length));
-const SKIP_SECONDS = 1.45;
-const trimmed = samples.subarray(Math.round(SKIP_SECONDS * rate));
-const encoder = new Mp3Encoder(1, rate, 64);
-const chunks = [];
-for (let i = 0; i < trimmed.length; i += 1152) chunks.push(encoder.encodeBuffer(trimmed.subarray(i, i + 1152)));
-chunks.push(encoder.flush());
-await writeFile(out("kaset.mp3"), Buffer.concat(chunks.map(c => Buffer.from(c.buffer, c.byteOffset, c.length))));
+// No sound file: the cassette clicks are synthesised with Web Audio (src/cassette.js).
 await rm(out("kaset.wav"), { force: true });
+await rm(out("kaset.mp3"), { force: true });
 console.log("Kaset görselleri src/assets/kaset/ klasörüne yazıldı.");

@@ -8,7 +8,7 @@ import { connectSilence } from "./silence.js";
 import { silenceSetupView } from "./views/silence-setup.js";
 import { loadState } from "./store.js";
 import { connectApp, setSystemBars } from "./device.js";
-import { applyAmbience, isAmbience } from "./cassette.js";
+import { applyAmbience, isAmbience, preloadTapeSound } from "./cassette.js";
 import { stationView } from "./views/station.js";
 import { strategiesView } from "./views/strategies.js";
 import { strategyView } from "./views/strategy.js";
@@ -75,7 +75,8 @@ export function render({ keepScroll = false } = {}) {
   document.body.classList.toggle("immersive", Boolean(view.immersive));
   setSystemBars(Boolean(view.dark) || isAmbience());
   renderTabs(view.tab);
-  cleanup = view.mount?.(viewRoot, { render, navigate }) ?? null;
+  // `arrived`: the screen was just opened (not an in-place re-render of the same screen).
+  cleanup = view.mount?.(viewRoot, { render, navigate, arrived: !keepScroll && path !== lastPath }) ?? null;
 
   if (keepScroll) {
     viewRoot.querySelectorAll("[data-scroll]").forEach((el, i) => { el.scrollTop = scrollers[i] ?? 0; });
@@ -116,6 +117,8 @@ render();
 const splash = document.getElementById("splash");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 setTimeout(() => splash?.remove(), reduceMotion ? 250 : 1500);
+// Decode the cassette sound in the background so the first tap plays it instantly.
+setTimeout(preloadTapeSound, 800);
 
 connectSilence({
   navigate,

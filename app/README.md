@@ -36,7 +36,7 @@ Tarayıcıda telefon görünümüyle denemek için geliştirici araçlarında ci
 | `src/cassette.js` | Odak ekranındaki kaset çalar ve kaset modu sesi. Açılıştaki 1,5 saniyelik geçiş `index.html` içinde |
 | `src/cards.js`, `src/art.js` | Görsel kartlar (strateji, özgün içerik, konu) ile satır içi SVG ikonlar ve analog desenler (makara, dalga, halka, çizgi, nokta) |
 | `src/views/` | `station` (Ana Sayfa · Karşılama İstasyonu), `strategies` (Stratejiler sekmesi), `strategy` (akan okuma + 04 Dene), `articles` / `article` (özgün içerikler), `focus` (sayaç), `silence-setup` |
-| `scripts/kaset-gorselleri.mjs` | Web'deki kaset görsellerinden mobil WebP sürümlerini ve kısa MP3 sesi üretir: `node scripts/kaset-gorselleri.mjs` |
+| `scripts/kaset-gorselleri.mjs` | Web'deki kaset görsellerinden mobil WebP sürümlerini üretir: `node scripts/kaset-gorselleri.mjs` |
 | `src/html.js` | Ekrana yazılan her değeri HTML'e karşı güvenli hâle getiren şablon yardımcısı |
 
 ## Rahatsız Etme (odak oturumunda sessize alma)
@@ -51,4 +51,4 @@ Tarayıcıda telefon görünümüyle denemek için geliştirici araçlarında ci
 
 ## Performans kuralları
 
-Android WebView'ı yormamak için `src/styles/app.css` şu kurallara uyar: `backdrop-filter` yok, tam ekran desen ya da maske yok, 3B dönüşüm yok, gölgeler küçük. Animasyonlar yalnızca `transform` ve `opacity` kullanır. Görseller WebP, ses MP3 (toplam ~87 KB).
+Android WebView'ı yormamak için `src/styles/app.css` şu kurallara uyar: `backdrop-filter` yok, tam ekran desen ya da maske yok, 3B dönüşüm yok, gölgeler küçük. Animasyonlar yalnızca `transform` ve `opacity` kullanır. Görseller WebP (~69 KB). Ses dosyası yok: kaset klikleri Web Audio ile sentezlenir (gürültü kaynağı olmadığı için cızırtı yok, dokunuşta gecikmesiz).
