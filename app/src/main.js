@@ -8,30 +8,35 @@ import { connectSilence } from "./silence.js";
 import { silenceSetupView } from "./views/silence-setup.js";
 import { loadState } from "./store.js";
 import { connectApp, setSystemBars } from "./device.js";
-import { libraryView } from "./views/library.js";
+import { applyAmbience, isAmbience } from "./cassette.js";
+import { stationView } from "./views/station.js";
+import { strategiesView } from "./views/strategies.js";
 import { strategyView } from "./views/strategy.js";
-import { reflectView } from "./views/reflect.js";
+import { articlesView } from "./views/articles.js";
+import { articleView } from "./views/article.js";
 import { focusView } from "./views/focus.js";
-import { notebookView } from "./views/notebook.js";
 import { notFoundView } from "./views/not-found.js";
 
 // A view is { html, tab?, immersive?, dark?, mount?(root, app) -> cleanup? }.
+// Route handlers get the regex captures, then the query (?kategori=…) as URLSearchParams.
 const ROUTES = [
-  [/^\/$/, () => libraryView()],
-  [/^\/strateji\/([a-z0-9-]+)\/([1-4])$/, (slug, step) => strategyView(slug, Number(step))],
-  [/^\/strateji\/([a-z0-9-]+)\/kart$/, slug => reflectView(slug)],
+  [/^\/$/, () => stationView()],
+  [/^\/stratejiler$/, params => strategiesView(params)],
+  [/^\/strateji\/([a-z0-9-]+)(?:\/([1-4]))?$/, (slug, step) => strategyView(slug, Number(step ?? 1))],
+  [/^\/icerikler$/, () => articlesView()],
+  [/^\/icerik\/([a-z0-9-]+)$/, slug => articleView(slug)],
   [/^\/odak$/, () => focusView()],
   [/^\/odak\/sessiz$/, () => silenceSetupView()],
-  [/^\/notlar$/, () => notebookView()],
 ];
 
+// Home (welcome station), strategies to try, original reading. No accounts, no empty profile screens.
 const TABS = [
-  { id: "kesfet", href: "#/", label: "Keşfet",
-    icon: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>' },
-  { id: "odak", href: "#/odak", label: "Odak",
-    icon: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>' },
-  { id: "notlar", href: "#/notlar", label: "Notlarım",
-    icon: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>' },
+  { id: "ana", href: "#/", label: "Ana Sayfa",
+    icon: '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5M10 20v-5.5h4V20"/>' },
+  { id: "stratejiler", href: "#/stratejiler", label: "Stratejiler",
+    icon: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="8.5" cy="11.5" r="2"/><circle cx="15.5" cy="11.5" r="2"/><path d="M10.5 11.5h3M7 18l1.5-3h7L17 18"/>' },
+  { id: "icerikler", href: "#/icerikler", label: "Özgün İçerikler",
+    icon: '<path d="M3 5.5c3-1.2 6-1 9 1.2 3-2.2 6-2.4 9-1.2v13c-3-1.2-6-1-9 1.2-3-2.2-6-2.4-9-1.2z"/><path d="M12 6.7v13.2"/>' },
 ];
 
 const viewRoot = document.getElementById("view");
@@ -49,9 +54,11 @@ function currentPath() {
 }
 
 function resolve(path) {
+  const [route, query = ""] = path.split("?");
+  const params = new URLSearchParams(query);
   for (const [pattern, view] of ROUTES) {
-    const match = path.match(pattern);
-    if (match) return view(...match.slice(1));
+    const match = route.match(pattern);
+    if (match) return view(...(match.length > 1 ? match.slice(1) : [params]));
   }
   return notFoundView();
 }
@@ -66,7 +73,7 @@ export function render({ keepScroll = false } = {}) {
   const view = resolve(path);
   viewRoot.innerHTML = view.html.toString();
   document.body.classList.toggle("immersive", Boolean(view.immersive));
-  setSystemBars(Boolean(view.dark));
+  setSystemBars(Boolean(view.dark) || isAmbience());
   renderTabs(view.tab);
   cleanup = view.mount?.(viewRoot, { render, navigate }) ?? null;
 
@@ -80,12 +87,10 @@ export function render({ keepScroll = false } = {}) {
 }
 
 function renderTabs(active) {
-  const running = Boolean(currentSession());
   tabbar.innerHTML = TABS.map(tab => html`
     <a href="${tab.href}" class="tab" ${tab.id === active ? html`aria-current="page"` : ""}>
       <svg viewBox="0 0 24 24" aria-hidden="true">${raw(tab.icon)}</svg>
       <span>${tab.label}</span>
-      ${tab.id === "odak" && running ? html`<i class="tab-dot" aria-hidden="true"></i><span class="visually-hidden">, oturum sürüyor</span>` : ""}
     </a>`).join("");
 }
 
@@ -101,10 +106,16 @@ document.addEventListener("click", event => {
 window.addEventListener("hashchange", () => render());
 
 await loadState();
+applyAmbience(); // restore the cassette in/out look from last time
 connectApp({ navigate, render, currentPath });
 // Reopen a running focus session when the app is launched again.
 if (currentSession() && currentPath() === "/") history.replaceState(null, "", "#/odak");
 render();
+
+// The opening splash (index.html) plays for 1.5 s over the already-rendered screen.
+const splash = document.getElementById("splash");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+setTimeout(() => splash?.remove(), reduceMotion ? 250 : 1500);
 
 connectSilence({
   navigate,

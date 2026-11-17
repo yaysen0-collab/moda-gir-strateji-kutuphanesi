@@ -3,17 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#f4f2fb">
+  <meta name="theme-color" content="#1c1539">
   <meta name="color-scheme" content="light">
   <meta name="format-detection" content="telephone=no">
   <title>Moda Gir</title>
   <link rel="icon" href="./icon.png" type="image/png">
 </head>
 <body>
+  <!-- 1.5 s opening: the cassette rolls, the tape line draws, then it fades into the app.
+       Static markup so it shows on the very first frame; main.js removes it. -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-tape">
+      <img src="./src/assets/kaset/cassette.webp" alt="" width="720" height="360">
+      <span class="reel reel-left"></span>
+      <span class="reel reel-right"></span>
+    </div>
+    <span class="splash-line"></span>
+    <span class="splash-word">MODA GİR</span>
+  </div>
   <div class="app" id="app">
-    <div class="view" id="view" aria-live="off"></div>
+    <div class="view" id="view"></div>
     <nav class="tabbar" id="tabbar" aria-label="Ana sekmeler"></nav>
   </div>
+  <!-- "Moda Gir" ambience: a soft lime focus light, and a veil that masks the colour switch. -->
+  <div class="ambience-glow" aria-hidden="true"></div>
+  <div class="ambience-veil" id="veil" aria-hidden="true"></div>
   <noscript>Moda Gir'i kullanmak için JavaScript gerekli.</noscript>
   <script type="module" src="./src/main.js"></script>
 </body>

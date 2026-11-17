@@ -1,0 +1,54 @@
+// Minimal vector art for cards: one line icon per category / article kind, and a few
+// analogue patterns (cassette reels, tape waveform, rings, stripes, dot grid).
+// Everything is inline SVG: crisp at any size, no image downloads, painted once.
+import { raw } from "./html.js";
+
+const ICONS = {
+  // categories
+  "odaklanma": '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+  "karar-verme": '<path d="M12 21v-6.5M12 14.5 6.5 9M12 14.5 17.5 9M6.5 9V4.5M6.5 4.5 4 7M6.5 4.5 9 7M17.5 9V4.5M17.5 4.5 15 7M17.5 4.5 20 7"/>',
+  "ogrenme": '<path d="M3 5.5c3-1.2 6-1 9 1.2 3-2.2 6-2.4 9-1.2v13c-3-1.2-6-1-9 1.2-3-2.2-6-2.4-9-1.2z"/><path d="M12 6.7v13.2"/>',
+  "zaman-yonetimi": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2.2"/>',
+  "disiplin": '<rect x="2.5" y="8.5" width="11" height="7" rx="3.5"/><rect x="10.5" y="8.5" width="11" height="7" rx="3.5"/>',
+  "yaraticilik": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
+  // article kinds
+  "hikaye": '<path d="M4 5.5h16v10H10l-4.5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  "kitap": '<path d="M6 4a1.5 1.5 0 0 1 1.5-1.5H19v19H7.5A1.5 1.5 0 0 1 6 20z"/><path d="M10.5 2.5v7l2-1.6 2 1.6v-7"/>',
+  "makale": '<path d="M4 6h16M4 10.5h16M4 15h10M4 19.5h7"/>',
+  // ui
+  "cassette": '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="8.5" cy="11.5" r="2"/><circle cx="15.5" cy="11.5" r="2"/><path d="M10.5 11.5h3M7 18l1.5-3h7L17 18"/>',
+  "play": '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
+  "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  "moon": '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  "shuffle": '<path d="M3 7h3.5c2 0 3.2.9 4.3 2.6l2.4 3.8c1.1 1.7 2.3 2.6 4.3 2.6H21M3 17h3.5c1.3 0 2.2-.4 3-1.1M13.5 8.1c.8-.7 1.7-1.1 3-1.1H21M18 4l3 3-3 3M18 14l3 3-3 3"/>',
+  "home": '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5M10 20v-5.5h4V20"/>',
+};
+
+export function icon(name, className = "icon") {
+  return raw(`<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] ?? ICONS.cassette}</svg>`);
+}
+
+// Decorative backgrounds, drawn in currentColor so each card tints them.
+const PATTERNS = {
+  reels: '<g fill="none" stroke-width="1.6"><circle cx="70" cy="60" r="34"/><circle cx="70" cy="60" r="14"/><circle cx="170" cy="60" r="34"/><circle cx="170" cy="60" r="14"/><path d="M70 26h100M70 94h100"/>'
+    + '<path d="M70 46v-6M70 74v6M56 60h-6M84 60h6M170 46v-6M170 74v6M156 60h-6M184 60h6"/></g>',
+  wave: '<path fill="none" stroke-width="1.6" d="M0 60 Q 15 20 30 60 T 60 60 T 90 60 T 120 60 T 150 60 T 180 60 T 210 60 T 240 60"/>'
+    + '<path fill="none" stroke-width="1.6" opacity=".55" d="M0 78 Q 15 48 30 78 T 60 78 T 90 78 T 120 78 T 150 78 T 180 78 T 210 78 T 240 78"/>'
+    + '<path fill="none" stroke-width="1.6" opacity=".3" d="M0 96 Q 15 76 30 96 T 60 96 T 90 96 T 120 96 T 150 96 T 180 96 T 210 96 T 240 96"/>',
+  rings: '<g fill="none" stroke-width="1.6"><circle cx="210" cy="10" r="30"/><circle cx="210" cy="10" r="52"/><circle cx="210" cy="10" r="74"/><circle cx="210" cy="10" r="96"/></g>',
+  stripes: '<g stroke-width="10" opacity=".7"><path d="M120 130 250 0M150 130 280 0M180 130 310 0M90 130 220 0"/></g>',
+  dots: '<g>' + Array.from({ length: 6 }, (_, r) => Array.from({ length: 10 }, (_, c) =>
+    `<circle cx="${130 + c * 12}" cy="${14 + r * 12}" r="1.8"/>`).join("")).join("") + '</g>',
+};
+const PATTERN_NAMES = Object.keys(PATTERNS);
+
+/** Stable pattern for a given slug, so a card always looks the same. */
+export function patternFor(slug) {
+  let hash = 0;
+  for (const char of slug) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return PATTERN_NAMES[hash % PATTERN_NAMES.length];
+}
+
+export function pattern(name, className = "pattern") {
+  return raw(`<svg class="${className}" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="currentColor" stroke="currentColor">${PATTERNS[name] ?? PATTERNS.wave}</svg>`);
+}

@@ -6,7 +6,7 @@
 //   Web:     the user is asked to switch it on by hand.
 import { registerPlugin } from "@capacitor/core";
 import { App } from "@capacitor/app";
-import { getState, update } from "./store.js";
+import { getState, setSetting, update } from "./store.js";
 import { platform } from "./device.js";
 
 const FocusMode = registerPlugin("FocusMode", {
@@ -75,6 +75,20 @@ export function testShortcut() {
 
 export function setShortcutInstalled(installed) {
   update(s => { s.settings.iosShortcut = installed; });
+  setSetting("dndReady", installed);
+}
+
+/**
+ * Whether one tap can silence the phone on this device:
+ * Android → Do Not Disturb access granted; iOS → the user set up the shortcut; web → never.
+ * The answer is cached in settings.dndReady so the home screen can render without waiting.
+ */
+export async function refreshSilenceReady() {
+  let ready = false;
+  if (platform === "android") ready = (await getSilenceStatus()).permission === "granted";
+  else if (platform === "ios") ready = Boolean(getState().settings.iosShortcut);
+  if (getState().settings.dndReady !== ready) setSetting("dndReady", ready);
+  return ready;
 }
 
 /**

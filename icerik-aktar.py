@@ -17,6 +17,8 @@ from yonetim import CATEGORIES, DRAFTS, STEP_TITLES, https_url, image_content
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 OUTPUT = CONTENT / "strategies.json"
+ARTICLES = CONTENT / "articles.json"
+ARTICLE_KINDS = {"hikaye", "kitap", "makale"}
 COVERS = CONTENT / "kapaklar"
 SCHEMA_VERSION = 1
 
@@ -153,6 +155,48 @@ def validate(document, content_dir=None):
     return len(strategies)
 
 
+def validate_articles(document, strategy_slugs):
+    """Özgün içerikler (content/articles.json). Elle düzenlenir; yönetim ekranı üretmez."""
+    keys(document, "articles.json", ("schemaVersion", "articles"))
+    check(document["schemaVersion"] == SCHEMA_VERSION, "articles.json schemaVersion", f"{SCHEMA_VERSION} olmalı.")
+    articles = document["articles"]
+    check(isinstance(articles, list), "articles", "liste olmalı.")
+    seen_ids, seen_slugs = set(), set()
+    for index, item in enumerate(articles):
+        where = f"articles[{index}]"
+        keys(item, where, ("id", "slug", "kind", "title", "person", "summary", "minutes",
+                           "sections", "source", "relatedStrategy", "sample"))
+        text(item["id"], f"{where}.id", 64)
+        check(isinstance(item["slug"], str) and SLUG.fullmatch(item["slug"]), f"{where}.slug",
+              "küçük harf, rakam ve tire içermeli.")
+        check(item["kind"] in ARTICLE_KINDS, f"{where}.kind", "hikaye, kitap veya makale olmalı.")
+        text(item["title"], f"{where}.title", 180)
+        text(item["person"], f"{where}.person", 120, required=False)
+        text(item["summary"], f"{where}.summary", 400)
+        integer(item["minutes"], f"{where}.minutes", 1, 60)
+        check(isinstance(item["sample"], bool), f"{where}.sample", "true veya false olmalı.")
+        sections = item["sections"]
+        check(isinstance(sections, list) and 1 <= len(sections) <= 12, f"{where}.sections", "1–12 bölüm içermeli.")
+        for i, section in enumerate(sections):
+            keys(section, f"{where}.sections[{i}]", ("heading", "body"))
+            text(section["heading"], f"{where}.sections[{i}].heading", 120)
+            text(section["body"], f"{where}.sections[{i}].body", 16000)
+        source = item["source"]
+        if source is not None:
+            keys(source, f"{where}.source", ("note", "url"))
+            text(source["note"], f"{where}.source.note", 600, required=False)
+            check(source["url"] is None or https_url(source["url"]), f"{where}.source.url",
+                  "null veya https:// ile başlayan bir adres olmalı.")
+        related = item["relatedStrategy"]
+        check(related is None or related in strategy_slugs, f"{where}.relatedStrategy",
+              "null veya strategies.json içindeki bir stratejinin slug değeri olmalı.")
+        check(item["id"] not in seen_ids, f"{where}.id", "yinelenen kimlik.")
+        check(item["slug"] not in seen_slugs, f"{where}.slug", "yinelenen adres.")
+        seen_ids.add(item["id"])
+        seen_slugs.add(item["slug"])
+    return len(articles)
+
+
 # ---------------------------------------------------------------- dönüştürme
 
 def try_actions(row):
@@ -251,8 +295,17 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         if args.kontrol:
-            count = validate(json.loads(OUTPUT.read_text(encoding="utf-8")))
-            print(f"content/strategies.json geçerli · {count} strateji.")
+            strategies = json.loads(OUTPUT.read_text(encoding="utf-8"))
+            count = validate(strategies)
+            slugs = {item["slug"] for item in strategies["strategies"]}
+            article_doc = json.loads(ARTICLES.read_text(encoding="utf-8"))
+            articles = validate_articles(article_doc, slugs)
+            print(f"İçerik geçerli · {count} strateji, {articles} özgün içerik.")
+            # Placeholders written for the design must not ship under the "founder's own stories" banner.
+            samples = [a["title"] for a in article_doc["articles"] if a["sample"]]
+            samples += [s["title"] for s in strategies["strategies"] if s["sample"]]
+            if samples:
+                print("UYARI · yayından önce değiştirilmesi gereken örnek içerik: " + ", ".join(samples))
         else:
             count = export(args.source)
             print(f"{count} strateji content/strategies.json dosyasına aktarıldı.")

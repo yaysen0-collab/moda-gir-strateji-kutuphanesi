@@ -42,8 +42,26 @@ Takvim hatırlatıcısı. `dayOffset` gün sonra, `time` saatinde başlayan bir 
 ```json
 {"type": "reflect", "label": "Çalışma kartını doldur", "prompts": ["Vermek istediğim karar ne?"]}
 ```
-Cihazda saklanan not soruları (1–5 soru). Yönetimdeki "Yazdırılabilir çalışma kartı" alanından üretilir.
+Dene kartında "Kendine sor" soruları olarak gösterilir (1–5 soru, yazı alanı yok). Yönetimdeki "Yazdırılabilir çalışma kartı" alanından üretilir.
 
 Yönetim ekranında "Uygulamadaki Dene düğmesi" **Otomatik** bırakılırsa: Odaklanma için 25 dk odak, Zaman Yönetimi için takvim, diğer kategoriler için 10 dk odak kullanılır.
 
 Bilinmeyen ya da yazım hatası olan alanlar doğrulamada hata verir. Yeni bir alan eklemek için önce `icerik-aktar.py` dosyasındaki şemayı güncelle ve `schemaVersion` değerini artır.
+
+# Özgün içerikler · `articles.json` (şema 1)
+
+Uygulamadaki **Özgün İçerikler** sekmesi bu dosyadan beslenir. Dosya elle düzenlenir. `python icerik-aktar.py --kontrol` her iki dosyayı da doğrular.
+
+| Alan | Tür | Not |
+|---|---|---|
+| `id`, `slug` | metin | `slug`: `kucuk-harf-ve-tire` |
+| `kind` | metin | `hikaye`, `kitap` veya `makale`. Kartın ikonunu ve rengini belirler. |
+| `title`, `summary` | metin | Kartlarda yalnızca başlık ve kişi görünür. Özet, okuma ekranının başında yer alır. |
+| `person` | metin | Boş olabilir |
+| `minutes` | tam sayı | Okuma süresi |
+| `sections` | `[{heading, body}]` | 1–12 bölüm. `body` içindeki her satır bir paragraftır. |
+| `source` | `{note, url}` veya `null` | |
+| `relatedStrategy` | strateji `slug` değeri veya `null` | Okuma ekranının altında "04 Dene" düğmesi bu stratejiye götürür |
+| `sample` | true/false | |
+
+**Sıralama:** Ana ekran, iki dosyada da ilk 6 kaydı "öne çıkanlar" olarak gösterir. Öne çıkarmak istediğin içeriği dosyanın başına taşı.

@@ -50,3 +50,11 @@ export function search(query, category) {
 export const paragraphs = body => body.split("\n").map(line => line.trim()).filter(Boolean);
 
 export const reflectAction = item => item.steps.try.actions.find(action => action.type === "reflect");
+
+// ---------------------------------------------------------------- özgün içerikler (content/articles.json)
+import articleData from "@content/articles.json";
+
+export const ARTICLE_KINDS = { hikaye: "Hikâye", kitap: "Kitap notu", makale: "Makale" };
+
+export const articles = articleData.articles;
+export const articleBySlug = new Map(articles.map(item => [item.slug, item]));

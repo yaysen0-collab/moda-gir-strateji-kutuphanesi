@@ -62,8 +62,10 @@ export function haptic(kind = "light") {
 // ---------------------------------------------------------------- sistem çubukları
 
 /** `dark` = the screen behind the status bar is dark, so its icons must be light. */
+let barsDark = null;
 export function setSystemBars(dark) {
-  if (!isNative) return;
+  if (!isNative || barsDark === dark) return;
+  barsDark = dark;
   SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
 }
 

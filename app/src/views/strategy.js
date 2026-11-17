@@ -1,11 +1,10 @@
 import { html } from "../html.js";
 import { CATEGORIES, STEPS, bySlug, paragraphs } from "../content.js";
-import { getState, markDone, toggleFavorite, visit } from "../store.js";
+import { getState, markDone, visit } from "../store.js";
 import { currentSession, finishSession, startSession } from "../timer.js";
-import { haptic, saveCalendarEvent } from "../device.js";
+import { haptic, platform, saveCalendarEvent } from "../device.js";
+import { deck, isAmbience, toggleAmbience } from "../cassette.js";
 import { notFoundView } from "./not-found.js";
-
-const stepHref = (slug, number) => `#/strateji/${slug}/${number}`;
 
 function defaultStart(action) {
   const date = new Date();
@@ -16,134 +15,194 @@ function defaultStart(action) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(hours)}:${pad(minutes)}`;
 }
 
-function actionCard(item, action, index, state) {
-  if (action.type === "focus") {
-    const hints = [action.keepAwake && "Ekran açık kalır", action.silence && "Bildirimleri sessize almanı hatırlatır"];
-    return html`
-      <button type="button" class="action-card action-focus" data-focus="${index}">
-        <span class="action-icon" aria-hidden="true">▶</span>
-        <span><strong>${action.label}</strong><small>${hints.filter(Boolean).join(" · ")}</small></span>
-      </button>`;
-  }
-  if (action.type === "calendar") {
-    return html`
-      <form class="action-card action-calendar" data-calendar="${index}">
-        <strong>${action.label}</strong>
-        <small>${action.minutes} dakikalık “${action.title}” etkinliği</small>
-        <label class="field">Ne zaman?
-          <input type="datetime-local" name="start" value="${defaultStart(action)}" required>
-        </label>
-        <button class="button primary" type="submit">Takvim dosyasını oluştur</button>
-      </form>`;
-  }
-  const answered = action.prompts.filter(prompt => state.notes[item.id]?.[prompt]).length;
-  return html`
-    <a class="action-card action-reflect" href="#/strateji/${item.slug}/kart">
-      <span class="action-icon" aria-hidden="true">✎</span>
-      <span><strong>${action.label}</strong><small>${answered} / ${action.prompts.length} soru yanıtlandı</small></span>
-    </a>`;
+/** Whether starting a session will try to silence the phone on this device. */
+function silencesPhone(action) {
+  if (!action.silence) return false;
+  return platform === "android" || (platform === "ios" && getState().settings.iosShortcut);
 }
 
-export function strategyView(slug, number) {
+/** The single primary action at the bottom of the screen ("04 Dene" in one tap). */
+function primaryAction(item, state) {
+  const actions = item.steps.try.actions;
+  const focus = actions.find(a => a.type === "focus");
+  if (focus) {
+    const meta = silencesPhone(focus) ? `${focus.minutes} dk · Rahatsız Etme açılır` : `${focus.minutes} dakikalık odak`;
+    return { kind: "focus", action: focus, label: "Odaklanmaya başla", meta };
+  }
+  if (actions.some(a => a.type === "calendar")) return { kind: "calendar", label: "Takvime ekle", meta: "Hatırlatıcı planla" };
+  const done = state.progress[item.id]?.done;
+  return { kind: "done", label: done ? "Denendi ✓" : "Denedim", meta: "Bugünkü adımını işaretle" };
+}
+
+function secondaryActions(item, state, primaryKind) {
+  return item.steps.try.actions.map((action, index) => {
+    if (action.type === "focus") return "";
+    if (action.type === "calendar") {
+      return html`
+        <form class="try-option try-calendar" data-calendar="${index}" ${primaryKind === "calendar" ? html`id="dene-takvim"` : ""}>
+          <strong>${action.label}</strong>
+          <small>${action.minutes} dakikalık “${action.title}” etkinliği</small>
+          <label class="field">Ne zaman?
+            <input type="datetime-local" name="start" value="${defaultStart(action)}" required>
+          </label>
+          <button class="button dark" type="submit">Takvim dosyasını oluştur</button>
+        </form>`;
+    }
+    // Reflection prompts are shown as questions to think about; nothing is typed or stored.
+    return html`
+      <div class="try-option try-reflect">
+        <strong>Kendine sor</strong>
+        <ul class="prompts">${action.prompts.map(prompt => html`<li>${prompt}</li>`)}</ul>
+      </div>`;
+  });
+}
+
+export function strategyView(slug, startStep = 1) {
   const item = bySlug.get(slug);
   if (!item) return notFoundView();
-  visit(item.id, number);
+  visit(item.id, 1);
 
   const state = getState();
   const progress = state.progress[item.id];
-  const step = STEPS[number - 1];
-  const content = item.steps[step.key];
-  const favorite = state.favorites.includes(item.id);
-  const previous = STEPS[number - 2];
-  const next = STEPS[number];
+  const inserted = isAmbience();
+  const primary = primaryAction(item, state);
+  const tryStep = item.steps.try;
 
   return {
     immersive: true,
+    dark: true,
     html: html`
-      <header class="topbar">
-        <a class="icon-button" href="#/" aria-label="Kütüphaneye dön">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </a>
-        <p class="topbar-title">${item.title}</p>
-        <button type="button" class="icon-button" data-favorite aria-pressed="${favorite}"
-          aria-label="${favorite ? "Kaydedilenlerden çıkar" : "Kaydet"}">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
-        </button>
-      </header>
+      <div class="reader" data-reader>
+        <header class="topbar reader-bar">
+          <a class="icon-button" href="#/stratejiler" data-back aria-label="Geri dön">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </a>
+          <div class="read-progress" aria-hidden="true">
+            ${STEPS.map((s, i) => html`<i class="${i < progress.step || progress.done ? "on" : ""}" data-progress="${i + 1}"></i>`)}
+          </div>
+          <span class="icon-button" aria-hidden="true"></span>
+        </header>
 
-      <nav class="stepper" aria-label="Strateji adımları">
-        <ol>
-          ${STEPS.map((s, i) => html`
-            <li>
-              <a href="${stepHref(slug, i + 1)}" data-replace class="${i < progress.step ? "visited" : ""}"
-                ${i + 1 === number ? html`aria-current="step"` : ""}>
-                <span class="num">${s.num}</span><span class="name">${s.name}</span>
-              </a>
-            </li>`)}
-        </ol>
-      </nav>
-
-      <article class="step-pane" data-scroll data-swipe>
-        ${number === 1 ? html`
-          <header class="strategy-head">
-            ${item.coverUrl ? html`<img class="strategy-cover" src="${item.coverUrl}" alt="${item.cover.alt}">` : ""}
-            <p class="label">${CATEGORIES[item.category]} · ${item.minutes} dk okuma</p>
+        <div class="reader-scroll" data-scroll>
+          <header class="reader-hero">
+            ${item.coverUrl ? html`<img class="reader-cover" src="${item.coverUrl}" alt="${item.cover.alt}">` : ""}
+            <p class="issue">${CATEGORIES[item.category]} · ${item.minutes} dk okuma</p>
             <h1 tabindex="-1" data-autofocus>${item.title}</h1>
             <p class="summary">${item.summary}</p>
             ${item.person ? html`<p class="person">Kaynak kişi · ${item.person}</p>` : ""}
-          </header>` : ""}
+            <div class="reader-deck">
+              <button type="button" class="deck-button" data-ambience-deck data-tape-toggle
+                aria-pressed="${inserted}" aria-label="Kaseti tak ya da çıkar: Moda Gir ambiyansı">
+                ${deck({ state: inserted ? "playing" : "open", label: "Kaset çalar" })}
+              </button>
+              <p class="reader-deck-copy">
+                <strong data-ambience-label data-on="Kaset takılı" data-off="Kaseti tak">${inserted ? "Kaset takılı" : "Kaseti tak"}</strong>
+                <small data-ambience-label data-on="Dokun, kaset çıksın ve sayfa aydınlansın." data-off="Dokun, sayfa Moda Gir ambiyansına geçsin.">${inserted
+                  ? "Dokun, kaset çıksın ve sayfa aydınlansın."
+                  : "Dokun, sayfa Moda Gir ambiyansına geçsin."}</small>
+              </p>
+            </div>
+          </header>
 
-        <p class="step-eyebrow" data-step="${step.key}">${step.num} · ${step.name}</p>
-        <h2 tabindex="-1" ${number === 1 ? "" : html`data-autofocus`}>${content.title}</h2>
-        <div class="prose">${paragraphs(content.body).map(p => html`<p>${p}</p>`)}</div>
+          <ol class="flow">
+            ${STEPS.slice(0, 3).map((step, i) => html`
+              <li class="flow-card" data-step="${i + 1}">
+                <p class="flow-label"><span>${step.num}</span>${step.name}</p>
+                <h2>${item.steps[step.key].title}</h2>
+                <div class="prose">${paragraphs(item.steps[step.key].body).map(p => html`<p>${p}</p>`)}</div>
+              </li>`)}
+            <li class="flow-card flow-try" data-step="4" id="dene">
+              <p class="flow-label"><span>04</span>Dene</p>
+              <h2>${tryStep.title}</h2>
+              <div class="prose">${paragraphs(tryStep.body).map(p => html`<p>${p}</p>`)}</div>
+              ${secondaryActions(item, state, primary.kind)}
+              ${primary.kind === "done" ? "" : html`
+                <button type="button" class="done-toggle" data-done aria-pressed="${Boolean(progress.done)}">
+                  ${progress.done ? "✓ Denendi" : "Denedim olarak işaretle"}
+                </button>`}
+            </li>
+          </ol>
 
-        ${step.key === "try" && content.actions.length ? html`
-          <div class="try-actions">${content.actions.map((a, i) => actionCard(item, a, i, state))}</div>` : ""}
+          ${item.source ? html`
+            <aside class="source">
+              <p class="label">Kaynak</p>
+              ${item.source.note ? html`<p>${item.source.note}</p>` : ""}
+              ${item.source.url ? html`<a href="${item.source.url}" target="_blank" rel="noopener">Kaynağı aç ↗</a>` : ""}
+            </aside>` : ""}
+          ${item.sample ? html`<p class="sample-note">Örnek içerik</p>` : ""}
+        </div>
 
-        ${step.key === "try" && item.source ? html`
-          <aside class="source">
-            <p class="label">Kaynak</p>
-            ${item.source.note ? html`<p>${item.source.note}</p>` : ""}
-            ${item.source.url ? html`<a href="${item.source.url}" target="_blank" rel="noopener">Kaynağı aç ↗</a>` : ""}
-          </aside>` : ""}
-        ${item.sample ? html`<p class="sample-note">Örnek içerik</p>` : ""}
-      </article>
-
-      <footer class="stepbar">
-        ${previous
-          ? html`<a class="button ghost" href="${stepHref(slug, number - 1)}" data-replace><span aria-hidden="true">←</span> ${previous.short ?? previous.name}</a>`
-          : html`<span></span>`}
-        ${next
-          ? html`<a class="button primary" href="${stepHref(slug, number + 1)}" data-replace>${next.short ?? next.name} <span aria-hidden="true">→</span></a>`
-          : html`<button type="button" class="button primary" data-done aria-pressed="${Boolean(progress.done)}">
-              ${progress.done ? "Denendi ✓" : "Denedim"}</button>`}
-      </footer>`,
+        <footer class="cta-bar">
+          <button type="button" class="cta" data-primary>
+            <span class="tape-play" aria-hidden="true">▶</span>
+            <span class="cta-text"><strong><span class="cta-step">04 Dene —</span> ${primary.label}</strong><small>${primary.meta}</small></span>
+          </button>
+        </footer>
+      </div>`,
 
     mount(root, app) {
-      const actions = item.steps.try.actions;
+      const scroller = root.querySelector("[data-scroll]");
+      const actions = tryStep.actions;
 
-      root.querySelector("[data-favorite]").addEventListener("click", () => {
-        toggleFavorite(item.id);
-        haptic();
-        app.render({ keepScroll: true });
-      });
-
-      root.querySelector("[data-done]")?.addEventListener("click", () => {
-        markDone(item.id, !progress.done);
-        if (!progress.done) haptic("success");
-        app.render({ keepScroll: true });
-      });
-
-      root.querySelectorAll("[data-focus]").forEach(button => button.addEventListener("click", () => {
-        const action = actions[Number(button.dataset.focus)];
-        if (currentSession()) {
-          if (!confirm("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?")) return;
-          finishSession(false);
+      // Reading progress fills in as each section comes into view; no buttons needed.
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const step = Number(entry.target.dataset.step);
+          observer.unobserve(entry.target); // each section only needs to be seen once
+          visit(item.id, step);
+          root.querySelectorAll("[data-progress]").forEach(bar => {
+            if (Number(bar.dataset.progress) <= step) bar.classList.add("on");
+          });
         }
-        startSession({ minutes: action.minutes, strategyId: item.id, silence: action.silence, keepAwake: action.keepAwake });
-        haptic();
-        app.navigate("/odak");
-      }));
+      }, { root: scroller, threshold: 0.45 });
+      root.querySelectorAll(".flow-card").forEach(card => observer.observe(card));
+
+      // Deep links (#/strateji/<slug>/4) land on that section once; the address is then
+      // normalised (without a hashchange) so later in-place re-renders keep the scroll position.
+      if (startStep > 1) {
+        requestAnimationFrame(() => root.querySelector(`[data-step="${startStep}"]`)?.scrollIntoView({ block: "start" }));
+        history.replaceState(null, "", `#/strateji/${item.slug}`);
+      }
+
+      const tapeButton = root.querySelector("[data-tape-toggle]");
+      tapeButton.addEventListener("click", () => {
+        toggleAmbience();
+        tapeButton.setAttribute("aria-pressed", String(isAmbience()));
+      });
+
+      root.querySelector("[data-back]").addEventListener("click", event => {
+        event.preventDefault();
+        if (history.length > 1) history.back();
+        else app.navigate("/stratejiler");
+      });
+
+      const toggleDone = () => {
+        const nowDone = !getState().progress[item.id]?.done;
+        markDone(item.id, nowDone);
+        if (nowDone) haptic("success");
+        app.render({ keepScroll: true });
+      };
+      root.querySelector("[data-done]")?.addEventListener("click", toggleDone);
+
+      root.querySelector("[data-primary]").addEventListener("click", () => {
+        if (primary.kind === "focus") {
+          if (currentSession()) {
+            if (!confirm("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?")) return;
+            finishSession(false);
+          }
+          const { action } = primary;
+          startSession({ minutes: action.minutes, strategyId: item.id, silence: action.silence, keepAwake: action.keepAwake });
+          haptic();
+          app.navigate("/odak");
+        } else if (primary.kind === "calendar") {
+          const form = root.querySelector("#dene-takvim");
+          form.scrollIntoView({ block: "center", behavior: "smooth" });
+          form.querySelector("input").focus({ preventScroll: true });
+        } else {
+          toggleDone();
+        }
+      });
 
       root.querySelectorAll("[data-calendar]").forEach(form => form.addEventListener("submit", event => {
         event.preventDefault();
@@ -155,22 +214,7 @@ export function strategyView(slug, number) {
           .catch(() => {}); // Share sheet dismissed: nothing to do.
       }));
 
-      // Horizontal swipe moves between steps, like paging through cards.
-      const pane = root.querySelector("[data-swipe]");
-      let start = null;
-      pane.addEventListener("touchstart", event => {
-        start = event.target.closest("input, textarea, form, a, button") ? null
-          : { x: event.touches[0].clientX, y: event.touches[0].clientY };
-      }, { passive: true });
-      pane.addEventListener("touchend", event => {
-        if (!start) return;
-        const dx = event.changedTouches[0].clientX - start.x;
-        const dy = event.changedTouches[0].clientY - start.y;
-        start = null;
-        if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
-        const target = number + (dx < 0 ? 1 : -1);
-        if (target >= 1 && target <= 4) app.navigate(`/strateji/${slug}/${target}`, { replace: true });
-      }, { passive: true });
+      return () => observer.disconnect();
     },
   };
 }

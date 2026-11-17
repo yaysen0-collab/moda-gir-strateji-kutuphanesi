@@ -2,7 +2,7 @@ import { html } from "../html.js";
 
 export function notFoundView() {
   return {
-    tab: "kesfet",
+    tab: "stratejiler",
     html: html`
       <div class="screen" data-scroll>
         <section class="intro">

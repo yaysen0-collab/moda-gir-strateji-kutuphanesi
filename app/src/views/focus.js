@@ -1,15 +1,13 @@
 import { html } from "../html.js";
-import { byId, reflectAction } from "../content.js";
-import { getState } from "../store.js";
+import { byId } from "../content.js";
 import {
-  acknowledgeSilence, currentSession, finishSession, focusedToday, formatClock, isPaused,
-  pauseSession, remainingMs, resumeSession, startSession,
+  acknowledgeSilence, currentSession, finishSession, formatClock, isPaused,
+  pauseSession, remainingMs, resumeSession,
 } from "../timer.js";
 import { haptic, keepAwake, platform } from "../device.js";
 import { requestSilencePermission } from "../silence.js";
+import { deck } from "../cassette.js";
 
-const PRESETS = [5, 10, 25, 50];
-const RING = 2 * Math.PI * 46;
 const MANUAL_HINT = {
   ios: "Sağ üst köşeden aşağı kaydırıp Kontrol Merkezi'ni aç ve Odak › Rahatsız Etme'yi seç.",
   android: "Ekranın üstünden aşağı kaydırıp hızlı ayarlardan Rahatsız Etme'yi aç.",
@@ -42,69 +40,30 @@ function silenceCard(session) {
     </aside>`;
 }
 
-const SETUP_LABEL = {
-  android: "Oturum başlarken otomatik aç",
-  ios: "Kestirme ve Odak Filtresi kurulumu",
-  web: "Telefonda nasıl çalışır?",
-};
-
 // The result of the session that just ended, shown once on the finish screen.
 let lastResult = null;
 
-function idleView() {
-  const state = getState();
-  const today = focusedToday(state.history);
-  const result = lastResult;
-  lastResult = null;
-  const resultStrategy = result?.strategyId ? byId.get(result.strategyId) : null;
-
+/** After a session: a short result, then back to the strategy or home. No tab, no settings. */
+function resultView(result) {
+  const strategy = result?.strategyId ? byId.get(result.strategyId) : null;
   return {
-    tab: "odak",
+    immersive: true,
+    dark: true,
     html: html`
-      <div class="screen" data-scroll>
-        ${result ? html`
-          <section class="focus-result" aria-live="polite">
-            <p class="label">${result.completed ? "Oturum tamamlandı" : "Oturum bitirildi"}</p>
-            <h1 tabindex="-1" data-autofocus>${result.focusedMinutes} dakika odaklandın.</h1>
-            ${resultStrategy ? html`
-              <p>${resultStrategy.title} için ilk adımı attın. Neler fark ettiğini not etmek ister misin?</p>
-              <div class="row-actions">
-                ${reflectAction(resultStrategy) ? html`<a class="button primary" href="#/strateji/${resultStrategy.slug}/kart">Not yaz</a>` : ""}
-                <a class="button ${reflectAction(resultStrategy) ? "ghost" : "primary"}" href="#/strateji/${resultStrategy.slug}/4">Stratejiye dön</a>
-              </div>` : ""}
-          </section>` : html`
-          <section class="intro">
-            <h1 tabindex="-1" data-autofocus>Moda gir.</h1>
-            <p>Bir süre seç, telefonu kenara bırak ve tek bir işe odaklan.</p>
-          </section>`}
-
-        <section class="presets" aria-label="Hızlı başlat">
-          ${PRESETS.map(minutes => html`
-            <button type="button" class="preset" data-minutes="${minutes}">
-              <strong>${minutes}</strong><span>dakika</span>
-            </button>`)}
+      <div class="focus-screen focus-done">
+        <div class="focus-deck">${deck({ state: "loaded", label: "Kaset durdu" })}</div>
+        <section class="timer">
+          <p class="label">${result.completed ? "Oturum tamamlandı" : "Oturum bitirildi"}</p>
+          <h1 class="clock" tabindex="-1" data-autofocus>${result.focusedMinutes ? `${result.focusedMinutes} dk` : "<1 dk"}</h1>
+          <p class="clock-state">${result.completed && strategy ? `${strategy.title} için ilk adımı attın.` : result.completed ? "Odaklandın." : "Bir dahaki sefere biraz daha uzun dene."}</p>
         </section>
-
-        <a class="setting-row" href="#/odak/sessiz">
-          <span><strong>Rahatsız Etme</strong><small>${SETUP_LABEL[platform] ?? SETUP_LABEL.web}</small></span>
-          <span aria-hidden="true">›</span>
-        </a>
-
-        <section class="stat">
-          <p class="label">Bugün</p>
-          <p><strong>${today}</strong> dakika odak · ${state.history.filter(e => e.endedAt >= new Date().setHours(0, 0, 0, 0)).length} oturum</p>
-        </section>
+        <div class="focus-controls">
+          <a class="button ghost" href="#/">Ana sayfa</a>
+          ${strategy
+            ? html`<a class="button primary big" href="#/strateji/${strategy.slug}/4">Stratejiye dön</a>`
+            : html`<a class="button primary big" href="#/stratejiler">Stratejiler</a>`}
+        </div>
       </div>`,
-
-    mount(root, app) {
-      root.querySelector(".presets").addEventListener("click", event => {
-        const button = event.target.closest("[data-minutes]");
-        if (!button) return;
-        startSession({ minutes: Number(button.dataset.minutes), silence: true, keepAwake: true });
-        haptic();
-        app.render();
-      });
-    },
   };
 }
 
@@ -128,13 +87,12 @@ function runningView(session) {
 
         ${silenceCard(session)}
 
+        <div class="focus-deck">${deck({ state: paused ? "loaded" : "playing", label: paused ? "Kaset duraklatıldı" : "Kaset çalıyor" })}</div>
+
         <div class="timer" role="timer" aria-label="Kalan süre">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle class="track" cx="50" cy="50" r="46"/>
-            <circle class="progress" cx="50" cy="50" r="46" stroke-dasharray="${RING}" data-ring/>
-          </svg>
           <p class="clock" data-clock tabindex="-1" data-autofocus>${formatClock(remainingMs(session))}</p>
-          <p class="clock-state">${paused ? "Duraklatıldı" : "Odaktasın"}</p>
+          <p class="clock-state">${paused ? "Duraklatıldı · şerit durdu" : "Odaktasın · şerit dönüyor"}</p>
+          <div class="tape-progress" aria-hidden="true"><i data-bar></i></div>
         </div>
 
         <div class="focus-controls">
@@ -145,12 +103,12 @@ function runningView(session) {
 
     mount(root, app) {
       const clock = root.querySelector("[data-clock]");
-      const ring = root.querySelector("[data-ring]");
+      const bar = root.querySelector("[data-bar]");
       const total = session.minutes * 60_000;
 
       const paint = left => {
         clock.textContent = formatClock(left);
-        ring.style.strokeDashoffset = String(RING * (1 - left / total));
+        bar.style.transform = `scaleX(${1 - left / total})`;
       };
       // Only called asynchronously (interval / visibility), never during mount.
       const tick = () => {
@@ -205,7 +163,11 @@ export function focusView() {
   if (session && !isPaused(session) && remainingMs(session) <= 0) {
     lastResult = finishSession(true);
     haptic("success");
-    return idleView();
   }
-  return session ? runningView(session) : idleView();
+  if (currentSession()) return runningView(currentSession());
+  const result = lastResult;
+  lastResult = null;
+  if (result) return resultView(result);
+  // Nothing to show: focus is only reached from a strategy's "04 Dene".
+  return { html: html``, mount: (root, app) => { app.navigate("/", { replace: true }); } };
 }

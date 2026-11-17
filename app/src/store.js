@@ -9,11 +9,9 @@ const HISTORY_LIMIT = 200;
 
 const empty = () => ({
   progress: {},   // strategyId -> { step: 1-4 (furthest visited), done, updatedAt }
-  notes: {},      // strategyId -> { [prompt]: answer }
-  favorites: [],  // strategyId[]
   history: [],    // finished focus sessions, newest first
   session: null,  // the running focus session, see timer.js
-  settings: { iosShortcut: false }, // see silence.js
+  settings: { iosShortcut: false, dndReady: false, sound: true, tapeMode: false }, // see silence.js, cassette.js
   filterConsumedAt: 0, // last iOS Focus filter activation that already started a session
 });
 
@@ -21,7 +19,9 @@ const parse = text => {
   try {
     const stored = JSON.parse(text) ?? {};
     const base = empty();
-    return { ...base, ...stored, settings: { ...base.settings, ...stored.settings } };
+    // Keep only fields this version knows (older builds also stored notes and favourites).
+    const known = Object.fromEntries(Object.keys(base).filter(key => key in stored).map(key => [key, stored[key]]));
+    return { ...base, ...known, settings: { ...base.settings, ...stored.settings } };
   } catch {
     return empty();
   }
@@ -62,17 +62,14 @@ export function update(change) {
   persist();
 }
 
+/** Records reading progress. Writes to storage only when the furthest step advances. */
 export function visit(id, step) {
+  const entry = state.progress[id];
+  if (entry && entry.step >= step) return;
   update(s => {
-    const entry = s.progress[id] ??= { step: 1, done: false };
-    entry.step = Math.max(entry.step, step);
-    entry.updatedAt = Date.now();
-  });
-}
-
-export function toggleFavorite(id) {
-  update(s => {
-    s.favorites = s.favorites.includes(id) ? s.favorites.filter(f => f !== id) : [id, ...s.favorites];
+    const next = s.progress[id] ??= { step: 1, done: false };
+    next.step = Math.max(next.step, step);
+    next.updatedAt = Date.now();
   });
 }
 
@@ -84,11 +81,7 @@ export function markDone(id, done) {
   });
 }
 
-export function saveNote(id, prompt, answer) {
-  update(s => {
-    const notes = s.notes[id] ??= {};
-    if (answer.trim()) notes[prompt] = answer;
-    else delete notes[prompt];
-    if (!Object.keys(notes).length) delete s.notes[id];
-  });
+
+export function setSetting(key, value) {
+  update(s => { s.settings[key] = value; });
 }

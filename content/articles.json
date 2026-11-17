@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "articles": [
+    {
+      "id": "ornek-dusunce-haftasi",
+      "slug": "bill-gates-dusunce-haftasi",
+      "kind": "hikaye",
+      "title": "Bill Gates'in Düşünce Haftası",
+      "person": "Bill Gates",
+      "summary": "Yılda iki kez bir haftalığına her şeyden uzaklaşıp yalnızca okumak ve düşünmek.",
+      "minutes": 3,
+      "sections": [
+        {
+          "heading": "Yılda iki hafta, tek bir oda",
+          "body": "Bill Gates, Microsoft'u yönettiği yıllarda yılda iki kez bir haftalığına toplantılardan ve günlük akıştan çekildiği \"Düşünce Haftaları\" düzenledi. Yanına çalışanlarının yazdığı öneri ve makalelerden oluşan yığınları ve okumak istediği kitapları alıp sakin bir kulübeye kapanırdı.\n1995'teki ünlü \"İnternet Gelgit Dalgası\" notunun da böyle bir haftanın ardından yazıldığı anlatılır."
+        },
+        {
+          "heading": "Neden işe yaradı?",
+          "body": "Büyük sorular gün içinde parça parça düşünülemez. Kesintisiz zaman, dağınık notları ve fikirleri tek bir yön kararına dönüştürmeye alan açar."
+        },
+        {
+          "heading": "Senin ölçeğinde",
+          "body": "Bir haftaya ihtiyacın yok. Ayda bir yarım gün ayır, telefonu başka bir odaya bırak ve yanına yalnızca tek bir soru ile okumak istediğin birkaç metni al."
+        }
+      ],
+      "source": { "note": "The Wall Street Journal · \"In Secret Hideaway, Bill Gates Ponders Microsoft's Future\" (2005)", "url": null },
+      "relatedStrategy": "zaman-yonetimi",
+      "sample": true
+    },
+    {
+      "id": "ornek-derin-calisma",
+      "slug": "cal-newport-derin-calisma",
+      "kind": "kitap",
+      "title": "Derin Çalışma",
+      "person": "Cal Newport",
+      "summary": "Dikkat dağınıklığı olmadan yapılan işin neden giderek daha değerli olduğunu anlatan kitaptan notlar.",
+      "minutes": 4,
+      "sections": [
+        {
+          "heading": "Derin iş ve sığ iş",
+          "body": "Cal Newport derin çalışmayı, dikkat dağıtıcılardan uzakta, zihnini sınırına kadar zorlayarak yaptığın iş olarak tanımlar. E-posta ve küçük idari işler gibi bölünerek yapılabilen işleri ise sığ iş olarak adlandırır."
+        },
+        {
+          "heading": "Dört ritim",
+          "body": "Kitap derin çalışmayı hayata yerleştirmenin dört yolunu anlatır: dış dünyayı neredeyse tamamen kapatan manastır yaklaşımı, belirli dönemleri derin işe ayıran iki kutuplu yaklaşım, her gün aynı saatte çalışan ritmik yaklaşım ve fırsat buldukça derine dalan gazeteci yaklaşımı."
+        },
+        {
+          "heading": "Kendine uyarla",
+          "body": "Başlamak için en kolayı ritmik yaklaşımdır. Her gün aynı saatte kısa bir derin çalışma bloğu ayır ve her tamamladığın günü işaretle."
+        }
+      ],
+      "source": { "note": "Cal Newport · Deep Work: Rules for Focused Success in a Distracted World (2016)", "url": null },
+      "relatedStrategy": "zinciri-kirma",
+      "sample": true
+    }
+  ]
+}

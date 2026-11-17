@@ -2,7 +2,7 @@ import { html } from "../html.js";
 import { getState } from "../store.js";
 import { platform } from "../device.js";
 import {
-  SHORTCUT_NAME, getSilenceStatus, requestSilencePermission, setShortcutInstalled, testShortcut,
+  SHORTCUT_NAME, getSilenceStatus, refreshSilenceReady, requestSilencePermission, setShortcutInstalled, testShortcut,
 } from "../silence.js";
 
 const dateFormat = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
@@ -75,10 +75,10 @@ function webSection() {
 
 export function silenceSetupView() {
   return {
-    tab: "odak",
+    tab: "stratejiler",
     html: html`
       <header class="topbar">
-        <a class="icon-button" href="#/odak" aria-label="Odak ekranına dön">
+        <a class="icon-button" href="#/" data-back aria-label="Geri dön">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </a>
         <p class="topbar-title">Rahatsız Etme</p>
@@ -91,6 +91,12 @@ export function silenceSetupView() {
 
     mount(root, app) {
       let active = true;
+      root.querySelector("[data-back]").addEventListener("click", event => {
+        event.preventDefault();
+        if (history.length > 1) history.back();
+        else app.navigate("/");
+      });
+      refreshSilenceReady().catch(() => {});
       getSilenceStatus().then(status => {
         if (!active) return;
         const content = root.querySelector("[data-content]");
