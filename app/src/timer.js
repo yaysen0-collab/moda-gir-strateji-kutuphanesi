@@ -1,0 +1,71 @@
+// Focus sessions are stored as an absolute end time, not a ticking counter, so
+// they survive the app being backgrounded, the WebView being suspended or a reload.
+import { getState, update } from "./store.js";
+
+export const currentSession = () => getState().session;
+
+export function remainingMs(session = currentSession(), now = Date.now()) {
+  if (!session) return 0;
+  return session.pausedRemaining ?? Math.max(0, session.endAt - now);
+}
+
+export const isPaused = (session = currentSession()) => session?.pausedRemaining != null;
+
+export function startSession({ minutes, strategyId = null, silence = false, keepAwake = true }) {
+  const now = Date.now();
+  update(s => {
+    s.session = {
+      strategyId, minutes, silence, keepAwake,
+      startedAt: now, endAt: now + minutes * 60_000, pausedRemaining: null, silenceSeen: false,
+    };
+  });
+}
+
+export function pauseSession() {
+  update(s => {
+    if (s.session && !isPaused(s.session)) s.session.pausedRemaining = remainingMs(s.session);
+  });
+}
+
+export function resumeSession() {
+  update(s => {
+    if (!isPaused(s.session)) return;
+    s.session.endAt = Date.now() + s.session.pausedRemaining;
+    s.session.pausedRemaining = null;
+  });
+}
+
+export function acknowledgeSilence() {
+  update(s => { if (s.session) s.session.silenceSeen = true; });
+}
+
+/** Ends the session and records it. Returns the history entry, or null if none was running. */
+export function finishSession(completed) {
+  const session = currentSession();
+  if (!session) return null;
+  const focusedMs = completed ? session.minutes * 60_000 : session.minutes * 60_000 - remainingMs(session);
+  const entry = {
+    strategyId: session.strategyId,
+    minutes: session.minutes,
+    focusedMinutes: Math.round(focusedMs / 60_000),
+    completed,
+    endedAt: Date.now(),
+  };
+  update(s => {
+    s.history.unshift(entry);
+    s.session = null;
+  });
+  return entry;
+}
+
+export function formatClock(ms) {
+  const total = Math.ceil(ms / 1000);
+  const minutes = Math.floor(total / 60);
+  return `${String(minutes).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+}
+
+export function focusedToday(history = getState().history) {
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  return history.filter(e => e.endedAt >= start.getTime()).reduce((sum, e) => sum + e.focusedMinutes, 0);
+}
