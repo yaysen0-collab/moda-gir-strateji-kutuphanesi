@@ -1,17 +1,37 @@
-// Device features behind one interface. These are the web implementations;
-// step 4 swaps in Capacitor plugins (keep-awake, haptics, local notifications,
-// filesystem/share) and step 5 adds Do Not Disturb / Focus support.
+// Device features behind one interface: Capacitor plugins inside the iOS/Android
+// app, browser APIs when running as a web page (npm run dev).
+import { Capacitor, SystemBars, SystemBarsStyle } from "@capacitor/core";
+import { App } from "@capacitor/app";
+import { Haptics, ImpactStyle, NotificationType } from "@capacitor/haptics";
+import { KeepAwake } from "@capacitor-community/keep-awake";
+import { LocalNotifications } from "@capacitor/local-notifications";
+import { Filesystem, Directory, Encoding } from "@capacitor/filesystem";
+import { Share } from "@capacitor/share";
+
+export const isNative = Capacitor.isNativePlatform();
+export const platform = Capacitor.getPlatform(); // "ios" | "android" | "web"
+
+// ---------------------------------------------------------------- ekranı açık tutma
 
 let wakeLock = null;
 let wantAwake = false;
 
 export async function keepAwake(on) {
+  if (wantAwake === on) return;
   wantAwake = on;
+  if (isNative) {
+    await (on ? KeepAwake.keepAwake() : KeepAwake.allowSleep()).catch(() => {});
+    return;
+  }
   if (!on) {
     await wakeLock?.release().catch(() => {});
     wakeLock = null;
-    return;
+  } else {
+    await requestWebWakeLock();
   }
+}
+
+async function requestWebWakeLock() {
   if (!("wakeLock" in navigator) || wakeLock) return;
   try {
     wakeLock = await navigator.wakeLock.request("screen");
@@ -21,29 +41,111 @@ export async function keepAwake(on) {
   }
 }
 
-// The browser drops the wake lock whenever the page is hidden.
+// The browser drops its wake lock whenever the page is hidden.
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && wantAwake) keepAwake(true);
+  if (!isNative && document.visibilityState === "visible" && wantAwake) requestWebWakeLock();
 });
 
+// ---------------------------------------------------------------- dokunsal geri bildirim
+
 export function haptic(kind = "light") {
-  const patterns = { light: 15, success: [30, 60, 30] };
-  navigator.vibrate?.(patterns[kind] ?? 15);
+  if (isNative) {
+    const done = kind === "success"
+      ? Haptics.notification({ type: NotificationType.Success })
+      : Haptics.impact({ style: ImpactStyle.Light });
+    done.catch(() => {});
+  } else {
+    navigator.vibrate?.(kind === "success" ? [30, 60, 30] : 15);
+  }
 }
 
-/** How the app can help silence notifications on this device. */
-export function silenceSupport() {
-  return { mode: "manual" }; // native: "android-dnd" | "ios-shortcut"
+// ---------------------------------------------------------------- sistem çubukları
+
+/** `dark` = the screen behind the status bar is dark, so its icons must be light. */
+export function setSystemBars(dark) {
+  if (!isNative) return;
+  SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
 }
+
+// ---------------------------------------------------------------- bildirimler
+
+const FOCUS_NOTIFICATION = 1001;
+// Bumped by every schedule/cancel, so a slow schedule (e.g. waiting on the permission
+// prompt) can't resurrect a reminder for a session that was paused or ended meanwhile.
+let reminderVersion = 0;
+
+/** Asks once, at the moment it's needed (starting a focus session). */
+async function notificationsAllowed() {
+  let { display } = await LocalNotifications.checkPermissions();
+  if (display === "prompt" || display === "prompt-with-rationale") {
+    ({ display } = await LocalNotifications.requestPermissions());
+  }
+  return display === "granted";
+}
+
+/** Notifies the user when a focus session ends while the app is in the background. */
+export async function scheduleFocusEnd(endAt, body) {
+  if (!isNative) return;
+  const version = ++reminderVersion;
+  try {
+    await LocalNotifications.cancel({ notifications: [{ id: FOCUS_NOTIFICATION }] });
+    if (!(await notificationsAllowed()) || version !== reminderVersion) return;
+    await LocalNotifications.schedule({
+      notifications: [{
+        id: FOCUS_NOTIFICATION,
+        title: "Odak süresi doldu",
+        body,
+        schedule: { at: new Date(endAt), allowWhileIdle: true },
+        extra: { route: "/odak" },
+      }],
+    });
+  } catch {
+    // The in-app timer still finishes the session; only the reminder is lost.
+  }
+}
+
+export async function cancelFocusEnd() {
+  if (!isNative) return;
+  reminderVersion++;
+  await LocalNotifications.cancel({ notifications: [{ id: FOCUS_NOTIFICATION }] }).catch(() => {});
+}
+
+// ---------------------------------------------------------------- uygulama yaşam döngüsü
+
+/**
+ * Connects native app events to the router.
+ * @param {{ navigate: Function, render: Function, currentPath: () => string }} app
+ */
+export function connectApp(app) {
+  if (!isNative) return;
+
+  // Android back button: leave the strategy/focus screen, then send the app to the background
+  // (instead of closing it) so a running focus session keeps its state.
+  App.addListener("backButton", ({ canGoBack }) => {
+    if (app.currentPath() === "/") App.minimizeApp();
+    else if (canGoBack) history.back();
+    else app.navigate("/", { replace: true });
+  });
+
+  // Returning to the app: refresh the timer and anything time-dependent.
+  App.addListener("resume", () => app.render({ keepScroll: true }));
+
+  LocalNotifications.addListener("localNotificationActionPerformed", ({ notification }) => {
+    const route = notification.extra?.route;
+    if (route) app.navigate(route);
+  });
+}
+
+// ---------------------------------------------------------------- takvim
 
 const icsText = value => value.replace(/[\\;,]/g, match => "\\" + match).replace(/\r?\n/g, "\\n");
 const pad = value => String(value).padStart(2, "0");
 const floating = date => `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}T${pad(date.getHours())}${pad(date.getMinutes())}00`;
 const utcStamp = date => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
 
-export function saveCalendarEvent({ title, description, start, minutes }) {
+export function calendarFile({ title, description, start, minutes }) {
   const end = new Date(start.getTime() + minutes * 60_000);
-  const body = [
+  return [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Moda Gir//Uygulama//TR",
     "BEGIN:VEVENT",
     `UID:${crypto.randomUUID()}@modagir.app`,
@@ -54,6 +156,18 @@ export function saveCalendarEvent({ title, description, start, minutes }) {
     `DESCRIPTION:${icsText(description)}`,
     "END:VEVENT", "END:VCALENDAR", "",
   ].join("\r\n");
+}
+
+/** Web: downloads the .ics file. App: writes it to the cache and opens the share sheet. */
+export async function saveCalendarEvent(event) {
+  const body = calendarFile(event);
+  if (isNative) {
+    const { uri } = await Filesystem.writeFile({
+      path: "moda-gir.ics", data: body, directory: Directory.Cache, encoding: Encoding.UTF8,
+    });
+    await Share.share({ title: event.title, files: [uri], dialogTitle: "Takvime ekle" });
+    return;
+  }
   const url = URL.createObjectURL(new Blob([body], { type: "text/calendar;charset=utf-8" }));
   const link = Object.assign(document.createElement("a"), { href: url, download: "moda-gir.ics" });
   link.click();

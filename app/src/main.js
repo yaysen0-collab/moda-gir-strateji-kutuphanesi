@@ -4,6 +4,8 @@ import "./styles/app.css";
 
 import { html, raw } from "./html.js";
 import { currentSession } from "./timer.js";
+import { loadState } from "./store.js";
+import { connectApp, setSystemBars } from "./device.js";
 import { libraryView } from "./views/library.js";
 import { strategyView } from "./views/strategy.js";
 import { reflectView } from "./views/reflect.js";
@@ -11,7 +13,7 @@ import { focusView } from "./views/focus.js";
 import { notebookView } from "./views/notebook.js";
 import { notFoundView } from "./views/not-found.js";
 
-// A view is { html, tab?, immersive?, mount?(root, app) -> cleanup? }.
+// A view is { html, tab?, immersive?, dark?, mount?(root, app) -> cleanup? }.
 const ROUTES = [
   [/^\/$/, () => libraryView()],
   [/^\/strateji\/([a-z0-9-]+)\/([1-4])$/, (slug, step) => strategyView(slug, Number(step))],
@@ -61,6 +63,7 @@ export function render({ keepScroll = false } = {}) {
   const view = resolve(path);
   viewRoot.innerHTML = view.html.toString();
   document.body.classList.toggle("immersive", Boolean(view.immersive));
+  setSystemBars(Boolean(view.dark));
   renderTabs(view.tab);
   cleanup = view.mount?.(viewRoot, { render, navigate }) ?? null;
 
@@ -94,6 +97,8 @@ document.addEventListener("click", event => {
 
 window.addEventListener("hashchange", () => render());
 
+await loadState();
+connectApp({ navigate, render, currentPath });
 // Reopen a running focus session when the app is launched again.
 if (currentSession() && currentPath() === "/") history.replaceState(null, "", "#/odak");
 render();

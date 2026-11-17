@@ -1,5 +1,8 @@
-// User state kept on the device. Synchronous localStorage for now; step 4 moves
-// persistence to Capacitor Preferences behind this same interface.
+// User state kept on the device. Reads are synchronous from memory; writes go to
+// Capacitor Preferences in the app (native storage the OS doesn't purge) and to
+// localStorage on the web. Call `loadState()` once before the first render.
+import { Preferences } from "@capacitor/preferences";
+import { isNative } from "./device.js";
 
 const KEY = "modagir.v1";
 const HISTORY_LIMIT = 200;
@@ -12,26 +15,47 @@ const empty = () => ({
   session: null,  // the running focus session, see timer.js
 });
 
-function load() {
+const parse = text => {
   try {
-    return { ...empty(), ...JSON.parse(localStorage.getItem(KEY)) };
+    return { ...empty(), ...JSON.parse(text) };
   } catch {
     return empty();
   }
+};
+
+let state = empty();
+let writing = Promise.resolve();
+let queued = false;
+
+export async function loadState() {
+  const stored = isNative ? (await Preferences.get({ key: KEY })).value : localStorage.getItem(KEY);
+  state = parse(stored);
 }
 
-let state = load();
+function persist() {
+  if (!isNative) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch {
+      // Storage full or unavailable: keep working in memory for this launch.
+    }
+    return;
+  }
+  // Coalesce bursts of updates into one write, always in order.
+  if (queued) return;
+  queued = true;
+  writing = writing.then(() => {
+    queued = false;
+    return Preferences.set({ key: KEY, value: JSON.stringify(state) });
+  }).catch(() => {});
+}
 
 export const getState = () => state;
 
 export function update(change) {
   change(state);
   state.history.length = Math.min(state.history.length, HISTORY_LIMIT);
-  try {
-    localStorage.setItem(KEY, JSON.stringify(state));
-  } catch {
-    // Storage full or unavailable: keep working in memory for this launch.
-  }
+  persist();
 }
 
 export function visit(id, step) {

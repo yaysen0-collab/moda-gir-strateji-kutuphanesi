@@ -5,10 +5,15 @@ import {
   acknowledgeSilence, currentSession, finishSession, focusedToday, formatClock, isPaused,
   pauseSession, remainingMs, resumeSession, startSession,
 } from "../timer.js";
-import { haptic, keepAwake, silenceSupport } from "../device.js";
+import { haptic, keepAwake, platform } from "../device.js";
 
 const PRESETS = [5, 10, 25, 50];
 const RING = 2 * Math.PI * 46;
+const SILENCE_HINT = {
+  ios: "Sağ üst köşeden aşağı kaydırıp Kontrol Merkezi'ni aç ve Odak › Rahatsız Etme'yi seç.",
+  android: "Ekranın üstünden aşağı kaydırıp hızlı ayarlardan Rahatsız Etme'yi aç.",
+  web: "Telefonunda Rahatsız Etme ya da Odak modunu aç.",
+};
 
 // The result of the session that just ended, shown once on the finish screen.
 let lastResult = null;
@@ -68,10 +73,10 @@ function idleView() {
 function runningView(session) {
   const strategy = session.strategyId ? byId.get(session.strategyId) : null;
   const paused = isPaused(session);
-  const support = silenceSupport();
 
   return {
     immersive: true,
+    dark: true,
     html: html`
       <div class="focus-screen ${paused ? "is-paused" : ""}">
         <header class="focus-top">
@@ -86,9 +91,7 @@ function runningView(session) {
         ${session.silence && !session.silenceSeen ? html`
           <aside class="silence-card">
             <strong>Bildirimleri sessize al</strong>
-            <p>${support.mode === "manual"
-              ? "Kontrol Merkezi'nden ya da hızlı ayarlardan Rahatsız Etme modunu aç."
-              : ""}</p>
+            <p>${SILENCE_HINT[platform] ?? SILENCE_HINT.web}</p>
             <button type="button" class="button small" data-silence-ok>Açtım</button>
           </aside>` : ""}
 

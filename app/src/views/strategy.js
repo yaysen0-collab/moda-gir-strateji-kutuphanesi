@@ -150,8 +150,9 @@ export function strategyView(slug, number) {
         const action = actions[Number(form.dataset.calendar)];
         const start = new Date(form.elements.start.value);
         if (Number.isNaN(start.getTime())) return;
-        saveCalendarEvent({ title: action.title, description: `Moda Gir · ${item.title}`, start, minutes: action.minutes });
-        haptic("success");
+        saveCalendarEvent({ title: action.title, description: `Moda Gir · ${item.title}`, start, minutes: action.minutes })
+          .then(() => haptic("success"))
+          .catch(() => {}); // Share sheet dismissed: nothing to do.
       }));
 
       // Horizontal swipe moves between steps, like paging through cards.

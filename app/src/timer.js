@@ -1,6 +1,13 @@
 // Focus sessions are stored as an absolute end time, not a ticking counter, so
 // they survive the app being backgrounded, the WebView being suspended or a reload.
 import { getState, update } from "./store.js";
+import { byId } from "./content.js";
+import { cancelFocusEnd, scheduleFocusEnd } from "./device.js";
+
+function remind(session) {
+  const title = session.strategyId ? byId.get(session.strategyId)?.title : null;
+  scheduleFocusEnd(session.endAt, title ? `${title} · ${session.minutes} dakika tamamlandı.` : `${session.minutes} dakikalık odak tamamlandı.`);
+}
 
 export const currentSession = () => getState().session;
 
@@ -19,12 +26,14 @@ export function startSession({ minutes, strategyId = null, silence = false, keep
       startedAt: now, endAt: now + minutes * 60_000, pausedRemaining: null, silenceSeen: false,
     };
   });
+  remind(currentSession());
 }
 
 export function pauseSession() {
   update(s => {
     if (s.session && !isPaused(s.session)) s.session.pausedRemaining = remainingMs(s.session);
   });
+  cancelFocusEnd();
 }
 
 export function resumeSession() {
@@ -33,6 +42,7 @@ export function resumeSession() {
     s.session.endAt = Date.now() + s.session.pausedRemaining;
     s.session.pausedRemaining = null;
   });
+  if (currentSession()) remind(currentSession());
 }
 
 export function acknowledgeSilence() {
@@ -55,6 +65,7 @@ export function finishSession(completed) {
     s.history.unshift(entry);
     s.session = null;
   });
+  cancelFocusEnd();
   return entry;
 }
 
