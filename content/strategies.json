@@ -472,11 +472,19 @@
           "actions": [
             {
               "type": "calendar",
-              "label": "Takvime 90+20 Dakikalık Döngü Ekle",
-              "title": "90 dk derin odak + 20 dk ekransız mola",
-              "minutes": 110,
+              "label": "Takvime 90 dk odak bloğu ekle",
+              "title": "90 dk derin odak bloğu",
+              "minutes": 90,
               "dayOffset": 0,
               "time": "10:00"
+            },
+            {
+              "type": "calendar",
+              "label": "Arkasına 20 dk mola ekle",
+              "title": "20 dk ekransız yenilenme molası",
+              "minutes": 20,
+              "dayOffset": 0,
+              "time": "11:30"
             }
           ]
         }

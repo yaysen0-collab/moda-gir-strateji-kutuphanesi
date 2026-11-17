@@ -35,11 +35,14 @@ function primaryAction(item, state) {
 }
 
 function secondaryActions(item, state, primaryKind) {
-  return item.steps.try.actions.map((action, index) => {
+  const actions = item.steps.try.actions;
+  const firstCalendar = actions.findIndex(a => a.type === "calendar");
+  return actions.map((action, index) => {
     if (action.type === "focus") return "";
     if (action.type === "calendar") {
+      // The bottom "04 Dene" button scrolls to the first calendar form.
       return html`
-        <form class="try-option try-calendar" data-calendar="${index}" ${primaryKind === "calendar" ? html`id="dene-takvim"` : ""}>
+        <form class="try-option try-calendar" data-calendar="${index}" ${primaryKind === "calendar" && index === firstCalendar ? html`id="dene-takvim"` : ""}>
           <strong>${action.label}</strong>
           <small>${action.minutes} dakikalık “${action.title}” etkinliği</small>
           <label class="field">Ne zaman?
@@ -206,7 +209,24 @@ export function strategyView(slug, startStep = 1) {
         }
       });
 
-      root.querySelectorAll("[data-calendar]").forEach(form => form.addEventListener("submit", event => {
+      // Several calendar events form one plan (e.g. 90 min focus, then a 20 min break):
+      // moving an earlier event moves the later ones by the same amount, keeping their gaps.
+      const calendarForms = [...root.querySelectorAll("[data-calendar]")];
+      const toInput = date => {
+        const pad = value => String(value).padStart(2, "0");
+        return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+      };
+      calendarForms.forEach((form, position) => form.elements.start.addEventListener("change", () => {
+        const start = new Date(form.elements.start.value);
+        if (Number.isNaN(start.getTime())) return;
+        const base = new Date(defaultStart(actions[Number(form.dataset.calendar)]));
+        for (const later of calendarForms.slice(position + 1)) {
+          const gap = new Date(defaultStart(actions[Number(later.dataset.calendar)])) - base;
+          later.elements.start.value = toInput(new Date(start.getTime() + gap));
+        }
+      }));
+
+      calendarForms.forEach(form => form.addEventListener("submit", event => {
         event.preventDefault();
         const action = actions[Number(form.dataset.calendar)];
         const start = new Date(form.elements.start.value);
