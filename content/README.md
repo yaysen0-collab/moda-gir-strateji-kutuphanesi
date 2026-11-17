@@ -42,7 +42,7 @@ Takvim hatırlatıcısı. `dayOffset` gün sonra, `time` saatinde başlayan bir 
 ```json
 {"type": "reflect", "label": "Çalışma kartını doldur", "prompts": ["Vermek istediğim karar ne?"]}
 ```
-Dene kartında "Kendine sor" soruları olarak gösterilir (1–5 soru, yazı alanı yok). Yönetimdeki "Yazdırılabilir çalışma kartı" alanından üretilir.
+Dene kartında "Kendine sor" soruları olarak gösterilir (1–5 soru). Her sorunun altında isteğe bağlı bir not alanı vardır; yazılanlar cihazda strateji `slug` değerine göre saklanır ve "Temizle · yeni oturum" ile silinir. Yönetimdeki "Yazdırılabilir çalışma kartı" alanından üretilir.
 
 Yönetim ekranında "Uygulamadaki Dene düğmesi" **Otomatik** bırakılırsa: Odaklanma için 25 dk odak, Zaman Yönetimi için takvim, diğer kategoriler için 10 dk odak kullanılır.
 

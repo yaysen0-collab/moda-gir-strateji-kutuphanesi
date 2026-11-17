@@ -1,6 +1,6 @@
 import { html } from "../html.js";
 import { CATEGORIES, STEPS, bySlug, paragraphs } from "../content.js";
-import { getState, markDone, visit } from "../store.js";
+import { clearAnswers, getState, markDone, setAnswer, visit } from "../store.js";
 import { currentSession, finishSession, startSession } from "../timer.js";
 import { haptic, platform, saveCalendarEvent } from "../device.js";
 import { deck, isAmbience, toggleAmbience } from "../cassette.js";
@@ -48,11 +48,20 @@ function secondaryActions(item, state, primaryKind) {
           <button class="button dark" type="submit">Takvim dosyasını oluştur</button>
         </form>`;
     }
-    // Reflection prompts are shown as questions to think about; nothing is typed or stored.
+    // Writing is optional: each prompt has a note field saved on the device per strategy.
+    const answers = state.answers[item.slug] ?? [];
     return html`
-      <div class="try-option try-reflect">
-        <strong>Kendine sor</strong>
-        <ul class="prompts">${action.prompts.map(prompt => html`<li>${prompt}</li>`)}</ul>
+      <div class="try-option try-reflect" data-worksheet>
+        <div class="worksheet-head">
+          <strong>Kendine sor</strong>
+          <button type="button" class="worksheet-clear" data-worksheet-clear ${answers.some(Boolean) ? "" : "disabled"}>Temizle · yeni oturum</button>
+        </div>
+        <ol class="prompts">${action.prompts.map((prompt, i) => html`
+          <li>
+            <label for="cevap-${index}-${i}">${prompt}</label>
+            <textarea id="cevap-${index}-${i}" class="note" rows="2" data-answer="${i}"
+              placeholder="Buraya not alabilir veya kendi defterine yazabilirsin...">${answers[i] ?? ""}</textarea>
+          </li>`)}</ol>
       </div>`;
   });
 }
@@ -206,6 +215,28 @@ export function strategyView(slug, startStep = 1) {
           .then(() => haptic("success"))
           .catch(() => {}); // Share sheet dismissed: nothing to do.
       }));
+
+      // Worksheet notes: saved as the user types, grown to fit, cleared in one tap.
+      const notes = [...root.querySelectorAll("[data-answer]")];
+      const clearButton = root.querySelector("[data-worksheet-clear]");
+      const fit = note => {
+        note.style.height = "auto";
+        note.style.height = `${note.scrollHeight + 2}px`;
+      };
+      notes.forEach(note => {
+        fit(note);
+        note.addEventListener("input", () => {
+          setAnswer(item.slug, Number(note.dataset.answer), note.value);
+          clearButton.disabled = !notes.some(n => n.value);
+          fit(note);
+        });
+      });
+      clearButton?.addEventListener("click", () => {
+        clearAnswers(item.slug);
+        notes.forEach(note => { note.value = ""; fit(note); });
+        clearButton.disabled = true;
+        haptic();
+      });
 
       return () => observer.disconnect();
     },

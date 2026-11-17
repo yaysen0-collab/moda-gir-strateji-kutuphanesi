@@ -10,6 +10,7 @@ const HISTORY_LIMIT = 200;
 const empty = () => ({
   progress: {},   // strategyId -> { step: 1-4 (furthest visited), done, updatedAt }
   history: [],    // finished focus sessions, newest first
+  answers: {},    // strategy slug -> worksheet answers, one string per "Kendine sor" prompt
   session: null,  // the running focus session, see timer.js
   settings: { iosShortcut: false, dndReady: false, sound: true, tapeMode: false }, // see silence.js, cassette.js
   filterConsumedAt: 0, // last iOS Focus filter activation that already started a session
@@ -81,6 +82,20 @@ export function markDone(id, done) {
   });
 }
 
+
+/** Saves one worksheet answer; a strategy with no text left is removed from storage. */
+export function setAnswer(slug, index, text) {
+  update(s => {
+    const list = s.answers[slug] ??= [];
+    list[index] = text;
+    if (!list.some(Boolean)) delete s.answers[slug];
+  });
+}
+
+export function clearAnswers(slug) {
+  if (!state.answers[slug]) return;
+  update(s => { delete s.answers[slug]; });
+}
 
 export function setSetting(key, value) {
   update(s => { s.settings[key] = value; });
