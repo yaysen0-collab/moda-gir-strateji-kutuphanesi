@@ -1,5 +1,6 @@
 import { html } from "../html.js";
-import { CATEGORIES, STEPS, bySlug, paragraphs } from "../content.js";
+import { CATEGORIES, STEPS, bySlug, paragraphs, strategies } from "../content.js";
+import { THEMES, cover, icon, themeOf } from "../art.js";
 import { clearAnswers, getState, markDone, setAnswer, visit } from "../store.js";
 import { currentSession, finishSession, startSession } from "../timer.js";
 import { haptic, platform, saveCalendarEvent } from "../device.js";
@@ -79,6 +80,10 @@ export function strategyView(slug, startStep = 1) {
   const inserted = isAmbience();
   const primary = primaryAction(item, state);
   const tryStep = item.steps.try;
+  const theme = themeOf(item);
+  const position = strategies.indexOf(item);
+  const next = strategies[(position + 1) % strategies.length]; // the last one leads back to the first
+  const pad = number => String(number).padStart(2, "0");
 
   return {
     immersive: true,
@@ -97,7 +102,12 @@ export function strategyView(slug, startStep = 1) {
 
         <div class="reader-scroll" data-scroll>
           <header class="reader-hero">
-            ${item.coverUrl ? html`<img class="reader-cover" src="${item.coverUrl}" alt="${item.cover.alt}">` : ""}
+            ${item.coverUrl ? html`<img class="reader-cover" src="${item.coverUrl}" alt="${item.cover.alt}">` : html`
+              <div class="hero-label" data-theme="${theme}" aria-hidden="true">
+                ${cover(theme, "cover-art", "xMaxYMid meet")}
+                <span class="label-side">A · ${THEMES[theme]}</span>
+                <span class="label-no">No. ${pad(position + 1)}</span>
+              </div>`}
             <p class="issue">${CATEGORIES[item.category]} · ${item.minutes} dk okuma</p>
             <h1 tabindex="-1" data-autofocus>${item.title}</h1>
             <p class="summary">${item.summary}</p>
@@ -134,6 +144,16 @@ export function strategyView(slug, startStep = 1) {
               ${item.source.note ? html`<p>${item.source.note}</p>` : ""}
               ${item.source.url ? html`<a href="${item.source.url}" target="_blank" rel="noopener">Kaynağı aç ↗</a>` : ""}
             </aside>` : ""}
+          ${next !== item ? html`
+            <a class="next-card" href="#/strateji/${next.slug}" data-theme="${themeOf(next)}">
+              <span class="next-art">${cover(themeOf(next), "cover-art", "xMaxYMid slice")}</span>
+              <span class="next-body">
+                <small>Sıradaki strateji</small>
+                <strong>${next.title}</strong>
+                <span>${CATEGORIES[next.category]} · ${next.minutes} dk okuma</span>
+              </span>
+              ${icon("arrow", "next-arrow")}
+            </a>` : ""}
           ${item.sample ? html`<p class="sample-note">Örnek içerik</p>` : ""}
         </div>
 

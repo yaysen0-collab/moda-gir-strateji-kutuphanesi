@@ -17,6 +17,7 @@ Aktarım, yazmadan önce içeriği doğrular. Hata varsa mevcut dosya olduğu gi
 | `slug` | metin | `kucuk-harf-ve-tire`, web sayfasının adresiyle aynı |
 | `title`, `summary` | metin | |
 | `category` | metin | `odaklanma`, `karar-verme`, `ogrenme`, `zaman-yonetimi`, `disiplin`, `yaraticilik` |
+| `theme` | metin, isteğe bağlı | Uygulamadaki kaset etiketi kapağının stili: `dikkat`, `baslama`, `hazirlik`, `zihin`, `planlama`. Yoksa kategoriden türetilir. |
 | `minutes` | tam sayı | Tahmini okuma süresi |
 | `person` | metin | Boş olabilir |
 | `source` | `{note, url}` veya `null` | `url` yalnızca `https://` ya da `null` |

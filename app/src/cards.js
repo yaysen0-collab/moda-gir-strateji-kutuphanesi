@@ -2,7 +2,7 @@
 // one short meta line; colour, a line icon and an analogue pattern carry the rest.
 import { html } from "./html.js";
 import { ARTICLE_KINDS, CATEGORIES, STEPS } from "./content.js";
-import { icon, pattern, patternFor } from "./art.js";
+import { cover, icon, pattern, themeOf } from "./art.js";
 
 export function progressDots(progress) {
   const reached = progress?.done ? 4 : progress?.step ?? 0;
@@ -19,9 +19,9 @@ const focusMinutes = item => item.steps.try.actions.find(a => a.type === "focus"
 export function strategyTile(item, state, variant = "grid") {
   const minutes = focusMinutes(item);
   return html`
-    <a class="tile tile-${variant}" data-category="${item.category}" href="#/strateji/${item.slug}">
+    <a class="tile tile-${variant}" data-category="${item.category}" data-theme="${themeOf(item)}" href="#/strateji/${item.slug}">
       <span class="tile-art">
-        ${item.coverUrl ? html`<img class="tile-cover" src="${item.coverUrl}" alt="" loading="lazy">` : pattern(patternFor(item.slug))}
+        ${item.coverUrl ? html`<img class="tile-cover" src="${item.coverUrl}" alt="" loading="lazy">` : cover(themeOf(item))}
         <span class="tile-icon">${icon(item.category)}</span>
         ${variant === "feature" ? html`<span class="tile-tag">${CATEGORIES[item.category]}</span>` : ""}
       </span>

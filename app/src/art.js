@@ -40,15 +40,51 @@ const PATTERNS = {
   dots: '<g>' + Array.from({ length: 6 }, (_, r) => Array.from({ length: 10 }, (_, c) =>
     `<circle cx="${130 + c * 12}" cy="${14 + r * 12}" r="1.8"/>`).join("")).join("") + '</g>',
 };
-const PATTERN_NAMES = Object.keys(PATTERNS);
-
-/** Stable pattern for a given slug, so a card always looks the same. */
-export function patternFor(slug) {
-  let hash = 0;
-  for (const char of slug) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-  return PATTERN_NAMES[hash % PATTERN_NAMES.length];
-}
 
 export function pattern(name, className = "pattern") {
   return raw(`<svg class="${className}" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="currentColor" stroke="currentColor">${PATTERNS[name] ?? PATTERNS.wave}</svg>`);
+}
+
+// ---------------------------------------------------------------- kapaklar
+// Cassette-label covers: a ruled label header, a tape-counter tick strip and one geometric
+// motif per theme. One small inline SVG, tinted with currentColor; no images, no animation.
+const TICKS = Array.from({ length: 20 }, (_, i) =>
+  `<path d="M${122 + i * 6} ${i % 5 ? 106 : 101}V110"/>`).join("");
+// The header rules run past the viewBox so a "meet"-fitted cover still spans its whole label.
+const LABEL = `<path d="M-1000 9H1240" stroke-width="2.4" opacity=".5"/><path d="M-1000 15H1240" opacity=".3"/><g opacity=".45">${TICKS}</g>`;
+
+const MOTIFS = {
+  // One centre: rings narrowing to a single point.
+  dikkat: '<circle cx="176" cy="58" r="36" stroke-dasharray="1.5 5"/><circle cx="176" cy="58" r="25"/>'
+    + '<circle cx="176" cy="58" r="13"/><circle cx="176" cy="58" r="4" fill="currentColor"/>',
+  // A small first step, then the next: a staircase ending in a play mark.
+  baslama: '<path d="M126 88h20V74h20V60h20V46h20"/><path d="M212 34v24l17-12z" fill="currentColor" stroke="none"/>'
+    + '<circle cx="126" cy="88" r="3.2" fill="currentColor"/>',
+  // Material gathered first: a stack of index cards.
+  hazirlik: '<rect x="150" y="24" width="68" height="44" rx="4" opacity=".45"/><rect x="142" y="32" width="68" height="44" rx="4" opacity=".7"/>'
+    + '<rect x="134" y="40" width="68" height="44" rx="4"/><path d="M144 54h40M144 63h48M144 72h28"/>',
+  // The mind's rhythm: three tape waves.
+  zihin: '<path d="M110 50 Q 125 26 140 50 T 170 50 T 200 50 T 230 50 T 260 50"/>'
+    + '<path opacity=".6" d="M110 66 Q 125 48 140 66 T 170 66 T 200 66 T 230 66 T 260 66"/>'
+    + '<path opacity=".35" d="M110 82 Q 125 70 140 82 T 170 82 T 200 82 T 230 82 T 260 82"/>',
+  // A week laid out in blocks, one of them claimed.
+  planlama: Array.from({ length: 15 }, (_, i) => {
+    const x = 128 + (i % 5) * 20, y = 30 + Math.floor(i / 5) * 20;
+    return `<rect x="${x}" y="${y}" width="14" height="14" rx="3"${i === 7 ? ' fill="currentColor"' : i === 8 ? ' opacity=".55"' : ""}/>`;
+  }).join(""),
+};
+
+export const THEMES = { dikkat: "Dikkat", baslama: "Başlama", hazirlik: "Hazırlık", zihin: "Zihin", planlama: "Planlama" };
+const THEME_BY_CATEGORY = {
+  "odaklanma": "dikkat", "disiplin": "baslama", "zaman-yonetimi": "planlama",
+  "karar-verme": "hazirlik", "ogrenme": "zihin", "yaraticilik": "zihin",
+};
+
+/** The cover style of a strategy: its own `theme`, or one derived from its category. */
+export const themeOf = item => item.theme ?? THEME_BY_CATEGORY[item.category] ?? "dikkat";
+
+/** `fit`: SVG preserveAspectRatio; the motif sits on the right, so wide labels use "xMaxYMid meet". */
+export function cover(theme, className = "cover-art", fit = "xMidYMid slice") {
+  return raw(`<svg class="${className}" viewBox="0 0 240 120" preserveAspectRatio="${fit}" aria-hidden="true"`
+    + ` fill="none" stroke="currentColor" stroke-width="1.8">${LABEL}${MOTIFS[theme] ?? MOTIFS.dikkat}</svg>`);
 }

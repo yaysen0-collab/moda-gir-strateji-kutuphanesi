@@ -56,6 +56,12 @@
 [data-category="zaman-yonetimi"] { --cat: #d9edaf; }
 [data-category="disiplin"] { --cat: #f9c7b6; }
 [data-category="yaraticilik"] { --cat: #f7d6ee; }
+/* Kapak temaları (kaset etiketi). Kartta kategori renginin yerini alır. */
+[data-theme="dikkat"] { --cat: #d8ccff; }
+[data-theme="baslama"] { --cat: #f9c7b6; }
+[data-theme="hazirlik"] { --cat: #e2fc83; }
+[data-theme="zihin"] { --cat: #f7d6ee; }
+[data-theme="planlama"] { --cat: #d9edaf; }
 
 /* ---------------------------------------------------------------- temel */
 *, *::before, *::after { box-sizing: border-box; }
@@ -92,11 +98,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 }
 
 /* Instant touch feedback: a quick press-in, no delay, compositor-only. */
-.button, .cta, .tile, .story, .door, .deck-button, .random-button, .dnd-pill, .chip, .icon-button, .tab {
+.button, .cta, .tile, .story, .door, .deck-button, .random-button, .dnd-pill, .chip, .icon-button, .tab, .next-card {
   transition: transform .08s ease-out;
 }
 .button:active, .cta:active, .tile:active, .story:active, .door:active, .deck-button:active,
-.random-button:active, .dnd-pill:active, .chip:active { transform: scale(.975); }
+.random-button:active, .dnd-pill:active, .chip:active, .next-card:active { transform: scale(.975); }
 
 /* ---------------------------------------------------------------- açılış (1.5 s) */
 .splash {
@@ -213,6 +219,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .tile-grid .tile-art { height: 104px; }
 .pattern { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .22; }
 .tile-cover { width: 100%; height: 100%; object-fit: cover; }
+.cover-art { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .62; }
 .tile-icon {
   position: absolute; left: 14px; bottom: 14px;
   display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #ffffffc2;
@@ -387,6 +394,28 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .reader-hero .summary { color: #e1dbf7; font-size: 1.06rem; }
 .reader-hero .person { color: #c9c2f2; font-size: .92rem; font-weight: 600; }
 .reader-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; margin-bottom: 6px; }
+/* Kaset etiketi kapak: düz renk + tek satır içi SVG */
+.hero-label {
+  position: relative; height: 128px; margin-bottom: 6px; overflow: hidden; border-radius: 14px;
+  background: var(--cat); color: var(--tile-ink); box-shadow: 0 0 0 5px #ffffff14;
+}
+.hero-label .cover-art { opacity: .7; overflow: visible; } /* header rules span the label */
+.label-side, .label-no { position: absolute; left: 16px; font-weight: 800; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+.label-side { top: 26px; }
+.label-no { bottom: 14px; font-variant-numeric: tabular-nums; opacity: .7; }
+
+/* Sıradaki strateji: kaynak bilgisinin altında, okumaya devam */
+.next-card {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  margin: 22px var(--pad-r) 0 var(--pad-l); padding: 10px 16px 10px 10px;
+  border: 1px solid var(--flow-border); border-radius: 20px; background: var(--flow-bg); color: var(--flow-ink); text-decoration: none;
+}
+.next-art { position: relative; height: 76px; overflow: hidden; border-radius: 12px; background: var(--cat); color: var(--tile-ink); }
+.next-body { display: grid; gap: 2px; min-width: 0; }
+.next-body small { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--purple-ink); }
+.next-body strong { font: 700 1.05rem/1.2 var(--display); letter-spacing: -.02em; }
+.next-body span { font-size: .82rem; font-weight: 600; color: var(--muted); }
+.next-arrow { width: 22px; height: 22px; color: var(--purple-ink); }
 .reader[data-kind="hikaye"] .topbar.reader-bar { background: #241a4a; }
 .reader[data-kind="hikaye"] .reader-hero { background: var(--tape-bg); }
 .hero-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #ffffff1c; color: var(--lime); }
@@ -412,7 +441,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .try-option small { display: block; color: var(--option-ink); font-size: .86rem; }
 .try-calendar, .try-reflect { flex-direction: column; align-items: stretch; gap: 8px; }
 .prompts { margin: 0; padding-left: 1.15em; display: grid; gap: 6px; }
-/* Çalışma kartı: isteğe bağlı notlar, çizgili kâğıt gibi. Çizgiler tek bir gradyan; animasyon yok. */
+/* Çalışma kartı: isteğe bağlı notlar */
 .try-reflect .prompts { gap: 16px; }
 .try-reflect .prompts label { display: block; line-height: 1.45; }
 .worksheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -422,14 +451,12 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 }
 .worksheet-clear:disabled { opacity: .45; cursor: default; }
 .note {
-  --rule: 28px;
-  display: block; width: 100%; min-height: calc(var(--rule) * 2 + 6px); margin-top: 6px; padding: 2px 10px 4px;
-  border: 0; border-left: 2px solid var(--try-border); border-radius: 0 10px 10px 0; resize: none; overflow: hidden;
-  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--rule) - 1px), var(--try-border) calc(var(--rule) - 1px) var(--rule)) 0 2px / 100% var(--rule) local, var(--option-bg);
-  font-size: 1rem; line-height: var(--rule); color: var(--flow-ink); /* 16px altı iOS’ta odakta yakınlaştırır */
+  display: block; width: 100%; min-height: 76px; margin-top: 8px; padding: 12px 14px;
+  border: 1.5px solid var(--field-border); border-radius: 14px; background: var(--surface); resize: none; overflow: hidden;
+  font-size: 1rem; line-height: 1.5; color: var(--ink); /* 16px altı iOS’ta odakta yakınlaştırır */
 }
-.note::placeholder { color: var(--option-ink); opacity: .7; font-style: italic; }
-.note:focus { outline: none; border-left-color: var(--accent); }
+.note::placeholder { color: var(--muted); opacity: .8; }
+.note:focus { outline: none; border-color: var(--accent); }
 .done-toggle { margin-top: 14px; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 700; font-size: .95rem; color: var(--try-ink); text-decoration: underline; text-underline-offset: 3px; }
 .done-toggle[aria-pressed="true"] { text-decoration: none; }
 

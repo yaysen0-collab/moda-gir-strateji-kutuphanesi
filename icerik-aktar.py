@@ -19,6 +19,7 @@ CONTENT = ROOT / "content"
 OUTPUT = CONTENT / "strategies.json"
 ARTICLES = CONTENT / "articles.json"
 ARTICLE_KINDS = {"hikaye", "kitap", "makale"}
+THEMES = ("dikkat", "baslama", "hazirlik", "zihin", "planlama")  # Uygulamadaki kapak stili (isteğe bağlı)
 COVERS = CONTENT / "kapaklar"
 SCHEMA_VERSION = 1
 
@@ -92,12 +93,14 @@ def validate_action(action, where):
 
 def validate_strategy(item, where, content_dir):
     keys(item, where, ("id", "slug", "title", "category", "summary", "minutes", "person",
-                       "source", "intents", "cover", "sample", "steps"))
+                       "source", "intents", "cover", "sample", "steps"), optional=("theme",))
     text(item["id"], f"{where}.id", 64)
     check(isinstance(item["slug"], str) and SLUG.fullmatch(item["slug"]), f"{where}.slug",
           "küçük harf, rakam ve tire içermeli.")
     text(item["title"], f"{where}.title", 180)
     check(item["category"] in CATEGORIES, f"{where}.category", f"şunlardan biri olmalı: {', '.join(CATEGORIES)}.")
+    if "theme" in item:
+        check(item["theme"] in THEMES, f"{where}.theme", f"şunlardan biri olmalı: {', '.join(THEMES)}.")
     text(item["summary"], f"{where}.summary", 600)
     integer(item["minutes"], f"{where}.minutes", 1, 120)
     text(item["person"], f"{where}.person", 120, required=False)
