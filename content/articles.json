@@ -2,56 +2,42 @@
   "schemaVersion": 1,
   "articles": [
     {
-      "id": "ornek-dusunce-haftasi",
-      "slug": "bill-gates-dusunce-haftasi",
+      "id": "sertac-doganay-2-aylik-kapanis",
+      "slug": "10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis",
       "kind": "hikaye",
-      "title": "Bill Gates'in Düşünce Haftası",
-      "person": "Bill Gates",
-      "summary": "Yılda iki kez bir haftalığına her şeyden uzaklaşıp yalnızca okumak ve düşünmek.",
+      "title": "10 Ay Boyunca Tükenmeden Üretmenin Sırrı: 2 Aylık Tam Kapanış",
+      "person": "Dr. Sertaç Doğanay",
+      "summary": "Üretimi masaya kapanıp kendini zorlamakta değil; yılın 10 ayı farklı insanlardan ve yolculuklardan beslenip, Temmuz-Ağustos aylarında tüm dijital gürültüyü kapatmakta bulan bir üretim felsefesi.",
       "minutes": 3,
+      "accentColor": "#0F766E",
       "sections": [
         {
-          "heading": "Yılda iki hafta, tek bir oda",
-          "body": "Bill Gates, Microsoft'u yönettiği yıllarda yılda iki kez bir haftalığına toplantılardan ve günlük akıştan çekildiği \"Düşünce Haftaları\" düzenledi. Yanına çalışanlarının yazdığı öneri ve makalelerden oluşan yığınları ve okumak istediği kitapları alıp sakin bir kulübeye kapanırdı.\n1995'teki ünlü \"İnternet Gelgit Dalgası\" notunun da böyle bir haftanın ardından yazıldığı anlatılır."
+          "heading": "Alıntı",
+          "body": "“Benim bir şeyler üretme ve paylaşma motivasyonum hiçbir zaman tanınma, popüler olma veya para kazanma olmadı. Ben bildiklerimi insanlara aktarırken ve onlara faydalı olurken motive oluyorum.” — Dr. Sertaç Doğanay"
         },
         {
-          "heading": "Neden işe yaradı?",
-          "body": "Büyük sorular gün içinde parça parça düşünülemez. Kesintisiz zaman, dağınık notları ve fikirleri tek bir yön kararına dönüştürmeye alan açar."
+          "heading": "Masada Zorlamak Yerine Akışta Beslenmek",
+          "body": "Çoğumuz odaklanmayı boş bir ekrana bakıp kendimizi zorlamak sanıyoruz. Oysa Sertaç Bey için bir yazı yazmaya karar verme süreci masa başında değil, hayatın doğal akışında şekilleniyor. Çok yerde bulunmak, farklı insanlarla bir araya gelmek, çok okumak ve sık seyahat etmek zihninde biriken parçaların bir noktada birbirini tetiklemesini sağlıyor."
         },
         {
-          "heading": "Senin ölçeğinde",
-          "body": "Bir haftaya ihtiyacın yok. Ayda bir yarım gün ayır, telefonu başka bir odaya bırak ve yanına yalnızca tek bir soru ile okumak istediğin birkaç metni al."
+          "heading": "Yılda 2 Ay Tam Kapanış (Temmuz ve Ağustos Detoksu)",
+          "body": "Sürekli yeni deneyimler biriktirmenin zihni doldurduğu bir gerçek. Sertaç Bey bu doluluğu yönetmek için radikal ama net bir sınır çiziyor: Temmuz ve Ağustos aylarında sosyal medyasını tamamen kapatıyor ve rutin işlerini durduruyor."
+        },
+        {
+          "heading": "10 Aylık Öğrenme Hevesi",
+          "body": "İki ay boyunca zihnini tamamen boşaltıp dinlendirmesi, yılın geri kalan 10 ayında büyük bir hevesle yeni şeyler öğrenmesini ve öğrendiklerini insanlara faydalı olacak şekilde aktarmasını kolaylaştırıyor."
+        },
+        {
+          "heading": "Moda Gir Çıkarımı",
+          "body": "Sürekli çevrimiçi kalmak ve her an içerik tüketmek zihinsel kapasiteyi tüketir. Zihnine tıpkı Sertaç Bey gibi bilinçli “kapanış pencereleri” açmadığın sürece, üretme hevesin yerini tükenmişliğe bırakır."
         }
       ],
-      "source": { "note": "The Wall Street Journal · \"In Secret Hideaway, Bill Gates Ponders Microsoft's Future\" (2005)", "url": null },
-      "relatedStrategy": "dusunme-ve-uygulamayi-ayirma",
-      "sample": true
-    },
-    {
-      "id": "ornek-derin-calisma",
-      "slug": "cal-newport-derin-calisma",
-      "kind": "kitap",
-      "title": "Derin Çalışma",
-      "person": "Cal Newport",
-      "summary": "Dikkat dağınıklığı olmadan yapılan işin neden giderek daha değerli olduğunu anlatan kitaptan notlar.",
-      "minutes": 4,
-      "sections": [
-        {
-          "heading": "Derin iş ve sığ iş",
-          "body": "Cal Newport derin çalışmayı, dikkat dağıtıcılardan uzakta, zihnini sınırına kadar zorlayarak yaptığın iş olarak tanımlar. E-posta ve küçük idari işler gibi bölünerek yapılabilen işleri ise sığ iş olarak adlandırır."
-        },
-        {
-          "heading": "Dört ritim",
-          "body": "Kitap derin çalışmayı hayata yerleştirmenin dört yolunu anlatır: dış dünyayı neredeyse tamamen kapatan manastır yaklaşımı, belirli dönemleri derin işe ayıran iki kutuplu yaklaşım, her gün aynı saatte çalışan ritmik yaklaşım ve fırsat buldukça derine dalan gazeteci yaklaşımı."
-        },
-        {
-          "heading": "Kendine uyarla",
-          "body": "Başlamak için en kolayı ritmik yaklaşımdır. Her gün aynı saatte kısa bir derin çalışma bloğu ayır ve her tamamladığın günü işaretle."
-        }
-      ],
-      "source": { "note": "Cal Newport · Deep Work: Rules for Focused Success in a Distracted World (2016)", "url": null },
+      "source": {
+        "note": "Dr. Sertaç Doğanay (Teknoloji ve Sürdürülebilirlik İletişimcisi) — Moda Gir Özel Röportaj",
+        "url": null
+      },
       "relatedStrategy": "surekli-yari-dikkat-tuzagi",
-      "sample": true
+      "sample": false
     }
   ]
 }

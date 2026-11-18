@@ -40,7 +40,7 @@ export function strategyTile(item, state, variant = "grid") {
 export function articleCard(item, variant = "feature") {
   return html`
     <a class="story story-${variant}" data-kind="${item.kind}" href="#/icerik/${item.slug}">
-      <span class="story-art">
+      <span class="story-art ${item.accentColor ? "accent-cover" : ""}" style="${item.accentColor ? accentStyle(item) : ""}">
         ${pattern(item.kind === "kitap" ? "stripes" : item.kind === "makale" ? "dots" : "wave")}
         <span class="tile-icon">${icon(item.kind)}</span>
         <span class="tile-tag">${ARTICLE_KINDS[item.kind]}</span>

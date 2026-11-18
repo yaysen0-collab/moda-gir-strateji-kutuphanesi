@@ -2,7 +2,7 @@
 // if it links to a strategy, the fixed bottom button leads straight to "04 Dene".
 import { html } from "../html.js";
 import { ARTICLE_KINDS, articleBySlug, bySlug, paragraphs } from "../content.js";
-import { icon } from "../art.js";
+import { accentStyle, icon } from "../art.js";
 import { notFoundView } from "./not-found.js";
 
 export function articleView(slug) {
@@ -24,7 +24,7 @@ export function articleView(slug) {
         </header>
 
         <div class="reader-scroll" data-scroll>
-          <header class="reader-hero article-hero">
+          <header class="reader-hero article-hero ${item.accentColor ? "accent-cover" : ""}" style="${item.accentColor ? accentStyle(item) : ""}">
             <span class="hero-icon">${icon(item.kind)}</span>
             <p class="issue">${ARTICLE_KINDS[item.kind]} · ${item.minutes} dk okuma</p>
             <h1 tabindex="-1" data-autofocus>${item.title}</h1>

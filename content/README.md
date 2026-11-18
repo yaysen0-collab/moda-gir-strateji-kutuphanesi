@@ -61,6 +61,7 @@ Uygulamadaki **Özgün İçerikler** sekmesi bu dosyadan beslenir. Dosya elle d�
 | `title`, `summary` | metin | Kartlarda yalnızca başlık ve kişi görünür. Özet, okuma ekranının başında yer alır. |
 | `person` | metin | Boş olabilir |
 | `minutes` | tam sayı | Okuma süresi |
+| `accentColor` | metin, isteğe bağlı | Kartın ve okuma ekranı başlığının imza rengi, `#RRGGBB`. Yoksa türün rengi kullanılır. |
 | `sections` | `[{heading, body}]` | 1–12 bölüm. `body` içindeki her satır bir paragraftır. |
 | `source` | `{note, url}` veya `null` | |
 | `relatedStrategy` | strateji `slug` değeri veya `null` | Okuma ekranının altında "04 Dene" düğmesi bu stratejiye götürür |

@@ -251,6 +251,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .story[data-kind="makale"] .story-art { background: var(--lime); color: #3d4a17; }
 .story .pattern { opacity: .35; }
 .story[data-kind="hikaye"] .tile-icon { background: #ffffff1c; color: var(--lime); }
+/* Signature colour (accentColor) overrides the kind's default background */
+.story[data-kind] .story-art.accent-cover { background: linear-gradient(105deg, var(--accent-deep) 12%, var(--accent-c) 78%); color: #fff; }
+.reader[data-kind] .reader-hero.accent-cover { background: linear-gradient(160deg, var(--accent-deep) 20%, var(--accent-c)); }
+.reader[data-kind] .reader-hero.accent-cover .hero-icon { color: #fff; }
 .story[data-kind="hikaye"] .tile-tag { background: #ffffff1c; color: #fff; }
 .story-body { display: grid; align-content: start; gap: 6px; padding: 14px 16px 16px; }
 .lead-story .story-art { height: 190px; }
