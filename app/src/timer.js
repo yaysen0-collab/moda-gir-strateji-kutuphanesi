@@ -7,7 +7,7 @@ import { silenceOff, silenceOn } from "./silence.js";
 
 function remind(session) {
   const title = session.strategyId ? byId.get(session.strategyId)?.title : null;
-  scheduleFocusEnd(session.endAt, title ? `${title} · ${session.minutes} dakika tamamlandı.` : `${session.minutes} dakikalık odak tamamlandı.`);
+  scheduleFocusEnd(session.endAt, title ? `${title} · ${session.minutes} dakikalık kaset bitti. Eşiği geçtin.` : `${session.minutes} dakikalık kaset bitti. Eşiği geçtin.`);
 }
 
 export const currentSession = () => getState().session;

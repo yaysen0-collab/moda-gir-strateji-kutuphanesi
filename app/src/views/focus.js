@@ -53,9 +53,9 @@ function resultView(result) {
       <div class="focus-screen focus-done">
         <div class="focus-deck">${deck({ state: "loaded", label: "Kaset durdu" })}</div>
         <section class="timer">
-          <p class="label">${result.completed ? "Oturum tamamlandı" : "Oturum bitirildi"}</p>
+          <p class="label">${result.completed ? "Kaset sona erdi" : "Kasedi erken çıkardın"}</p>
           <h1 class="clock" tabindex="-1" data-autofocus>${result.focusedMinutes ? `${result.focusedMinutes} dk` : "<1 dk"}</h1>
-          <p class="clock-state">${result.completed && strategy ? `${strategy.title} için ilk adımı attın.` : result.completed ? "Odaklandın." : "Bir dahaki sefere biraz daha uzun dene."}</p>
+          <p class="clock-state">${result.completed && strategy ? `Eşiği geçtin: ${strategy.title} için ilk adımı attın.` : result.completed ? "Eşiği geçtin: masaya oturdun ve işe başladın." : "Masaya oturdun, bu da bir başlangıç. Bir dahaki sefere kaseti sonuna kadar dinle."}</p>
         </section>
         <div class="focus-controls">
           <a class="button ghost" href="#/">Ana sayfa</a>
@@ -81,22 +81,24 @@ function runningView(session) {
             aria-label="Oturumu arka planda sürdür ve geri dön">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </a>
-          <p class="label">${strategy ? strategy.title : "Serbest odak"}</p>
-          <p class="focus-length">${session.minutes} dakikalık oturum</p>
+          <p class="label">${strategy ? strategy.title : "Serbest ritüel"}</p>
+          <p class="focus-length">${session.minutes} dakikalık kaset</p>
         </header>
 
         ${silenceCard(session)}
 
         <div class="focus-deck">${deck({ state: paused ? "loaded" : "playing", label: paused ? "Kaset duraklatıldı" : "Kaset çalıyor" })}</div>
 
-        <div class="timer" role="timer" aria-label="Kalan süre">
+        <div class="timer" role="timer" aria-label="Kasetin kalan süresi">
           <p class="clock" data-clock tabindex="-1" data-autofocus>${formatClock(remainingMs(session))}</p>
-          <p class="clock-state">${paused ? "Duraklatıldı · şerit durdu" : "Odaktasın · şerit dönüyor"}</p>
           <div class="tape-progress" aria-hidden="true"><i data-bar></i></div>
+          <p class="ritual-line">${paused
+            ? "Kaset duraklatıldı. Hazır olduğunda devam et; iş masada seni bekliyor."
+            : "Kasedi taktın, bildirimleri susturdun. Şimdi telefonu masanın kenarına bırak ve sadece önündeki işe geç."}</p>
         </div>
 
         <div class="focus-controls">
-          <button type="button" class="button ghost" data-finish>Bitir</button>
+          <button type="button" class="button ghost" data-finish>Kasedi çıkar</button>
           <button type="button" class="button primary big" data-toggle>${paused ? "Devam et" : "Duraklat"}</button>
         </div>
       </div>`,
@@ -134,7 +136,7 @@ function runningView(session) {
         app.render();
       });
       root.querySelector("[data-finish]").addEventListener("click", () => {
-        if (!confirm("Oturumu şimdi bitirmek istiyor musun?")) return;
+        if (!confirm("Kasedi şimdi çıkarmak istiyor musun?")) return;
         lastResult = finishSession(false);
         app.render();
       });

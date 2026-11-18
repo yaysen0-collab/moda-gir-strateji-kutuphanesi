@@ -270,8 +270,69 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   padding: calc(var(--safe-top) + 10px) var(--pad-r) 30px var(--pad-l);
   color: #fff; background: var(--tape-bg);
 }
-.station-top h1 { font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1; margin-top: 6px; }
-.station-top h1 em { display: block; color: var(--lime); }
+.station-top h1 { font-size: clamp(1.45rem, 6.4vw, 1.9rem); line-height: 1.12; letter-spacing: -.025em; }
+
+/* Pitch: "not a timer" headline + one line of how it works */
+.pitch { display: grid; gap: 10px; margin-top: 4px; }
+.pitch p { color: #d9d3f7; font-size: .95rem; line-height: 1.5; max-width: 40ch; }
+
+/* Three threshold gates: what's blocking you → that strategy */
+.gates-label { margin-top: 4px; font-size: .7rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--lime); }
+.gates { display: grid; gap: 8px; margin-top: -6px; }
+.gate {
+  display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px 10px 16px;
+  border-radius: 18px; background: #ffffff12; border: 1px solid #ffffff26; color: #fff; text-decoration: none;
+}
+.gate:active { transform: scale(.975); background: #ffffff1f; }
+.gate-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.gate-text strong { font: 700 1rem/1.25 var(--display); letter-spacing: -.01em; }
+.gate-text small { font-size: .8rem; color: #c9c2f2; }
+.gate-arrow { width: 20px; height: 20px; stroke-width: 2.2; flex: none; color: var(--lime); }
+
+/* Bell + daily start trigger panel */
+.home-brand { justify-content: space-between; }
+.bell-button {
+  position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border-radius: 50%; border: 1px solid #ffffff26; background: #ffffff12; color: #eeeaff;
+}
+.bell-icon { width: 20px; height: 20px; stroke-width: 1.9; }
+.bell-button.is-on { color: var(--lime); }
+.bell-button.is-on::after { content: ""; position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+.trigger-panel { display: grid; gap: 12px; padding: 14px 16px; border-radius: 18px; background: #ffffff12; border: 1px solid #ffffff26; color: #fff; }
+.trigger-switch { display: flex; align-items: flex-start; gap: 14px; }
+.trigger-switch > span { flex: 1; display: grid; gap: 4px; }
+.trigger-switch strong { font-size: .98rem; }
+.trigger-switch small { font-size: .82rem; color: #c9c2f2; line-height: 1.4; }
+.trigger-switch input {
+  appearance: none; flex: none; position: relative; width: 50px; height: 30px; margin: 2px 0 0;
+  border-radius: 999px; background: #ffffff2e; transition: background .2s ease;
+}
+.trigger-switch input::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff;
+  transition: transform .2s ease;
+}
+.trigger-switch input:checked { background: var(--lime); }
+.trigger-switch input:checked::after { transform: translateX(20px); background: var(--lime-ink); }
+.trigger-switch input:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.trigger-times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.trigger-time {
+  min-height: 44px; border-radius: 999px; border: 1px solid #ffffff38; background: transparent; color: #fff;
+  font-weight: 700; font-size: .92rem;
+}
+.trigger-time small { font-weight: 600; opacity: .75; }
+.trigger-time[aria-checked="true"] { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
+.trigger-note { font-size: .84rem; color: var(--lime); }
+
+/* First launch: the pitch as a single full-screen card */
+.welcome {
+  position: fixed; inset: 0; z-index: 40; display: grid; place-items: center;
+  padding: calc(var(--safe-top) + 24px) var(--pad-r) calc(var(--safe-bottom) + 24px) var(--pad-l);
+  background: var(--tape-bg); color: #fff; overflow-y: auto;
+}
+.welcome-card { display: grid; gap: 18px; width: 100%; max-width: 480px; min-width: 0; }
+.welcome-card h1 { font-size: clamp(1.7rem, 7.6vw, 2.3rem); line-height: 1.1; letter-spacing: -.03em; }
+.welcome-card p { color: #d9d3f7; font-size: 1.02rem; line-height: 1.55; }
+.welcome-ok { margin-top: 10px; background: var(--lime); color: var(--lime-ink); }
 
 /* One-line "silence" pill: icon + one sentence + "Kur →" / "Aktif ✓" */
 .dnd-pill {
@@ -569,6 +630,7 @@ body.ambience {
 .timer { text-align: center; margin-block: auto; }
 .clock { font: 700 clamp(3.6rem, 19vw, 5.2rem)/1 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .clock-state { color: #c9c2f2; font-size: .95rem; margin-top: 8px; }
+.ritual-line { max-width: 34ch; margin: 16px auto 0; color: #ddd8fb; font-size: .98rem; line-height: 1.5; }
 .is-paused .clock { opacity: .6; }
 .tape-progress { width: min(260px, 70vw); height: 4px; margin: 16px auto 0; border-radius: 2px; background: #ffffff1f; overflow: hidden; }
 .tape-progress i { display: block; height: 100%; background: var(--lime); transform-origin: left; transform: scaleX(0); }

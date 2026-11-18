@@ -76,10 +76,10 @@ const FOCUS_NOTIFICATION = 1001;
 // prompt) can't resurrect a reminder for a session that was paused or ended meanwhile.
 let reminderVersion = 0;
 
-/** Asks once, at the moment it's needed (starting a focus session). */
-async function notificationsAllowed() {
+/** Asks once, at the moment it's needed (starting a focus session, turning on the daily trigger). */
+async function notificationsAllowed({ ask = true } = {}) {
   let { display } = await LocalNotifications.checkPermissions();
-  if (display === "prompt" || display === "prompt-with-rationale") {
+  if (ask && (display === "prompt" || display === "prompt-with-rationale")) {
     ({ display } = await LocalNotifications.requestPermissions());
   }
   return display === "granted";
@@ -95,7 +95,7 @@ export async function scheduleFocusEnd(endAt, body) {
     await LocalNotifications.schedule({
       notifications: [{
         id: FOCUS_NOTIFICATION,
-        title: "Odak süresi doldu",
+        title: "Kaset sona erdi",
         body,
         schedule: { at: new Date(endAt), allowWhileIdle: true },
         extra: { route: "/odak" },
@@ -110,6 +110,46 @@ export async function cancelFocusEnd() {
   if (!isNative) return;
   reminderVersion++;
   await LocalNotifications.cancel({ notifications: [{ id: FOCUS_NOTIFICATION }] }).catch(() => {});
+}
+
+// Daily start trigger (see triggers.js): one-shot reminders for the coming days, each with
+// its own message, refreshed on every launch. Ids DAILY_BASE … DAILY_BASE + DAILY_DAYS - 1.
+const DAILY_BASE = 2000;
+export const DAILY_DAYS = 30;
+const dailyIds = () => Array.from({ length: DAILY_DAYS }, (_, i) => ({ id: DAILY_BASE + i }));
+let dailyVersion = 0;
+
+/**
+ * Replaces the scheduled daily reminders with `items` ({ at, title, body, route }).
+ * Returns false when notifications are not allowed (or on the web).
+ * `ask: false` (app launch) never shows the permission prompt.
+ */
+export async function scheduleDailyTriggers(items, { ask = true } = {}) {
+  if (!isNative) return false;
+  const version = ++dailyVersion;
+  try {
+    await LocalNotifications.cancel({ notifications: dailyIds() });
+    if (!(await notificationsAllowed({ ask })) || version !== dailyVersion) return false;
+    await LocalNotifications.schedule({
+      notifications: items.slice(0, DAILY_DAYS).map((item, i) => ({
+        id: DAILY_BASE + i,
+        title: item.title,
+        body: item.body,
+        largeBody: item.body,
+        schedule: { at: item.at },
+        extra: { route: item.route },
+      })),
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function cancelDailyTriggers() {
+  if (!isNative) return;
+  dailyVersion++;
+  await LocalNotifications.cancel({ notifications: dailyIds() }).catch(() => {});
 }
 
 // ---------------------------------------------------------------- uygulama yaşam döngüsü
@@ -129,9 +169,13 @@ export function connectApp(app) {
     else app.navigate("/", { replace: true });
   });
 
+  // Tapping a notification opens its screen directly: the focus timer, or a strategy's
+  // "04 Dene" section (#/strateji/<slug>/4) for the daily start trigger.
   LocalNotifications.addListener("localNotificationActionPerformed", ({ notification }) => {
     const route = notification.extra?.route;
-    if (route) app.navigate(route);
+    if (!route) return;
+    if (app.currentPath() === route) app.render();
+    else app.navigate(route);
   });
 }
 

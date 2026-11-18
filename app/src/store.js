@@ -12,7 +12,11 @@ const empty = () => ({
   history: [],    // finished focus sessions, newest first
   answers: {},    // strategy slug -> worksheet answers, one string per "Kendine sor" prompt
   session: null,  // the running focus session, see timer.js
-  settings: { iosShortcut: false, dndReady: false, sound: true, tapeMode: false }, // see silence.js, cassette.js
+  settings: {
+    iosShortcut: false, dndReady: false, sound: true, tapeMode: false, // see silence.js, cassette.js
+    welcomed: false,                            // the first-launch "this is not a timer" card was dismissed
+    dailyTrigger: { on: false, slot: "sabah" }, // see triggers.js
+  },
   filterConsumedAt: 0, // last iOS Focus filter activation that already started a session
 });
 

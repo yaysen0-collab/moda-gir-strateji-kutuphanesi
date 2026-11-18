@@ -16,6 +16,7 @@ import { articlesView } from "./views/articles.js";
 import { articleView } from "./views/article.js";
 import { focusView } from "./views/focus.js";
 import { notFoundView } from "./views/not-found.js";
+import { refreshDailyTrigger } from "./triggers.js";
 
 // A view is { html, tab?, immersive?, dark?, mount?(root, app) -> cleanup? }.
 // Route handlers get the regex captures, then the query (?kategori=…) as URLSearchParams.
@@ -112,6 +113,7 @@ connectApp({ navigate, render, currentPath });
 // Reopen a running focus session when the app is launched again.
 if (currentSession() && currentPath() === "/") history.replaceState(null, "", "#/odak");
 render();
+refreshDailyTrigger();
 
 // The opening splash (index.html) plays for 1.5 s over the already-rendered screen.
 const splash = document.getElementById("splash");
