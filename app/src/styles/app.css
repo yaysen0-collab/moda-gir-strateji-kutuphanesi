@@ -270,15 +270,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   padding: calc(var(--safe-top) + 10px) var(--pad-r) 30px var(--pad-l);
   color: #fff; background: var(--tape-bg);
 }
-.station-top h1 { font-size: clamp(1.45rem, 6.4vw, 1.9rem); line-height: 1.12; letter-spacing: -.025em; }
-
-/* Pitch: "not a timer" headline + one line of how it works */
-.pitch { display: grid; gap: 10px; margin-top: 4px; }
-.pitch p { color: #d9d3f7; font-size: .95rem; line-height: 1.5; max-width: 40ch; }
+.station-top h1 { font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1; margin-top: 6px; }
+.station-top h1 em { display: block; color: var(--lime); }
 
 /* Three threshold gates: what's blocking you → that strategy */
-.gates-label { margin-top: 4px; font-size: .7rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--lime); }
-.gates { display: grid; gap: 8px; margin-top: -6px; }
+.gates { display: grid; gap: 8px; }
 .gate {
   display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px 10px 16px;
   border-radius: 18px; background: #ffffff12; border: 1px solid #ffffff26; color: #fff; text-decoration: none;
@@ -288,40 +284,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .gate-text strong { font: 700 1rem/1.25 var(--display); letter-spacing: -.01em; }
 .gate-text small { font-size: .8rem; color: #c9c2f2; }
 .gate-arrow { width: 20px; height: 20px; stroke-width: 2.2; flex: none; color: var(--lime); }
-
-/* Bell + daily start trigger panel */
-.home-brand { justify-content: space-between; }
-.bell-button {
-  position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
-  border-radius: 50%; border: 1px solid #ffffff26; background: #ffffff12; color: #eeeaff;
-}
-.bell-icon { width: 20px; height: 20px; stroke-width: 1.9; }
-.bell-button.is-on { color: var(--lime); }
-.bell-button.is-on::after { content: ""; position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
-.trigger-panel { display: grid; gap: 12px; padding: 14px 16px; border-radius: 18px; background: #ffffff12; border: 1px solid #ffffff26; color: #fff; }
-.trigger-switch { display: flex; align-items: flex-start; gap: 14px; }
-.trigger-switch > span { flex: 1; display: grid; gap: 4px; }
-.trigger-switch strong { font-size: .98rem; }
-.trigger-switch small { font-size: .82rem; color: #c9c2f2; line-height: 1.4; }
-.trigger-switch input {
-  appearance: none; flex: none; position: relative; width: 50px; height: 30px; margin: 2px 0 0;
-  border-radius: 999px; background: #ffffff2e; transition: background .2s ease;
-}
-.trigger-switch input::after {
-  content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff;
-  transition: transform .2s ease;
-}
-.trigger-switch input:checked { background: var(--lime); }
-.trigger-switch input:checked::after { transform: translateX(20px); background: var(--lime-ink); }
-.trigger-switch input:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
-.trigger-times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.trigger-time {
-  min-height: 44px; border-radius: 999px; border: 1px solid #ffffff38; background: transparent; color: #fff;
-  font-weight: 700; font-size: .92rem;
-}
-.trigger-time small { font-weight: 600; opacity: .75; }
-.trigger-time[aria-checked="true"] { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
-.trigger-note { font-size: .84rem; color: var(--lime); }
 
 /* First launch: the pitch as a single full-screen card */
 .welcome {
