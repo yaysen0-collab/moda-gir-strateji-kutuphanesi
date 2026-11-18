@@ -2,6 +2,44 @@
   "schemaVersion": 1,
   "articles": [
     {
+      "id": "alper-tolga-akkus-dingin-odak",
+      "slug": "cok-yogunum-dusuncesi-zihnin-bir-uretimi",
+      "kind": "hikaye",
+      "title": "“Çok Yoğunum” Düşüncesi Zihnin Bir Üretimi: 6 Yılda Gelen Dingin Odak",
+      "person": "Alper Tolga Akkuş",
+      "summary": "Hız ve sürekli yetişme telaşının yerine; değiştiremeyeceği şeyleri bırakıp yalnızca yapabileceğine sakinlikle odaklanarak kendi dingin limanını kuran bir anlatıcının hikâyesi.",
+      "minutes": 3,
+      "accentColor": "#4F46E5",
+      "sections": [
+        {
+          "heading": "Alıntı",
+          "body": "“‘Çok yoğunum’ düşüncesi de zihnin bir üretimi bence. Yapmam gerekeni, yapmam gereken zamanda sakin bir şekilde hayata geçirmeye çalışıyorum. Hepsi o!” — Alper Tolga Akkuş"
+        },
+        {
+          "heading": "Hız Değil, Dingin Zihin",
+          "body": "Çoğumuz odaklanmayı daha hızlı koşmak ve ajandaları doldurmak sanıyoruz. Oysa Apaçık Radyo'daki Sakat Muhabbet programından hikâye anlatıcılığı atölyelerine, sahne gösterilerinden edebiyat kulüplerine kadar pek çok alanda üreten Alper Tolga Akkuş, odağı hızda değil zihinsel dinginlikte bulmuş."
+        },
+        {
+          "heading": "Değiştiremeyeceğini Bırakmak",
+          "body": "Alper Bey için bu sakinlik bir gecede kazanılmış bir alışkanlık değil; yaklaşık 6–7 yıllık bir farkındalık sürecinin meyvesi. Kendine şu ilkeyi rehber edinmiş: “Değiştirme gücün olmayan şeyler için tasalanmayı bırak; kendi değiştirebileceğine inandığın şeyler için ise elinden geldiği kadarıyla çabala.” Zihin kontrol edemediği yükleri bıraktığında, geriye yalnızca o an yapılması gereken işe ayrılmış berrak bir dikkat kalıyor."
+        },
+        {
+          "heading": "Mecburiyetten Değil, Gönülden Üretmek",
+          "body": "2011 yılında bedensel engeli sebebiyle emekli olmayı hak ettiğinde hayatının yönünü değiştiren kararını vermiş: “Bundan sonra sevdiğin ve inandığın şeyler için çalış; mecbur olduğun için çalışmak zorunda değilsin.” O günden bu yana sahnede, radyoda ve atölyelerde inandığı işleri sakin bir kararlılıkla hayata geçiriyor."
+        },
+        {
+          "heading": "Moda Gir Çıkarımı",
+          "body": "Bazen dikkatimizi dağıtan şey işlerin çokluğu değil, zihnimizin ürettiği “çok yoğunum” gürültüsüdür. Kontrol edemediğin şeyleri kenara bırakıp yalnızca şu an elindeki tek işe sakinlikle odaklandığında, gerçek ritmini bulursun."
+        }
+      ],
+      "source": {
+        "note": "Alper Tolga Akkuş — Radyo Programcısı, Hikâye Anlatıcısı & Edebiyat Kulübü Kolaylaştırıcısı. Apaçık Radyo (Sakat Muhabbet) • Sit Down Remedy Show • Alzheimer Derneği Mersin Şubesi Hikâye Anlatıcılığı Atölyesi • Sözyüzü Sanat ve Edebiyat Derneği Kitap Kulübü — Moda Gir Özel Röportaj",
+        "url": null
+      },
+      "relatedStrategy": "acik-donguleri-kapat-zeigarnik-etkisi",
+      "sample": false
+    },
+    {
       "id": "sertac-doganay-2-aylik-kapanis",
       "slug": "10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis",
       "kind": "hikaye",
