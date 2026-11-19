@@ -11,6 +11,12 @@ import { Share } from "@capacitor/share";
 export const isNative = Capacitor.isNativePlatform();
 export const platform = Capacitor.getPlatform(); // "ios" | "android" | "web"
 
+// ---------------------------------------------------------------- geri tuşu: açık katman önce kapanır
+
+let backHandler = null;
+/** A full-screen layer (e.g. the focus point) registers how to close itself; null to clear. */
+export function setBackHandler(fn) { backHandler = fn; }
+
 // ---------------------------------------------------------------- ekranı açık tutma
 
 let wakeLock = null;
@@ -125,6 +131,7 @@ export function connectApp(app) {
   // (instead of closing it) so a running focus session keeps its state.
   // From a strategy or an article it goes straight home, however many were opened in a row.
   App.addListener("backButton", ({ canGoBack }) => {
+    if (backHandler?.()) return; // an open full-screen layer closes first
     const path = app.currentPath();
     if (path === "/") App.minimizeApp();
     else if (/^\/(strateji|icerik)\//.test(path)) app.navigate("/", { replace: true });

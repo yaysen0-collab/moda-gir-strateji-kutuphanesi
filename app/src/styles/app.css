@@ -837,3 +837,35 @@ body.ambience {
 .reader .flow-try .try-ambient[data-playing="true"] .ambient-volume { color: #bef264; }
 .reader .flow-try .try-ambient[data-playing="true"] .ambient-wave i { background: #bef264; }
 .reader .flow-try .try-ambient[data-playing="true"] .ambient-volume input { accent-color: #bef264; }
+
+/* "Tam Ekran Odak Noktasını Aç": lime Dene zemininde koyu çerçeve ve metin */
+.reader .flow-try .try-option.try-gaze { background: #ffffff38; border: 2px solid #141c07; color: #141c07; }
+.reader .flow-try .try-gaze .try-focus-play { background: #141c07; color: #bef264; }
+.reader .flow-try .try-gaze small { color: #141c07; opacity: .8; }
+
+/* ---------------------------------------------------------------- tam ekran odak noktası
+   Her şeyin üstünde derin mor sahne; ortada sabit ışık noktası, çevresinde yavaşça nefes alan
+   ince lime halka. Yazı yok, sayaç yok. Halka kendi katmanında: yalnızca transform/opacity. */
+body.gaze-open { overflow: hidden; }
+.gaze {
+  position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 50%, #1a1030 0%, #0d0818 60%);
+}
+.gaze-stage { position: relative; width: min(68vmin, 320px); aspect-ratio: 1; }
+.gaze-ring, .gaze-point { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gaze-ring circle { fill: none; stroke: #bef264; stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+.gaze-ring {
+  opacity: .5; transform: scale(.84); will-change: transform, opacity;
+  animation: gaze-breathe 9s ease-in-out infinite; /* ~4.5 s in, ~4.5 s out: a calm breath */
+}
+@keyframes gaze-breathe {
+  0%, 100% { transform: scale(.84); opacity: .38; }
+  50%      { transform: scale(1.02); opacity: .72; }
+}
+.gaze-exit {
+  position: absolute; top: calc(var(--safe-top) + 10px); right: calc(var(--safe-right) + 10px);
+  min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px;
+  background: none; color: #ffffff4d; font: 600 .85rem/1 var(--sans); letter-spacing: .04em;
+}
+.gaze-exit:focus-visible { outline: 2px solid #bef26488; color: #ffffffb3; }
+@media (prefers-reduced-motion: reduce) { .gaze-ring { animation: none; opacity: .55; transform: none; } }

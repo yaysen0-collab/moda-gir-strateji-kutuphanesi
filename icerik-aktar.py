@@ -91,12 +91,15 @@ def validate_action(action, where):
     elif kind == "silence":
         # Sayaçsız: yalnızca Rahatsız Etme'yi açar, telefonu bırakma ritüeli.
         keys(action, where, ("type", "label"))
+    elif kind == "gaze":
+        # Tam ekran odak noktası: yazısız, sayaçsız görsel sabitleme.
+        keys(action, where, ("type", "label"))
     elif kind == "ambient":
         # Süresiz, çevrimdışı sentezlenen arka plan sesi.
         keys(action, where, ("type", "label", "sound"))
         check(action["sound"] in AMBIENT_SOUNDS, f"{where}.sound", f"{', '.join(sorted(AMBIENT_SOUNDS))} olmalı.")
     else:
-        raise Invalid(f"{where}.type: focus, calendar, reflect, silence veya ambient olmalı.")
+        raise Invalid(f"{where}.type: focus, calendar, reflect, silence, gaze veya ambient olmalı.")
     text(action["label"], f"{where}.label", 60)
 
 

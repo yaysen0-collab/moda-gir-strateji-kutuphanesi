@@ -6,6 +6,7 @@ import { currentSession, finishSession, startSession } from "../timer.js";
 import { haptic, platform, saveCalendarEvent } from "../device.js";
 import { deck, isAmbience, toggleAmbience } from "../cassette.js";
 import { quickSilence, quickSilenceState } from "../silence.js";
+import { closeGaze, openGaze } from "../gaze.js";
 import { ambientVolume, holdAmbient, isPlaying, onAmbientChange, releaseAmbient, setAmbientVolume, startAmbient, stopAmbient } from "../ambient.js";
 import { notFoundView } from "./not-found.js";
 
@@ -69,6 +70,7 @@ function primaryAction(item, state) {
   const focus = actions.find(a => a.type === "focus");
   if (focus) return { kind: "focus", action: focus, label: "Odaklanmaya başla", meta: focusMeta(focus) };
   if (actions.some(a => a.type === "silence")) return { kind: "silence", label: "Rahatsız Etme'yi aç", meta: "Sayaç yok · telefonunu bırak" };
+  if (actions.some(a => a.type === "gaze")) return { kind: "gaze", label: "Odak noktasını aç", meta: "Tam ekran · sayaç yok" };
   const ambient = actions.find(a => a.type === "ambient");
   if (ambient) {
     const playing = isPlaying(item.slug);
@@ -90,6 +92,14 @@ function secondaryActions(item, state, primaryKind) {
         <button type="button" class="try-option try-focus" data-focus-start>
           <span class="try-focus-play" aria-hidden="true">▶</span>
           <span><strong>${action.label}</strong><small>${focusMeta(action)}</small></span>
+        </button>`;
+    }
+    if (action.type === "gaze") {
+      // Full screen, nothing but a breathing ring and a still point (gaze.js).
+      return html`
+        <button type="button" class="try-option try-focus try-gaze" data-gaze-open>
+          <span class="try-focus-play" aria-hidden="true">${icon("odaklanma", "try-icon")}</span>
+          <span><strong>${action.label}</strong><small>Tam ekran · yalnızca ortadaki noktaya bak</small></span>
         </button>`;
     }
     if (action.type === "silence") {
@@ -309,6 +319,7 @@ export function strategyView(slug, startStep = 1) {
         haptic(state === "on" || state === "already-on" ? "success" : "light");
       };
       silenceButton?.addEventListener("click", runSilence);
+      root.querySelector("[data-gaze-open]")?.addEventListener("click", () => { haptic(); openGaze(); });
 
       // Sound player ("ambient"): keeps playing across in-place re-renders of this screen.
       holdAmbient(item.slug);
@@ -338,6 +349,8 @@ export function strategyView(slug, startStep = 1) {
           startFocus();
         } else if (primary.kind === "silence") {
           runSilence();
+        } else if (primary.kind === "gaze") {
+          openGaze();
         } else if (primary.kind === "ambient") {
           toggleAmbientSound();
         } else if (primary.kind === "calendar") {
@@ -481,6 +494,7 @@ export function strategyView(slug, startStep = 1) {
         observer.disconnect();
         unsubscribeAmbient();
         releaseAmbient(item.slug); // leaving the screen stops the sound and closes its AudioContext
+        closeGaze();
       };
     },
   };

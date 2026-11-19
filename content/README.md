@@ -56,6 +56,11 @@ Sayaçsız Rahatsız Etme. Sayaç başlatmaz; Android'de Rahatsız Etme'yi açar
 ```
 Süresiz arka plan sesi oynatıcısı (başlat/durdur, ses seviyesi). `sound`: `rain` (yağmur) veya `fire` (ateş çıtırtısı). `app/public/audio/` içindeki kayıt kesintisiz döngüde çalar: önce `<ad>.wav`, yoksa `<ad>.mp3` (`yagmur`, `ates`). Kayıtlar kamu malı (Wikimedia Commons; kaynaklar `app/src/ambient.js` başında). Dosya yoksa 180 Hz altı derin bir uğultu çalar. İnternet gerekmez; stratejiden çıkınca durur.
 
+```json
+{"type": "gaze", "label": "Tam Ekran Odak Noktasını Aç"}
+```
+Tam ekran görsel odak modu. Tüm ekranı koyu mor bir sahne kaplar; ortada sabit bir ışık noktası ve çevresinde yavaşça nefes alan ince bir lime halka vardır. Yazı ve sayaç yoktur. Açıkken ekran kararmaz; "× Çık", ESC veya Android geri tuşuyla kapanır.
+
 Bilinmeyen ya da yazım hatası olan alanlar doğrulamada hata verir. Yeni bir alan eklemek için önce `icerik-aktar.py` dosyasındaki şemayı güncelle ve `schemaVersion` değerini artır.
 
 # Özgün içerikler · `articles.json` (şema 1)
