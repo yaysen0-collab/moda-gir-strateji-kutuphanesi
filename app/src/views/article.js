@@ -16,7 +16,7 @@ export function articleView(slug) {
     html: html`
       <div class="reader" data-kind="${item.kind}">
         <header class="topbar reader-bar">
-          <a class="icon-button" href="#/icerikler" aria-label="Özgün içeriklere dön">
+          <a class="icon-button" href="#/" data-replace aria-label="Ana sayfaya dön">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
           </a>
           <p class="topbar-title">${ARTICLE_KINDS[item.kind]}</p>

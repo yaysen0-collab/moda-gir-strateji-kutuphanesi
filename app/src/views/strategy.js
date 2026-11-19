@@ -160,7 +160,7 @@ export function strategyView(slug, startStep = 1) {
     html: html`
       <div class="reader" data-reader>
         <header class="topbar reader-bar">
-          <a class="icon-button" href="#/stratejiler" data-back aria-label="Geri dön">
+          <a class="icon-button" href="#/" data-replace aria-label="Ana sayfaya dön">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
           </a>
           <div class="read-progress" aria-hidden="true">
@@ -267,12 +267,6 @@ export function strategyView(slug, startStep = 1) {
       tapeButton.addEventListener("click", () => {
         toggleAmbience();
         tapeButton.setAttribute("aria-pressed", String(isAmbience()));
-      });
-
-      root.querySelector("[data-back]").addEventListener("click", event => {
-        event.preventDefault();
-        if (history.length > 1) history.back();
-        else app.navigate("/stratejiler");
       });
 
       const toggleDone = () => {

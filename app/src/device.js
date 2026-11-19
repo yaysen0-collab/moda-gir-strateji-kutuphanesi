@@ -123,8 +123,11 @@ export function connectApp(app) {
 
   // Android back button: leave the strategy/focus screen, then send the app to the background
   // (instead of closing it) so a running focus session keeps its state.
+  // From a strategy or an article it goes straight home, however many were opened in a row.
   App.addListener("backButton", ({ canGoBack }) => {
-    if (app.currentPath() === "/") App.minimizeApp();
+    const path = app.currentPath();
+    if (path === "/") App.minimizeApp();
+    else if (/^\/(strateji|icerik)\//.test(path)) app.navigate("/", { replace: true });
     else if (canGoBack) history.back();
     else app.navigate("/", { replace: true });
   });
