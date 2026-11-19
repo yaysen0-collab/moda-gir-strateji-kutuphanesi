@@ -19,6 +19,7 @@ public class FocusModePlugin extends Plugin {
         result.put("dnd", true);
         result.put("permission", FocusMode.hasPermission(getContext()) ? "granted" : "prompt");
         result.put("active", FocusMode.isActive(getContext()));
+        result.put("dndOn", FocusMode.isDndOn(getContext()));
         call.resolve(result);
     }
 
@@ -44,6 +45,13 @@ public class FocusModePlugin extends Plugin {
         else if (outcome == FocusMode.Result.ALREADY_ON) state = "already-on";
         result.put("state", state);
         call.resolve(result);
+    }
+
+    /** Home screen toggle "off": Do Not Disturb off, whoever turned it on. */
+    @PluginMethod
+    public void disable(PluginCall call) {
+        FocusMode.disable(getContext());
+        call.resolve();
     }
 
     @PluginMethod

@@ -9,7 +9,7 @@ import { articles, byId, bySlug, strategies } from "../content.js";
 import { getState, setSetting } from "../store.js";
 import { currentSession, formatClock, isPaused, remainingMs } from "../timer.js";
 import { haptic } from "../device.js";
-import { refreshSilenceReady } from "../silence.js";
+import { dndActive, dndOff, dndOn, refreshSilenceReady, syncDnd } from "../silence.js";
 import { deck, isAmbience, playTapeSound, setAmbience, toggleAmbience } from "../cassette.js";
 import { articleCard } from "../cards.js";
 import { icon, pattern } from "../art.js";
@@ -37,14 +37,25 @@ function randomStrategy() {
   return pick;
 }
 
-/** One line: icon + one sentence + "Kur →" (or "Aktif ✓" once set up). */
-function silenceCard(ready) {
+/**
+ * Do Not Disturb on/off, one line. Not set up yet → leads to the setup screen ("Kur →").
+ * Set up → a toggle: "Rahatsız Etme Modunu Aç", and once on (lime) "Rahatsız Etme Aktif · Kapat".
+ */
+function silenceCard(ready, active) {
+  if (!ready) {
+    return html`
+      <a class="dnd-pill" href="#/odak/sessiz">
+        <span class="dnd-pill-icon">${icon("moon")}</span>
+        <span class="dnd-pill-text">Rahatsız Etme Modunu Aç</span>
+        <span class="dnd-state">Kur →</span>
+      </a>`;
+  }
   return html`
-    <a class="dnd-pill ${ready ? "is-ready" : ""}" href="#/odak/sessiz">
+    <button type="button" class="dnd-pill dnd-toggle ${active ? "is-on" : ""}" data-dnd-toggle aria-pressed="${String(active)}">
       <span class="dnd-pill-icon">${icon("moon")}</span>
-      <span class="dnd-pill-text">Tek dokunuşla sessize al</span>
-      <span class="dnd-state">${ready ? "Aktif ✓" : "Kur →"}</span>
-    </a>`;
+      <span class="dnd-pill-text">${active ? "Rahatsız Etme Aktif · Kapat" : "Rahatsız Etme Modunu Aç"}</span>
+      <span class="dnd-switch" aria-hidden="true"><i></i></span>
+    </button>`;
 }
 
 function gates() {
@@ -97,7 +108,7 @@ export function stationView() {
           <header class="home-brand">
             <span class="brand on-dark"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>MODA GİR</span>
           </header>
-          <div data-dnd>${silenceCard(cachedReady)}</div>
+          <div data-dnd>${silenceCard(cachedReady, dndActive())}</div>
           ${sessionBanner()}
 
           <h1 id="tikanma-baslik" tabindex="-1" data-autofocus>Şu an seni <em>ne tıkıyor?</em></h1>
@@ -211,11 +222,28 @@ export function stationView() {
       }));
 
 
-      // Update the Do Not Disturb card if the real state differs from the cached one.
-      refreshSilenceReady().then(ready => {
-        const slot = root.querySelector("[data-dnd]");
-        if (slot && ready !== cachedReady) slot.innerHTML = silenceCard(ready).toString();
-      }).catch(() => {});
+      // Do Not Disturb toggle. The card is repainted from the real state (Android) once known.
+      const dndSlot = root.querySelector("[data-dnd]");
+      const paintDnd = () => { if (dndSlot) dndSlot.innerHTML = silenceCard(getState().settings.dndReady, dndActive()).toString(); };
+      Promise.all([refreshSilenceReady(), syncDnd()]).then(paintDnd).catch(() => {});
+      dndSlot?.addEventListener("click", async event => {
+        const toggle = event.target.closest("[data-dnd-toggle]");
+        if (!toggle || toggle.disabled) return;
+        toggle.disabled = true;
+        if (dndActive()) {
+          await dndOff();
+          haptic();
+        } else {
+          const result = await dndOn();
+          if (["needs-permission", "ios-setup", "shortcut-error"].includes(result)) {
+            app.navigate("/odak/sessiz"); // permission or shortcut missing: the setup screen explains
+            return;
+          }
+          haptic("success");
+        }
+        paintDnd();
+        dndSlot.querySelector("[data-dnd-toggle]")?.focus();
+      });
 
       const time = root.querySelector("[data-session-time]");
       if (time) {

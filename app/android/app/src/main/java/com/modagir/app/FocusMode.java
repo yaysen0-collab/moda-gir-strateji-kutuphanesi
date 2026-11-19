@@ -32,6 +32,20 @@ final class FocusMode {
         return prefs(context).getBoolean(KEY_ACTIVE, false);
     }
 
+    /** Whether Do Not Disturb is on right now, whoever switched it on. */
+    static boolean isDndOn(Context context) {
+        int filter = manager(context).getCurrentInterruptionFilter();
+        return filter != NotificationManager.INTERRUPTION_FILTER_ALL && filter != NotificationManager.INTERRUPTION_FILTER_UNKNOWN;
+    }
+
+    /** The home screen toggle: switches Do Not Disturb off, even if it was not the app that turned it on. */
+    static void disable(Context context) {
+        cancelRestore(context);
+        NotificationManager manager = manager(context);
+        if (manager.isNotificationPolicyAccessGranted()) manager.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALL);
+        prefs(context).edit().putBoolean(KEY_ACTIVE, false).apply();
+    }
+
     /** @param untilMillis wall-clock time to restore automatically, even if the app is closed (0 = never). */
     static Result enable(Context context, long untilMillis) {
         NotificationManager manager = manager(context);

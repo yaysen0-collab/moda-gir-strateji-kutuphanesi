@@ -14,6 +14,7 @@ const empty = () => ({
   session: null,  // the running focus session, see timer.js
   settings: {
     iosShortcut: false, dndReady: false, sound: true, tapeMode: false, // see silence.js, cassette.js
+    dnd: { on: false, until: 0 }, // home screen Do Not Disturb toggle (silence.js)
     welcomed: false, // the first-launch "this is not a timer" card was dismissed
   },
   filterConsumedAt: 0, // last iOS Focus filter activation that already started a session

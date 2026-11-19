@@ -311,6 +311,15 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .dnd-pill-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dnd-state { flex: none; padding: 5px 12px; border-radius: 999px; background: var(--lime); color: var(--lime-ink); font-size: .82rem; font-weight: 800; }
 .dnd-pill.is-ready .dnd-state { background: transparent; color: var(--lime); padding-inline: 8px; }
+/* Aç / Kapat: kapalıyken sakin, açıkken canlı lime */
+.dnd-toggle { width: 100%; font: inherit; font-size: .9rem; font-weight: 600; text-align: left; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.dnd-toggle:disabled { opacity: .7; cursor: default; }
+.dnd-switch { position: relative; flex: none; width: 40px; height: 24px; margin-right: 4px; border-radius: 999px; background: #ffffff2e; transition: background .2s ease; }
+.dnd-switch i { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s ease; }
+.dnd-toggle.is-on { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); font-weight: 800; }
+.dnd-toggle.is-on .dnd-pill-icon { background: var(--lime-ink); color: var(--lime); }
+.dnd-toggle.is-on .dnd-switch { background: var(--lime-ink); }
+.dnd-toggle.is-on .dnd-switch i { transform: translateX(16px); background: var(--lime); }
 .dnd-arrow { width: 18px; height: 18px; stroke-width: 2.2; flex: none; }
 
 .session-banner {

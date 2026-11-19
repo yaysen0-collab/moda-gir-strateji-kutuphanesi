@@ -97,7 +97,67 @@ export async function quickSilence(slug) {
     }
   }
   quick = { slug, state };
+  if (["on", "already-on", "shortcut"].includes(state)) markDnd(true);
   return state;
+}
+
+// ---------------------------------------------------------------- ana ekrandaki Aç / Kapat düğmesi
+
+/** Saved so the home screen shows the state at once: { on, until } (until 0 = no known end). */
+function markDnd(on) {
+  setSetting("dnd", on ? { on: true, until: Date.now() + QUICK_SILENCE_MINUTES * 60_000 } : { on: false, until: 0 });
+}
+
+/** Whether Do Not Disturb is on, as far as the app knows (Android corrects it with syncDnd). */
+export function dndActive() {
+  const dnd = getState().settings.dnd;
+  return Boolean(dnd?.on) && (!dnd.until || dnd.until > Date.now());
+}
+
+/** Android can read the real state (it may have been changed in the system or ended on its own). */
+export async function syncDnd() {
+  if (platform !== "android") return dndActive();
+  const { dndOn } = await getSilenceStatus();
+  if (typeof dndOn === "boolean" && dndOn !== dndActive()) {
+    setSetting("dnd", dndOn ? { on: true, until: 0 } : { on: false, until: 0 });
+  }
+  return dndActive();
+}
+
+/**
+ * Toggle "on". Resolves to "on" | "already-on" | "needs-permission" | "shortcut" | "ios-setup" | "shortcut-error" | "manual".
+ * Like the strategy button, it switches itself off after QUICK_SILENCE_MINUTES so it is never forgotten.
+ */
+export async function dndOn() {
+  let state = "manual";
+  if (platform === "android") {
+    try {
+      ({ state } = await FocusMode.enable({ until: Date.now() + QUICK_SILENCE_MINUTES * 60_000 }));
+    } catch {
+      state = "manual";
+    }
+  } else if (platform === "ios") {
+    if (!getState().settings.iosShortcut) return "ios-setup";
+    try {
+      await FocusMode.runShortcut({ name: SHORTCUT_NAME, input: String(QUICK_SILENCE_MINUTES), returnUrl: "modagir://ana" });
+      state = "shortcut";
+    } catch {
+      return "shortcut-error";
+    }
+  }
+  if (["on", "already-on", "shortcut"].includes(state)) markDnd(true);
+  return state;
+}
+
+/** Toggle "off", from the same button. */
+export async function dndOff() {
+  if (platform === "android") {
+    await FocusMode.disable().catch(() => FocusMode.restore().catch(() => {}));
+  } else if (platform === "ios" && getState().settings.iosShortcut) {
+    // The shortcut keeps Do Not Disturb on for "input" minutes: 0 minutes ends it now.
+    await FocusMode.runShortcut({ name: SHORTCUT_NAME, input: "0", returnUrl: "modagir://ana" }).catch(() => {});
+  }
+  markDnd(false);
 }
 
 export async function requestSilencePermission() {
@@ -161,6 +221,12 @@ export async function connectSilence(app) {
   // Coming back from Shortcuts: modagir://odak[/sessiz][?errorMessage=…]
   App.addListener("appUrlOpen", ({ url }) => {
     const parsed = new URL(url);
+    // Back from the home screen toggle: modagir://ana
+    if (parsed.host === "ana") {
+      if (location.hash === "#/" || !location.hash) app.render({ keepScroll: true });
+      else app.navigate("/");
+      return;
+    }
     // Back from the one-tap silence of a strategy: modagir://strateji/<slug>[?errorMessage=…]
     if (parsed.host === "strateji") {
       const slug = parsed.pathname.replace(/^\//, "");
