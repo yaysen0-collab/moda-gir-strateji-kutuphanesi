@@ -2,6 +2,74 @@
   "schemaVersion": 1,
   "articles": [
     {
+      "id": "murat-gulsoy-defter-tutmak",
+      "slug": "murat-gulsoy-defter-tutmak",
+      "kind": "hikaye",
+      "title": "Defter Tutmak: Zihni Dağınıklıktan Arındırma Ritüeli",
+      "person": "Murat Gülsoy",
+      "summary": "Zihni dağınıklıktan arındırmak ve üretim disiplinini korumak için düzenli olarak defter tutuyor.",
+      "minutes": 2,
+      "accentColor": "#047857",
+      "sections": [
+        {
+          "heading": "Alıntı",
+          "body": "“Defter tutmak.” — Murat Gülsoy"
+        },
+        {
+          "heading": "Zihni Kağıda Boşaltmak",
+          "body": "Yazar ve akademisyen Murat Gülsoy, odaklanma ve üretim rutinini tek ve net bir alışkanlık üzerine kuruyor: düzenli olarak defter tutmak."
+        },
+        {
+          "heading": "Üretim Disiplinini Korumak",
+          "body": "Gün boyu zihinde biriken dağınık düşünceleri dijital ekranlara geçmeden önce deftere dökmek, hem zihni berraklaştırıyor hem de üretim disiplinini canlı tutuyor."
+        },
+        {
+          "heading": "Moda Gir Çıkarımı",
+          "body": "Kafandaki dağınıklığı ekranda çözmeye çalışmak yerine eline bir defter al; düşüncelerini kağıda indirdiğin an zihnin asıl işine yer açar."
+        }
+      ],
+      "source": {
+        "note": "Murat Gülsoy — Yazar ve Akademisyen — Moda Gir Özel Röportaj",
+        "url": null
+      },
+      "relatedStrategy": "acik-donguleri-kapat-zeigarnik-etkisi",
+      "sample": false
+    },
+    {
+      "id": "ebru-ataca-istikrar-tekrar-ve-hayal-gucu",
+      "slug": "ebru-ataca-istikrar-tekrar-ve-hayal-gucu",
+      "kind": "hikaye",
+      "title": "İyileşmek İçin İstikrar, Gelişmek İçin Hayal Gücü",
+      "person": "Ebru Ataca",
+      "summary": "Mevcut işte derinleşmek için istikrar ve tekrarı; üretkenliği artırmak için ise sürekli hayal etmeyi ve araştırmayı esas alıyor.",
+      "minutes": 2,
+      "accentColor": "#D97706",
+      "sections": [
+        {
+          "heading": "Alıntı",
+          "body": "“Hangi işi yapıyor olursam olayım, o işte iyileşmek için istikrar, tekrar ve disiplinli çalışma; o işi üretkenlik adına geliştirmek için de sürekli hayal etmek, araştırmak ve ‘bundan daha fazlası ne olabilir?’i düşünmek.” — Ebru Ataca"
+        },
+        {
+          "heading": "İyileşmek İçin İstikrar ve Tekrar",
+          "body": "Okul Destek Derneği Kurucusu ve eğitimci Ebru Ataca, yaptığı işte derinleşmenin temelini istikrar, tekrar ve disiplinli çalışmaya dayandırıyor."
+        },
+        {
+          "heading": "Gelişmek İçin Hayal Etmek ve Araştırmak",
+          "body": "Üretkenliği bir adım öteye taşımak için ise rutinin içinde kaybolmadan sürekli hayal etmeyi, araştırmayı ve “bundan daha fazlası ne olabilir?” sorusunu canlı tutmayı esas alıyor."
+        },
+        {
+          "heading": "Moda Gir Çıkarımı",
+          "body": "Bugünkü işinde ustalaşmak için disiplinli tekrarını koru; ama oturumun sonunda zihnine mutlaka “bundan daha fazlası ne olabilir?” diye soracak merak alanı bırak."
+        }
+      ],
+      "source": {
+        "note": "Ebru Ataca — Okul Destek Derneği Kurucusu & Eğitimci — Moda Gir Özel Röportaj",
+        "url": null
+      },
+      "relatedStrategy": "iyi-giderken-durma-teknigi",
+      "sample": false
+    },
+    {
       "id": "alper-tolga-akkus-dingin-odak",
       "slug": "cok-yogunum-dusuncesi-zihnin-bir-uretimi",
       "kind": "hikaye",
