@@ -54,7 +54,7 @@ Sayaçsız Rahatsız Etme. Sayaç başlatmaz; Android'de Rahatsız Etme'yi açar
 ```json
 {"type": "ambient", "label": "Yağmur Sesini Başlat", "sound": "rain"}
 ```
-Süresiz arka plan sesi oynatıcısı (başlat/durdur, ses seviyesi). Ses cihazda sentezlenir, internet gerekmez. Şimdilik yalnızca `rain`. Stratejiden çıkınca durur.
+Süresiz arka plan sesi oynatıcısı (başlat/durdur, ses seviyesi). Şimdilik yalnızca `rain`: `app/public/audio/yagmur.mp3` kesintisiz döngüde çalar ("Rain against the Window", cori, kamu malı, Wikimedia Commons). Dosya yoksa 180 Hz altı derin bir uğultu çalar. İnternet gerekmez; stratejiden çıkınca durur.
 
 Yönetim ekranında "Uygulamadaki Dene düğmesi" **Otomatik** bırakılırsa: Odaklanma için 25 dk odak, Zaman Yönetimi için takvim, diğer kategoriler için 10 dk odak kullanılır.
 
