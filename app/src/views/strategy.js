@@ -23,14 +23,15 @@ function silencesPhone(action) {
   return platform === "android" || (platform === "ios" && getState().settings.iosShortcut);
 }
 
+function focusMeta(action) {
+  return silencesPhone(action) ? `${action.minutes} dk · Rahatsız Etme açılır` : `${action.minutes} dakikalık odak`;
+}
+
 /** The single primary action at the bottom of the screen ("04 Dene" in one tap). */
 function primaryAction(item, state) {
   const actions = item.steps.try.actions;
   const focus = actions.find(a => a.type === "focus");
-  if (focus) {
-    const meta = silencesPhone(focus) ? `${focus.minutes} dk · Rahatsız Etme açılır` : `${focus.minutes} dakikalık odak`;
-    return { kind: "focus", action: focus, label: "Odaklanmaya başla", meta };
-  }
+  if (focus) return { kind: "focus", action: focus, label: "Odaklanmaya başla", meta: focusMeta(focus) };
   if (actions.some(a => a.type === "calendar")) return { kind: "calendar", label: "Takvime ekle", meta: "Hatırlatıcı planla" };
   const done = state.progress[item.id]?.done;
   return { kind: "done", label: done ? "Denendi ✓" : "Denedim", meta: "Bugünkü adımını işaretle" };
@@ -40,7 +41,14 @@ function secondaryActions(item, state, primaryKind) {
   const actions = item.steps.try.actions;
   const firstCalendar = actions.findIndex(a => a.type === "calendar");
   return actions.map((action, index) => {
-    if (action.type === "focus") return "";
+    if (action.type === "focus") {
+      // The same session as the bottom "04 Dene" button, offered inside the step itself.
+      return html`
+        <button type="button" class="try-option try-focus" data-focus-start>
+          <span class="try-focus-play" aria-hidden="true">▶</span>
+          <span><strong>${action.label}</strong><small>${focusMeta(action)}</small></span>
+        </button>`;
+    }
     if (action.type === "calendar") {
       // The bottom "04 Dene" button scrolls to the first calendar form.
       return html`
@@ -53,19 +61,24 @@ function secondaryActions(item, state, primaryKind) {
           <button class="button dark" type="submit">Takvim dosyasını oluştur</button>
         </form>`;
     }
-    // Writing is optional: one swipeable card per prompt, each note saved on the device per strategy.
+    // Writing is optional: a stack of cards with one prompt in front; each note is saved on the device per strategy.
     const answers = state.answers[item.slug] ?? [];
     const total = action.prompts.length;
     return html`
       <div class="try-option try-reflect" data-worksheet>
         <strong>Kendine sor</strong>
-        <ol class="ws-deck" aria-label="Çalışma kartları">${action.prompts.map((prompt, i) => html`
-          <li class="ws-card" aria-label="Kart ${i + 1} / ${total}">
+        <ol class="ws-stack" data-stack aria-label="Çalışma kartları">${action.prompts.map((prompt, i) => html`
+          <li class="ws-card${i === 0 ? " is-front" : ""}" style="--offset:${i}" ${i === 0 ? "" : html`inert aria-hidden="true"`}>
             <span class="ws-count">${i + 1} / ${total}</span>
             <label for="cevap-${index}-${i}">${prompt}</label>
             <textarea id="cevap-${index}-${i}" class="note" rows="3" data-answer="${i}"
               placeholder="Buraya not alabilir veya kendi defterine yazabilirsin...">${answers[i] ?? ""}</textarea>
           </li>`)}</ol>
+        ${total > 1 ? html`
+          <div class="ws-nav">
+            <button type="button" class="ws-arrow" data-card-step="-1" aria-label="Önceki kart">← Önceki</button>
+            <button type="button" class="ws-arrow" data-card-step="1" aria-label="Sonraki kart">Sonraki →</button>
+          </div>` : ""}
         <button type="button" class="worksheet-clear" data-worksheet-clear ${answers.some(Boolean) ? "" : "disabled"}>Temizle · yeni oturum</button>
       </div>`;
   });
@@ -213,16 +226,21 @@ export function strategyView(slug, startStep = 1) {
       };
       root.querySelector("[data-done]")?.addEventListener("click", toggleDone);
 
+      const startFocus = () => {
+        if (currentSession()) {
+          if (!confirm("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?")) return;
+          finishSession(false);
+        }
+        const { action } = primary;
+        startSession({ minutes: action.minutes, strategyId: item.id, silence: action.silence, keepAwake: action.keepAwake });
+        haptic();
+        app.navigate("/odak");
+      };
+      root.querySelector("[data-focus-start]")?.addEventListener("click", startFocus);
+
       root.querySelector("[data-primary]").addEventListener("click", () => {
         if (primary.kind === "focus") {
-          if (currentSession()) {
-            if (!confirm("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?")) return;
-            finishSession(false);
-          }
-          const { action } = primary;
-          startSession({ minutes: action.minutes, strategyId: item.id, silence: action.silence, keepAwake: action.keepAwake });
-          haptic();
-          app.navigate("/odak");
+          startFocus();
         } else if (primary.kind === "calendar") {
           const form = root.querySelector("#dene-takvim");
           form.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -274,10 +292,77 @@ export function strategyView(slug, startStep = 1) {
           fit(note);
         });
       });
+      // Card stack: the front card slides away (swipe or arrows) and the next one comes forward, looping.
+      const stack = root.querySelector("[data-stack]");
+      const cards = stack ? [...stack.children] : [];
+      let active = 0;
+      let busy = false;
+      const layout = () => cards.forEach((card, i) => {
+        const offset = (i - active + cards.length) % cards.length;
+        card.style.setProperty("--offset", offset);
+        card.classList.toggle("is-front", offset === 0);
+        card.classList.toggle("is-far", offset > 2);
+        card.inert = offset !== 0;
+        card.toggleAttribute("aria-hidden", offset !== 0);
+      });
+      const turn = step => {
+        if (busy || cards.length < 2) return;
+        busy = true;
+        const leaving = cards[active];
+        const exit = step > 0 ? "is-leaving-next" : "is-leaving-prev";
+        leaving.classList.remove("is-dragging");
+        leaving.style.transform = ""; // a dragged card flies out from where the finger let go
+        leaving.classList.add(exit);
+        active = (active + step + cards.length) % cards.length;
+        layout();
+        haptic();
+        setTimeout(() => {
+          // Drop the card to the back of the stack without animating the jump.
+          leaving.classList.add("is-dragging");
+          leaving.classList.remove(exit);
+          void leaving.offsetWidth;
+          leaving.classList.remove("is-dragging");
+          busy = false;
+        }, 280);
+      };
+      root.querySelectorAll("[data-card-step]").forEach(button =>
+        button.addEventListener("click", () => turn(Number(button.dataset.cardStep))));
+
+      let drag = null;
+      stack?.addEventListener("pointerdown", event => {
+        const card = event.target.closest(".ws-card.is-front");
+        if (!card || busy || event.target.closest("textarea, button")) return; // typing stays typing
+        drag = { card, id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, moving: false };
+      });
+      stack?.addEventListener("pointermove", event => {
+        if (!drag || event.pointerId !== drag.id) return;
+        drag.dx = event.clientX - drag.x;
+        if (!drag.moving) {
+          if (Math.abs(drag.dx) < 8) return;
+          if (Math.abs(event.clientY - drag.y) > Math.abs(drag.dx)) { drag = null; return; } // a vertical scroll
+          drag.moving = true;
+          drag.card.setPointerCapture(drag.id);
+          drag.card.classList.add("is-dragging");
+        }
+        drag.card.style.transform = `translateX(${drag.dx}px) rotate(${drag.dx / 30}deg)`;
+      });
+      const release = () => {
+        if (!drag) return;
+        const { card, dx, moving } = drag;
+        drag = null;
+        if (!moving) return;
+        if (Math.abs(dx) > 70) { turn(dx < 0 ? 1 : -1); return; } // swipe left: next card, swipe right: previous
+        card.classList.remove("is-dragging");
+        card.style.transform = "";
+      };
+      stack?.addEventListener("pointerup", release);
+      stack?.addEventListener("pointercancel", release);
+
       clearButton?.addEventListener("click", () => {
         clearAnswers(item.slug);
         notes.forEach(note => { note.value = ""; fit(note); });
-        root.querySelector(".ws-deck")?.scrollTo({ left: 0, behavior: "smooth" }); // a new session starts at card 1
+        active = 0; // a new session starts at card 1
+        layout();
         clearButton.disabled = true;
         haptic();
       });

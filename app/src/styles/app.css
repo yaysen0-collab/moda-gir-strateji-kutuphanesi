@@ -468,21 +468,40 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .try-option small { display: block; color: var(--option-ink); font-size: .86rem; }
 .try-calendar, .try-reflect { flex-direction: column; align-items: stretch; gap: 8px; }
 .prompts { margin: 0; padding-left: 1.15em; display: grid; gap: 6px; }
-/* Çalışma kartı: yana kaydırılan kart destesi, önde tek kart, kenarlarda komşu kartların şeridi */
-.ws-deck {
-  list-style: none; display: flex; gap: 10px; margin: 4px -16px 0; padding: 4px 7%;
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 7%;
-  overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+/* "04 Dene" içindeki odak düğmesi */
+.try-focus { width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.try-focus-play {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--lime); color: var(--lime-ink); font-size: .9rem;
 }
-.ws-deck::-webkit-scrollbar { display: none; }
+
+/* Çalışma kartı: taşmayan deste. Önde tek kart; arkadakiler hafifçe küçülüp aşağı kayar. */
+.ws-stack { list-style: none; display: grid; margin: 4px 0 0; padding: 0 0 16px; overflow: hidden; }
 .ws-card {
-  flex: 0 0 86%; scroll-snap-align: center; scroll-snap-stop: always;
-  display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 18px;
-  border: 1px solid var(--try-border); background: var(--try-bg); color: inherit;
+  grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px;
+  border-radius: 18px; border: 1px solid var(--try-border); background: var(--try-bg); color: inherit;
+  transform-origin: 50% 100%; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  transform: translateY(calc(var(--offset) * 7px)) scale(calc(1 - var(--offset) * .04));
+  z-index: calc(10 - var(--offset));
+  transition: transform .28s ease, opacity .28s ease;
 }
+.ws-card > * { transition: opacity .2s ease; }
+.ws-card:not(.is-front) > * { opacity: 0; }
+.ws-card.is-far { opacity: 0; }
+.ws-card.is-dragging { transition: none; }
+.ws-card.is-leaving-next, .ws-card.is-leaving-prev { z-index: 20; opacity: 0; }
+.ws-card.is-leaving-next { transform: translateX(-110%) rotate(-6deg); }
+.ws-card.is-leaving-prev { transform: translateX(110%) rotate(6deg); }
+.ws-card.is-leaving-next > *, .ws-card.is-leaving-prev > * { opacity: 1; }
 .ws-card label { display: block; line-height: 1.45; font-weight: 600; }
+.ws-card .note { margin-top: auto; user-select: text; -webkit-user-select: text; }
 .ws-count { font-size: .76rem; font-weight: 800; letter-spacing: .08em; color: var(--try-ink); }
-.ws-card .note { margin-top: auto; }
+.ws-nav { display: flex; justify-content: space-between; gap: 12px; }
+.ws-arrow {
+  min-height: 40px; padding: 0 14px; border: 1px solid var(--try-border); border-radius: 999px;
+  background: none; color: var(--try-ink); font-size: .84rem; font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) { .ws-card, .ws-card > * { transition: none; } }
 .worksheet-clear {
   align-self: center; margin-top: 6px; min-height: 40px; padding: 0 16px; border: 1px dashed var(--try-border); border-radius: 999px;
   background: none; color: var(--try-ink); font-size: .82rem; font-weight: 700; letter-spacing: .02em;
