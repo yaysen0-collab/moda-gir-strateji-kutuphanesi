@@ -1,37 +1,60 @@
-// Rain for the "04 Dene" sound player: a real rain recording, looped without a gap.
+// Rain for the "Dene" sound player: a real rain recording, looped without a gap.
 //
-//   public/audio/yagmur.mp3 → decoded once per start → AudioBufferSourceNode (loop) → master gain.
-//   The file is looped with Web Audio rather than <audio loop>, which leaves a short silent gap at
-//   the loop point on mobile browsers. The encoder's silent edges are skipped (loopStart/loopEnd).
+//   public/audio/yagmur.wav (16-bit mono PCM, first choice) or yagmur.mp3 → decoded once per
+//   start → AudioBufferSourceNode (loop) → master gain. Looped with Web Audio rather than
+//   <audio loop>, which leaves a short silent gap at the loop point on mobile browsers.
+//   The WAV carries 0.08 s margins copied from the other end of the loop, so playing
+//   [0.08 s, duration − 0.08 s] is exactly one seamless loop with no encoder padding at all.
+//   The MP3 (fallback) has encoder padding; its audible range is detected instead.
+//   AudioContext uses latencyHint "playback": larger buffers, no dropouts on slow CPUs/emulators.
 //
 // If the file is missing or cannot be decoded, a deep brown-noise hum plays instead: everything
 // above 180 Hz is filtered out (two low-pass stages), so it can never sound like radio hiss.
 // The file is fetched again on every start, so a file dropped into public/audio is picked up.
 //
 // Recording: "Rain against the Window" by cori, public domain (Wikimedia Commons,
-// File:Rain_against_the_window.ogg). Trimmed, levelled, seamless 78 s loop, mono 96 kbps MP3.
+// File:Rain_against_the_window.ogg). Trimmed, levelled, seamless 78 s loop:
+// WAV 22.05 kHz 16-bit mono (≈ 3.3 MB) and MP3 96 kbps mono (≈ 0.9 MB).
 //
 // One engine at a time. The strategy view "holds" it while mounted and "releases" it on
 // cleanup; an in-place re-render (cleanup + mount in the same tick) keeps it playing, while
 // leaving the screen stops it, drops the decoded audio and closes the AudioContext.
 
-const RAIN_URL = new URL("audio/yagmur.mp3", document.baseURI).href;
+// Tried in order; `margin` = seconds of loop padding at each end (null = detect the MP3 padding).
+const RECORDINGS = [
+  { url: new URL("audio/yagmur.wav", document.baseURI).href, margin: 0.08 },
+  { url: new URL("audio/yagmur.mp3", document.baseURI).href, margin: null },
+];
 const FADE = 0.3; // seconds, in and out: no click
 export const DEFAULT_VOLUME = 0.55;
 
-let engine = null;           // { ctx, master, nodes, owner, source: "loading" | "file" | "fallback" }
+let engine = null;           // { ctx, master, nodes, owner, source: "loading" | "wav" | "mp3" | "fallback" }
 let pendingStop = null;
 let volume = DEFAULT_VOLUME; // 0–1, kept for the app session
-let encoded = null;          // the MP3 bytes once fetched (≈ 0.9 MB); decoded audio is never kept after stop
+let encoded = null;          // { bytes, recording } of the first file that decoded; decoded audio is never kept after stop
 
-async function loadRecording(ctx) {
-  if (!encoded) {
-    const response = await fetch(RAIN_URL);
-    if (!response.ok) throw new Error(`yagmur.mp3: ${response.status}`);
-    encoded = await response.arrayBuffer();
-  }
+async function decodeRecording(ctx, recording, bytes) {
   // decodeAudioData detaches its input, so give it a copy and keep the original for next time.
-  return ctx.decodeAudioData(encoded.slice(0));
+  const buffer = await ctx.decodeAudioData(bytes.slice(0));
+  return { buffer, recording };
+}
+
+/** The WAV if it can be fetched and decoded, else the MP3. Throws if neither works. */
+async function loadRecording(ctx) {
+  if (encoded) return decodeRecording(ctx, encoded.recording, encoded.bytes);
+  for (const recording of RECORDINGS) {
+    try {
+      const response = await fetch(recording.url);
+      if (!response.ok) continue;
+      const bytes = await response.arrayBuffer();
+      const result = await decodeRecording(ctx, recording, bytes);
+      encoded = { bytes, recording };
+      return result;
+    } catch {
+      // try the next format
+    }
+  }
+  throw new Error("no rain recording");
 }
 
 /** Where the sound really starts and ends: skips the MP3 encoder's silent padding. */
@@ -46,8 +69,10 @@ function audibleRange(buffer) {
   return { start: first / rate, end: (last + 1) / rate };
 }
 
-function playRecording(ctx, buffer, destination) {
-  const { start, end } = audibleRange(buffer);
+function playRecording(ctx, { buffer, recording }, destination) {
+  const { start, end } = recording.margin != null
+    ? { start: recording.margin, end: buffer.duration - recording.margin }
+    : audibleRange(buffer);
   const source = ctx.createBufferSource();
   source.buffer = buffer;
   source.loop = true;
@@ -111,7 +136,9 @@ export function startRain(owner) {
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) return false;
 
-  const ctx = new AudioContextClass(); // created inside the tap, so iOS lets it play
+  // Created inside the tap, so iOS lets it play. "playback": bigger buffers, steady sound on slow devices.
+  let ctx;
+  try { ctx = new AudioContextClass({ latencyHint: "playback" }); } catch { ctx = new AudioContextClass(); }
   ctx.resume?.().catch(() => {});
   const master = ctx.createGain();
   master.gain.value = 0;
@@ -121,10 +148,10 @@ export function startRain(owner) {
   notify();
 
   loadRecording(ctx)
-    .then(buffer => {
+    .then(loaded => {
       if (engine !== current) return; // stopped while loading
-      current.nodes = playRecording(ctx, buffer, master);
-      current.source = "file";
+      current.nodes = playRecording(ctx, loaded, master);
+      current.source = loaded.recording.margin != null ? "wav" : "mp3";
     })
     .catch(() => {
       if (engine !== current) return;
@@ -161,7 +188,7 @@ export function stopRain() {
 
 export const isRaining = owner => Boolean(engine) && (owner == null || engine.owner === owner);
 export const rainVolume = () => volume;
-/** "file" (the recording), "fallback" (deep hum), "loading", or null when stopped. */
+/** "wav" / "mp3" (the recording), "fallback" (deep hum), "loading", or null when stopped. */
 export const rainSource = () => engine?.source ?? null;
 
 export function setRainVolume(value) {
