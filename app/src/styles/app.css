@@ -468,13 +468,24 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .try-option small { display: block; color: var(--option-ink); font-size: .86rem; }
 .try-calendar, .try-reflect { flex-direction: column; align-items: stretch; gap: 8px; }
 .prompts { margin: 0; padding-left: 1.15em; display: grid; gap: 6px; }
-/* Çalışma kartı: isteğe bağlı notlar */
-.try-reflect .prompts { gap: 16px; }
-.try-reflect .prompts label { display: block; line-height: 1.45; }
-.worksheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+/* Çalışma kartı: yana kaydırılan kart destesi, önde tek kart, kenarlarda komşu kartların şeridi */
+.ws-deck {
+  list-style: none; display: flex; gap: 10px; margin: 4px -16px 0; padding: 4px 7%;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 7%;
+  overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.ws-deck::-webkit-scrollbar { display: none; }
+.ws-card {
+  flex: 0 0 86%; scroll-snap-align: center; scroll-snap-stop: always;
+  display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 18px;
+  border: 1px solid var(--try-border); background: var(--try-bg); color: inherit;
+}
+.ws-card label { display: block; line-height: 1.45; font-weight: 600; }
+.ws-count { font-size: .76rem; font-weight: 800; letter-spacing: .08em; color: var(--try-ink); }
+.ws-card .note { margin-top: auto; }
 .worksheet-clear {
-  flex: none; min-height: 36px; padding: 0 12px; border: 1px dashed var(--try-border); border-radius: 999px;
-  background: none; color: var(--try-ink); font-size: .8rem; font-weight: 700; letter-spacing: .02em;
+  align-self: center; margin-top: 6px; min-height: 40px; padding: 0 16px; border: 1px dashed var(--try-border); border-radius: 999px;
+  background: none; color: var(--try-ink); font-size: .82rem; font-weight: 700; letter-spacing: .02em;
 }
 .worksheet-clear:disabled { opacity: .45; cursor: default; }
 .note {

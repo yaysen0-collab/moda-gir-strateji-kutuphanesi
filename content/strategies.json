@@ -509,6 +509,106 @@
           ]
         }
       }
+    },
+    {
+      "id": "dikkat-dagiticiya-20-saniye-engel-koy",
+      "slug": "dikkat-dagiticiya-20-saniye-engel-koy",
+      "title": "Dikkat Dağıtıcıya 20 Saniye Engel Koy (Sürtünme Tasarımı)",
+      "category": "odaklanma",
+      "theme": "dikkat",
+      "accentColor": "#EC4899",
+      "summary": "Telefonu bırakmak için iradenle savaşmak yerine, dikkat dağıtıcıya ulaşmayı en az 20 saniye zorlaştırarak beynini otomatik olarak odaklanmaya yönlendir.",
+      "minutes": 1,
+      "person": "Shawn Achor",
+      "source": {
+        "note": "Mutluluk Avantajı — Shawn Achor (20 Saniye Kuralı)",
+        "url": null
+      },
+      "intents": [
+        "telefon bağımlılığı",
+        "irade yetmiyor",
+        "dikkat dağıtıcılar"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "İrade gücü neden tek başına yetmiyor? Telefonun tam elinin altındayken ve ekranı sana dönükken, her 3 dakikada bir 'acaba ne olmuş?' dürtüsüne karşı koymak zihinsel yakıtını hızla tüketir.\nBeyin en kolay yolu seçer: İnsan beyni, bir alışkanlığa ulaşmak 20 saniyeden daha zahmetli hale geldiğinde o davranışı yapmaktan otomatik olarak vazgeçer."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Kötü alışkanlığa sürtünme ekle: Harvard araştırmacısı Shawn Achor, dikkat dağıtıcı nesneleri ulaşılması 20 saniye daha zor bir yere koymanın o alışkanlığı kalıcı olarak kırdığını gösterdi.\nİyi alışkanlığın sürtünmesini sıfırla: Çalışacağın defteri, kitabı veya dosyayı masanın tam ortasında açık bırakmak ise başlama direncini ortadan kaldırır."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Telefonu fiziksel olarak uzaklaştır: Çalışma oturumu boyunca telefonunu yan odadaki bir çekmeceye veya çantanın en dibine koy.\nÇalışma materyalini hazır tut: Oturum başlamadan önce çalışacağın tek belgeyi veya defteri masanın tam ortasına yerleştir."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Telefonunu şimdi Rahatsız Etme moduna al, ulaşman en az 20 saniye sürecek bir yere koy ve 30 dakikalık kesintisiz odak oturumunu başlat.",
+          "actions": [
+            {
+              "type": "focus",
+              "label": "Engel Koy ve Başla (30 dk)",
+              "minutes": 30,
+              "silence": true,
+              "keepAwake": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dikkat-kalintisini-temizle-ve-geri-don",
+      "slug": "dikkat-kalintisini-temizle-ve-geri-don",
+      "title": "Dikkat Kalıntısını Temizle ve Geri Dön (Bağlam Değiştirme Kuralı)",
+      "category": "odaklanma",
+      "theme": "zihin",
+      "accentColor": "#0891B2",
+      "summary": "Bir işe ara verdikten veya başka bir mesaja baktıktan sonra zihninin önceki işte takılı kalmasını önle ve tek bir geçiş ritüeliyle yeniden derin odağa dön.",
+      "minutes": 1,
+      "person": "Sophie Leroy",
+      "source": {
+        "note": "Pürdikkat (Deep Work) — Prof. Sophie Leroy & Cal Newport (Attention Residue)",
+        "url": null
+      },
+      "intents": [
+        "toparlanamamak",
+        "bağlam değiştirmek",
+        "mesajlara bakmak"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "'Sadece 10 saniye mesaja baktım' dedikten sonra neden 15 dakika toparlanamıyorsun? Bir görevden diğerine geçtiğinde dikkatinin tamamı seninle gelmez; bir kısmı önceki uyarıcıda takılı kalır.\nDikkat kalıntısı tuzağı: Prof. Sophie Leroy'un araştırmalarına göre zihindeki bu 'dikkat kalıntısı', bilişsel performansını ciddi oranda düşürür ve yüzeysel kalmana yol açar."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Kalıntıyı kesen kapanış cümlesi: Bir işten başka bir işe veya molaya geçerken önceki konuyu zihninde açık bırakmamak için tek satırlık bir durum notu yazmak dikkat kalıntısını temizler.\nYeniden giriş ritüeli: Dikkatin dağıldığında suçluluk hissedip masadan kalkmak yerine, zihnini tek bir nefes ve net bir sonraki adımla yeniden merkeze çekebilirsin."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Geçiş köprüsü kur: Yeni bir oturuma başlamadan önce az önce ilgilendiğin veya aklını kurcalayan şeyi tek cümleyle kapat.\nTek sonraki adımı yaz: Şimdi yapacağın işin sadece ilk fiziksel adımını kartına not et ve başla."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Oturuma geri dönmeden önce aşağıdaki soruları kendine sor.",
+          "actions": [
+            {
+              "type": "reflect",
+              "label": "Geçiş Kartını Gözden Geçir",
+              "prompts": [
+                "Şu an zihnimde önceki işlerden veya bildirimlerden kalan hangi 'dikkat kalıntısı' var?",
+                "O konuyu şimdi tek cümleyle kapatıp oturum sonrasına bırakabilir miyim?",
+                "Şu an önümdeki işe geri dönmek için atacağım ilk somut adım ne?"
+              ]
+            }
+          ]
+        }
+      }
     }
   ]
 }

@@ -53,20 +53,20 @@ function secondaryActions(item, state, primaryKind) {
           <button class="button dark" type="submit">Takvim dosyasını oluştur</button>
         </form>`;
     }
-    // Writing is optional: each prompt has a note field saved on the device per strategy.
+    // Writing is optional: one swipeable card per prompt, each note saved on the device per strategy.
     const answers = state.answers[item.slug] ?? [];
+    const total = action.prompts.length;
     return html`
       <div class="try-option try-reflect" data-worksheet>
-        <div class="worksheet-head">
-          <strong>Kendine sor</strong>
-          <button type="button" class="worksheet-clear" data-worksheet-clear ${answers.some(Boolean) ? "" : "disabled"}>Temizle · yeni oturum</button>
-        </div>
-        <ol class="prompts">${action.prompts.map((prompt, i) => html`
-          <li>
+        <strong>Kendine sor</strong>
+        <ol class="ws-deck" aria-label="Çalışma kartları">${action.prompts.map((prompt, i) => html`
+          <li class="ws-card" aria-label="Kart ${i + 1} / ${total}">
+            <span class="ws-count">${i + 1} / ${total}</span>
             <label for="cevap-${index}-${i}">${prompt}</label>
-            <textarea id="cevap-${index}-${i}" class="note" rows="2" data-answer="${i}"
+            <textarea id="cevap-${index}-${i}" class="note" rows="3" data-answer="${i}"
               placeholder="Buraya not alabilir veya kendi defterine yazabilirsin...">${answers[i] ?? ""}</textarea>
           </li>`)}</ol>
+        <button type="button" class="worksheet-clear" data-worksheet-clear ${answers.some(Boolean) ? "" : "disabled"}>Temizle · yeni oturum</button>
       </div>`;
   });
 }
@@ -277,6 +277,7 @@ export function strategyView(slug, startStep = 1) {
       clearButton?.addEventListener("click", () => {
         clearAnswers(item.slug);
         notes.forEach(note => { note.value = ""; fit(note); });
+        root.querySelector(".ws-deck")?.scrollTo({ left: 0, behavior: "smooth" }); // a new session starts at card 1
         clearButton.disabled = true;
         haptic();
       });
