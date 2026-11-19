@@ -54,9 +54,7 @@ Sayaçsız Rahatsız Etme. Sayaç başlatmaz; Android'de Rahatsız Etme'yi açar
 ```json
 {"type": "ambient", "label": "Yağmur Sesini Başlat", "sound": "rain"}
 ```
-Süresiz arka plan sesi oynatıcısı (başlat/durdur, ses seviyesi). Şimdilik yalnızca `rain`: `app/public/audio/yagmur.mp3` kesintisiz döngüde çalar ("Rain against the Window", cori, kamu malı, Wikimedia Commons). Dosya yoksa 180 Hz altı derin bir uğultu çalar. İnternet gerekmez; stratejiden çıkınca durur.
-
-Yönetim ekranında "Uygulamadaki Dene düğmesi" **Otomatik** bırakılırsa: Odaklanma için 25 dk odak, Zaman Yönetimi için takvim, diğer kategoriler için 10 dk odak kullanılır.
+Süresiz arka plan sesi oynatıcısı (başlat/durdur, ses seviyesi). `sound`: `rain` (yağmur) veya `fire` (ateş çıtırtısı). `app/public/audio/` içindeki kayıt kesintisiz döngüde çalar: önce `<ad>.wav`, yoksa `<ad>.mp3` (`yagmur`, `ates`). Kayıtlar kamu malı (Wikimedia Commons; kaynaklar `app/src/ambient.js` başında). Dosya yoksa 180 Hz altı derin bir uğultu çalar. İnternet gerekmez; stratejiden çıkınca durur.
 
 Bilinmeyen ya da yazım hatası olan alanlar doğrulamada hata verir. Yeni bir alan eklemek için önce `icerik-aktar.py` dosyasındaki şemayı güncelle ve `schemaVersion` değerini artır.
 

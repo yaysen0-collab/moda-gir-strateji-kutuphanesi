@@ -1,6 +1,6 @@
-// Rain for the "Dene" sound player: a real rain recording, looped without a gap.
+// Background sounds for the "Dene" step (rain, fire): real recordings, looped without a gap.
 //
-//   public/audio/yagmur.wav (16-bit mono PCM, first choice) or yagmur.mp3 → decoded once per
+//   public/audio/<name>.wav (16-bit mono PCM, first choice) or <name>.mp3 → decoded once per
 //   start → AudioBufferSourceNode (loop) → master gain. Looped with Web Audio rather than
 //   <audio loop>, which leaves a short silent gap at the loop point on mobile browsers.
 //   The WAV carries 0.08 s margins copied from the other end of the loop, so playing
@@ -8,30 +8,32 @@
 //   The MP3 (fallback) has encoder padding; its audible range is detected instead.
 //   AudioContext uses latencyHint "playback": larger buffers, no dropouts on slow CPUs/emulators.
 //
-// If the file is missing or cannot be decoded, a deep brown-noise hum plays instead: everything
-// above 180 Hz is filtered out (two low-pass stages), so it can never sound like radio hiss.
-// The file is fetched again on every start, so a file dropped into public/audio is picked up.
+// If no file can be played, a deep brown-noise hum plays instead: everything above 180 Hz is
+// filtered out (two low-pass stages), so it can never sound like radio hiss.
+// Files are fetched again on every start until one works, so a file dropped into public/audio is picked up.
 //
-// Recording: "Rain against the Window" by cori, public domain (Wikimedia Commons,
-// File:Rain_against_the_window.ogg). Trimmed, levelled, seamless 78 s loop:
-// WAV 22.05 kHz 16-bit mono (≈ 3.3 MB) and MP3 96 kbps mono (≈ 0.9 MB).
+// Recordings (both public domain, Wikimedia Commons), trimmed, levelled and made into seamless loops:
+//   rain  — "Rain against the Window" by cori (File:Rain_against_the_window.ogg)
+//   fire  — "Dry grass burning in open fireplace" by ezwa, PDSounds (File:Dry_grass_burning_in_open_fireplace.ogg)
 //
 // One engine at a time. The strategy view "holds" it while mounted and "releases" it on
 // cleanup; an in-place re-render (cleanup + mount in the same tick) keeps it playing, while
 // leaving the screen stops it, drops the decoded audio and closes the AudioContext.
 
+const FILES = { rain: "yagmur", fire: "ates" };
 // Tried in order; `margin` = seconds of loop padding at each end (null = detect the MP3 padding).
-const RECORDINGS = [
-  { url: new URL("audio/yagmur.wav", document.baseURI).href, margin: 0.08 },
-  { url: new URL("audio/yagmur.mp3", document.baseURI).href, margin: null },
+const recordingsFor = sound => [
+  { url: new URL(`audio/${FILES[sound]}.wav`, document.baseURI).href, margin: 0.08 },
+  { url: new URL(`audio/${FILES[sound]}.mp3`, document.baseURI).href, margin: null },
 ];
+export const AMBIENT_SOUNDS = Object.keys(FILES);
 const FADE = 0.3; // seconds, in and out: no click
 export const DEFAULT_VOLUME = 0.55;
 
-let engine = null;           // { ctx, master, nodes, owner, source: "loading" | "wav" | "mp3" | "fallback" }
+let engine = null;           // { ctx, master, nodes, owner, sound, source: "loading" | "wav" | "mp3" | "fallback" }
 let pendingStop = null;
 let volume = DEFAULT_VOLUME; // 0–1, kept for the app session
-let encoded = null;          // { bytes, recording } of the first file that decoded; decoded audio is never kept after stop
+const encoded = new Map();   // sound -> { bytes, recording } of the first file that decoded; decoded audio is never kept after stop
 
 async function decodeRecording(ctx, recording, bytes) {
   // decodeAudioData detaches its input, so give it a copy and keep the original for next time.
@@ -40,21 +42,22 @@ async function decodeRecording(ctx, recording, bytes) {
 }
 
 /** The WAV if it can be fetched and decoded, else the MP3. Throws if neither works. */
-async function loadRecording(ctx) {
-  if (encoded) return decodeRecording(ctx, encoded.recording, encoded.bytes);
-  for (const recording of RECORDINGS) {
+async function loadRecording(ctx, sound) {
+  const cached = encoded.get(sound);
+  if (cached) return decodeRecording(ctx, cached.recording, cached.bytes);
+  for (const recording of recordingsFor(sound)) {
     try {
       const response = await fetch(recording.url);
       if (!response.ok) continue;
       const bytes = await response.arrayBuffer();
       const result = await decodeRecording(ctx, recording, bytes);
-      encoded = { bytes, recording };
+      encoded.set(sound, { bytes, recording });
       return result;
     } catch {
       // try the next format
     }
   }
-  throw new Error("no rain recording");
+  throw new Error(`no ${sound} recording`);
 }
 
 /** Where the sound really starts and ends: skips the MP3 encoder's silent padding. */
@@ -129,10 +132,11 @@ function fadeIn({ ctx, master }) {
   master.gain.linearRampToValueAtTime(volume, now + FADE);
 }
 
-/** Starts the rain for `owner` (a strategy slug). Call from a tap, so the browser allows audio. */
-export function startRain(owner) {
+/** Starts `sound` ("rain" | "fire") for `owner` (a strategy slug). Call from a tap, so the browser allows audio. */
+export function startAmbient(owner, sound) {
   clearTimeout(pendingStop);
-  if (engine) { engine.owner = owner; return true; }
+  if (engine?.sound === sound) { engine.owner = owner; return true; }
+  if (engine) stopAmbient();
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) return false;
 
@@ -143,11 +147,11 @@ export function startRain(owner) {
   const master = ctx.createGain();
   master.gain.value = 0;
   master.connect(ctx.destination);
-  const current = { ctx, master, nodes: [], owner, source: "loading" };
+  const current = { ctx, master, nodes: [], owner, sound, source: "loading" };
   engine = current;
   notify();
 
-  loadRecording(ctx)
+  loadRecording(ctx, sound)
     .then(loaded => {
       if (engine !== current) return; // stopped while loading
       current.nodes = playRecording(ctx, loaded, master);
@@ -163,7 +167,7 @@ export function startRain(owner) {
 }
 
 /** Fades out (0.3 s), stops every node, drops the decoded audio and closes the AudioContext. */
-export function stopRain() {
+export function stopAmbient() {
   clearTimeout(pendingStop);
   if (!engine) return;
   const stopping = engine;
@@ -186,26 +190,26 @@ export function stopRain() {
   notify();
 }
 
-export const isRaining = owner => Boolean(engine) && (owner == null || engine.owner === owner);
-export const rainVolume = () => volume;
+export const isPlaying = owner => Boolean(engine) && (owner == null || engine.owner === owner);
+export const ambientVolume = () => volume;
 /** "wav" / "mp3" (the recording), "fallback" (deep hum), "loading", or null when stopped. */
-export const rainSource = () => engine?.source ?? null;
+export const ambientSource = () => engine?.source ?? null;
 
-export function setRainVolume(value) {
+export function setAmbientVolume(value) {
   volume = Math.min(1, Math.max(0, value));
   if (engine && engine.source !== "loading") engine.master.gain.setTargetAtTime(volume, engine.ctx.currentTime, 0.05);
 }
 
 /** A view showing the player for `owner` mounted: keep playing across an in-place re-render. */
-export function holdRain(owner) {
+export function holdAmbient(owner) {
   if (engine?.owner === owner) clearTimeout(pendingStop);
 }
 
 /** That view unmounted: stop, unless it is mounted again in the same tick. */
-export function releaseRain(owner) {
+export function releaseAmbient(owner) {
   if (engine?.owner !== owner) return;
   clearTimeout(pendingStop);
-  pendingStop = setTimeout(() => { if (engine?.owner === owner) stopRain(); }, 0);
+  pendingStop = setTimeout(() => { if (engine?.owner === owner) stopAmbient(); }, 0);
 }
 
 // iOS/Android may suspend audio while the app is in the background; pick it up again on return.
@@ -218,7 +222,7 @@ document.addEventListener("visibilitychange", () => {
 const listeners = new Set();
 function notify() { listeners.forEach(listener => listener(Boolean(engine))); }
 /** Calls `listener(playing)` on start and stop. Returns an unsubscribe function. */
-export function onRainChange(listener) {
+export function onAmbientChange(listener) {
   listeners.add(listener);
   return () => listeners.delete(listener);
 }

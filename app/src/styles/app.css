@@ -495,26 +495,26 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .try-status small { display: block; margin-top: 2px; color: var(--option-ink); font-size: .84rem; }
 .try-status a { color: var(--try-ink); font-weight: 700; }
 
-/* Yağmur sesi oynatıcısı */
-.try-rain { flex-direction: column; align-items: stretch; gap: 12px; }
-.try-rain-toggle {
+/* Ses oynatıcısı (yağmur, ateş) */
+.try-ambient { flex-direction: column; align-items: stretch; gap: 12px; }
+.try-ambient-toggle {
   display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; border: 0;
   background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
 }
-.try-rain-text { flex: 1; min-width: 0; }
-.rain-wave { display: flex; align-items: center; gap: 3px; height: 26px; flex: none; }
-.rain-wave i {
+.try-ambient-text { flex: 1; min-width: 0; }
+.ambient-wave { display: flex; align-items: center; gap: 3px; height: 26px; flex: none; }
+.ambient-wave i {
   width: 3px; height: 100%; border-radius: 2px; background: var(--try-ink); opacity: .45;
   transform: scaleY(.18); transform-origin: 50% 50%;
 }
-.try-rain[data-playing="true"] .rain-wave i { opacity: 1; animation: rain-wave 1.3s ease-in-out infinite; }
-.try-rain[data-playing="true"] .rain-wave i:nth-child(2) { animation-delay: -.9s; animation-duration: 1.1s; }
-.try-rain[data-playing="true"] .rain-wave i:nth-child(3) { animation-delay: -.4s; animation-duration: 1.5s; }
-.try-rain[data-playing="true"] .rain-wave i:nth-child(4) { animation-delay: -1.1s; animation-duration: 1.2s; }
-.try-rain[data-playing="true"] .rain-wave i:nth-child(5) { animation-delay: -.6s; animation-duration: 1.4s; }
-@keyframes rain-wave { 0%, 100% { transform: scaleY(.2); } 50% { transform: scaleY(.85); } }
-.rain-volume { display: flex; align-items: center; gap: 12px; font-size: .84rem; font-weight: 700; color: var(--option-ink); }
-.rain-volume input { flex: 1; min-width: 0; height: 32px; accent-color: var(--lime); }
+.try-ambient[data-playing="true"] .ambient-wave i { opacity: 1; animation: ambient-wave 1.3s ease-in-out infinite; }
+.try-ambient[data-playing="true"] .ambient-wave i:nth-child(2) { animation-delay: -.9s; animation-duration: 1.1s; }
+.try-ambient[data-playing="true"] .ambient-wave i:nth-child(3) { animation-delay: -.4s; animation-duration: 1.5s; }
+.try-ambient[data-playing="true"] .ambient-wave i:nth-child(4) { animation-delay: -1.1s; animation-duration: 1.2s; }
+.try-ambient[data-playing="true"] .ambient-wave i:nth-child(5) { animation-delay: -.6s; animation-duration: 1.4s; }
+@keyframes ambient-wave { 0%, 100% { transform: scaleY(.2); } 50% { transform: scaleY(.85); } }
+.ambient-volume { display: flex; align-items: center; gap: 12px; font-size: .84rem; font-weight: 700; color: var(--option-ink); }
+.ambient-volume input { flex: 1; min-width: 0; height: 32px; accent-color: var(--lime); }
 
 /* Çalışma kartı: taşmayan deste. Önde tek kart; arkadakiler hafifçe küçülüp aşağı kayar. */
 .ws-stack { list-style: none; display: grid; margin: 4px 0 0; padding: 0 0 16px; overflow: hidden; }
@@ -813,3 +813,19 @@ body.ambience {
 .lead-story .story-quote { font-size: 10.5rem; top: -10px; }
 .story-row .story-cover::after { display: none; }
 .story-row .story-quote { right: auto; left: 50%; top: 50%; transform: translate(-50%, -30%); font-size: 5.5rem; opacity: .35; }
+
+/* Ses oynatıcısı (yağmur, ateş): lime "Dene" zemininde koyu #141C07, yüksek kontrast. */
+.reader .flow-try .try-ambient {
+  --try-ink: #141c07;
+  background: #ffffff38; border: 2px solid #141c07; color: #141c07;
+}
+.reader .flow-try .try-ambient .try-focus-play { background: #141c07; color: #bef264; }
+.reader .flow-try .try-ambient small,
+.reader .flow-try .try-ambient .ambient-volume { color: #141c07; opacity: .8; }
+.reader .flow-try .try-ambient .ambient-volume input { accent-color: #141c07; }
+.reader .flow-try .try-ambient[data-playing="true"] { background: #141c07; color: #bef264; }
+.reader .flow-try .try-ambient[data-playing="true"] .try-focus-play { background: #bef264; color: #141c07; }
+.reader .flow-try .try-ambient[data-playing="true"] small,
+.reader .flow-try .try-ambient[data-playing="true"] .ambient-volume { color: #bef264; }
+.reader .flow-try .try-ambient[data-playing="true"] .ambient-wave i { background: #bef264; }
+.reader .flow-try .try-ambient[data-playing="true"] .ambient-volume input { accent-color: #bef264; }

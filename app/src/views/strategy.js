@@ -6,7 +6,7 @@ import { currentSession, finishSession, startSession } from "../timer.js";
 import { haptic, platform, saveCalendarEvent } from "../device.js";
 import { deck, isAmbience, toggleAmbience } from "../cassette.js";
 import { quickSilence, quickSilenceState } from "../silence.js";
-import { holdRain, isRaining, onRainChange, rainVolume, releaseRain, setRainVolume, startRain, stopRain } from "../rain.js";
+import { ambientVolume, holdAmbient, isPlaying, onAmbientChange, releaseAmbient, setAmbientVolume, startAmbient, stopAmbient } from "../ambient.js";
 import { notFoundView } from "./not-found.js";
 
 const BACK_TO_DESK = "şimdi telefonunu görüş alanından çıkarıp masana dön.";
@@ -33,7 +33,16 @@ function silenceStatus(state) {
   }
 }
 
-const rainLabel = (action, playing) => (playing ? "Yağmur sesini durdur" : action.label);
+// The "ambient" action's sound player: button labels per sound.
+const SOUND_TEXT = {
+  rain: { start: "Yağmur sesini başlat", stop: "Yağmur sesini durdur", volume: "Yağmur sesi seviyesi" },
+  fire: { start: "Ateş sesini başlat", stop: "Ateş sesini durdur", volume: "Ateş sesi seviyesi" },
+};
+// "Ateş Sesini Başlat" → "Ateş Sesini Durdur" (same style as the content's label).
+const ambientLabel = (action, playing) => {
+  if (!playing) return action.label;
+  return /Başlat$/.test(action.label) ? action.label.replace(/Başlat$/, "Durdur") : SOUND_TEXT[action.sound].stop;
+};
 
 function defaultStart(action) {
   const date = new Date();
@@ -62,8 +71,9 @@ function primaryAction(item, state) {
   if (actions.some(a => a.type === "silence")) return { kind: "silence", label: "Rahatsız Etme'yi aç", meta: "Sayaç yok · telefonunu bırak" };
   const ambient = actions.find(a => a.type === "ambient");
   if (ambient) {
-    const playing = isRaining(item.slug);
-    return { kind: "ambient", action: ambient, label: playing ? "Yağmur sesini durdur" : "Yağmur sesini başlat", meta: "Süre sınırı yok · internet gerekmez" };
+    const playing = isPlaying(item.slug);
+    const text = SOUND_TEXT[ambient.sound];
+    return { kind: "ambient", action: ambient, label: playing ? text.stop : text.start, meta: "Süre sınırı yok · internet gerekmez" };
   }
   if (actions.some(a => a.type === "calendar")) return { kind: "calendar", label: "Takvime ekle", meta: "Hatırlatıcı planla" };
   const done = state.progress[item.id]?.done;
@@ -92,17 +102,17 @@ function secondaryActions(item, state, primaryKind) {
         <p class="try-status" role="status" data-silence-status>${silenceStatus(quickSilenceState(item.slug))}</p>`;
     }
     if (action.type === "ambient") {
-      // Endless rain, synthesised on the device (rain.js); stops when the screen is left.
-      const playing = isRaining(item.slug);
+      // Endless rain / fire recording, looped on the device (ambient.js); stops when the screen is left.
+      const playing = isPlaying(item.slug);
       return html`
-        <div class="try-option try-rain" data-rain data-playing="${String(playing)}">
-          <button type="button" class="try-rain-toggle" data-rain-toggle aria-pressed="${String(playing)}">
-            <span class="try-focus-play" aria-hidden="true" data-rain-icon>${playing ? "❚❚" : "▶"}</span>
-            <span class="try-rain-text"><strong data-rain-label>${rainLabel(action, playing)}</strong><small>Süre sınırı yok · internet gerekmez</small></span>
-            <span class="rain-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="try-option try-ambient" data-ambient data-sound="${action.sound}" data-playing="${String(playing)}">
+          <button type="button" class="try-ambient-toggle" data-ambient-toggle aria-pressed="${String(playing)}">
+            <span class="try-focus-play" aria-hidden="true" data-ambient-icon>${playing ? "❚❚" : "▶"}</span>
+            <span class="try-ambient-text"><strong data-ambient-label>${ambientLabel(action, playing)}</strong><small>Süre sınırı yok · internet gerekmez</small></span>
+            <span class="ambient-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           </button>
-          <label class="rain-volume"><span>Ses</span>
-            <input type="range" min="0" max="100" step="1" value="${Math.round(rainVolume() * 100)}" data-rain-volume aria-label="Yağmur sesi seviyesi">
+          <label class="ambient-volume"><span>Ses</span>
+            <input type="range" min="0" max="100" step="1" value="${Math.round(ambientVolume() * 100)}" data-ambient-volume aria-label="${SOUND_TEXT[action.sound].volume}">
           </label>
         </div>`;
     }
@@ -300,27 +310,28 @@ export function strategyView(slug, startStep = 1) {
       };
       silenceButton?.addEventListener("click", runSilence);
 
-      // Rain player ("ambient"): keeps playing across in-place re-renders of this screen.
-      holdRain(item.slug);
-      const rainBox = root.querySelector("[data-rain]");
-      const rainAction = actions.find(a => a.type === "ambient");
-      const showRain = playing => {
-        if (!rainBox) return;
-        rainBox.dataset.playing = String(playing);
-        rainBox.querySelector("[data-rain-toggle]").setAttribute("aria-pressed", String(playing));
-        rainBox.querySelector("[data-rain-icon]").textContent = playing ? "❚❚" : "▶";
-        rainBox.querySelector("[data-rain-label]").textContent = rainLabel(rainAction, playing);
+      // Sound player ("ambient"): keeps playing across in-place re-renders of this screen.
+      holdAmbient(item.slug);
+      const ambientBox = root.querySelector("[data-ambient]");
+      const ambientAction = actions.find(a => a.type === "ambient");
+      const showAmbient = playing => {
+        if (!ambientBox) return;
+        ambientBox.dataset.playing = String(playing);
+        ambientBox.querySelector("[data-ambient-toggle]").setAttribute("aria-pressed", String(playing));
+        ambientBox.querySelector("[data-ambient-icon]").textContent = playing ? "❚❚" : "▶";
+        ambientBox.querySelector("[data-ambient-label]").textContent = ambientLabel(ambientAction, playing);
         const ctaLabel = root.querySelector("[data-cta-label]");
-        if (primary.kind === "ambient" && ctaLabel) ctaLabel.textContent = playing ? "Yağmur sesini durdur" : "Yağmur sesini başlat";
+        const text = SOUND_TEXT[ambientAction.sound];
+        if (primary.kind === "ambient" && ctaLabel) ctaLabel.textContent = playing ? text.stop : text.start;
       };
-      const unsubscribeRain = onRainChange(showRain);
-      const toggleRain = () => {
-        if (isRaining(item.slug)) stopRain();
-        else if (!startRain(item.slug)) rainBox?.querySelector("small")?.replaceChildren("Bu cihaz sesi oynatamıyor.");
+      const unsubscribeAmbient = onAmbientChange(playing => showAmbient(playing && isPlaying(item.slug)));
+      const toggleAmbientSound = () => {
+        if (isPlaying(item.slug)) stopAmbient();
+        else if (!startAmbient(item.slug, ambientAction.sound)) ambientBox?.querySelector("small")?.replaceChildren("Bu cihaz sesi oynatamıyor.");
         haptic();
       };
-      rainBox?.querySelector("[data-rain-toggle]").addEventListener("click", toggleRain);
-      rainBox?.querySelector("[data-rain-volume]").addEventListener("input", event => setRainVolume(event.target.value / 100));
+      ambientBox?.querySelector("[data-ambient-toggle]").addEventListener("click", toggleAmbientSound);
+      ambientBox?.querySelector("[data-ambient-volume]").addEventListener("input", event => setAmbientVolume(event.target.value / 100));
 
       root.querySelector("[data-primary]").addEventListener("click", () => {
         if (primary.kind === "focus") {
@@ -328,7 +339,7 @@ export function strategyView(slug, startStep = 1) {
         } else if (primary.kind === "silence") {
           runSilence();
         } else if (primary.kind === "ambient") {
-          toggleRain();
+          toggleAmbientSound();
         } else if (primary.kind === "calendar") {
           const form = root.querySelector("#dene-takvim");
           form.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -468,8 +479,8 @@ export function strategyView(slug, startStep = 1) {
 
       return () => {
         observer.disconnect();
-        unsubscribeRain();
-        releaseRain(item.slug); // leaving the screen stops the rain and closes its AudioContext
+        unsubscribeAmbient();
+        releaseAmbient(item.slug); // leaving the screen stops the sound and closes its AudioContext
       };
     },
   };

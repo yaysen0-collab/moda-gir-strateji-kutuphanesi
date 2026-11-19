@@ -33,7 +33,7 @@ HEX_COLOR = re.compile(r"#[0-9A-Fa-f]{6}")
 DEFAULT_ACTION = {"odaklanma": ("focus", 25), "zaman-yonetimi": ("calendar", 15)}
 FALLBACK_ACTION = ("focus", 10)
 ACTION_CHOICES = {"", "focus", "calendar", "none"}
-AMBIENT_SOUNDS = {"rain"}
+AMBIENT_SOUNDS = {"rain", "fire"}
 
 
 # ---------------------------------------------------------------- doğrulama
