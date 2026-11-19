@@ -11,8 +11,8 @@
   --purple: #4936b9;
   --purple-ink: #47369f;
   --accent: #6251dc;
-  --lime: #e2fc83;
-  --lime-ink: #242c11;
+  --lime: #bef264;
+  --lime-ink: #141c07;
   --lavender: #e5dfff;
   --line: #24204825;
   --plum: #1b1427;
@@ -24,11 +24,11 @@
   --flow-bg: #fcfaff;
   --flow-border: #d7c9ed;
   --flow-ink: #281b46;
-  --try-bg: #eff9cb;
-  --try-border: #bdcf78;
-  --try-ink: #3d4a17;
-  --option-bg: #ffffffb3;
-  --option-ink: #4d5531;
+  --try-bg: #22214a; /* "04 Dene": alttaki düğmeyle aynı koyu lacivert zemin, lime vurgu */
+  --try-border: #47457e;
+  --try-ink: var(--lime);
+  --option-bg: #ffffff0f;
+  --option-ink: #cfc8f5;
   --readerbar-bg: #232057;
 
   /* Web: .hero-stage */
@@ -52,7 +52,7 @@
 }
 
 [data-category="odaklanma"], [data-category="ogrenme"] { --cat: #d8ccff; }
-[data-category="karar-verme"] { --cat: #e2fc83; }
+[data-category="karar-verme"] { --cat: #bef264; }
 [data-category="zaman-yonetimi"] { --cat: #d9edaf; }
 [data-category="disiplin"] { --cat: #f9c7b6; }
 [data-category="yaraticilik"] { --cat: #f7d6ee; }
@@ -458,7 +458,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .flow-label span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--lavender); color: var(--purple); font-size: .78rem; letter-spacing: 0; }
 .flow-card h2, .article-section h2 { font-size: 1.45rem; margin-bottom: 10px; color: inherit; }
 .prose { display: grid; gap: 12px; font-size: 1.05rem; line-height: 1.7; max-width: 62ch; }
-.flow-try { background: var(--try-bg); border-color: var(--try-border); }
+.flow-try { background: var(--try-bg); border-color: var(--try-border); color: #f4f2fb; }
+.flow-try .button.dark { background: var(--lime); color: var(--lime-ink); }
 .flow-try .flow-label { color: var(--try-ink); }
 .flow-try .flow-label span { background: var(--lime); color: var(--lime-ink); }
 .article-body { display: grid; gap: 14px; margin-top: -24px; padding: 0 var(--pad-r) 0 var(--pad-l); }
@@ -496,12 +497,12 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .ws-card label { display: block; line-height: 1.45; font-weight: 600; }
 .ws-card .note { margin-top: auto; user-select: text; -webkit-user-select: text; }
 .ws-count { font-size: .76rem; font-weight: 800; letter-spacing: .08em; color: var(--try-ink); }
-.ws-nav { display: flex; justify-content: space-between; gap: 12px; }
-.ws-arrow {
-  min-height: 40px; padding: 0 14px; border: 1px solid var(--try-border); border-radius: 999px;
-  background: none; color: var(--try-ink); font-size: .84rem; font-weight: 700;
-}
-@media (prefers-reduced-motion: reduce) { .ws-card, .ws-card > * { transition: none; } }
+/* Kart sırası: küçük noktalar (dokunma alanı 32px, görünen nokta 7px) */
+.ws-dots { display: flex; justify-content: center; gap: 2px; margin-top: -6px; }
+.ws-dot { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; }
+.ws-dot i { width: 7px; height: 7px; border-radius: 999px; background: var(--try-ink); opacity: .35; transition: width .2s ease, opacity .2s ease; }
+.ws-dot[aria-current="true"] i { width: 20px; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ws-card, .ws-card > *, .ws-dot i { transition: none; } }
 .worksheet-clear {
   align-self: center; margin-top: 6px; min-height: 40px; padding: 0 16px; border: 1px dashed var(--try-border); border-radius: 999px;
   background: none; color: var(--try-ink); font-size: .82rem; font-weight: 700; letter-spacing: .02em;
@@ -551,8 +552,8 @@ body.ambience {
   --flow-bg: #22193a;
   --flow-border: #4b3a70;
   --flow-ink: #f3ecff;
-  --try-bg: #283217;
-  --try-border: #7b8f3f;
+  --try-bg: #1b1427;
+  --try-border: #bef26459;
   --try-ink: var(--lime);
   --option-bg: #ffffff0d;
   --option-ink: #d9d0ea;
@@ -570,7 +571,7 @@ body.ambience {
 
 .ambience-glow {
   position: fixed; inset: 0; z-index: 40; pointer-events: none;
-  background: radial-gradient(ellipse 90% 45% at 50% 0%, #e2fc8324, transparent 70%);
+  background: radial-gradient(ellipse 90% 30% at 50% 100%, #bef2640f, transparent 70%);
   opacity: 0; transition: opacity .6s ease;
 }
 .ambience .ambience-glow { opacity: 1; }

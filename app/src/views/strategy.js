@@ -75,9 +75,8 @@ function secondaryActions(item, state, primaryKind) {
               placeholder="Buraya not alabilir veya kendi defterine yazabilirsin...">${answers[i] ?? ""}</textarea>
           </li>`)}</ol>
         ${total > 1 ? html`
-          <div class="ws-nav">
-            <button type="button" class="ws-arrow" data-card-step="-1" aria-label="Önceki kart">← Önceki</button>
-            <button type="button" class="ws-arrow" data-card-step="1" aria-label="Sonraki kart">Sonraki →</button>
+          <div class="ws-dots" role="group" aria-label="Kart seç">${action.prompts.map((_, i) => html`
+            <button type="button" class="ws-dot" data-card-go="${i}" aria-label="Kart ${i + 1} / ${total}" aria-current="${i === 0}"><i></i></button>`)}
           </div>` : ""}
         <button type="button" class="worksheet-clear" data-worksheet-clear ${answers.some(Boolean) ? "" : "disabled"}>Temizle · yeni oturum</button>
       </div>`;
@@ -292,28 +291,34 @@ export function strategyView(slug, startStep = 1) {
           fit(note);
         });
       });
-      // Card stack: the front card slides away (swipe or arrows) and the next one comes forward, looping.
+      // Card stack: the front card follows the finger and slides away; the next one comes forward, looping.
       const stack = root.querySelector("[data-stack]");
       const cards = stack ? [...stack.children] : [];
+      const dots = [...root.querySelectorAll("[data-card-go]")];
+      const SWIPE = 50; // px a card must travel before it leaves; less and it settles back
       let active = 0;
       let busy = false;
-      const layout = () => cards.forEach((card, i) => {
-        const offset = (i - active + cards.length) % cards.length;
-        card.style.setProperty("--offset", offset);
-        card.classList.toggle("is-front", offset === 0);
-        card.classList.toggle("is-far", offset > 2);
-        card.inert = offset !== 0;
-        card.toggleAttribute("aria-hidden", offset !== 0);
-      });
-      const turn = step => {
-        if (busy || cards.length < 2) return;
+      const layout = () => {
+        cards.forEach((card, i) => {
+          const offset = (i - active + cards.length) % cards.length;
+          card.style.setProperty("--offset", offset);
+          card.classList.toggle("is-front", offset === 0);
+          card.classList.toggle("is-far", offset > 2);
+          card.inert = offset !== 0;
+          card.toggleAttribute("aria-hidden", offset !== 0);
+        });
+        dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === active)));
+      };
+      /** Sends the front card off to the left (dir 1) or right (dir -1) and brings card `target` forward. */
+      const turn = (target, dir) => {
+        if (busy || cards.length < 2 || target === active) return;
         busy = true;
         const leaving = cards[active];
-        const exit = step > 0 ? "is-leaving-next" : "is-leaving-prev";
+        const exit = dir > 0 ? "is-leaving-next" : "is-leaving-prev";
         leaving.classList.remove("is-dragging");
         leaving.style.transform = ""; // a dragged card flies out from where the finger let go
         leaving.classList.add(exit);
-        active = (active + step + cards.length) % cards.length;
+        active = (target + cards.length) % cards.length;
         layout();
         haptic();
         setTimeout(() => {
@@ -325,13 +330,17 @@ export function strategyView(slug, startStep = 1) {
           busy = false;
         }, 280);
       };
-      root.querySelectorAll("[data-card-step]").forEach(button =>
-        button.addEventListener("click", () => turn(Number(button.dataset.cardStep))));
+      dots.forEach(dot => dot.addEventListener("click", () => {
+        const target = Number(dot.dataset.cardGo);
+        turn(target, target > active ? 1 : -1);
+      }));
 
       let drag = null;
       stack?.addEventListener("pointerdown", event => {
         const card = event.target.closest(".ws-card.is-front");
-        if (!card || busy || event.target.closest("textarea, button")) return; // typing stays typing
+        if (!card || busy || !event.isPrimary) return;
+        // While typing, the text box keeps its own gestures (cursor, selection, scrolling).
+        if (event.target.closest("textarea") && event.target === document.activeElement) return;
         drag = { card, id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, moving: false };
       });
       stack?.addEventListener("pointermove", event => {
@@ -351,7 +360,8 @@ export function strategyView(slug, startStep = 1) {
         const { card, dx, moving } = drag;
         drag = null;
         if (!moving) return;
-        if (Math.abs(dx) > 70) { turn(dx < 0 ? 1 : -1); return; } // swipe left: next card, swipe right: previous
+        // Swipe left: next card; swipe right: previous card.
+        if (Math.abs(dx) >= SWIPE) { turn(active + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); return; }
         card.classList.remove("is-dragging");
         card.style.transform = "";
       };
