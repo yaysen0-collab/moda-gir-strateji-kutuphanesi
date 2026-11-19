@@ -574,8 +574,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .cta-text small { display: block; color: #cfc8f5; font-size: .82rem; font-weight: 600; }
 
 /* ---------------------------------------------------------------- Moda Gir ambiyansı (kaset takılı)
-   Colours switch instantly via variables; the change is masked by .ambience-veil (opacity only)
-   and a fixed lime "focus light" fades in (opacity only). No blur, no animated colours. */
+   Colours switch instantly via variables, in place: no full-screen veil or blackout.
+   A faint fixed lime "focus light" fades in (opacity only). No blur, no animated colours. */
 body.ambience {
   --paper: #160f24;
   --surface: #22193a;
@@ -615,10 +615,6 @@ body.ambience {
   opacity: 0; transition: opacity .6s ease;
 }
 .ambience .ambience-glow { opacity: 1; }
-.ambience-veil { position: fixed; inset: 0; z-index: 45; pointer-events: none; opacity: 0; background: #1c1539; }
-.ambience-veil[data-to="light"] { background: #f4f2fb; }
-.ambience-veil.flash { animation: veil .55s ease-out; }
-@keyframes veil { 0% { opacity: 0; } 35% { opacity: .92; } 100% { opacity: 0; } }
 
 .field { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
 .field input {
@@ -763,5 +759,12 @@ body.ambience {
 .reader .flow-try .try-reflect { --try-ink: #141c07; background: none; border: 0; padding: 0; color: #141c07; }
 .reader .flow-try .ws-card { --try-ink: var(--lime); background: #1e1633; border-color: #3a2d5c; color: #fff; }
 .reader .flow-try .worksheet-clear { border-color: #141c0766; }
+/* Yazma alanı: koyu mor kartın içinde net beyaz kutu, odakta lime çerçeve */
+.reader .flow-try .ws-card .note {
+  background: #fff; color: #141c07; border: 2px solid #d9d3ea;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.reader .flow-try .ws-card .note::placeholder { color: #5f5a73; opacity: 1; }
+.reader .flow-try .ws-card .note:focus { border-color: #bef264; box-shadow: 0 0 0 3px #bef26459; }
 .reader .flow-try .done-toggle { color: #141c07; }
 .reader .flow-try .worksheet-clear:disabled { opacity: .6; }

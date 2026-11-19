@@ -128,18 +128,8 @@ export function setAmbience(on) {
   document.querySelectorAll("[data-ambience-deck] .deck").forEach(el => { el.dataset.state = on ? "playing" : "open"; });
   document.querySelectorAll("[data-ambience-label]").forEach(el => { el.textContent = on ? el.dataset.on : el.dataset.off; });
 
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const veil = document.getElementById("veil");
-  // Let the cassette reach the slot first, then flash the veil and swap the colours under it.
-  setTimeout(() => {
-    if (veil && !reduce) {
-      veil.dataset.to = on ? "dark" : "light";
-      veil.classList.remove("flash");
-      void veil.offsetWidth; // restart the animation
-      veil.classList.add("flash");
-    }
-    setTimeout(() => document.body.classList.toggle("ambience", on), reduce ? 0 : 190);
-  }, reduce ? 0 : (on ? 380 : 0));
+  // In place, at once: the deck animates the cassette itself; no full-screen veil or wait.
+  document.body.classList.toggle("ambience", on);
   return true;
 }
 
