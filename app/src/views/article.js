@@ -35,7 +35,6 @@ export function articleView(slug) {
           <article class="article-body">
             ${item.sections.map((section, i) => html`
               <section class="article-section">
-                <p class="flow-label"><span>${String(i + 1).padStart(2, "0")}</span></p>
                 <h2>${section.heading}</h2>
                 <div class="prose">${paragraphs(section.body).map(p => html`<p>${p}</p>`)}</div>
               </section>`)}

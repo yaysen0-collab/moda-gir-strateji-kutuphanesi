@@ -1,7 +1,7 @@
 // Visual cards shared by the home screen and the full lists. Text is kept to a title and
 // one short meta line; colour, a line icon and an analogue pattern carry the rest.
 import { html } from "./html.js";
-import { ARTICLE_KINDS, CATEGORIES, STEPS, strategies } from "./content.js";
+import { ARTICLE_KINDS, CATEGORIES, STEPS } from "./content.js";
 import { accentStyle, cover, icon, pattern, themeOf } from "./art.js";
 
 export function progressDots(progress) {
@@ -15,9 +15,6 @@ export function progressDots(progress) {
 
 const focusMinutes = item => item.steps.try.actions.find(a => a.type === "focus")?.minutes;
 
-/** Library number of a strategy, e.g. "03". */
-export const strategyNumber = item => String(strategies.indexOf(item) + 1).padStart(2, "0");
-
 /** Strategy card. `variant`: "feature" (carousel) or "grid" (two-column list). */
 export function strategyTile(item, state, variant = "grid") {
   const minutes = focusMinutes(item);
@@ -26,7 +23,6 @@ export function strategyTile(item, state, variant = "grid") {
       <span class="tile-art accent-cover" style="${accentStyle(item)}">
         ${item.coverUrl ? html`<img class="tile-cover" src="${item.coverUrl}" alt="" loading="lazy">` : cover(themeOf(item))}
         <span class="cover-cat">${CATEGORIES[item.category]}</span>
-        <span class="cover-no">${strategyNumber(item)}</span>
       </span>
       <span class="tile-body">
         <strong class="tile-title">${item.title}</strong>
@@ -36,18 +32,31 @@ export function strategyTile(item, state, variant = "grid") {
     </a>`;
 }
 
-/** Original-content card. `variant`: "feature" (carousel / hero) or "row" (list). */
+const STORY_BADGE = { hikaye: "Özgün Söyleşi" };
+
+/**
+ * Original-content card: an editorial cover in the person's own colour. Layered deep gradient,
+ * a large faint quotation mark and analogue tape lines behind, an "Özgün Söyleşi" badge
+ * top left, the person's name and title at the bottom. `variant`: "feature" or "row" (list).
+ */
 export function articleCard(item, variant = "feature") {
+  const row = variant === "row";
   return html`
     <a class="story story-${variant}" data-kind="${item.kind}" href="#/icerik/${item.slug}">
-      <span class="story-art ${item.accentColor ? "accent-cover" : ""}" style="${item.accentColor ? accentStyle(item) : ""}">
-        ${pattern(item.kind === "kitap" ? "stripes" : item.kind === "makale" ? "dots" : "wave")}
-        <span class="tile-icon">${icon(item.kind)}</span>
-        <span class="tile-tag">${ARTICLE_KINDS[item.kind]}</span>
+      <span class="story-art story-cover" style="${accentStyle(item)}">
+        ${pattern("wave", "pattern story-lines")}
+        <span class="story-quote" aria-hidden="true">“</span>
+        ${row ? "" : html`
+          <span class="story-badge"><i aria-hidden="true"></i>${STORY_BADGE[item.kind] ?? ARTICLE_KINDS[item.kind]}</span>
+          ${item.person ? html`
+            <span class="story-byline">
+              <strong>${item.person}</strong>
+              ${item.role ? html`<small>${item.role}</small>` : ""}
+            </span>` : ""}`}
       </span>
       <span class="story-body">
         <strong class="tile-title">${item.title}</strong>
-        <span class="tile-meta">${item.person ? `${item.person} · ` : ""}${item.minutes} dk</span>
+        <span class="tile-meta">${row && item.person ? `${item.person} · ` : ""}${item.minutes} dk okuma</span>
       </span>
     </a>`;
 }

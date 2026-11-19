@@ -9,10 +9,10 @@ const coverUrls = Object.fromEntries(
 );
 
 export const STEPS = [
-  { key: "discover", num: "01", name: "Keşfet" },
-  { key: "understand", num: "02", name: "Anla" },
-  { key: "adapt", num: "03", name: "Kendine Uyarla", short: "Uyarla" },
-  { key: "try", num: "04", name: "Dene" },
+  { key: "discover", name: "Keşfet" },
+  { key: "understand", name: "Anla" },
+  { key: "adapt", name: "Kendine Uyarla", short: "Uyarla" },
+  { key: "try", name: "Dene" },
 ];
 
 export const CATEGORIES = {

@@ -70,6 +70,7 @@ Uygulamadaki **Özgün İçerikler** sekmesi bu dosyadan beslenir. Dosya elle d�
 | `kind` | metin | `hikaye`, `kitap` veya `makale`. Kartın ikonunu ve rengini belirler. |
 | `title`, `summary` | metin | Kartlarda yalnızca başlık ve kişi görünür. Özet, okuma ekranının başında yer alır. |
 | `person` | metin | Boş olabilir |
+| `role` | metin, isteğe bağlı | Kişinin kısa unvanı (en çok 60 karakter). Kart kapağında adın altında görünür. |
 | `minutes` | tam sayı | Okuma süresi |
 | `accentColor` | metin, isteğe bağlı | Kartın ve okuma ekranı başlığının imza rengi, `#RRGGBB`. Yoksa türün rengi kullanılır. |
 | `sections` | `[{heading, body}]` | 1–12 bölüm. `body` içindeki her satır bir paragraftır. |

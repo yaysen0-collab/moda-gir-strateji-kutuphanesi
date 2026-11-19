@@ -180,13 +180,15 @@ def validate_articles(document, strategy_slugs):
     for index, item in enumerate(articles):
         where = f"articles[{index}]"
         keys(item, where, ("id", "slug", "kind", "title", "person", "summary", "minutes",
-                           "sections", "source", "relatedStrategy", "sample"), optional=("accentColor",))
+                           "sections", "source", "relatedStrategy", "sample"), optional=("accentColor", "role"))
         text(item["id"], f"{where}.id", 64)
         check(isinstance(item["slug"], str) and SLUG.fullmatch(item["slug"]), f"{where}.slug",
               "küçük harf, rakam ve tire içermeli.")
         check(item["kind"] in ARTICLE_KINDS, f"{where}.kind", "hikaye, kitap veya makale olmalı.")
         text(item["title"], f"{where}.title", 180)
         text(item["person"], f"{where}.person", 120, required=False)
+        if "role" in item:
+            text(item["role"], f"{where}.role", 60)
         text(item["summary"], f"{where}.summary", 400)
         integer(item["minutes"], f"{where}.minutes", 1, 60)
         if "accentColor" in item:

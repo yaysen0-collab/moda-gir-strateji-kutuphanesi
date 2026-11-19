@@ -1,7 +1,6 @@
 import { html } from "../html.js";
 import { CATEGORIES, STEPS, bySlug, paragraphs, strategies } from "../content.js";
 import { accentStyle, cover, icon, themeOf } from "../art.js";
-import { strategyNumber } from "../cards.js";
 import { clearAnswers, getState, markDone, setAnswer, visit } from "../store.js";
 import { currentSession, finishSession, startSession } from "../timer.js";
 import { haptic, platform, saveCalendarEvent } from "../device.js";
@@ -175,7 +174,6 @@ export function strategyView(slug, startStep = 1) {
               <div class="hero-label accent-cover" style="${accentStyle(item)}" aria-hidden="true">
                 ${cover(theme, "cover-art", "xMaxYMid meet")}
                 <span class="cover-cat">A · ${CATEGORIES[item.category]}</span>
-                <span class="cover-no">${strategyNumber(item)}</span>
                 ${item.person ? html`<span class="cover-person">${item.person}</span>` : ""}
               </div>`}
             <p class="issue">${CATEGORIES[item.category]} · ${item.minutes} dk okuma</p>
@@ -192,12 +190,12 @@ export function strategyView(slug, startStep = 1) {
           <ol class="flow">
             ${STEPS.slice(0, 3).map((step, i) => html`
               <li class="flow-card" data-step="${i + 1}">
-                <p class="flow-label"><span>${step.num}</span>${step.name}</p>
+                <p class="flow-label">${step.name}</p>
                 <h2>${item.steps[step.key].title}</h2>
                 <div class="prose">${paragraphs(item.steps[step.key].body).map(p => html`<p>${p}</p>`)}</div>
               </li>`)}
             <li class="flow-card flow-try" data-step="4" id="dene">
-              <p class="flow-label"><span>04</span>Dene</p>
+              <p class="flow-label">Dene</p>
               <h2>${tryStep.title}</h2>
               <div class="prose">${paragraphs(tryStep.body).map(p => html`<p>${p}</p>`)}</div>
               ${secondaryActions(item, state, primary.kind)}
@@ -218,7 +216,6 @@ export function strategyView(slug, startStep = 1) {
             <a class="next-card" href="#/strateji/${next.slug}" style="${accentStyle(next)}">
               <span class="next-art accent-cover">
                 ${cover(themeOf(next), "cover-art", "xMaxYMid slice")}
-                <span class="cover-no">${strategyNumber(next)}</span>
               </span>
               <span class="next-body">
                 <small>Sıradaki strateji</small>
@@ -233,7 +230,7 @@ export function strategyView(slug, startStep = 1) {
         <footer class="cta-bar">
           <button type="button" class="cta" data-primary>
             <span class="tape-play" aria-hidden="true">▶</span>
-            <span class="cta-text"><strong><span class="cta-step">04 Dene —</span> <span data-cta-label>${primary.label}</span></strong><small>${primary.meta}</small></span>
+            <span class="cta-text"><strong><span class="cta-step">Dene —</span> <span data-cta-label>${primary.label}</span></strong><small>${primary.meta}</small></span>
           </button>
         </footer>
       </div>`,

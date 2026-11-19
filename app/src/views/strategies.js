@@ -24,7 +24,7 @@ export function strategiesView(params) {
         <header class="list-head">
           <p class="label">Stratejiler</p>
           <h1 tabindex="-1" data-autofocus>Stratejileri keşfet</h1>
-          <p class="hint">Adım adım uygulanabilir odaklanma teknikleri. Okuduktan sonra 04 Dene ile tek dokunuşla başla.</p>
+          <p class="hint">Adım adım uygulanabilir odaklanma teknikleri. Okuduktan sonra Dene ile tek dokunuşla başla.</p>
         </header>
         <div class="search">
           <label class="visually-hidden" for="arama">Strateji ara</label>
