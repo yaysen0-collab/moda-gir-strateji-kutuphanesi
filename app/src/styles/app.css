@@ -721,3 +721,38 @@ body.ambience {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .splash { opacity: 0; }
 }
+
+/* ---------------------------------------------------------------- strateji ekranı renk hiyerarşisi
+   Kapak ve 01–03 adımları koyu mor zeminde beyaz / açık gri metinle sakin kalır;
+   tüm göz alıcı vurgu en alttaki "04 Dene" ritüel alanında toplanır: lime #BEF264 zemin,
+   koyu #141C07 metin, içinde koyu mor #1E1633 yüzeyler ve lime vurgular.
+   Kaset modunda da aynı (değişkenler en yakın öğede tanımlandığı için body.ambience'ı ezer). */
+.reader-hero .summary { color: #cbd5e1; }
+.reader-hero .person { color: #cbd5e1; }
+
+.reader .flow-card:not(.flow-try) { background: #1e1633; border-color: #33284f; color: #fff; }
+.reader .flow-card:not(.flow-try) .prose { color: #cbd5e1; }
+.reader .flow-card:not(.flow-try) .flow-label { color: #cbd5e1; }
+.reader .flow-card:not(.flow-try) .flow-label span { background: #ffffff1a; color: #fff; }
+
+.reader .flow-try {
+  --try-ink: #141c07;
+  --try-border: #141c0733;
+  --option-bg: #1e1633;
+  --option-ink: #cbd5e1;
+  background: #bef264; border-color: #a5d94c; color: #141c07;
+}
+.reader .flow-try .flow-label { color: #141c07; }
+.reader .flow-try .flow-label span { background: #141c07; color: #bef264; }
+.reader .flow-try .prose { color: #141c07; }
+
+/* Lime zemin üzerindeki koyu yüzeyler: odak, Rahatsız Etme, yağmur sesi, takvim */
+.reader .flow-try .try-option { --try-ink: var(--lime); --try-border: #ffffff1f; background: #1e1633; border-color: #1e1633; color: #fff; }
+.reader .flow-try .try-status small { color: #141c07; opacity: .75; }
+
+/* Çalışma kartı: dış kutu yok, kartlar doğrudan lime zeminde koyu mor */
+.reader .flow-try .try-reflect { --try-ink: #141c07; background: none; border: 0; padding: 0; color: #141c07; }
+.reader .flow-try .ws-card { --try-ink: var(--lime); background: #1e1633; border-color: #3a2d5c; color: #fff; }
+.reader .flow-try .worksheet-clear { border-color: #141c0766; }
+.reader .flow-try .done-toggle { color: #141c07; }
+.reader .flow-try .worksheet-clear:disabled { opacity: .6; }
