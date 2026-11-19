@@ -6,7 +6,35 @@ import { clearAnswers, getState, markDone, setAnswer, visit } from "../store.js"
 import { currentSession, finishSession, startSession } from "../timer.js";
 import { haptic, platform, saveCalendarEvent } from "../device.js";
 import { deck, isAmbience, toggleAmbience } from "../cassette.js";
+import { quickSilence, quickSilenceState } from "../silence.js";
+import { holdRain, isRaining, onRainChange, rainVolume, releaseRain, setRainVolume, startRain, stopRain } from "../rain.js";
 import { notFoundView } from "./not-found.js";
+
+const BACK_TO_DESK = "şimdi telefonunu görüş alanından çıkarıp masana dön.";
+
+/** The status line under the one-tap Do Not Disturb button ("silence" action); no timer is shown. */
+function silenceStatus(state) {
+  switch (state) {
+    case "on":
+    case "shortcut":
+      return html`<strong>Rahatsız Etme aktif</strong> — ${BACK_TO_DESK}<small>3 saat sonra kendiliğinden kapanır.</small>`;
+    case "already-on":
+      return html`<strong>Rahatsız Etme zaten açık</strong> — ${BACK_TO_DESK}`;
+    case "needs-permission":
+      return html`Rahatsız Etme'yi açabilmem için bir kez izin vermen gerekiyor. <a href="#/odak/sessiz">İzni ver →</a>`;
+    case "ios-setup":
+      return html`Tek dokunuşla açmak için bir kez “Moda Gir Odak” kestirmesini kur. <a href="#/odak/sessiz">Kur →</a>
+        <small>Şimdilik Denetim Merkezi'nden Rahatsız Etme'yi aç; sonra telefonunu bırak.</small>`;
+    case "shortcut-error":
+      return html`Kestirme çalışmadı. Rahatsız Etme'yi Denetim Merkezi'nden aç; sonra telefonunu bırak. <a href="#/odak/sessiz">Kestirmeyi kontrol et →</a>`;
+    case "manual":
+      return html`Rahatsız Etme'yi telefonunun ayarlarından aç; ${BACK_TO_DESK}`;
+    default:
+      return "";
+  }
+}
+
+const rainLabel = (action, playing) => (playing ? "Yağmur sesini durdur" : action.label);
 
 function defaultStart(action) {
   const date = new Date();
@@ -32,6 +60,12 @@ function primaryAction(item, state) {
   const actions = item.steps.try.actions;
   const focus = actions.find(a => a.type === "focus");
   if (focus) return { kind: "focus", action: focus, label: "Odaklanmaya başla", meta: focusMeta(focus) };
+  if (actions.some(a => a.type === "silence")) return { kind: "silence", label: "Rahatsız Etme'yi aç", meta: "Sayaç yok · telefonunu bırak" };
+  const ambient = actions.find(a => a.type === "ambient");
+  if (ambient) {
+    const playing = isRaining(item.slug);
+    return { kind: "ambient", action: ambient, label: playing ? "Yağmur sesini durdur" : "Yağmur sesini başlat", meta: "Süre sınırı yok · internet gerekmez" };
+  }
   if (actions.some(a => a.type === "calendar")) return { kind: "calendar", label: "Takvime ekle", meta: "Hatırlatıcı planla" };
   const done = state.progress[item.id]?.done;
   return { kind: "done", label: done ? "Denendi ✓" : "Denedim", meta: "Bugünkü adımını işaretle" };
@@ -48,6 +82,30 @@ function secondaryActions(item, state, primaryKind) {
           <span class="try-focus-play" aria-hidden="true">▶</span>
           <span><strong>${action.label}</strong><small>${focusMeta(action)}</small></span>
         </button>`;
+    }
+    if (action.type === "silence") {
+      // No timer: switch Do Not Disturb on, then the ritual is to put the phone away.
+      return html`
+        <button type="button" class="try-option try-focus" data-silence-start>
+          <span class="try-focus-play" aria-hidden="true">${icon("moon", "try-icon")}</span>
+          <span><strong>${action.label}</strong><small>Sayaç yok · tek dokunuş</small></span>
+        </button>
+        <p class="try-status" role="status" data-silence-status>${silenceStatus(quickSilenceState(item.slug))}</p>`;
+    }
+    if (action.type === "ambient") {
+      // Endless rain, synthesised on the device (rain.js); stops when the screen is left.
+      const playing = isRaining(item.slug);
+      return html`
+        <div class="try-option try-rain" data-rain data-playing="${String(playing)}">
+          <button type="button" class="try-rain-toggle" data-rain-toggle aria-pressed="${String(playing)}">
+            <span class="try-focus-play" aria-hidden="true" data-rain-icon>${playing ? "❚❚" : "▶"}</span>
+            <span class="try-rain-text"><strong data-rain-label>${rainLabel(action, playing)}</strong><small>Süre sınırı yok · internet gerekmez</small></span>
+            <span class="rain-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </button>
+          <label class="rain-volume"><span>Ses</span>
+            <input type="range" min="0" max="100" step="1" value="${Math.round(rainVolume() * 100)}" data-rain-volume aria-label="Yağmur sesi seviyesi">
+          </label>
+        </div>`;
     }
     if (action.type === "calendar") {
       // The bottom "04 Dene" button scrolls to the first calendar form.
@@ -76,7 +134,7 @@ function secondaryActions(item, state, primaryKind) {
           </li>`)}</ol>
         ${total > 1 ? html`
           <div class="ws-dots" role="group" aria-label="Kart seç">${action.prompts.map((_, i) => html`
-            <button type="button" class="ws-dot" data-card-go="${i}" aria-label="Kart ${i + 1} / ${total}" aria-current="${i === 0}"><i></i></button>`)}
+            <button type="button" class="ws-dot" data-card-go="${i}" aria-label="Kart ${i + 1} / ${total}" aria-current="${String(i === 0)}"><i></i></button>`)}
           </div>` : ""}
         <button type="button" class="worksheet-clear" data-worksheet-clear ${answers.some(Boolean) ? "" : "disabled"}>Temizle · yeni oturum</button>
       </div>`;
@@ -175,7 +233,7 @@ export function strategyView(slug, startStep = 1) {
         <footer class="cta-bar">
           <button type="button" class="cta" data-primary>
             <span class="tape-play" aria-hidden="true">▶</span>
-            <span class="cta-text"><strong><span class="cta-step">04 Dene —</span> ${primary.label}</strong><small>${primary.meta}</small></span>
+            <span class="cta-text"><strong><span class="cta-step">04 Dene —</span> <span data-cta-label>${primary.label}</span></strong><small>${primary.meta}</small></span>
           </button>
         </footer>
       </div>`,
@@ -237,9 +295,49 @@ export function strategyView(slug, startStep = 1) {
       };
       root.querySelector("[data-focus-start]")?.addEventListener("click", startFocus);
 
+      // One-tap Do Not Disturb without a timer ("silence").
+      const silenceButton = root.querySelector("[data-silence-start]");
+      const silenceStatusLine = root.querySelector("[data-silence-status]");
+      const runSilence = async () => {
+        if (!silenceButton || silenceButton.disabled) return;
+        silenceButton.disabled = true;
+        silenceStatusLine.textContent = "Rahatsız Etme açılıyor…";
+        const state = await quickSilence(item.slug);
+        silenceStatusLine.innerHTML = String(silenceStatus(state));
+        silenceButton.disabled = false;
+        haptic(state === "on" || state === "already-on" ? "success" : "light");
+      };
+      silenceButton?.addEventListener("click", runSilence);
+
+      // Rain player ("ambient"): keeps playing across in-place re-renders of this screen.
+      holdRain(item.slug);
+      const rainBox = root.querySelector("[data-rain]");
+      const rainAction = actions.find(a => a.type === "ambient");
+      const showRain = playing => {
+        if (!rainBox) return;
+        rainBox.dataset.playing = String(playing);
+        rainBox.querySelector("[data-rain-toggle]").setAttribute("aria-pressed", String(playing));
+        rainBox.querySelector("[data-rain-icon]").textContent = playing ? "❚❚" : "▶";
+        rainBox.querySelector("[data-rain-label]").textContent = rainLabel(rainAction, playing);
+        const ctaLabel = root.querySelector("[data-cta-label]");
+        if (primary.kind === "ambient" && ctaLabel) ctaLabel.textContent = playing ? "Yağmur sesini durdur" : "Yağmur sesini başlat";
+      };
+      const unsubscribeRain = onRainChange(showRain);
+      const toggleRain = () => {
+        if (isRaining(item.slug)) stopRain();
+        else if (!startRain(item.slug)) rainBox?.querySelector("small")?.replaceChildren("Bu cihaz sesi oynatamıyor.");
+        haptic();
+      };
+      rainBox?.querySelector("[data-rain-toggle]").addEventListener("click", toggleRain);
+      rainBox?.querySelector("[data-rain-volume]").addEventListener("input", event => setRainVolume(event.target.value / 100));
+
       root.querySelector("[data-primary]").addEventListener("click", () => {
         if (primary.kind === "focus") {
           startFocus();
+        } else if (primary.kind === "silence") {
+          runSilence();
+        } else if (primary.kind === "ambient") {
+          toggleRain();
         } else if (primary.kind === "calendar") {
           const form = root.querySelector("#dene-takvim");
           form.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -377,7 +475,11 @@ export function strategyView(slug, startStep = 1) {
         haptic();
       });
 
-      return () => observer.disconnect();
+      return () => {
+        observer.disconnect();
+        unsubscribeRain();
+        releaseRain(item.slug); // leaving the screen stops the rain and closes its AudioContext
+      };
     },
   };
 }

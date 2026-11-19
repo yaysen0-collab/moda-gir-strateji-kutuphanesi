@@ -33,6 +33,7 @@ HEX_COLOR = re.compile(r"#[0-9A-Fa-f]{6}")
 DEFAULT_ACTION = {"odaklanma": ("focus", 25), "zaman-yonetimi": ("calendar", 15)}
 FALLBACK_ACTION = ("focus", 10)
 ACTION_CHOICES = {"", "focus", "calendar", "none"}
+AMBIENT_SOUNDS = {"rain"}
 
 
 # ---------------------------------------------------------------- doğrulama
@@ -87,8 +88,15 @@ def validate_action(action, where):
         check(isinstance(prompts, list) and 1 <= len(prompts) <= 5, f"{where}.prompts", "1–5 soru içermeli.")
         for index, prompt in enumerate(prompts):
             text(prompt, f"{where}.prompts[{index}]", 200)
+    elif kind == "silence":
+        # Sayaçsız: yalnızca Rahatsız Etme'yi açar, telefonu bırakma ritüeli.
+        keys(action, where, ("type", "label"))
+    elif kind == "ambient":
+        # Süresiz, çevrimdışı sentezlenen arka plan sesi.
+        keys(action, where, ("type", "label", "sound"))
+        check(action["sound"] in AMBIENT_SOUNDS, f"{where}.sound", f"{', '.join(sorted(AMBIENT_SOUNDS))} olmalı.")
     else:
-        raise Invalid(f"{where}.type: focus, calendar veya reflect olmalı.")
+        raise Invalid(f"{where}.type: focus, calendar, reflect, silence veya ambient olmalı.")
     text(action["label"], f"{where}.label", 60)
 
 

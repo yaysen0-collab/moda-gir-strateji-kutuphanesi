@@ -609,6 +609,150 @@
           ]
         }
       }
+    },
+    {
+      "id": "telefonun-sessiz-varligi-beyin-gocu-etkisi",
+      "slug": "telefonun-sessiz-varligi-beyin-gocu-etkisi",
+      "title": "Telefonun Sessiz Varlığı Bile Odağını Böler",
+      "category": "odaklanma",
+      "theme": "dikkat",
+      "accentColor": "#1D4ED8",
+      "summary": "Telefonun kapalı veya ters çevrilmiş halde bile görüş alanındayken zihinsel kapasitenin bir kısmını tüketir; onu başka bir odaya koyarak tam zihinsel berraklık kazan.",
+      "minutes": 1,
+      "person": "Adrian F. Ward",
+      "source": {
+        "note": "Journal of the Association for Consumer Research (2017) — Prof. Adrian F. Ward & Teksas Üniversitesi Deneyi",
+        "url": null
+      },
+      "intents": [
+        "telefon masada",
+        "telefonu uzaklaştırmak",
+        "zihinsel berraklık"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Telefonunu sessize alıp ekranını aşağı çevirerek masaya koyduğunda gerçekten güvende misin?\nAraştırmalar, telefonun sadece görüş alanında veya elinin uzanabileceği mesafede durmasının bile, ona dokunmasan dahi beyninin çalışma belleğini gizlice tükettiğini gösteriyor."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Beyin Göçü (Brain Drain) Etkisi: Teksas Üniversitesi'nden Prof. Adrian F. Ward'ın 800 kişiyle yaptığı deneyde, telefonu sessizde masada duran kişilerin bilişsel kapasite testlerinde, telefonu başka bir odada olanlara kıyasla belirgin biçimde daha düşük puan aldığı kanıtlandı.\nGörüş alanından çıkan zihinden de çıkar: Telefon masadayken beynin bir kısmı sürekli 'bakma' frenine basmak için enerji harcar; başka bir odaya bıraktığında bu gizli nöbet biter."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Telefonu odadan çıkar: Derin odak gerektiren işlerde telefonunu sessize veya uçak moduna alıp görüş alanının tamamen dışına (yan odaya veya kapalı bir çantaya) bırak.\nAcil durum filtresi kur: Sadece çok kritik 1–2 kişinin aramasına izin veren Rahatsız Etme ayarını aç ki 'ya acil bir şey olursa?' endişesiyle geri dönme."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Şimdi tek dokunuşla Rahatsız Etme modunu aktif et (veya uçak moduna al), telefonunu görüş alanından çıkarıp yan odaya bırak ve masana dön.",
+          "actions": [
+            {
+              "type": "silence",
+              "label": "Rahatsız Etme Modunu Aç ve Telefonu Bırak"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "zihnini-yoran-sesi-birak-isitsel-maskeleme",
+      "slug": "zihnini-yoran-sesi-birak-isitsel-maskeleme",
+      "title": "Zihnini Yoran Sesi Bırak, Odak Frekansına Geç",
+      "category": "odaklanma",
+      "theme": "zihin",
+      "accentColor": "#0F766E",
+      "summary": "İnsan konuşmaları ve ani ortam sesleri beynin dil merkezini sürekli tetikler; sabit frekanslı bir yağmur sesiyle dış gürültüyü maskeleyerek derin odağını koru.",
+      "minutes": 1,
+      "person": "Evans & Johnson",
+      "source": {
+        "note": "Ergonomics & Journal of Environmental Psychology — Evans & Johnson / Alakasız Konuşma Etkisi (Irrelevant Speech Effect)",
+        "url": null
+      },
+      "intents": [
+        "gürültülü ortam",
+        "konuşma sesleri",
+        "yağmur sesi"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Kafe ortamında veya evde yan odadan gelen konuşmalar arasında neden bir paragrafı üç kez okumak zorunda kalıyorsun?\nBeynin insan sesini ve sözlü müzikleri duyduğunda, sen istemesen bile kelimeleri çözmeye çalışır ve çalışma belleğini böler."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Alakasız Konuşma Etkisi: Bilişsel psikoloji araştırmaları, beynin anlaşılır insan seslerini veya sözlü şarkıları filtreleyemediğini, bu seslerin okuma ve problem çözme hızını doğrudan düşürdüğünü kanıtlıyor.\nİşitsel maskeleme kalkanı: Sabit ritimli, sözsüz yağmur sesi çevredeki ani ses sıçramalarını yumuşatarak zihne güvenli bir ses duvarı örer."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Sözsüz ses duvarı kur: Çalışırken sözlü şarkılar veya podcast dinlemek yerine tamamen sözsüz yağmur sesi kullan.\nSüre baskısı olmadan akışta kal: Kronometre kurmadan yağmur sesini aç ve dış dünyayı maskeleyerek işine gömül."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Kulaklığını tak, aşağıdan yağmur sesini başlat ve dış gürültüyü kapatıp işine odaklan.",
+          "actions": [
+            {
+              "type": "ambient",
+              "label": "Yağmur Sesini Başlat",
+              "sound": "rain"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gelecekteki-kendini-simdiden-bagla-on-taahhut",
+      "slug": "gelecekteki-kendini-simdiden-bagla-on-taahhut",
+      "title": "Gelecekteki Kendini Şimdiden Bağla (Ön Taahhüt)",
+      "category": "disiplin",
+      "theme": "planlama",
+      "accentColor": "#9D174D",
+      "summary": "İrade gücüne en zayıf olduğun anda güvenmek yerine, henüz zihnin berrakken gelecekteki dikkat dağıtıcı yolları şimdiden kilitle.",
+      "minutes": 1,
+      "person": "Dan Ariely",
+      "source": {
+        "note": "Psychological Science (2002) — Prof. Dan Ariely & Klaus Wertenbroch (Ön Taahhüt Deneyi)",
+        "url": null
+      },
+      "intents": [
+        "erteleme",
+        "irade yetmiyor",
+        "kendime söz vermek"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "'Birazdan başlarım' dediğin işler neden hep günün sonuna sıkışıyor?\nİnsan beyni gelecekteki kazancı küçümseyip o anki kolay hazzı seçmeye eğilimlidir; karar anı geldiğinde iradeye güvenmek çoğu zaman yenilgiyle biter."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Ulysses Sözleşmesi (Ön Taahhüt): MIT'de Prof. Dan Ariely ve Klaus Wertenbroch'un yaptığı deneyde, kendi sınırlarını önceden kilitleyen kişilerin çok daha az ertelediği ve daha yüksek performans gösterdiği kanıtlandı.\nSeçenekleri daraltmak özgürleştirir: Çalışma saatini ve o saatte kapalı olacak dikkat dağıtıcıları önceden kilitlediğinde, çalışma anı geldiğinde pazarlık yapacak alan kalmaz."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Dikkat dağıtıcıyı şimdiden kilitle: İraden henüz güçlüyken, çalışma saatinde elinin gideceği uygulamaları veya ortam engellerini önceden kapat.\nKendine bağlayıcı söz ver: Yapacağın işi ve başlama koşulunu netleştirip kendine taahhüt ver."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Aşağıdaki 3 ön taahhüt kartını doldurarak gelecekteki kendini şimdiden bağla.",
+          "actions": [
+            {
+              "type": "reflect",
+              "label": "Ön Taahhüt Kartlarını Doldur",
+              "prompts": [
+                "Bugün beni en çok oyalama ihtimali olan tek dikkat dağıtıcı hangisi?",
+                "Çalışma saati gelmeden önce bu dikkat dağıtıcıyı şimdiden hangi adımla kilitleyebilirim?",
+                "Bugün kendime verdiğim en kesin odak sözü ve başlangıç koşulu nedir?"
+              ]
+            }
+          ]
+        }
+      }
     }
   ]
 }

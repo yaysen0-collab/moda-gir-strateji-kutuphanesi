@@ -46,6 +46,16 @@ Takvim hatırlatıcısı. `dayOffset` gün sonra, `time` saatinde başlayan bir 
 ```
 Dene kartında "Kendine sor" soruları olarak gösterilir (1–5 soru). Her sorunun altında isteğe bağlı bir not alanı vardır; yazılanlar cihazda strateji `slug` değerine göre saklanır ve "Temizle · yeni oturum" ile silinir. Yönetimdeki "Yazdırılabilir çalışma kartı" alanından üretilir.
 
+```json
+{"type": "silence", "label": "Rahatsız Etme Modunu Aç ve Telefonu Bırak"}
+```
+Sayaçsız Rahatsız Etme. Sayaç başlatmaz; Android'de Rahatsız Etme'yi açar, iOS'ta "Moda Gir Odak" kestirmesini çalıştırır, ardından "Rahatsız Etme aktif" bildirimini gösterir. Unutulmasın diye 3 saat sonra kendiliğinden kapanır.
+
+```json
+{"type": "ambient", "label": "Yağmur Sesini Başlat", "sound": "rain"}
+```
+Süresiz arka plan sesi oynatıcısı (başlat/durdur, ses seviyesi). Ses cihazda sentezlenir, internet gerekmez. Şimdilik yalnızca `rain`. Stratejiden çıkınca durur.
+
 Yönetim ekranında "Uygulamadaki Dene düğmesi" **Otomatik** bırakılırsa: Odaklanma için 25 dk odak, Zaman Yönetimi için takvim, diğer kategoriler için 10 dk odak kullanılır.
 
 Bilinmeyen ya da yazım hatası olan alanlar doğrulamada hata verir. Yeni bir alan eklemek için önce `icerik-aktar.py` dosyasındaki şemayı güncelle ve `schemaVersion` değerini artır.

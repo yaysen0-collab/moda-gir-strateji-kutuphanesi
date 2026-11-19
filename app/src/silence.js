@@ -64,6 +64,42 @@ export async function silenceOff() {
   if (platform === "android") await FocusMode.restore().catch(() => {});
 }
 
+// ---------------------------------------------------------------- sayaçsız Rahatsız Etme ("silence" aksiyonu)
+
+/** Without a timer, Do Not Disturb still switches itself off after this long, so it is never forgotten. */
+export const QUICK_SILENCE_MINUTES = 180;
+let quick = null; // { slug, state } of the last one-tap silence, shown again after a re-render
+
+/** The last one-tap silence result for this strategy, or null. */
+export const quickSilenceState = slug => (quick?.slug === slug ? quick.state : null);
+
+/**
+ * Turns Do Not Disturb on without starting a focus session.
+ * Resolves to "on" | "already-on" | "needs-permission" | "shortcut" | "ios-setup" | "shortcut-error" | "manual".
+ */
+export async function quickSilence(slug) {
+  let state = "manual";
+  if (platform === "android") {
+    try {
+      ({ state } = await FocusMode.enable({ until: Date.now() + QUICK_SILENCE_MINUTES * 60_000 }));
+    } catch {
+      state = "manual";
+    }
+  } else if (platform === "ios") {
+    if (!getState().settings.iosShortcut) state = "ios-setup";
+    else {
+      try {
+        await FocusMode.runShortcut({ name: SHORTCUT_NAME, input: String(QUICK_SILENCE_MINUTES), returnUrl: `modagir://strateji/${slug}` });
+        state = "shortcut";
+      } catch {
+        state = "shortcut-error";
+      }
+    }
+  }
+  quick = { slug, state };
+  return state;
+}
+
 export async function requestSilencePermission() {
   if (platform === "android") await FocusMode.requestPermission().catch(() => {});
 }
@@ -125,6 +161,14 @@ export async function connectSilence(app) {
   // Coming back from Shortcuts: modagir://odak[/sessiz][?errorMessage=…]
   App.addListener("appUrlOpen", ({ url }) => {
     const parsed = new URL(url);
+    // Back from the one-tap silence of a strategy: modagir://strateji/<slug>[?errorMessage=…]
+    if (parsed.host === "strateji") {
+      const slug = parsed.pathname.replace(/^\//, "");
+      if (parsed.searchParams.has("errorMessage") && quick?.slug === slug) quick.state = "shortcut-error";
+      if (location.hash === `#/strateji/${slug}`) app.render({ keepScroll: true }); // still there: refresh the status
+      else app.navigate(`/strateji/${slug}`);
+      return;
+    }
     const session = getState().session;
     if (parsed.searchParams.has("errorMessage") && session) report(session.startedAt, "shortcut-error");
     app.navigate(parsed.pathname === "/sessiz" ? "/odak/sessiz" : "/odak");
