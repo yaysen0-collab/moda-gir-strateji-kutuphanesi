@@ -152,6 +152,57 @@
       }
     },
     {
+      "id": "odagini-tek-bir-mekana-muhurle-baglama-bagli-bellek",
+      "slug": "odagini-tek-bir-mekana-muhurle-baglama-bagli-bellek",
+      "title": "Odağını Tek Bir Mekâna Mühürle",
+      "category": "odaklanma",
+      "theme": "planlama",
+      "accentColor": "#3F6212",
+      "summary": "Yatakta veya yemek masasında çalışmak beyninin dinlenme ve odak sinyallerini karıştırır; beynine tek bir çalışma köşesi tanımlayarak o noktaya oturduğun an otomatik odaklanmayı tetikle.",
+      "minutes": 1,
+      "person": "Alan D. Baddeley & Richard R. Bootzin",
+      "source": {
+        "note": "British Journal of Psychology — Prof. Alan D. Baddeley & Prof. Richard R. Bootzin (Context-Dependent Memory & Stimulus Control)",
+        "url": null
+      },
+      "intents": [
+        "yatakta çalışmak",
+        "çalışma köşesi",
+        "evde odaklanamıyorum"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Yatakta uzanırken veya televizyon karşısındaki koltukta dizüstü bilgisayarını açtığında neden 10 dakika içinde uykun geliyor ya da elin sosyal medyaya kayıyor?\nBeynin fiziksel mekânlarla zihinsel durumlar arasında güçlü bağlar kurar; dinlendiğin yerde çalışmaya kalkıştığında beynin eski alışkanlığını devreye sokar."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Bağlama Bağlı Bellek ve Uyaran Kontrolü: Psikolog Prof. Alan Baddeley ve Richard Bootzin'in araştırmaları, beynin bulunduğu fiziksel ortama göre otomatik olarak 'çalışma' ya da 'gevşeme' moduna geçtiğini gösteriyor.\nTek mekân, tek görev şartlanması: Sadece derin çalışma için ayırdığın tek bir sandalye veya masa köşesi belirlediğinde, bir süre sonra o noktaya oturduğun saniye beynin pazarlık etmeden odak moduna geçer."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Sadece çalışmaya ait bir köşe seç: Bu noktada asla sosyal medyada gezinme, video izleme veya oyun oynama; sıkıldığında kalkıp başka bir yere geç.\nMekânı küçük bir fiziksel işaretle mühürle: O masaya oturduğunda sadece çalışma lambasını açmak veya özel bir defteri önüne koymak beynine 'şu an odak alanındasın' sinyali verir."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Aşağıdaki çalışma kartına sadece derin çalışma için mühürleyeceğin fiziksel köşeyi ve o masada kesinlikle yasaklayacağın tek alışkanlığı yaz.",
+          "actions": [
+            {
+              "type": "reflect",
+              "label": "Odak Köşesi Kartını Doldur",
+              "prompts": [
+                "Sadece derin çalışma için mühürleyeceğim tek masa, sandalye veya köşe neresi?",
+                "Bu çalışma noktasında yapmayı kesinlikle yasaklayacağım (telefon kaydırma, video izleme vb.) alışkanlık hangisi?",
+                "Bu noktaya oturduğumda beynime 'şimdi moda giriyoruz' sinyali verecek küçük fiziksel işaret (lamba, kulaklık, tek defter) ne olacak?"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "ates-citirtisiyla-sinir-sistemini-sakinlestir",
       "slug": "ates-citirtisiyla-sinir-sistemini-sakinlestir",
       "title": "Ateş Çıtırtısıyla Sinir Sistemini Sakinleştir",
@@ -199,50 +250,50 @@
       }
     },
     {
-      "id": "odagini-tek-bir-mekana-muhurle-baglama-bagli-bellek",
-      "slug": "odagini-tek-bir-mekana-muhurle-baglama-bagli-bellek",
-      "title": "Odağını Tek Bir Mekâna Mühürle",
-      "category": "odaklanma",
-      "theme": "planlama",
-      "accentColor": "#3F6212",
-      "summary": "Yatakta veya yemek masasında çalışmak beyninin dinlenme ve odak sinyallerini karıştırır; beynine tek bir çalışma köşesi tanımlayarak o noktaya oturduğun an otomatik odaklanmayı tetikle.",
+      "id": "zihnini-asiri-yukleme-uc-parcaya-bol",
+      "slug": "zihnini-asiri-yukleme-uc-parcaya-bol",
+      "title": "Zihnini Aşırı Yükleme, 3 Parçaya Böl",
+      "category": "disiplin",
+      "theme": "hazirlik",
+      "accentColor": "#A21CAF",
+      "summary": "İnsan beyninin çalışma belleği aynı anda yalnızca 3 ila 4 bilgi parçasını tutabilir; karmaşık bir işi 3 net adıma bölerek bilişsel tıkanmayı aş.",
       "minutes": 1,
-      "person": "Alan D. Baddeley & Richard R. Bootzin",
+      "person": "Nelson Cowan",
       "source": {
-        "note": "British Journal of Psychology — Prof. Alan D. Baddeley & Prof. Richard R. Bootzin (Context-Dependent Memory & Stimulus Control)",
+        "note": "Behavioral and Brain Sciences (2001) — Prof. Nelson Cowan (Çalışma Belleği Kapasitesi / The Magical Number 4)",
         "url": null
       },
       "intents": [
-        "yatakta çalışmak",
-        "çalışma köşesi",
-        "evde odaklanamıyorum"
+        "iş gözümde büyüyor",
+        "nereden başlasam",
+        "karmaşık proje"
       ],
       "cover": null,
       "sample": false,
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Yatakta uzanırken veya televizyon karşısındaki koltukta dizüstü bilgisayarını açtığında neden 10 dakika içinde uykun geliyor ya da elin sosyal medyaya kayıyor?\nBeynin fiziksel mekânlarla zihinsel durumlar arasında güçlü bağlar kurar; dinlendiğin yerde çalışmaya kalkıştığında beynin eski alışkanlığını devreye sokar."
+          "body": "Büyük bir projeye veya karmaşık bir konuya baktığında zihnin neden donup kalıyor ve hemen kolay bir oyalanmaya kaçıyor?\nBeynin çalışma belleği (zihinsel çalışma masası) sanıldığından çok daha küçüktür; masanın üstüne aynı anda 10 dosya yığdığında hiçbirini işleyemezsin."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Bağlama Bağlı Bellek ve Uyaran Kontrolü: Psikolog Prof. Alan Baddeley ve Richard Bootzin'in araştırmaları, beynin bulunduğu fiziksel ortama göre otomatik olarak 'çalışma' ya da 'gevşeme' moduna geçtiğini gösteriyor.\nTek mekân, tek görev şartlanması: Sadece derin çalışma için ayırdığın tek bir sandalye veya masa köşesi belirlediğinde, bir süre sonra o noktaya oturduğun saniye beynin pazarlık etmeden odak moduna geçer."
+          "body": "Sihirli 4 Sınırı: Missouri Üniversitesi'nden bilişsel psikolog Prof. Nelson Cowan'ın araştırmaları, insan çalışma belleğinin aynı anda aktif olarak en fazla 3 ila 4 bilgi parçasını (chunk) tutabildiğini kanıtladı.\nBilişsel yükü düşürmek: Büyük bir görevi yalnızca 3 somut parçaya böldüğünde zihnin tehdit ve tıkanma hissini bırakır, doğrudan ilk parçayı işlemeye başlar."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Sadece çalışmaya ait bir köşe seç: Bu noktada asla sosyal medyada gezinme, video izleme veya oyun oynama; sıkıldığında kalkıp başka bir yere geç.\nMekânı küçük bir fiziksel işaretle mühürle: O masaya oturduğunda sadece çalışma lambasını açmak veya özel bir defteri önüne koymak beynine 'şu an odak alanındasın' sinyali verir."
+          "body": "Büyük işi 3 mikro parçaya ayır: Masaya oturduğunda tüm projeyi değil, yalnızca ilk 3 küçük adımı gör.\nSadece 1. parçayı masada tut: Diğer iki parçayı kartına yazıp zihninden çıkar."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Aşağıdaki çalışma kartına sadece derin çalışma için mühürleyeceğin fiziksel köşeyi ve o masada kesinlikle yasaklayacağın tek alışkanlığı yaz.",
+          "body": "Aşağıdaki çalışma kartına elindeki karmaşık işi 3 küçük parçaya bölerek yaz ve sadece ilkiyle başla.",
           "actions": [
             {
               "type": "reflect",
-              "label": "Odak Köşesi Kartını Doldur",
+              "label": "3 Parça Kartını Doldur",
               "prompts": [
-                "Sadece derin çalışma için mühürleyeceğim tek masa, sandalye veya köşe neresi?",
-                "Bu çalışma noktasında yapmayı kesinlikle yasaklayacağım (telefon kaydırma, video izleme vb.) alışkanlık hangisi?",
-                "Bu noktaya oturduğumda beynime 'şimdi moda giriyoruz' sinyali verecek küçük fiziksel işaret (lamba, kulaklık, tek defter) ne olacak?"
+                "Şu an gözümde büyüyen veya zihnimi tıkayan karmaşık iş hangisi?",
+                "Bu işi sadece 3 küçük parçaya bölsem 1., 2. ve 3. adımlar neler olur?",
+                "Diğer ikisini unutup şu an sadece hangi 1. parçayı tamamlayacağım?"
               ]
             }
           ]
@@ -497,97 +548,50 @@
       }
     },
     {
-      "id": "zihnini-yoran-sesi-birak-isitsel-maskeleme",
-      "slug": "zihnini-yoran-sesi-birak-isitsel-maskeleme",
-      "title": "Zihnini Yoran Sesi Bırak, Odak Frekansına Geç",
+      "id": "irade-enerjini-sabaha-sakla",
+      "slug": "irade-enerjini-sabaha-sakla",
+      "title": "İrade Enerjini Sabaha Sakla (Karar Yorgunluğu)",
       "category": "odaklanma",
       "theme": "zihin",
-      "accentColor": "#0F766E",
-      "summary": "İnsan konuşmaları ve ani ortam sesleri beynin dil merkezini sürekli tetikler; sabit frekanslı bir yağmur sesiyle dış gürültüyü maskeleyerek derin odağını koru.",
+      "accentColor": "#CA8A04",
+      "summary": "Gün içinde ne giyeceğin, ne yiyeceğin veya hangi mesaja döneceğin gibi küçük kararlar zihinsel pilini tüketir; rutin kararları sabitleyip zihnini asıl işine sakla.",
       "minutes": 1,
-      "person": "Evans & Johnson",
+      "person": "Roy Baumeister",
       "source": {
-        "note": "Ergonomics & Journal of Environmental Psychology — Evans & Johnson / Alakasız Konuşma Etkisi (Irrelevant Speech Effect)",
+        "note": "Sosyal Psikoloji & Nöroekonomi — Roy Baumeister & Jonathan Levav",
         "url": null
       },
       "intents": [
-        "gürültülü ortam",
-        "konuşma sesleri",
-        "yağmur sesi"
+        "karar yorgunluğu",
+        "sabah rutini",
+        "öğleden sonra enerjim düşüyor"
       ],
       "cover": null,
       "sample": false,
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Kafe ortamında veya evde yan odadan gelen konuşmalar arasında neden bir paragrafı üç kez okumak zorunda kalıyorsun?\nBeynin insan sesini ve sözlü müzikleri duyduğunda, sen istemesen bile kelimeleri çözmeye çalışır ve çalışma belleğini böler."
+          "body": "Öğleden sonra neden en basit işe bile başlayamıyorsun? Gün içinde verdiğin her küçük karar beyninin ön lobundaki irade yakıtını tüketir.\nKarar yorgunluğu sızıntısı: Zihinsel pilin boşaldığında beynin zor işlerden kaçar, bunun yerine zahmetsiz olan ertelemeye sığınır."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Alakasız Konuşma Etkisi: Bilişsel psikoloji araştırmaları, beynin anlaşılır insan seslerini veya sözlü şarkıları filtreleyemediğini, bu seslerin okuma ve problem çözme hızını doğrudan düşürdüğünü kanıtlıyor.\nİşitsel maskeleme kalkanı: Sabit ritimli, sözsüz yağmur sesi çevredeki ani ses sıçramalarını yumuşatarak zihne güvenli bir ses duvarı örer."
+          "body": "İrade sınırlı bir kaynaktır: Roy Baumeister'in deneyleri, arka arkaya karar veren kişilerin özdenetim ve odaklanma gücünün hızla düştüğünü kanıtladı.\nKüçük kararları önceden dondur: Günün başlangıcını ve ilk yapacağın görevi bir gece önceden sabitlediğinde sabah zihnini hiç harcamadan derin çalışmaya girersin."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Sözsüz ses duvarı kur: Çalışırken sözlü şarkılar veya podcast dinlemek yerine tamamen sözsüz yağmur sesi kullan.\nSüre baskısı olmadan akışta kal: Kronometre kurmadan yağmur sesini aç ve dış dünyayı maskeleyerek işine gömül."
+          "body": "İlk 90 dakikayı kararsız bırak: Sabah uyandığında 'bugün ne yapsam?' diye düşünme; bir akşam önceden belirlediğin tek görevi masanda hazır beklet.\nSabah rutini sürtünmesini sıfırla: Masayı toplamak, dosyayı açmak ve telefonu sessize almak gibi hazırlıkları geceden tamamla."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Kulaklığını tak, aşağıdan yağmur sesini başlat ve dış gürültüyü kapatıp işine odaklan.",
-          "actions": [
-            {
-              "type": "ambient",
-              "label": "Yağmur Sesini Başlat",
-              "sound": "rain"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "zihnini-asiri-yukleme-uc-parcaya-bol",
-      "slug": "zihnini-asiri-yukleme-uc-parcaya-bol",
-      "title": "Zihnini Aşırı Yükleme, 3 Parçaya Böl",
-      "category": "disiplin",
-      "theme": "hazirlik",
-      "accentColor": "#A21CAF",
-      "summary": "İnsan beyninin çalışma belleği aynı anda yalnızca 3 ila 4 bilgi parçasını tutabilir; karmaşık bir işi 3 net adıma bölerek bilişsel tıkanmayı aş.",
-      "minutes": 1,
-      "person": "Nelson Cowan",
-      "source": {
-        "note": "Behavioral and Brain Sciences (2001) — Prof. Nelson Cowan (Çalışma Belleği Kapasitesi / The Magical Number 4)",
-        "url": null
-      },
-      "intents": [
-        "iş gözümde büyüyor",
-        "nereden başlasam",
-        "karmaşık proje"
-      ],
-      "cover": null,
-      "sample": false,
-      "steps": {
-        "discover": {
-          "title": "Yöntemin özü",
-          "body": "Büyük bir projeye veya karmaşık bir konuya baktığında zihnin neden donup kalıyor ve hemen kolay bir oyalanmaya kaçıyor?\nBeynin çalışma belleği (zihinsel çalışma masası) sanıldığından çok daha küçüktür; masanın üstüne aynı anda 10 dosya yığdığında hiçbirini işleyemezsin."
-        },
-        "understand": {
-          "title": "Neden işe yarar?",
-          "body": "Sihirli 4 Sınırı: Missouri Üniversitesi'nden bilişsel psikolog Prof. Nelson Cowan'ın araştırmaları, insan çalışma belleğinin aynı anda aktif olarak en fazla 3 ila 4 bilgi parçasını (chunk) tutabildiğini kanıtladı.\nBilişsel yükü düşürmek: Büyük bir görevi yalnızca 3 somut parçaya böldüğünde zihnin tehdit ve tıkanma hissini bırakır, doğrudan ilk parçayı işlemeye başlar."
-        },
-        "adapt": {
-          "title": "Kendi hayatına taşı",
-          "body": "Büyük işi 3 mikro parçaya ayır: Masaya oturduğunda tüm projeyi değil, yalnızca ilk 3 küçük adımı gör.\nSadece 1. parçayı masada tut: Diğer iki parçayı kartına yazıp zihninden çıkar."
-        },
-        "try": {
-          "title": "Bugün ne yapabilirsin?",
-          "body": "Aşağıdaki çalışma kartına elindeki karmaşık işi 3 küçük parçaya bölerek yaz ve sadece ilkiyle başla.",
+          "body": "Oturuma başlamadan önce aşağıdaki soruları kendine sor.",
           "actions": [
             {
               "type": "reflect",
-              "label": "3 Parça Kartını Doldur",
+              "label": "Karar Yorgunluğu Kartını Gözden Geçir",
               "prompts": [
-                "Şu an gözümde büyüyen veya zihnimi tıkayan karmaşık iş hangisi?",
-                "Bu işi sadece 3 küçük parçaya bölsem 1., 2. ve 3. adımlar neler olur?",
-                "Diğer ikisini unutup şu an sadece hangi 1. parçayı tamamlayacağım?"
+                "Bugün gün içinde enerjimi gizlice tüketen gereksiz küçük kararlar neler?",
+                "Yarın sabah masaya oturduğum ilk saniyede hiç düşünmeden başlayacağım tek görev belli mi?",
+                "Çalışma öncesi hazırlıklarımı (dosya, masa, sessiz mod) bir gece önceden sabitleyebilir miyim?"
               ]
             }
           ]
@@ -644,38 +648,38 @@
       }
     },
     {
-      "id": "irade-enerjini-sabaha-sakla",
-      "slug": "irade-enerjini-sabaha-sakla",
-      "title": "İrade Enerjini Sabaha Sakla (Karar Yorgunluğu)",
+      "id": "en-kuvvetli-aninda-hamle-yap",
+      "slug": "en-kuvvetli-aninda-hamle-yap",
+      "title": "En Kuvvetli Anında Hamle Yap (Tetkik Kuralı)",
       "category": "odaklanma",
-      "theme": "zihin",
-      "accentColor": "#CA8A04",
-      "summary": "Gün içinde ne giyeceğin, ne yiyeceğin veya hangi mesaja döneceğin gibi küçük kararlar zihinsel pilini tüketir; rutin kararları sabitleyip zihnini asıl işine sakla.",
+      "theme": "hazirlik",
+      "accentColor": "#B91C1C",
+      "summary": "Hazırlıksız ve yorgun bir zihinle işe atılmak yerine, işin tüm detaylarını önceden tetkik et ve enerjinin en yüksek olduğu anda harekete geç.",
       "minutes": 1,
-      "person": "Roy Baumeister",
+      "person": "Fatih Sultan Mehmed",
       "source": {
-        "note": "Sosyal Psikoloji & Nöroekonomi — Roy Baumeister & Jonathan Levav",
+        "note": "Osmanlı Dâhileri (Çamlıca Yayınları, s. 74–75) — Fatih Sultan Mehmed Han'ın Sefer Disiplini",
         "url": null
       },
       "intents": [
-        "karar yorgunluğu",
-        "sabah rutini",
-        "öğleden sonra enerjim düşüyor"
+        "hazırlık yapmak",
+        "enerjimi doğru kullanmak",
+        "işe başlamadan önce"
       ],
       "cover": null,
       "sample": false,
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Öğleden sonra neden en basit işe bile başlayamıyorsun? Gün içinde verdiğin her küçük karar beyninin ön lobundaki irade yakıtını tüketir.\nKarar yorgunluğu sızıntısı: Zihinsel pilin boşaldığında beynin zor işlerden kaçar, bunun yerine zahmetsiz olan ertelemeye sığınır."
+          "body": "Neden çabuk tıkanıyorsun? Yapacağın işin zorluklarını ve olası engellerini önceden analiz etmeden masaya oturduğunda ilk pürüzde dikkatin dağılır.\nYanlış zamanlama hatası: Zihninin en yorgun olduğu saatlerde en kritik işlere kalkışmak, elindeki işi olduğundan ağır gösterir."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "İrade sınırlı bir kaynaktır: Roy Baumeister'in deneyleri, arka arkaya karar veren kişilerin özdenetim ve odaklanma gücünün hızla düştüğünü kanıtladı.\nKüçük kararları önceden dondur: Günün başlangıcını ve ilk yapacağın görevi bir gece önceden sabitlediğinde sabah zihnini hiç harcamadan derin çalışmaya girersin."
+          "body": "En ince noktasına kadar tetkik et: Fatih Sultan Mehmed, gideceği yeri, engelleri ve kendi kuvvetini önceden en ince detayına kadar planlardı.\nTam zamanı gelince atıl: Aceleyle dağılmak yerine koşulları olgunlaştırır ve en kuvvetli olduğu anda kararlı hamle yapardı."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "İlk 90 dakikayı kararsız bırak: Sabah uyandığında 'bugün ne yapsam?' diye düşünme; bir akşam önceden belirlediğin tek görevi masanda hazır beklet.\nSabah rutini sürtünmesini sıfırla: Masayı toplamak, dosyayı açmak ve telefonu sessize almak gibi hazırlıkları geceden tamamla."
+          "body": "İşe başlamadan önce 3 dakikalık keşif yap: Görevin engellerini ve kendi enerji seviyeni dürüstçe kontrol et.\nKuvvetli saatini belirle: En derin odak gerektiren işini zihninin en berrak olduğu saate yerleştir."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
@@ -683,11 +687,11 @@
           "actions": [
             {
               "type": "reflect",
-              "label": "Karar Yorgunluğu Kartını Gözden Geçir",
+              "label": "Hazırlık Kartını Gözden Geçir",
               "prompts": [
-                "Bugün gün içinde enerjimi gizlice tüketen gereksiz küçük kararlar neler?",
-                "Yarın sabah masaya oturduğum ilk saniyede hiç düşünmeden başlayacağım tek görev belli mi?",
-                "Çalışma öncesi hazırlıklarımı (dosya, masa, sessiz mod) bir gece önceden sabitleyebilir miyim?"
+                "Yapacağım işin engellerini ve ihtiyaçlarını en ince noktasına kadar tetkik ettim mi?",
+                "Şu an zihnen gerçekten kuvvetli bir zamanımda mıyım, yoksa dağınık ve yorgun bir anımda mıyım?",
+                "Beni bu oturumda en çok ne bölebilir ve onu şu an nasıl ortadan kaldırabilirim?"
               ]
             }
           ]
@@ -695,96 +699,47 @@
       }
     },
     {
-      "id": "telefonun-sessiz-varligi-beyin-gocu-etkisi",
-      "slug": "telefonun-sessiz-varligi-beyin-gocu-etkisi",
-      "title": "Telefonun Sessiz Varlığı Bile Odağını Böler",
+      "id": "zihnini-yoran-sesi-birak-isitsel-maskeleme",
+      "slug": "zihnini-yoran-sesi-birak-isitsel-maskeleme",
+      "title": "Zihnini Yoran Sesi Bırak, Odak Frekansına Geç",
       "category": "odaklanma",
-      "theme": "dikkat",
-      "accentColor": "#1D4ED8",
-      "summary": "Telefonun kapalı veya ters çevrilmiş halde bile görüş alanındayken zihinsel kapasitenin bir kısmını tüketir; onu başka bir odaya koyarak tam zihinsel berraklık kazan.",
+      "theme": "zihin",
+      "accentColor": "#0F766E",
+      "summary": "İnsan konuşmaları ve ani ortam sesleri beynin dil merkezini sürekli tetikler; sabit frekanslı bir yağmur sesiyle dış gürültüyü maskeleyerek derin odağını koru.",
       "minutes": 1,
-      "person": "Adrian F. Ward",
+      "person": "Evans & Johnson",
       "source": {
-        "note": "Journal of the Association for Consumer Research (2017) — Prof. Adrian F. Ward & Teksas Üniversitesi Deneyi",
+        "note": "Ergonomics & Journal of Environmental Psychology — Evans & Johnson / Alakasız Konuşma Etkisi (Irrelevant Speech Effect)",
         "url": null
       },
       "intents": [
-        "telefon masada",
-        "telefonu uzaklaştırmak",
-        "zihinsel berraklık"
+        "gürültülü ortam",
+        "konuşma sesleri",
+        "yağmur sesi"
       ],
       "cover": null,
       "sample": false,
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Telefonunu sessize alıp ekranını aşağı çevirerek masaya koyduğunda gerçekten güvende misin?\nAraştırmalar, telefonun sadece görüş alanında veya elinin uzanabileceği mesafede durmasının bile, ona dokunmasan dahi beyninin çalışma belleğini gizlice tükettiğini gösteriyor."
+          "body": "Kafe ortamında veya evde yan odadan gelen konuşmalar arasında neden bir paragrafı üç kez okumak zorunda kalıyorsun?\nBeynin insan sesini ve sözlü müzikleri duyduğunda, sen istemesen bile kelimeleri çözmeye çalışır ve çalışma belleğini böler."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Beyin Göçü (Brain Drain) Etkisi: Teksas Üniversitesi'nden Prof. Adrian F. Ward'ın 800 kişiyle yaptığı deneyde, telefonu sessizde masada duran kişilerin bilişsel kapasite testlerinde, telefonu başka bir odada olanlara kıyasla belirgin biçimde daha düşük puan aldığı kanıtlandı.\nGörüş alanından çıkan zihinden de çıkar: Telefon masadayken beynin bir kısmı sürekli 'bakma' frenine basmak için enerji harcar; başka bir odaya bıraktığında bu gizli nöbet biter."
+          "body": "Alakasız Konuşma Etkisi: Bilişsel psikoloji araştırmaları, beynin anlaşılır insan seslerini veya sözlü şarkıları filtreleyemediğini, bu seslerin okuma ve problem çözme hızını doğrudan düşürdüğünü kanıtlıyor.\nİşitsel maskeleme kalkanı: Sabit ritimli, sözsüz yağmur sesi çevredeki ani ses sıçramalarını yumuşatarak zihne güvenli bir ses duvarı örer."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Telefonu odadan çıkar: Derin odak gerektiren işlerde telefonunu sessize veya uçak moduna alıp görüş alanının tamamen dışına (yan odaya veya kapalı bir çantaya) bırak.\nAcil durum filtresi kur: Sadece çok kritik 1–2 kişinin aramasına izin veren Rahatsız Etme ayarını aç ki 'ya acil bir şey olursa?' endişesiyle geri dönme."
+          "body": "Sözsüz ses duvarı kur: Çalışırken sözlü şarkılar veya podcast dinlemek yerine tamamen sözsüz yağmur sesi kullan.\nSüre baskısı olmadan akışta kal: Kronometre kurmadan yağmur sesini aç ve dış dünyayı maskeleyerek işine gömül."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Şimdi tek dokunuşla Rahatsız Etme modunu aktif et (veya uçak moduna al), telefonunu görüş alanından çıkarıp yan odaya bırak ve masana dön.",
+          "body": "Kulaklığını tak, aşağıdan yağmur sesini başlat ve dış gürültüyü kapatıp işine odaklan.",
           "actions": [
             {
-              "type": "silence",
-              "label": "Rahatsız Etme Modunu Aç ve Telefonu Bırak"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "eger-o-zaman-tetikleyicisi-kur",
-      "slug": "eger-o-zaman-tetikleyicisi-kur",
-      "title": "\"Eğer-O Zaman\" Tetikleyicisi Kur (Uygulama Niyeti)",
-      "category": "zaman-yonetimi",
-      "theme": "planlama",
-      "accentColor": "#0D9488",
-      "summary": "Belirsiz niyetler yerine, görevi günün belirli bir saatine ve fiziksel bir tetikleyiciye bağlayarak ertelemeyi ortadan kaldır.",
-      "minutes": 1,
-      "person": "Peter Gollwitzer",
-      "source": {
-        "note": "Bilişsel Planlama Araştırmaları — Prof. Peter Gollwitzer (Implementation Intentions)",
-        "url": null
-      },
-      "intents": [
-        "erteleme",
-        "takvime eklemek",
-        "plan yapmak"
-      ],
-      "cover": null,
-      "sample": false,
-      "steps": {
-        "discover": {
-          "title": "Yöntemin özü",
-          "body": "Bugün kesin yaparım dediğin işler neden akşama kalıyor? Bir görevi sadece niyet olarak tuttuğunda beynin sürekli 'şimdi mi başlasam?' kararı vermek zorunda kalır.\nBelirsizlik erteleme doğurur: Ne zaman ve nerede başlayacağı net olmayan bir iş en ufak dikkat dağıtıcıda ertelenir."
-        },
-        "understand": {
-          "title": "Neden işe yarar?",
-          "body": "Karar verme yükünü sıfırla: Prof. Peter Gollwitzer'in araştırmaları, hedeflerini 'Eğer X olursa, Y yapacağım' formülüyle planlayanların tamamlama oranının iki kat arttığını gösteriyor.\nOtomatik pilot tetikleyicisi: Zaman ve mekan önceden kilitlendiğinde o an geldiğinde beynin pazarlık etmeden doğrudan eyleme geçer."
-        },
-        "adapt": {
-          "title": "Kendi hayatına taşı",
-          "body": "Görevi takvimde bir saate mühürle: Yapacağın işi yapılacaklar listesinden çıkarıp takviminde net bir başlangıç saatine yerleştir.\nFiziksel tetikleyici ekle: Takvim bloğunun içine başlamak için ilk fiziksel adımını yaz."
-        },
-        "try": {
-          "title": "Bugün ne yapabilirsin?",
-          "body": "Yapacağın kritik işi bugün veya yarın için takviminde net bir saate blokla ve o saat geldiğinde başlatacağın tetikleyiciyi kilitle.",
-          "actions": [
-            {
-              "type": "calendar",
-              "label": "Takvime Odak Bloğu Ekle",
-              "title": "Odak bloğu",
-              "minutes": 45,
-              "dayOffset": 1,
-              "time": "09:00"
+              "type": "ambient",
+              "label": "Yağmur Sesini Başlat",
+              "sound": "rain"
             }
           ]
         }
@@ -842,99 +797,204 @@
       }
     },
     {
-      "id": "iyi-giderken-durma-teknigi",
-      "slug": "iyi-giderken-durma-teknigi",
-      "title": "İyi Giderken Durma Tekniği (İki Dakika Kuralı)",
-      "category": "disiplin",
-      "theme": "baslama",
-      "accentColor": "#F97316",
-      "summary": "İşin zahmetli ve sıkıcı hale gelmesini beklemeden, tam keyifli giderken durarak zihninde ertesi gün için başlama isteği bırak.",
+      "id": "eger-o-zaman-tetikleyicisi-kur",
+      "slug": "eger-o-zaman-tetikleyicisi-kur",
+      "title": "\"Eğer-O Zaman\" Tetikleyicisi Kur (Uygulama Niyeti)",
+      "category": "zaman-yonetimi",
+      "theme": "planlama",
+      "accentColor": "#0D9488",
+      "summary": "Belirsiz niyetler yerine, görevi günün belirli bir saatine ve fiziksel bir tetikleyiciye bağlayarak ertelemeyi ortadan kaldır.",
       "minutes": 1,
-      "person": "Ernest Hemingway",
+      "person": "Peter Gollwitzer",
       "source": {
-        "note": "Atomik Alışkanlıklar (James Clear, s. 180) — Ernest Hemingway & Greg McKeown",
+        "note": "Bilişsel Planlama Araştırmaları — Prof. Peter Gollwitzer (Implementation Intentions)",
         "url": null
       },
       "intents": [
-        "başlamakta zorlanmak",
         "erteleme",
-        "alışkanlık kurmak"
+        "takvime eklemek",
+        "plan yapmak"
       ],
       "cover": null,
       "sample": false,
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Neden ertesi gün masaya oturmak zor geliyor? Bir işi tükenene kadar sürdürdüğünde, zihnin o görevi zahmetli bir yük olarak kodlar.\nMükemmeliyetçilik tuzağı: Her seferinde büyük hedeflere ulaşmaya çalışmak yerine, her gün çok küçük de olsa oy kullanmak asıl farkı yaratır."
+          "body": "Bugün kesin yaparım dediğin işler neden akşama kalıyor? Bir görevi sadece niyet olarak tuttuğunda beynin sürekli 'şimdi mi başlasam?' kararı vermek zorunda kalır.\nBelirsizlik erteleme doğurur: Ne zaman ve nerede başlayacağı net olmayan bir iş en ufak dikkat dağıtıcıda ertelenir."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "İyi giderken dur: Ernest Hemingway'in de benimsediği gibi, çalışmaya iş zahmetli gelmeye başlamadan önce son ver.\nUmduğundan azını yap: Liderlik danışmanı Greg McKeown'ın yaptığı gibi, günlük pratiğini içinde enerjin varken bitir."
+          "body": "Karar verme yükünü sıfırla: Prof. Peter Gollwitzer'in araştırmaları, hedeflerini 'Eğer X olursa, Y yapacağım' formülüyle planlayanların tamamlama oranının iki kat arttığını gösteriyor.\nOtomatik pilot tetikleyicisi: Zaman ve mekan önceden kilitlendiğinde o an geldiğinde beynin pazarlık etmeden doğrudan eyleme geçer."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Kısa bir zaman sınırı koy: Büyük bir işe başlarken kendine saatlerce çalışmayı değil, sadece 5 dakikalık küçük bir başlangıç hedefi koy.\nZirvede bırak: Süre dolduğunda ve iş hâlâ keyifli giderken masadan kalk; ertesi gün için bir sonraki adımı not al."
+          "body": "Görevi takvimde bir saate mühürle: Yapacağın işi yapılacaklar listesinden çıkarıp takviminde net bir başlangıç saatine yerleştir.\nFiziksel tetikleyici ekle: Takvim bloğunun içine başlamak için ilk fiziksel adımını yaz."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Şimdi 5 dakikalık kısa bir 'İyi Giderken Dur' odak oturumu başlat; süre bittiğinde iş keyifli giderken dur.",
+          "body": "Yapacağın kritik işi bugün veya yarın için takviminde net bir saate blokla ve o saat geldiğinde başlatacağın tetikleyiciyi kilitle.",
           "actions": [
             {
-              "type": "focus",
-              "label": "Kısa Odak Oturumunu Başlat (5 dk)",
-              "minutes": 5,
-              "silence": true,
-              "keepAwake": true
+              "type": "calendar",
+              "label": "Takvime Odak Bloğu Ekle",
+              "title": "Odak bloğu",
+              "minutes": 45,
+              "dayOffset": 1,
+              "time": "09:00"
             }
           ]
         }
       }
     },
     {
-      "id": "en-kuvvetli-aninda-hamle-yap",
-      "slug": "en-kuvvetli-aninda-hamle-yap",
-      "title": "En Kuvvetli Anında Hamle Yap (Tetkik Kuralı)",
+      "id": "uc-dakikalik-tempolu-hareketle-odak-yakiti-pompala",
+      "slug": "uc-dakikalik-tempolu-hareketle-odak-yakiti-pompala",
+      "title": "3 Dakikalık Tempolu Hareketle Beynine Odak Yakıtı Pompala",
       "category": "odaklanma",
-      "theme": "hazirlik",
-      "accentColor": "#B91C1C",
-      "summary": "Hazırlıksız ve yorgun bir zihinle işe atılmak yerine, işin tüm detaylarını önceden tetkik et ve enerjinin en yüksek olduğu anda harekete geç.",
+      "theme": "baslama",
+      "accentColor": "#DC2626",
+      "summary": "Uzun süre hareketsiz oturmak beyne giden kan akışını ve uyanıklık kimyasallarını yavaşlatır; çalışmaya başlamadan önce 3 dakikalık kısa ve tempolu fiziksel hareket odak kimyasallarını anında yükseltir.",
       "minutes": 1,
-      "person": "Fatih Sultan Mehmed",
+      "person": "Wendy Suzuki & Charles H. Hillman",
       "source": {
-        "note": "Osmanlı Dâhileri (Çamlıca Yayınları, s. 74–75) — Fatih Sultan Mehmed Han'ın Sefer Disiplini",
+        "note": "New York Üniversitesi Sinirbilim Merkezi — Prof. Wendy Suzuki & Prof. Charles H. Hillman (Acute Exercise & Prefrontal Cortex)",
         "url": null
       },
       "intents": [
-        "hazırlık yapmak",
-        "enerjimi doğru kullanmak",
-        "işe başlamadan önce"
+        "beyin sisi",
+        "öğleden sonra çöküşü",
+        "hareket",
+        "enerji düşük"
       ],
       "cover": null,
       "sample": false,
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Neden çabuk tıkanıyorsun? Yapacağın işin zorluklarını ve olası engellerini önceden analiz etmeden masaya oturduğunda ilk pürüzde dikkatin dağılır.\nYanlış zamanlama hatası: Zihninin en yorgun olduğu saatlerde en kritik işlere kalkışmak, elindeki işi olduğundan ağır gösterir."
+          "body": "Saatlerdir sandalyede otururken beyninin sislenmiş gibi ağırlaştığını ve basit bir cümleyi bile toparlayamadığını fark ettin mi?\nHareket etmeyen bir bedende kan dolaşımı yavaşlar; beyin bunu 'dinlenme/uyku yaklaşıyor' sinyali olarak algılayıp dikkat merkezini kısar."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "En ince noktasına kadar tetkik et: Fatih Sultan Mehmed, gideceği yeri, engelleri ve kendi kuvvetini önceden en ince detayına kadar planlardı.\nTam zamanı gelince atıl: Aceleyle dağılmak yerine koşulları olgunlaştırır ve en kuvvetli olduğu anda kararlı hamle yapardı."
+          "body": "Prefrontal korteksin hareket yakıtı: New York Üniversitesi'nden sinirbilimci Prof. Wendy Suzuki'nin çalışmaları, yalnızca birkaç dakikalık tempolu hareketin bile beyindeki dopamin ve norepinefrin kimyasallarını tetikleyerek odaklanma süresini doğrudan uzattığını kanıtlıyor.\nKahveden daha hızlı ve temiz etki: Kısa fiziksel aktivite, sinir sistemini titretmeden beyni derin çalışma frekansına taşır."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "İşe başlamadan önce 3 dakikalık keşif yap: Görevin engellerini ve kendi enerji seviyeni dürüstçe kontrol et.\nKuvvetli saatini belirle: En derin odak gerektiren işini zihninin en berrak olduğu saate yerleştir."
+          "body": "Masaya oturmadan önce 3 dakika hareket et: Tempolu squat, yerinde hızlı yürüyüş veya omuz-bacak esnetme ile kalp atışını hafifçe yükselt.\nÖğleden sonra çöküşünde kullan: Enerjin düştüğünde ekrana bakmaya devam etmek yerine ayağa kalkıp 180 saniyelik fiziksel reset at."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Oturuma başlamadan önce aşağıdaki soruları kendine sor.",
+          "body": "Aşağıdaki hareketli ritmi takip ederek 3 dakika boyunca tempolu squat veya yerinde hareket yap; ardından çalışma kartını doldurup masana dön.",
+          "actions": [
+            {
+              "type": "move",
+              "label": "3 Dakikalık Hareket Ritmini Başlat",
+              "exercise": "squat",
+              "seconds": 180
+            },
+            {
+              "type": "reflect",
+              "label": "Fiziksel Reset Kartını Doldur",
+              "prompts": [
+                "Şu an bedenimde en çok uyuşmuş veya ağırlaşmış hissettiğim bölge neresi?",
+                "3 dakikalık hareket ritmi (squat / esneme) sonrasında zihnimdeki uyanıklık nasıl değişti?",
+                "Canlanan bu enerjiyle şimdi masaya oturup hangi tek işe başlayacağım?"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "telefonun-sessiz-varligi-beyin-gocu-etkisi",
+      "slug": "telefonun-sessiz-varligi-beyin-gocu-etkisi",
+      "title": "Telefonun Sessiz Varlığı Bile Odağını Böler",
+      "category": "odaklanma",
+      "theme": "dikkat",
+      "accentColor": "#1D4ED8",
+      "summary": "Telefonun kapalı veya ters çevrilmiş halde bile görüş alanındayken zihinsel kapasitenin bir kısmını tüketir; onu başka bir odaya koyarak tam zihinsel berraklık kazan.",
+      "minutes": 1,
+      "person": "Adrian F. Ward",
+      "source": {
+        "note": "Journal of the Association for Consumer Research (2017) — Prof. Adrian F. Ward & Teksas Üniversitesi Deneyi",
+        "url": null
+      },
+      "intents": [
+        "telefon masada",
+        "telefonu uzaklaştırmak",
+        "zihinsel berraklık"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Telefonunu sessize alıp ekranını aşağı çevirerek masaya koyduğunda gerçekten güvende misin?\nAraştırmalar, telefonun sadece görüş alanında veya elinin uzanabileceği mesafede durmasının bile, ona dokunmasan dahi beyninin çalışma belleğini gizlice tükettiğini gösteriyor."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Beyin Göçü (Brain Drain) Etkisi: Teksas Üniversitesi'nden Prof. Adrian F. Ward'ın 800 kişiyle yaptığı deneyde, telefonu sessizde masada duran kişilerin bilişsel kapasite testlerinde, telefonu başka bir odada olanlara kıyasla belirgin biçimde daha düşük puan aldığı kanıtlandı.\nGörüş alanından çıkan zihinden de çıkar: Telefon masadayken beynin bir kısmı sürekli 'bakma' frenine basmak için enerji harcar; başka bir odaya bıraktığında bu gizli nöbet biter."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Telefonu odadan çıkar: Derin odak gerektiren işlerde telefonunu sessize veya uçak moduna alıp görüş alanının tamamen dışına (yan odaya veya kapalı bir çantaya) bırak.\nAcil durum filtresi kur: Sadece çok kritik 1–2 kişinin aramasına izin veren Rahatsız Etme ayarını aç ki 'ya acil bir şey olursa?' endişesiyle geri dönme."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Şimdi tek dokunuşla Rahatsız Etme modunu aktif et (veya uçak moduna al), telefonunu görüş alanından çıkarıp yan odaya bırak ve masana dön.",
+          "actions": [
+            {
+              "type": "silence",
+              "label": "Rahatsız Etme Modunu Aç ve Telefonu Bırak"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gelecekteki-kendini-simdiden-bagla-on-taahhut",
+      "slug": "gelecekteki-kendini-simdiden-bagla-on-taahhut",
+      "title": "Gelecekteki Kendini Şimdiden Bağla (Ön Taahhüt)",
+      "category": "disiplin",
+      "theme": "planlama",
+      "accentColor": "#9D174D",
+      "summary": "İrade gücüne en zayıf olduğun anda güvenmek yerine, henüz zihnin berrakken gelecekteki dikkat dağıtıcı yolları şimdiden kilitle.",
+      "minutes": 1,
+      "person": "Dan Ariely",
+      "source": {
+        "note": "Psychological Science (2002) — Prof. Dan Ariely & Klaus Wertenbroch (Ön Taahhüt Deneyi)",
+        "url": null
+      },
+      "intents": [
+        "erteleme",
+        "irade yetmiyor",
+        "kendime söz vermek"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "'Birazdan başlarım' dediğin işler neden hep günün sonuna sıkışıyor?\nİnsan beyni gelecekteki kazancı küçümseyip o anki kolay hazzı seçmeye eğilimlidir; karar anı geldiğinde iradeye güvenmek çoğu zaman yenilgiyle biter."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Ulysses Sözleşmesi (Ön Taahhüt): MIT'de Prof. Dan Ariely ve Klaus Wertenbroch'un yaptığı deneyde, kendi sınırlarını önceden kilitleyen kişilerin çok daha az ertelediği ve daha yüksek performans gösterdiği kanıtlandı.\nSeçenekleri daraltmak özgürleştirir: Çalışma saatini ve o saatte kapalı olacak dikkat dağıtıcıları önceden kilitlediğinde, çalışma anı geldiğinde pazarlık yapacak alan kalmaz."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Dikkat dağıtıcıyı şimdiden kilitle: İraden henüz güçlüyken, çalışma saatinde elinin gideceği uygulamaları veya ortam engellerini önceden kapat.\nKendine bağlayıcı söz ver: Yapacağın işi ve başlama koşulunu netleştirip kendine taahhüt ver."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Aşağıdaki 3 ön taahhüt kartını doldurarak gelecekteki kendini şimdiden bağla.",
           "actions": [
             {
               "type": "reflect",
-              "label": "Hazırlık Kartını Gözden Geçir",
+              "label": "Ön Taahhüt Kartlarını Doldur",
               "prompts": [
-                "Yapacağım işin engellerini ve ihtiyaçlarını en ince noktasına kadar tetkik ettim mi?",
-                "Şu an zihnen gerçekten kuvvetli bir zamanımda mıyım, yoksa dağınık ve yorgun bir anımda mıyım?",
-                "Beni bu oturumda en çok ne bölebilir ve onu şu an nasıl ortadan kaldırabilirim?"
+                "Bugün beni en çok oyalama ihtimali olan tek dikkat dağıtıcı hangisi?",
+                "Çalışma saati gelmeden önce bu dikkat dağıtıcıyı şimdiden hangi adımla kilitleyebilirim?",
+                "Bugün kendime verdiğim en kesin odak sözü ve başlangıç koşulu nedir?"
               ]
             }
           ]
@@ -1000,50 +1060,152 @@
       }
     },
     {
-      "id": "gelecekteki-kendini-simdiden-bagla-on-taahhut",
-      "slug": "gelecekteki-kendini-simdiden-bagla-on-taahhut",
-      "title": "Gelecekteki Kendini Şimdiden Bağla (Ön Taahhüt)",
-      "category": "disiplin",
+      "id": "zihnini-kagida-aktararak-gorsel-hafizani-devreye-sok",
+      "slug": "zihnini-kagida-aktararak-gorsel-hafizani-devreye-sok",
+      "title": "Zihnini Kağıda Aktararak Görsel Hafızanı Devreye Sok",
+      "category": "ogrenme",
       "theme": "planlama",
-      "accentColor": "#9D174D",
-      "summary": "İrade gücüne en zayıf olduğun anda güvenmek yerine, henüz zihnin berrakken gelecekteki dikkat dağıtıcı yolları şimdiden kilitle.",
+      "accentColor": "#475569",
+      "summary": "Ekranda sadece okumak veya düşünmek yerine, karmakarışık konuyu tek bir beyaz kağıda el yazısıyla 3 kutu halinde çizmek beynin görsel-mekânsal işleme merkezlerini uyandırır.",
       "minutes": 1,
-      "person": "Dan Ariely",
+      "person": "Pam A. Mueller & Daniel M. Oppenheimer",
       "source": {
-        "note": "Psychological Science (2002) — Prof. Dan Ariely & Klaus Wertenbroch (Ön Taahhüt Deneyi)",
+        "note": "Psychological Science (2014) — Prof. Pam A. Mueller & Prof. Daniel M. Oppenheimer",
         "url": null
       },
       "intents": [
-        "erteleme",
-        "irade yetmiyor",
-        "kendime söz vermek"
+        "konu netleşmiyor",
+        "kağıda çizmek",
+        "el yazısı",
+        "şema"
       ],
       "cover": null,
       "sample": false,
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "'Birazdan başlarım' dediğin işler neden hep günün sonuna sıkışıyor?\nİnsan beyni gelecekteki kazancı küçümseyip o anki kolay hazzı seçmeye eğilimlidir; karar anı geldiğinde iradeye güvenmek çoğu zaman yenilgiyle biter."
+          "body": "Ekranda açık duran bir dokümana veya nota dakikalarca bakmana rağmen konu zihninde neden bir türlü netleşmiyor?\nKlavye ve ekran pasif bir tüketim alanıdır; elin hareket etmediğinde zihnin de yüzeysel tarama modunda kalır."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Ulysses Sözleşmesi (Ön Taahhüt): MIT'de Prof. Dan Ariely ve Klaus Wertenbroch'un yaptığı deneyde, kendi sınırlarını önceden kilitleyen kişilerin çok daha az ertelediği ve daha yüksek performans gösterdiği kanıtlandı.\nSeçenekleri daraltmak özgürleştirir: Çalışma saatini ve o saatte kapalı olacak dikkat dağıtıcıları önceden kilitlediğinde, çalışma anı geldiğinde pazarlık yapacak alan kalmaz."
+          "body": "Kalem klavyeden daha derin işler: Princeton Üniversitesi'nden Prof. Pam Mueller ve Daniel Oppenheimer'ın araştırmaları, el yazısı ve çizimin beyni bilgiyi filtrelemeye ve aktif olarak işlemeye zorladığını ortaya koyuyor.\nSoyut olanı somutlaştırmak: Kafandaki dağınık işi 3 kutucuk veya basit bir ok şeması olarak kağıda döktüğün an, beynin belirsizlik stresini bırakır ve doğrudan uygulamaya geçer."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Dikkat dağıtıcıyı şimdiden kilitle: İraden henüz güçlüyken, çalışma saatinde elinin gideceği uygulamaları veya ortam engellerini önceden kapat.\nKendine bağlayıcı söz ver: Yapacağın işi ve başlama koşulunu netleştirip kendine taahhüt ver."
+          "body": "Ekranı 3 dakikalığına kapat: Yanına düz bir kağıt ve kalem al; yapacağın işin iskeletini yalnızca 3 kutu ve oklarla çiz.\nElini hareket ettirerek kilidi aç: Tıkandığın her an ekrana bakmak yerine kağıda şema çizme refleksini kullan."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Aşağıdaki 3 ön taahhüt kartını doldurarak gelecekteki kendini şimdiden bağla.",
+          "body": "Şimdi ekranı bırak, eline bir kağıt kalem al ve önündeki işi sadece 3 kutucuk halinde çiz; ardından aşağıdaki kartlara o 3 kutuyu özetle.",
           "actions": [
             {
               "type": "reflect",
-              "label": "Ön Taahhüt Kartlarını Doldur",
+              "label": "3 Kutu Kartını Doldur",
               "prompts": [
-                "Bugün beni en çok oyalama ihtimali olan tek dikkat dağıtıcı hangisi?",
-                "Çalışma saati gelmeden önce bu dikkat dağıtıcıyı şimdiden hangi adımla kilitleyebilirim?",
-                "Bugün kendime verdiğim en kesin odak sözü ve başlangıç koşulu nedir?"
+                "Kağıda çizdiğim 1. kutuda (ilk somut adım) ne yazıyor?",
+                "Kağıda çizdiğim 2. ve 3. kutularda hangi adımlar var?",
+                "Şimdi kağıttaki hangi tek kutuyu uygulamaya başlıyorum?"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "iyi-giderken-durma-teknigi",
+      "slug": "iyi-giderken-durma-teknigi",
+      "title": "İyi Giderken Durma Tekniği (İki Dakika Kuralı)",
+      "category": "disiplin",
+      "theme": "baslama",
+      "accentColor": "#F97316",
+      "summary": "İşin zahmetli ve sıkıcı hale gelmesini beklemeden, tam keyifli giderken durarak zihninde ertesi gün için başlama isteği bırak.",
+      "minutes": 1,
+      "person": "Ernest Hemingway",
+      "source": {
+        "note": "Atomik Alışkanlıklar (James Clear, s. 180) — Ernest Hemingway & Greg McKeown",
+        "url": null
+      },
+      "intents": [
+        "başlamakta zorlanmak",
+        "erteleme",
+        "alışkanlık kurmak"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Neden ertesi gün masaya oturmak zor geliyor? Bir işi tükenene kadar sürdürdüğünde, zihnin o görevi zahmetli bir yük olarak kodlar.\nMükemmeliyetçilik tuzağı: Her seferinde büyük hedeflere ulaşmaya çalışmak yerine, her gün çok küçük de olsa oy kullanmak asıl farkı yaratır."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "İyi giderken dur: Ernest Hemingway'in de benimsediği gibi, çalışmaya iş zahmetli gelmeye başlamadan önce son ver.\nUmduğundan azını yap: Liderlik danışmanı Greg McKeown'ın yaptığı gibi, günlük pratiğini içinde enerjin varken bitir."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Kısa bir zaman sınırı koy: Büyük bir işe başlarken kendine saatlerce çalışmayı değil, sadece 5 dakikalık küçük bir başlangıç hedefi koy.\nZirvede bırak: Süre dolduğunda ve iş hâlâ keyifli giderken masadan kalk; ertesi gün için bir sonraki adımı not al."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Şimdi 5 dakikalık kısa bir 'İyi Giderken Dur' odak oturumu başlat; süre bittiğinde iş keyifli giderken dur.",
+          "actions": [
+            {
+              "type": "focus",
+              "label": "Kısa Odak Oturumunu Başlat (5 dk)",
+              "minutes": 5,
+              "silence": true,
+              "keepAwake": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sesli-dusunerek-zihnindeki-sisi-dagit",
+      "slug": "sesli-dusunerek-zihnindeki-sisi-dagit",
+      "title": "Sesli Düşünerek Zihnindeki Sisi Dağıt",
+      "category": "odaklanma",
+      "theme": "zihin",
+      "accentColor": "#9333EA",
+      "summary": "Karmaşık bir sorunu içinden düşünürken beyin aynı döngüde sıkışıp kalır; problemi sanki karşında biri varmış gibi sesli olarak 2 cümlede açıklamak mantık hatalarını ve odak dağınıklığını anında çözer.",
+      "minutes": 1,
+      "person": "Michelene T. H. Chi",
+      "source": {
+        "note": "Cognitive Science Dergisi (1994) — Prof. Michelene T. H. Chi (Self-Explanation Effect)",
+        "url": null
+      },
+      "intents": [
+        "aynı düşüncede dönmek",
+        "sesli düşünmek",
+        "tıkanmak",
+        "netleşmek"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Zihninde aynı düşünceyi dakikalarca evirip çeviriyor ama bir türlü somut bir cümleye veya eyleme dönüştüremiyor musun?\nİç sesimiz çok hızlıdır ve mantık boşluklarının üzerinden atlar; bu yüzden beyin aynı bulanık döngüde dönüp durur."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Kendine Açıklama (Self-Explanation) Etkisi: Bilişsel bilimci Prof. Michelene Chi'nin araştırmaları, insanın ne yapacağını veya ne öğrendiğini yüksek sesle kendine anlattığında beynin yüzeysel düşünmeyi bırakıp derin analiz moduna geçtiğini gösteriyor.\nSese dökülen düşünce netleşir: Yapacağın işi odada yüksek sesle 2 cümlede tarif ettiğin an, belirsizlik ortadan kalkar."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Başlamadan önce 15 saniye sesli özet geç: Masaya oturduğunda ekrana dokunmadan önce yüksek sesle 'Şu an sadece şunu yapacağım ve bittiğinde elimde şu olacak' de.\nTıkandığında problemi sesli anlat: Takıldığın noktayı sanki bir arkadaşına anlatıyormuş gibi 30 saniye sesli konuş."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Şimdi bulunduğun odada yüksek sesle 'Şu an önümdeki tek görev şu ve ilk adımım bu' diyerek odağını sesli mühürle ve aşağıdaki karta o tek cümleyi yaz.",
+          "actions": [
+            {
+              "type": "reflect",
+              "label": "Sesli Mühür Kartını Doldur",
+              "prompts": [
+                "Yüksek sesle kurduğum 'Şu an sadece şunu yapacağım...' cümlesi tam olarak nedir?",
+                "Bu işi sesli anlatırken fark ettiğim en gereksiz detay veya belirsizlik neydi?",
+                "Bu oturum bittiğinde elimde hangi somut çıktı olacak?"
               ]
             }
           ]

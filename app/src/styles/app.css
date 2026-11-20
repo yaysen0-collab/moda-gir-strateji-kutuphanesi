@@ -879,3 +879,47 @@ body.gaze-open { overflow: hidden; }
 }
 .gaze-exit:focus-visible { outline: 2px solid #bef26488; color: #ffffffb3; }
 @media (prefers-reduced-motion: reduce) { .gaze-ring { animation: none; opacity: .55; transform: none; } }
+
+/* ---------------------------------------------------------------- hareket kartı ("move")
+   Lime Dene zemininde koyu #141C07 çerçeveli kart; üstte koyu mor sahnede satır içi SVG
+   silüet ~3 sn'lik döngüyle squat yapar, çevresinde lime nabız halkası atar.
+   Yalnızca transform / opacity (GPU katmanı); azaltılmış harekette figür ayakta sabit durur. */
+.reader .flow-try .try-option.try-move {
+  flex-direction: column; align-items: stretch; gap: 10px;
+  background: #ffffff38; border: 2px solid #141c07; color: #141c07;
+}
+.move-stage { display: grid; place-items: center; padding: 8px; border-radius: 14px; background: #1e1633; }
+.move-figure { width: min(180px, 60%); height: auto; overflow: visible; }
+.move-figure line, .move-head { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.move-figure .move-ground { stroke: #ffffff33; stroke-width: 2; }
+.move-ring { fill: none; stroke: #bef264; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.move-figure g { transform-box: view-box; }
+.move-shin { transform-origin: 60px 104px; }
+.move-thigh { transform-origin: 60px 80px; }
+.move-torso { transform-origin: 60px 56px; }
+.move-arm { transform-origin: 60px 33px; transform: rotate(-14deg); }
+.move-shin, .move-thigh, .move-torso, .move-arm, .move-ring { will-change: transform; animation: 3s ease-in-out infinite; }
+.move-shin { animation-name: move-shin; }
+.move-thigh { animation-name: move-thigh; }
+.move-torso { animation-name: move-torso; }
+.move-arm { animation-name: move-arm; }
+.move-ring { animation-name: move-pulse; animation-timing-function: ease-out; }
+.move-ring-late { animation-delay: 1.5s; }
+/* Ayakta (0%, 100%) → aşağıda kısa bekleme (45–55%): diz öne, kalça geri, gövde öne eğik, kollar ileri. */
+@keyframes move-shin  { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(30deg); } }
+@keyframes move-thigh { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(-108deg); } }
+@keyframes move-torso { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(110deg); } }
+@keyframes move-arm   { 0%, 100% { transform: rotate(-14deg); } 45%, 55% { transform: rotate(-118deg); } }
+@keyframes move-pulse { 0% { transform: scale(.78); opacity: .6; } 100% { transform: scale(1.06); opacity: 0; } }
+.move-clock { margin: 0; text-align: center; font: 700 2rem/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.move-toggle {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--tap); padding: 10px 12px;
+  border: 0; border-radius: 14px; background: #141c07; color: #bef264; font: inherit; text-align: left; cursor: pointer;
+}
+.move-toggle small { color: #bef264; opacity: .85; }
+.move-toggle .try-focus-play { background: #bef264; color: #141c07; }
+.move-toggle:focus-visible { outline: 3px solid #1e1633; outline-offset: 2px; }
+.try-move[data-state="done"] .move-clock { opacity: .6; }
+@media (prefers-reduced-motion: reduce) {
+  .move-shin, .move-thigh, .move-torso, .move-arm, .move-ring { animation: none !important; will-change: auto; }
+}

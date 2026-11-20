@@ -35,6 +35,7 @@ DEFAULT_ACTION = {"odaklanma": ("focus", 25), "zaman-yonetimi": ("calendar", 15)
 FALLBACK_ACTION = ("focus", 10)
 ACTION_CHOICES = {"", "focus", "calendar", "none"}
 AMBIENT_SOUNDS = {"rain", "fire"}
+MOVE_EXERCISES = {"squat"}
 
 
 # ---------------------------------------------------------------- doğrulama
@@ -99,8 +100,13 @@ def validate_action(action, where):
         # Süresiz, çevrimdışı sentezlenen arka plan sesi.
         keys(action, where, ("type", "label", "sound"))
         check(action["sound"] in AMBIENT_SOUNDS, f"{where}.sound", f"{', '.join(sorted(AMBIENT_SOUNDS))} olmalı.")
+    elif kind == "move":
+        # Satır içi SVG hareket animasyonu + süre sayacı (dosya indirmez, yalnızca CSS transform).
+        keys(action, where, ("type", "label", "exercise", "seconds"))
+        check(action["exercise"] in MOVE_EXERCISES, f"{where}.exercise", f"{', '.join(sorted(MOVE_EXERCISES))} olmalı.")
+        integer(action["seconds"], f"{where}.seconds", 30, 600)
     else:
-        raise Invalid(f"{where}.type: focus, calendar, reflect, silence, gaze veya ambient olmalı.")
+        raise Invalid(f"{where}.type: focus, calendar, reflect, silence, gaze, ambient veya move olmalı.")
     text(action["label"], f"{where}.label", 60)
 
 

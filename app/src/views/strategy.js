@@ -7,6 +7,7 @@ import { haptic, platform, saveCalendarEvent } from "../device.js";
 import { deck, isAmbience, toggleAmbience } from "../cassette.js";
 import { quickSilence, quickSilenceState } from "../silence.js";
 import { closeGaze, openGaze } from "../gaze.js";
+import { holdMove, mountMove, moveCard, moveMeta, releaseMove } from "../move.js";
 import { ambientVolume, holdAmbient, isPlaying, onAmbientChange, releaseAmbient, setAmbientVolume, startAmbient, stopAmbient } from "../ambient.js";
 import { notFoundView } from "./not-found.js";
 
@@ -67,6 +68,8 @@ function focusMeta(action) {
 /** The single primary action at the bottom of the screen ("04 Dene" in one tap). */
 function primaryAction(item, state) {
   const actions = item.steps.try.actions;
+  const move = actions.find(a => a.type === "move");
+  if (move) return { kind: "move", action: move, label: "Hareket ritmini başlat", meta: moveMeta(move) };
   const focus = actions.find(a => a.type === "focus");
   if (focus) return { kind: "focus", action: focus, label: "Odaklanmaya başla", meta: focusMeta(focus) };
   if (actions.some(a => a.type === "silence")) return { kind: "silence", label: "Rahatsız Etme'yi aç", meta: "Sayaç yok · telefonunu bırak" };
@@ -93,6 +96,10 @@ function secondaryActions(item, state, primaryKind) {
           <span class="try-focus-play" aria-hidden="true">▶</span>
           <span><strong>${action.label}</strong><small>${focusMeta(action)}</small></span>
         </button>`;
+    }
+    if (action.type === "move") {
+      // Squat figure + countdown (move.js); the worksheet below follows it.
+      return moveCard(action, item.slug);
     }
     if (action.type === "gaze") {
       // Full screen, nothing but a breathing ring and a still point (gaze.js).
@@ -344,8 +351,18 @@ export function strategyView(slug, startStep = 1) {
       ambientBox?.querySelector("[data-ambient-toggle]").addEventListener("click", toggleAmbientSound);
       ambientBox?.querySelector("[data-ambient-volume]").addEventListener("input", event => setAmbientVolume(event.target.value / 100));
 
+      // Movement card ("move"): when the countdown ends, the worksheet comes into view.
+      holdMove(item.slug);
+      const moveAction = actions.find(a => a.type === "move");
+      const move = moveAction ? mountMove(root, item.slug, moveAction, {
+        onDone: () => root.querySelector("[data-worksheet]")?.scrollIntoView({ block: "center", behavior: "smooth" }),
+      }) : null;
+
       root.querySelector("[data-primary]").addEventListener("click", () => {
-        if (primary.kind === "focus") {
+        if (primary.kind === "move") {
+          move.box.scrollIntoView({ block: "center", behavior: "smooth" });
+          move.start();
+        } else if (primary.kind === "focus") {
           startFocus();
         } else if (primary.kind === "silence") {
           runSilence();
@@ -494,6 +511,8 @@ export function strategyView(slug, startStep = 1) {
         observer.disconnect();
         unsubscribeAmbient();
         releaseAmbient(item.slug); // leaving the screen stops the sound and closes its AudioContext
+        move?.cleanup();
+        releaseMove(item.slug);
         closeGaze();
       };
     },
