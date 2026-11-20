@@ -1,0 +1,26 @@
+// One place for what the About screen, the feedback form and the privacy notes say.
+import { version } from "../package.json";
+
+export const APP_VERSION = version;
+export const SUPPORT_EMAIL = "yaysen0@gmail.com";
+
+// Optional: a Formspree / webhook URL that accepts a JSON POST. Empty → the form hands the
+// message to the mail app (mailto) and copies it to the clipboard. If you set this, update the
+// privacy text below and the App Store privacy label (feedback then leaves the device directly).
+export const FEEDBACK_ENDPOINT = "";
+
+export const TAGLINE = "Odaklanma & Başlama İstasyonu";
+
+// Short form, shown on the home screen footer.
+export const PRIVACY_SHORT =
+  "Moda Gir hesap veya giriş gerektirmez. Çalışma kartlarına yazdığınız tüm notlar, odak geçmişiniz ve tercihleriniz yalnızca kendi cihazınızda saklanır; hiçbir sunucuya gönderilmez ve üçüncü taraflarla paylaşılmaz.";
+
+// Full policy, shown on the About screen (and mirrored in public/gizlilik.html for the store URL).
+export const PRIVACY_POLICY = [
+  ["Özet", "Moda Gir hesap, giriş veya kayıt istemez. Kişisel veri toplamaz, reklam göstermez, analiz ya da izleme (tracking) aracı kullanmaz."],
+  ["Cihazında kalanlar", "Çalışma kartı notların, odak oturumu geçmişin ve tercihlerin (ör. ses, Rahatsız Etme ayarı) yalnızca bu cihazda saklanır: uygulamada cihazın uygulama depolamasında, tarayıcıda localStorage içinde. Bu veriler hiçbir sunucuya gönderilmez ve üçüncü taraflarla paylaşılmaz. Uygulamayı silmek ya da tarayıcı verilerini temizlemek hepsini kalıcı olarak siler."],
+  ["İzinler", "Bildirim izni yalnızca odak oturumu bittiğinde haber vermek için kullanılır. Android'de Rahatsız Etme erişimi yalnızca oturum boyunca sessiz modu açıp kapatmak içindir. Takvime ekleme, cihazının kendi takvim ekranını ya da bir takvim dosyasını açar; Moda Gir takvimini okumaz."],
+  ["Geri bildirim", "Geri bildirim formunu gönderdiğinde mesajın e-posta uygulamanda hazır olarak açılır; yalnızca sen Gönder'e dokunursan, yazdığın mesaj (ve istersen e-posta adresin) bize ulaşır. Bu e-postaları yalnızca yanıt vermek ve uygulamayı geliştirmek için kullanırız."],
+  ["Çocuklar", "Moda Gir çocuklara yönelik değildir ve kimseden bilerek kişisel veri toplamaz."],
+  ["İletişim", `Sorular ve silme talepleri için: ${SUPPORT_EMAIL}`],
+];

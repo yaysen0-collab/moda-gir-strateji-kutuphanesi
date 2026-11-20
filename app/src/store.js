@@ -39,7 +39,13 @@ let writing = Promise.resolve();
 let queued = false;
 
 export async function loadState() {
-  const stored = isNative ? (await Preferences.get({ key: KEY })).value : localStorage.getItem(KEY);
+  let stored = null;
+  try {
+    // Safari with storage blocked (or a broken native store) throws here: start fresh in memory.
+    stored = isNative ? (await Preferences.get({ key: KEY })).value : localStorage.getItem(KEY);
+  } catch {
+    stored = null;
+  }
   state = parse(stored);
 }
 

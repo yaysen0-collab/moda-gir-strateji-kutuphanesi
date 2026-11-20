@@ -59,6 +59,7 @@
 
 /* ---------------------------------------------------------------- temel */
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; } /* component display rules must not unhide it */
 html, body { height: 100%; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
 body {
@@ -1094,3 +1095,74 @@ body.gaze-open { overflow: hidden; }
 .guide-steps strong { color: #fff; }
 .guide-ok { width: 100%; background: var(--lime); color: var(--lime-ink); }
 .guide-more { min-height: 44px; display: inline-flex; align-items: center; color: #d9f99d; font-size: .88rem; font-weight: 600; text-underline-offset: 3px; }
+
+/* ---------------------------------------------------------------- marka satırı: slogan + bilgi ikonu
+   Slogan "MODA GİR"in hemen altında, küçük ve düşük kontrastlı; 360px'te tek satır, taşmaz. */
+.home-brand { justify-content: space-between; gap: 8px; }
+.home-brand .brand { min-width: 0; }
+.brand-text { display: grid; min-width: 0; line-height: 1.15; }
+.brand-tagline {
+  margin-top: 2px; font-size: .68rem; font-weight: 500; letter-spacing: .02em; text-transform: none;
+  color: #ffffff9e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.home-info { flex: none; margin-right: -8px; color: #ffffffb8; }
+.home-info .icon { width: 22px; height: 22px; }
+.home-info:active { transform: scale(.94); }
+
+/* Alt bilgi bağlantıları */
+.privacy-more { display: inline-flex; align-items: center; min-height: 44px; color: var(--purple-ink); font-weight: 700; font-size: .88rem; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 4px; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .86rem; font-weight: 600; text-underline-offset: 3px; }
+
+/* ---------------------------------------------------------------- Hakkında & Destek */
+.about { gap: 22px; }
+.about-head { display: grid; gap: 10px; }
+.about-head .brand { color: var(--ink); }
+.about-head .brand-mark i { background: #fff; }
+.about-head h1 { font-size: clamp(1.7rem, 7.5vw, 2.1rem); line-height: 1.1; }
+.about-feedback {
+  display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 14px 16px; border-radius: 20px;
+  background: var(--lime); color: var(--lime-ink); text-decoration: none;
+}
+.about-feedback strong { display: block; font: 700 1.02rem/1.25 var(--display); }
+.about-feedback small { display: block; font-size: .84rem; color: #3d4a17; }
+.about-feedback .dnd-arrow { margin-left: auto; }
+.about-feedback-icon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--lime-ink); color: var(--lime); }
+.about-feedback-icon .icon { width: 22px; height: 22px; }
+.about-mail { justify-self: start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.policy-item h3 { font-size: 1rem; margin-bottom: 4px; }
+.policy-item p { color: var(--muted); font-size: .95rem; line-height: 1.55; }
+.about-version { color: var(--muted); font-size: .82rem; text-align: center; }
+
+/* ---------------------------------------------------------------- geri bildirim formu */
+.fb-form { display: grid; gap: 16px; }
+.fb-types { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.fb-types legend { width: 100%; margin-bottom: 8px; font-weight: 700; }
+.fb-type { position: relative; display: inline-flex; }
+.fb-type input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.fb-type span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 15px; border-radius: 999px;
+  border: 1.5px solid var(--field-border); background: var(--surface); font-size: .92rem; font-weight: 600; cursor: pointer;
+}
+.fb-type input:checked + span { background: var(--navy); border-color: var(--navy); color: var(--lime); }
+.fb-type input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fb-form .field textarea {
+  width: 100%; min-height: 140px; padding: 12px 14px; resize: vertical;
+  border: 1.5px solid var(--field-border); border-radius: 14px; background: var(--surface);
+  font: inherit; font-size: 1rem; font-weight: 400; line-height: 1.5; color: var(--ink);
+}
+.fb-form .field textarea:focus { outline: none; border-color: var(--accent); }
+.fb-req, .fb-opt { font-weight: 500; color: var(--muted); font-size: .85rem; }
+.fb-error { color: #b42318; font-weight: 600; font-size: .92rem; }
+.fb-error:empty { display: none; }
+.fb-how { font-size: .88rem; }
+.fb-done { display: grid; gap: 12px; justify-items: start; }
+.fb-done-mark {
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--lime); color: var(--lime-ink); font-size: 1.6rem; font-weight: 800;
+}
+.fb-done h2 { font-size: 1.5rem; outline: none; }
+.fb-done-actions { display: grid; gap: 10px; width: 100%; }
+
+/* Tam ekran katmanlar arkadaki sayfayı kaydırmasın (iOS lastik bant etkisi dahil). */
+.gaze, .guide-backdrop { touch-action: none; overscroll-behavior: contain; }

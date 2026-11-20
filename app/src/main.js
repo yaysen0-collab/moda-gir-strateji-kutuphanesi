@@ -16,6 +16,8 @@ import { articlesView } from "./views/articles.js";
 import { articleView } from "./views/article.js";
 import { focusView } from "./views/focus.js";
 import { moveView } from "./views/move.js";
+import { aboutView } from "./views/about.js";
+import { feedbackView } from "./views/feedback.js";
 import { notFoundView } from "./views/not-found.js";
 
 // A view is { html, tab?, immersive?, dark?, mount?(root, app) -> cleanup? }.
@@ -29,6 +31,8 @@ const ROUTES = [
   [/^\/odak$/, () => focusView()],
   [/^\/odak\/sessiz$/, () => silenceSetupView()],
   [/^\/hareket\/([a-z0-9-]+)$/, slug => moveView(slug)],
+  [/^\/hakkinda$/, () => aboutView()],
+  [/^\/geri-bildirim$/, () => feedbackView()],
 ];
 
 // Home (welcome station), strategies to try, original reading. No accounts, no empty profile screens.

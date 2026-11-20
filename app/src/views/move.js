@@ -75,8 +75,7 @@ export function moveView(slug) {
       };
 
       show(run.pausedRemaining != null ? "paused" : "running");
-      paint();
-      haptic();
+      paint(); // no haptic here: the tap that opened the scene already gave one
       const interval = setInterval(tick, 250);
       const onVisible = () => { if (document.visibilityState === "visible") tick(); };
       document.addEventListener("visibilitychange", onVisible);

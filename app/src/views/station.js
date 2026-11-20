@@ -9,6 +9,7 @@ import { getState, setSetting } from "../store.js";
 import { currentSession, formatClock, isPaused, remainingMs } from "../timer.js";
 import { haptic, platform } from "../device.js";
 import { closeFocusGuide, focusReady, openFocusGuide } from "../focus-guide.js";
+import { PRIVACY_SHORT, TAGLINE } from "../app-info.js";
 import { dndActive, dndOff, dndOn, refreshSilenceReady, syncDnd } from "../silence.js";
 import { deck, isAmbience, playTapeSound, setAmbience, toggleAmbience } from "../cassette.js";
 import { articleCard } from "../cards.js";
@@ -77,8 +78,7 @@ function sessionBanner() {
     </a>`;
 }
 
-// App Store "Privacy Nutrition Label": Data Not Collected. Keep this text in step with it.
-const PRIVACY_TEXT = "Moda Gir hesap veya giriş gerektirmez. Çalışma kartlarına yazdığınız tüm notlar, odak geçmişiniz ve tercihleriniz yalnızca kendi cihazınızda saklanır; hiçbir sunucuya gönderilmez ve üçüncü taraflarla paylaşılmaz.";
+// App Store "Privacy Nutrition Label": Data Not Collected. Keep app-info.js in step with it.
 
 export function stationView() {
   const state = getState();
@@ -93,7 +93,11 @@ export function stationView() {
       <div class="screen station" data-scroll>
         <section class="station-top">
           <header class="home-brand">
-            <span class="brand on-dark"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>MODA GİR</span>
+            <span class="brand on-dark">
+              <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="brand-text">MODA GİR<small class="brand-tagline">${TAGLINE}</small></span>
+            </span>
+            <a class="icon-button home-info" href="#/hakkinda" aria-label="Hakkında, destek ve geri bildirim">${icon("info")}</a>
           </header>
           <div data-dnd>${silenceCard(cachedReady, dndActive())}</div>
           ${sessionBanner()}
@@ -145,8 +149,13 @@ export function stationView() {
         <footer class="station-foot">
           <details class="privacy-note">
             <summary>${icon("lock", "privacy-icon")}Gizlilik ve Veri Güvenliği</summary>
-            <p>${PRIVACY_TEXT}</p>
+            <p>${PRIVACY_SHORT}</p>
+            <a class="privacy-more" href="#/hakkinda">Gizlilik politikasının tamamı ›</a>
           </details>
+          <nav class="foot-links" aria-label="Destek">
+            <a href="#/geri-bildirim">Geri Bildirim & İstek Gönder</a>
+            <a href="#/hakkinda">Hakkında & Destek</a>
+          </nav>
         </footer>
       </div>
       ${showWelcome ? welcomeCard() : ""}`,
