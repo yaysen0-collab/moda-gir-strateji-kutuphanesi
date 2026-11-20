@@ -1,9 +1,10 @@
 // "Tüm stratejiler": search + topic filter + two-column visual grid. Scales to any count.
 import { html } from "../html.js";
-import { CATEGORIES, search, strategies } from "../content.js";
+import { CATEGORIES, randomStrategy, search, strategies } from "../content.js";
 import { getState } from "../store.js";
 import { strategyTile } from "../cards.js";
 import { icon } from "../art.js";
+import { haptic } from "../device.js";
 
 let query = ""; // kept for the launch so coming back restores the search
 
@@ -33,6 +34,9 @@ export function strategiesView(params) {
             enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false">
         </div>
         <div class="chips" role="group" aria-label="Konuya göre süz">
+          <button type="button" class="chip chip-random" data-random aria-label="Rastgele strateji aç">
+            ${icon("shuffle", "chip-random-icon")}
+          </button>
           ${chip("", "Tümü")}
           ${presentCategories.map(key => chip(key, CATEGORIES[key]))}
         </div>
@@ -49,7 +53,7 @@ export function strategiesView(params) {
         const found = search(query, category);
         grid.innerHTML = found.map(item => strategyTile(item, state, "grid").toString()).join("");
         results.textContent = found.length ? `${found.length} strateji` : "Bu aramayla eşleşen bir strateji yok.";
-        root.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.category === category)));
+        root.querySelectorAll(".chip[data-category]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.category === category)));
       };
 
       input.addEventListener("input", () => { query = input.value; renderGrid(); });
@@ -57,6 +61,13 @@ export function strategiesView(params) {
       root.querySelector(".chips").addEventListener("click", event => {
         const button = event.target.closest(".chip");
         if (!button) return;
+        if (button.hasAttribute("data-random")) {
+          const pick = randomStrategy();
+          if (!pick) return;
+          haptic();
+          app.navigate(`/strateji/${pick.slug}`);
+          return;
+        }
         category = button.dataset.category;
         // Keep the filter in the address (without a re-render) so "back" returns to it.
         history.replaceState(null, "", category ? `#/stratejiler?kategori=${category}` : "#/stratejiler");

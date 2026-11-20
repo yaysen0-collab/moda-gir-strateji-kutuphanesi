@@ -6,7 +6,7 @@ import {
 } from "../timer.js";
 import { haptic, keepAwake, platform } from "../device.js";
 import { acknowledgeSilenceForGood, openDndSettings, requestSilencePermission, silenceAcknowledged } from "../silence.js";
-import { deck } from "../cassette.js";
+import { deck, playTapeSound } from "../cassette.js";
 
 // silenceState (set by silence.js) → one small line under the header, never a big box.
 // Status ("on") is shown quietly; a request is a single tap, and once the user has confirmed
@@ -135,10 +135,19 @@ function runningView(session) {
         haptic();
         app.render();
       });
+      // × → confirm → the tape ejects on screen, then straight back to where the session began
+      // (the strategy's Dene, or the article); no summary screen in between.
+      let ejecting = false;
       root.querySelector("[data-finish]").addEventListener("click", () => {
-        if (!confirm("Kasedi şimdi çıkarmak istiyor musun?")) return;
-        lastResult = finishSession(false);
-        app.render();
+        if (ejecting || !confirm("Kasedi şimdi çıkarmak istiyor musun?")) return;
+        ejecting = true;
+        finishSession(false);
+        clearInterval(interval);
+        root.querySelector(".deck")?.setAttribute("data-state", "open");
+        playTapeSound("eject");
+        haptic();
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setTimeout(() => app.navigate(origin ? origin.href.slice(1) : "/", { replace: true }), reduce ? 0 : 700);
       });
       // Silence pill: "sessize aldım" / × are remembered on the device, so the hint never returns.
       const forgetHint = () => {

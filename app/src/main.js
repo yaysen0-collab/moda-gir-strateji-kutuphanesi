@@ -77,6 +77,7 @@ export function render({ keepScroll = false } = {}) {
   document.body.classList.toggle("immersive", Boolean(view.immersive));
   setSystemBars(Boolean(view.dark) || isAmbience());
   renderTabs(view.tab);
+  if (!keepScroll && path !== lastPath) playEnter(view.immersive ? "push" : "fade");
   // `arrived`: the screen was just opened (not an in-place re-render of the same screen).
   cleanup = view.mount?.(viewRoot, { render, navigate, arrived: !keepScroll && path !== lastPath }) ?? null;
 
@@ -89,7 +90,24 @@ export function render({ keepScroll = false } = {}) {
   lastPath = path;
 }
 
+// Screen change: a short (~200 ms) fade with a slight slide; a pushed screen (strategy, reading,
+// focus) comes in from the side. The class is removed when it ends so no transform lingers
+// (a transformed ancestor would trap position: fixed overlays). Reduced motion turns it off.
+const ENTER = ["enter-push", "enter-fade"];
+function playEnter(kind) {
+  viewRoot.classList.remove(...ENTER);
+  void viewRoot.offsetWidth; // restart the animation when screens follow each other quickly
+  viewRoot.classList.add(kind === "push" ? "enter-push" : "enter-fade");
+}
+viewRoot.addEventListener("animationend", event => {
+  if (event.target === viewRoot) viewRoot.classList.remove(...ENTER);
+});
+
+// Only redrawn when the active tab changes, so the active pill animates once, not on every update.
+let shownTab;
 function renderTabs(active) {
+  if (active === shownTab && tabbar.childElementCount) return;
+  shownTab = active;
   tabbar.innerHTML = TABS.map(tab => html`
     <a href="${tab.href}" class="tab" ${tab.id === active ? html`aria-current="page"` : ""}>
       <svg viewBox="0 0 24 24" aria-hidden="true">${raw(tab.icon)}</svg>

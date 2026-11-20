@@ -4,7 +4,7 @@
 //   3. two doors: strategies / original content, and a short intro to the original content
 // The "not a timer" pitch appears only once, as a full-screen card on the very first launch.
 import { html } from "../html.js";
-import { articles, sessionOrigin, strategies } from "../content.js";
+import { articles, randomStrategy, sessionOrigin, strategies } from "../content.js";
 import { getState, setSetting } from "../store.js";
 import { currentSession, formatClock, isPaused, remainingMs } from "../timer.js";
 import { haptic } from "../device.js";
@@ -18,16 +18,6 @@ export const ARTICLES_INTRO =
 
 const PITCH_TITLE = "Bu bir kronometre değil; masaya oturamadığın, elinin sürekli telefona gittiği o ilk anı kırma istasyonu.";
 const PITCH_TEXT = "Kafan mı dağınık? Sana uyan stratejiyi seç, 2 dakikada mantığını çöz ve tek tuşla bildirimleri susturup kasedi tak. Gerisini uygulamaya bırak.";
-
-let lastRandom = null;
-
-/** A random strategy, never the same one twice in a row (when there is a choice). */
-function randomStrategy() {
-  const pool = strategies.length > 1 ? strategies.filter(s => s.slug !== lastRandom) : strategies;
-  const pick = pool[Math.floor(Math.random() * pool.length)];
-  lastRandom = pick?.slug ?? null;
-  return pick;
-}
 
 /**
  * Do Not Disturb on/off, one line. Not set up yet → leads to the setup screen ("Kur →").

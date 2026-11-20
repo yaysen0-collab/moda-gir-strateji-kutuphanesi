@@ -132,23 +132,47 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 /* Scrolling columns: children keep their natural height instead of being squeezed. */
 .screen > *, .reader-scroll > *, .focus-screen > * { flex-shrink: 0; }
 
+/* Alt sekme çubuğu: safe-area'ya oturan, hafif yükselmiş bar; aktif sekmede üstte ince lime
+   gösterge + lavanta hap (açılırken bir kez yumuşakça büyür); dokunuşta kısa basılma hissi. */
 .tabbar {
+  position: relative; z-index: 2;
   display: grid; grid-template-columns: repeat(3, 1fr);
-  background: var(--bar-bg); border-top: 1px solid var(--line);
-  padding: 6px calc(var(--safe-right) + 8px) calc(var(--safe-bottom) + 6px) calc(var(--safe-left) + 8px);
+  background: var(--bar-bg); /* eski WebKit: düz zemin */
+  background: color-mix(in srgb, var(--bar-bg) 92%, transparent); border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 24px -18px #1b142766;
+  -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
+  padding: 4px calc(var(--safe-right) + 8px) calc(var(--safe-bottom) + 6px) calc(var(--safe-left) + 8px);
 }
 .immersive .tabbar { display: none; }
 .tab {
-  position: relative; min-height: 54px;
+  position: relative; min-height: 56px;
   display: grid; place-items: center; align-content: center; gap: 3px;
   text-decoration: none; font-size: .78rem; font-weight: 600; color: var(--muted);
+  -webkit-tap-highlight-color: transparent;
 }
-.tab svg { position: relative; z-index: 1; width: 24px; height: 24px; }
-.tab[aria-current="page"] { color: var(--purple-ink); }
+.tab:active { transform: scale(.94); }
+.tab svg { position: relative; z-index: 1; width: 24px; height: 24px; transition: transform .18s ease; }
+.tab span { position: relative; z-index: 1; }
+.tab[aria-current="page"] { color: var(--purple-ink); font-weight: 800; }
+.tab[aria-current="page"] svg { transform: translateY(-1px); }
 .tab[aria-current="page"]::before {
-  content: ""; position: absolute; top: 4px; left: 50%; margin-left: -32px;
+  content: ""; position: absolute; top: 6px; left: 50%; margin-left: -32px;
   width: 64px; height: 30px; border-radius: 999px; background: var(--lavender);
+  animation: tab-pill .22s cubic-bezier(.2, .8, .2, 1) both;
 }
+.tab[aria-current="page"]::after { /* ince üst gösterge */
+  content: ""; position: absolute; top: -4px; left: 50%; width: 28px; height: 3px; margin-left: -14px;
+  border-radius: 0 0 3px 3px; background: var(--lime); box-shadow: 0 0 0 1px #84cc1633;
+}
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 16px; }
+@keyframes tab-pill { from { transform: scaleX(.5); opacity: 0; } }
+
+/* Ekran geçişi (~200 ms): sekme ekranları hafifçe yukarı süzülerek, açılan ekranlar (strateji,
+   okuma, odak) yandan gelir. Yalnızca transform/opacity; bitince sınıf kaldırılır (main.js). */
+.view.enter-fade { animation: view-fade .2s cubic-bezier(.2, .7, .2, 1) both; }
+.view.enter-push { animation: view-push .22s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes view-fade { from { opacity: 0; transform: translateY(8px); } }
+@keyframes view-push { from { opacity: 0; transform: translateX(18px); } }
 
 /* ---------------------------------------------------------------- düğmeler */
 .button {
@@ -410,6 +434,14 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   font-size: .92rem; font-weight: 600; color: var(--ink);
 }
 .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--lime); }
+/* Yalnızca ikonlu rastgele strateji: lime, kategori etiketlerinden ayrışır. */
+.chip.chip-random {
+  justify-content: center; width: 44px; padding: 0; gap: 0;
+  background: var(--lime); border-color: #a3d94a; color: var(--lime-ink);
+  box-shadow: 0 6px 14px -8px #65a30d99;
+}
+.chip-random-icon { width: 20px; height: 20px; stroke-width: 2.2; }
+.chip.chip-random:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 .results { font-size: .88rem; color: var(--muted); margin-bottom: -4px; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
@@ -550,12 +582,12 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .ws-count { font-size: .76rem; font-weight: 800; letter-spacing: .08em; color: var(--try-ink); }
 /* Kart sırası: küçük noktalar (dokunma alanı 32px, görünen nokta 7px) */
 .ws-dots { display: flex; justify-content: center; gap: 2px; margin-top: -6px; }
-.ws-dot { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; }
+.ws-dot { display: grid; place-items: center; width: 36px; height: 44px; padding: 0; border: 0; background: none; }
 .ws-dot i { width: 7px; height: 7px; border-radius: 999px; background: var(--try-ink); opacity: .35; transition: width .2s ease, opacity .2s ease; }
 .ws-dot[aria-current="true"] i { width: 20px; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .ws-card, .ws-card > *, .ws-dot i { transition: none; } }
 .worksheet-clear {
-  align-self: center; margin-top: 6px; min-height: 40px; padding: 0 16px; border: 1px dashed var(--try-border); border-radius: 999px;
+  align-self: center; margin-top: 6px; min-height: 44px; padding: 0 18px; border: 1px dashed var(--try-border); border-radius: 999px;
   background: none; color: var(--try-ink); font-size: .82rem; font-weight: 700; letter-spacing: .02em;
 }
 .worksheet-clear:disabled { opacity: .45; cursor: default; }
@@ -689,18 +721,18 @@ body.ambience {
 /* Rahatsız Etme: başlığın altında tek satırlık küçük rozet. Durum sessizce, istek tek dokunuşla;
    "×" ya da "sessize aldım" cihazda hatırlanır ve bir daha gösterilmez. */
 .silence-pill {
-  display: inline-flex; align-items: center; max-width: 100%; min-height: 36px; margin: -4px auto 0;
+  display: inline-flex; align-items: center; max-width: 100%; min-height: 40px; margin: -4px auto 0;
   border-radius: 999px; background: #ffffff12; border: 1px solid #ffffff26; color: #e7e3ff; font-size: .82rem; font-weight: 600;
 }
 .silence-pill.is-on { gap: 7px; padding: 0 14px; color: #d9f99d; background: #bef2641a; border-color: #bef26440; }
 .silence-pill-main {
-  display: inline-flex; align-items: center; gap: 7px; min-width: 0; min-height: 36px; padding: 0 4px 0 14px;
+  display: inline-flex; align-items: center; gap: 7px; min-width: 0; min-height: 40px; padding: 0 4px 0 14px;
   border: 0; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer;
 }
 .silence-pill-main span, .silence-pill.is-on span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .silence-pill-icon { flex: none; width: 15px; height: 15px; color: var(--lime); }
 .silence-pill-x {
-  flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%;
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
   background: none; color: #ffffff8c; font-size: 1.1rem; line-height: 1; cursor: pointer;
 }
 .silence-pill-main:focus-visible, .silence-pill-x:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; border-radius: 999px; }
@@ -1018,3 +1050,5 @@ body.gaze-open { overflow: hidden; }
 .reader .flow-try .try-calendar .try-status { color: #fff; }
 .reader .flow-try .try-calendar .try-status strong { color: #bef264; }
 .reader .flow-try .try-calendar .try-status small { color: #cbd5e1; opacity: 1; }
+/* Kaset modunda seçili kategori de lime olduğundan rastgele düğmesi mercana döner. */
+.ambience .chip.chip-random { background: #fb7185; border-color: #fb7185; color: #1b1427; box-shadow: 0 6px 14px -8px #e11d4899; }

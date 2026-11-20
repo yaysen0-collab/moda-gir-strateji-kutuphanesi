@@ -51,6 +51,16 @@ export const paragraphs = body => body.split("\n").map(line => line.trim()).filt
 
 export const reflectAction = item => item.steps.try.actions.find(action => action.type === "reflect");
 
+let lastRandom = null;
+
+/** A random strategy, never the same one twice in a row (when there is a choice). Home and Stratejiler share it. */
+export function randomStrategy() {
+  const pool = strategies.length > 1 ? strategies.filter(s => s.slug !== lastRandom) : strategies;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  lastRandom = pick?.slug ?? null;
+  return pick;
+}
+
 // ---------------------------------------------------------------- özgün içerikler (content/articles.json)
 import articleData from "@content/articles.json";
 
