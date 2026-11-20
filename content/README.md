@@ -61,12 +61,12 @@ Süresiz arka plan sesi oynatıcısı (başlat/durdur, ses seviyesi). `sound`: `
 ```json
 {"type": "gaze", "label": "Tam Ekran Odak Noktasını Aç"}
 ```
-Tam ekran görsel odak modu. Tüm ekranı koyu mor bir sahne kaplar; ortada sabit bir ışık noktası ve çevresinde yavaşça nefes alan ince bir lime halka vardır. Yazı ve sayaç yoktur. Açıkken ekran kararmaz; "× Çık", ESC veya Android geri tuşuyla kapanır.
+Tam ekran görsel odak modu. Ekranı sakin bir şafak gölü manzarası kaplar (satır içi SVG, dosya indirmez, hareketsiz). Ufkun tam ortasında küçük, sabit bir odak noktası vardır. Yazı ve sayaç yoktur. Açıkken ekran kararmaz; "× Çık", ESC veya Android geri tuşuyla kapanır.
 
 ```json
 {"type": "move", "label": "3 Dakikalık Hareket Ritmini Başlat", "exercise": "squat", "seconds": 180}
 ```
-Hareket kartı. Lime Dene alanında koyu çerçeveli bir kart açılır. İçinde satır içi SVG bir insan silüeti yaklaşık 3 saniyelik döngüyle squat yapar, çevresinde nabız halkası atar. Görsel dosyası indirmez, yalnızca CSS `transform` / `opacity` animasyonu kullanır. "Azaltılmış hareket" ayarı açıksa figür sabit durur. Düğme `seconds` süreli (30–600 sn) bir geri sayımı başlatıp durdurur. Süre bitince titreşim verir ve varsa alttaki çalışma kartına kaydırır. Bir `reflect` aksiyonuyla birlikte kullanılabilir. `exercise`: şimdilik yalnızca `squat`.
+Hareket kaseti. Dene alanında tek bir düğme olarak görünür. Basınca tam ekran kaset sahnesi açılır (`#/hareket/<slug>`). Sahnede satır içi SVG bir insan silüeti yaklaşık 3 saniyelik döngüyle squat yapar, çevresinde nabız halkası atar. Altında `seconds` süreli (30–600 sn) geri sayım ve bant çubuğu vardır; geri sayım sahne açılınca başlar. Duraklat / Devam et, "Kasedi çıkar" ile stratejiye dönülür. Süre bitince titreşim verir. Açıkken ekran kararmaz. Görsel dosyası indirmez, yalnızca CSS `transform` / `opacity` animasyonu kullanır. "Azaltılmış hareket" ayarı açıksa figür sabit durur. `exercise`: şimdilik yalnızca `squat`.
 
 Bilinmeyen ya da yazım hatası olan alanlar doğrulamada hata verir. Yeni bir alan eklemek için önce `icerik-aktar.py` dosyasındaki şemayı güncelle ve `schemaVersion` değerini artır.
 

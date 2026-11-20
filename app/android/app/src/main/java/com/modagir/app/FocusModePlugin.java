@@ -35,6 +35,30 @@ public class FocusModePlugin extends Plugin {
         }
     }
 
+    /**
+     * Opens the system Do Not Disturb screen directly. ZEN_MODE_PRIORITY_SETTINGS is the public
+     * action (API 23+); some OEM builds lack it, so the hidden "android.settings.ZEN_MODE_SETTINGS"
+     * and then the access screen are tried before giving up.
+     */
+    @PluginMethod
+    public void openSettings(PluginCall call) {
+        String[] actions = {
+            Settings.ACTION_ZEN_MODE_PRIORITY_SETTINGS,
+            "android.settings.ZEN_MODE_SETTINGS",
+            Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS,
+        };
+        for (String action : actions) {
+            try {
+                getActivity().startActivity(new Intent(action));
+                call.resolve();
+                return;
+            } catch (Exception ignored) {
+                // Not available on this device: try the next screen.
+            }
+        }
+        call.reject("Ayarlar açılamadı.", "UNAVAILABLE");
+    }
+
     @PluginMethod
     public void enable(PluginCall call) {
         Double until = call.getDouble("until", 0.0);

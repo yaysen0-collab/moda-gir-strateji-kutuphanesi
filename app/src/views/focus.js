@@ -1,43 +1,41 @@
-import { html } from "../html.js";
+import { html, raw } from "../html.js";
 import { sessionOrigin } from "../content.js";
 import {
   acknowledgeSilence, currentSession, finishSession, formatClock, isPaused,
   pauseSession, remainingMs, resumeSession,
 } from "../timer.js";
 import { haptic, keepAwake, platform } from "../device.js";
-import { requestSilencePermission } from "../silence.js";
+import { acknowledgeSilenceForGood, openDndSettings, requestSilencePermission, silenceAcknowledged } from "../silence.js";
 import { deck } from "../cassette.js";
 
-const MANUAL_HINT = {
-  ios: "Sağ üst köşeden aşağı kaydırıp Kontrol Merkezi'ni aç ve Odak › Rahatsız Etme'yi seç.",
-  android: "Ekranın üstünden aşağı kaydırıp hızlı ayarlardan Rahatsız Etme'yi aç.",
-  web: "Telefonunda Rahatsız Etme ya da Odak modunu aç.",
-};
+// silenceState (set by silence.js) → one small line under the header, never a big box.
+// Status ("on") is shown quietly; a request is a single tap, and once the user has confirmed
+// or dismissed it (settings.silenceAck, saved on the device) it is never shown again.
+const MOON = '<svg class="silence-pill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+const DISMISS = html`<button type="button" class="silence-pill-x" data-silence-dismiss aria-label="Bir daha gösterme">×</button>`;
 
-// silenceState (set by silence.js) → what the card says and offers.
-const SILENCE_CARDS = {
-  "on": { title: "Rahatsız Etme açık", text: "Oturum bitince ya da duraklatınca kendiliğinden kapanır. Rahatsız Etme ayarlarındaki istisnalar (ör. alarmlar) geçerli kalır.", ok: "Tamam" },
-  "already-on": { title: "Rahatsız Etme zaten açık", text: "Sen açtığın için oturum bitince de açık kalacak.", ok: "Tamam" },
-  "needs-permission": { title: "Tek dokunuşla sessize al", text: "Moda Gir'in oturum boyunca Rahatsız Etme'yi açıp kapatmasına bir kez izin ver. Açılan ekranda Moda Gir'i işaretleyip geri dön.", action: "İzin ver", ok: "Şimdi değil" },
-  "ios-setup": { title: "Bildirimleri sessize al", text: MANUAL_HINT.ios + " Bunu her oturumda otomatik yapmak için bir kez kestirme kurabilirsin.", link: "Nasıl kurulur?", ok: "Açtım" },
-  "shortcut": { title: "Odak kestirmen çalıştı", text: "Rahatsız Etme oturum süresince açık kalır.", ok: "Tamam" },
-  "shortcut-error": { title: "Kestirme çalışmadı", text: "“Moda Gir Odak” kestirmesi bulunamadı ya da tamamlanamadı. Rahatsız Etme'yi Kontrol Merkezi'nden açabilirsin.", link: "Kurulumu göster", ok: "Tamam" },
-  "manual": { title: "Bildirimleri sessize al", text: MANUAL_HINT[platform] ?? MANUAL_HINT.web, ok: "Açtım" },
-};
-
-function silenceCard(session) {
-  const card = !isPaused(session) && session.silence && !session.silenceSeen && SILENCE_CARDS[session.silenceState];
-  if (!card) return "";
-  return html`
-    <aside class="silence-card" role="status">
-      <strong>${card.title}</strong>
-      <p>${card.text}</p>
-      <div class="row-actions">
-        ${card.action ? html`<button type="button" class="button small" data-silence-permission>${card.action}</button>` : ""}
-        ${card.link ? html`<a class="button small" href="#/odak/sessiz">${card.link}</a>` : ""}
-        <button type="button" class="button small ${card.action || card.link ? "ghost" : ""}" data-silence-ok>${card.ok}</button>
-      </div>
-    </aside>`;
+function silencePill(session) {
+  if (isPaused(session) || !session.silence || session.silenceSeen) return "";
+  const state = session.silenceState;
+  const moon = raw(MOON);
+  if (state === "on" || state === "already-on" || state === "shortcut") {
+    return html`<p class="silence-pill is-on" role="status">${moon}<span>Rahatsız Etme açık</span></p>`;
+  }
+  if (silenceAcknowledged()) return "";
+  let action = "";
+  if (state === "needs-permission") {
+    action = html`<button type="button" class="silence-pill-main" data-silence-permission>${moon}<span>Rahatsız Etme'ye bir kez izin ver ›</span></button>`;
+  } else if (state === "ios-setup") {
+    action = html`<a class="silence-pill-main" href="#/odak/sessiz">${moon}<span>Odak'ı otomatik aç: kestirmeyi kur ›</span></a>`;
+  } else if (state === "shortcut-error") {
+    action = html`<a class="silence-pill-main" href="#/odak/sessiz">${moon}<span>Kestirme çalışmadı · kontrol et ›</span></a>`;
+  } else if (state === "manual" && platform === "android") {
+    action = html`<button type="button" class="silence-pill-main" data-silence-settings>${moon}<span>Rahatsız Etme ayarlarını aç ›</span></button>`;
+  } else if (state === "manual") {
+    action = html`<button type="button" class="silence-pill-main" data-silence-ack>${moon}<span>Telefonumu sessize aldım ✓</span></button>`;
+  }
+  if (!action) return "";
+  return html`<div class="silence-pill" role="group" aria-label="Bildirimleri sessize al">${action}${DISMISS}</div>`;
 }
 
 // The result of the session that just ended, shown once on the finish screen.
@@ -83,9 +81,12 @@ function runningView(session) {
           </a>
           <p class="label">${origin ? origin.title : "Serbest ritüel"}</p>
           <p class="focus-length">${session.minutes} dakikalık kaset</p>
+          <button type="button" class="icon-button focus-close" data-finish aria-label="Kasedi çıkar ve oturumu bitir">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
         </header>
 
-        ${silenceCard(session)}
+        ${silencePill(session)}
 
         <div class="focus-deck">${deck({ state: paused ? "loaded" : "playing", label: paused ? "Kaset duraklatıldı" : "Kaset çalıyor" })}</div>
 
@@ -97,9 +98,8 @@ function runningView(session) {
             : "Kasedi taktın, bildirimleri susturdun. Şimdi telefonu masanın kenarına bırak ve sadece önündeki işe geç."}</p>
         </div>
 
-        <div class="focus-controls">
-          <button type="button" class="button ghost" data-finish>Kasedi çıkar</button>
-          <button type="button" class="button primary big" data-toggle>${paused ? "Devam et" : "Duraklat"}</button>
+        <div class="focus-controls single">
+          <button type="button" class="button primary big" data-toggle>${paused ? "Devam Et" : "Duraklat"}</button>
         </div>
       </div>`,
 
@@ -140,10 +140,16 @@ function runningView(session) {
         lastResult = finishSession(false);
         app.render();
       });
-      root.querySelector("[data-silence-ok]")?.addEventListener("click", () => {
+      // Silence pill: "sessize aldım" / × are remembered on the device, so the hint never returns.
+      const forgetHint = () => {
+        acknowledgeSilenceForGood();
         acknowledgeSilence();
+        haptic();
         app.render({ keepScroll: true });
-      });
+      };
+      root.querySelector("[data-silence-ack]")?.addEventListener("click", forgetHint);
+      root.querySelector("[data-silence-dismiss]")?.addEventListener("click", forgetHint);
+      root.querySelector("[data-silence-settings]")?.addEventListener("click", () => openDndSettings());
       // Once the user returns from system settings, silence.js retries and updates the card.
       root.querySelector("[data-silence-permission]")?.addEventListener("click", requestSilencePermission);
       const onSilence = () => app.render({ keepScroll: true });

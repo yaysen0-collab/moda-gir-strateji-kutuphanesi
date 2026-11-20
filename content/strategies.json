@@ -387,7 +387,7 @@
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Aşağıdaki 'Tam Ekran Odak Noktasını Aç' butonuna bas; tüm ekran kapansın ve sadece ortadaki tek noktaya bakarak zihnini sabitle.",
+          "body": "Aşağıdaki 'Tam Ekran Odak Noktasını Aç' butonuna bas; ekranı sakin bir göl manzarası kaplasın ve ufkun ortasındaki tek noktaya bakarak zihnini sabitle.",
           "actions": [
             {
               "type": "gaze",
@@ -735,22 +735,13 @@
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Aşağıdaki hareketli ritmi takip ederek 3 dakika boyunca tempolu squat veya yerinde hareket yap; ardından çalışma kartını doldurup masana dön.",
+          "body": "Butona bas; kaset tam ekranda açılsın. Figürün sakin ritmini takip ederek 3 dakika boyunca tempolu squat veya yerinde hareket yap, ardından doğrudan masana dön.",
           "actions": [
             {
               "type": "move",
               "label": "3 Dakikalık Hareket Ritmini Başlat",
               "exercise": "squat",
               "seconds": 180
-            },
-            {
-              "type": "reflect",
-              "label": "Fiziksel Reset Kartını Doldur",
-              "prompts": [
-                "Şu an bedenimde en çok uyuşmuş veya ağırlaşmış hissettiğim bölge neresi?",
-                "3 dakikalık hareket ritmi (squat / esneme) sonrasında zihnimdeki uyanıklık nasıl değişti?",
-                "Canlanan bu enerjiyle şimdi masaya oturup hangi tek işe başlayacağım?"
-              ]
             }
           ]
         }

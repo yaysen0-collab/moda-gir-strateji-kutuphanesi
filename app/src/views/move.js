@@ -1,0 +1,101 @@
+// Full-screen movement tape (the "move" action): the same calm cassette scene as a focus
+// session, with the squat figure in place of the deck and a countdown underneath.
+// Reached from a strategy's "Dene"; the countdown starts on arrival. Leaving ejects the tape.
+import { html } from "../html.js";
+import { bySlug } from "../content.js";
+import { formatClock } from "../timer.js";
+import { haptic, keepAwake } from "../device.js";
+import { SQUAT_FIGURE, currentMove, ejectMove, moveLength, moveRemaining, pauseMove, resumeMove, startMove } from "../move.js";
+import { notFoundView } from "./not-found.js";
+
+const RUNNING_LINE = "Figürle aynı sakin tempoda çömel ve kalk. Nefesini tutma; sadece ritme eşlik et.";
+const PAUSED_LINE = "Kaset duraklatıldı. Hazır olduğunda devam et.";
+const DONE_LINE = "Kanın hızlandı, zihnin uyandı. Şimdi masana dön ve tek bir işe başla.";
+
+export function moveView(slug) {
+  const item = bySlug.get(slug);
+  const action = item?.steps.try.actions.find(a => a.type === "move");
+  if (!action) return notFoundView();
+  const run = currentMove(slug) ?? startMove(slug, action.seconds);
+  const back = `#/strateji/${item.slug}/4`;
+
+  return {
+    immersive: true,
+    dark: true,
+    html: html`
+      <div class="focus-screen move-screen" data-state="running">
+        <header class="focus-top">
+          <p class="label">${item.title}</p>
+          <p class="focus-length">${moveLength(action)}</p>
+          <a class="icon-button focus-close" href="${back}" aria-label="Kasedi çıkar ve stratejiye dön">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </a>
+        </header>
+
+        <div class="move-scene">${SQUAT_FIGURE}</div>
+
+        <div class="timer" role="timer" aria-label="Hareket kasetinin kalan süresi">
+          <p class="clock" data-clock tabindex="-1" data-autofocus>${formatClock(moveRemaining(run))}</p>
+          <div class="tape-progress" aria-hidden="true"><i data-bar></i></div>
+          <p class="ritual-line" data-line>${RUNNING_LINE}</p>
+        </div>
+
+        <div class="focus-controls single">
+          <button type="button" class="button primary big" data-toggle>Duraklat</button>
+        </div>
+      </div>`,
+
+    mount(root, app) {
+      const screen = root.querySelector(".move-screen");
+      const clock = root.querySelector("[data-clock]");
+      const bar = root.querySelector("[data-bar]");
+      const line = root.querySelector("[data-line]");
+      const toggle = root.querySelector("[data-toggle]");
+      const total = action.seconds * 1000;
+
+      const show = state => {
+        screen.dataset.state = state;
+        toggle.textContent = state === "running" ? "Duraklat" : state === "paused" ? "Devam Et" : "Stratejiye dön";
+        line.textContent = state === "running" ? RUNNING_LINE : state === "paused" ? PAUSED_LINE : DONE_LINE;
+        keepAwake(state === "running");
+      };
+      const paint = () => {
+        const left = moveRemaining(currentMove(slug));
+        clock.textContent = formatClock(left);
+        bar.style.transform = `scaleX(${1 - left / total})`;
+        return left;
+      };
+      const tick = () => {
+        const live = currentMove(slug);
+        if (!live || live.pausedRemaining != null || screen.dataset.state === "done") return;
+        if (paint() <= 0) {
+          show("done");
+          haptic("success");
+        }
+      };
+
+      show(run.pausedRemaining != null ? "paused" : "running");
+      paint();
+      haptic();
+      const interval = setInterval(tick, 250);
+      const onVisible = () => { if (document.visibilityState === "visible") tick(); };
+      document.addEventListener("visibilitychange", onVisible);
+
+      toggle.addEventListener("click", () => {
+        const state = screen.dataset.state;
+        if (state === "running") { pauseMove(); show("paused"); }
+        else if (state === "paused") { resumeMove(); show("running"); }
+        else { app.navigate(back.slice(1)); return; } // done: the single button leads back
+        paint();
+        haptic();
+      });
+
+      return () => {
+        clearInterval(interval);
+        document.removeEventListener("visibilitychange", onVisible);
+        keepAwake(false);
+        ejectMove(slug);
+      };
+    },
+  };
+}

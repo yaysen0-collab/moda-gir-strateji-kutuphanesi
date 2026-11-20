@@ -1,11 +1,10 @@
 // Ana Sayfa · Karşılama İstasyonu. Not a timer: a station for breaking the moment before you start.
 //   1. "turn off distractions" — set up one-tap Do Not Disturb (compact badge once ready)
-//   2. three "threshold gates": pick what's blocking you → that strategy
-//   3. the cassette deck + "put me in a random mode" → a random strategy
-//   4. two doors: strategies / original content, and a short intro to the original content
+//   2. the cassette deck + "put me in a random mode" → a random strategy
+//   3. two doors: strategies / original content, and a short intro to the original content
 // The "not a timer" pitch appears only once, as a full-screen card on the very first launch.
 import { html } from "../html.js";
-import { articles, bySlug, sessionOrigin, strategies } from "../content.js";
+import { articles, sessionOrigin, strategies } from "../content.js";
 import { getState, setSetting } from "../store.js";
 import { currentSession, formatClock, isPaused, remainingMs } from "../timer.js";
 import { haptic } from "../device.js";
@@ -19,13 +18,6 @@ export const ARTICLES_INTRO =
 
 const PITCH_TITLE = "Bu bir kronometre değil; masaya oturamadığın, elinin sürekli telefona gittiği o ilk anı kırma istasyonu.";
 const PITCH_TEXT = "Kafan mı dağınık? Sana uyan stratejiyi seç, 2 dakikada mantığını çöz ve tek tuşla bildirimleri susturup kasedi tak. Gerisini uygulamaya bırak.";
-
-// Three one-tap doors into the strategy that fits the block the user feels right now.
-const GATES = [
-  { slug: "iyi-giderken-durma-teknigi", text: "Başlayamıyorum, gözümde büyüyor", hint: "5 dakikalık ilk adım" },
-  { slug: "surekli-yari-dikkat-tuzagi", text: "Telefon elimden düşmüyor", hint: "Bildirimleri kapat ve moda gir" },
-  { slug: "acik-donguleri-kapat-zeigarnik-etkisi", text: "Kafam çok dolu, nereden başlasam?", hint: "Zihin boşaltma kartı" },
-].filter(gate => bySlug.has(gate.slug));
 
 let lastRandom = null;
 
@@ -56,17 +48,6 @@ function silenceCard(ready, active) {
       <span class="dnd-pill-text">${active ? "Rahatsız Etme Aktif · Kapat" : "Rahatsız Etme Modunu Aç"}</span>
       <span class="dnd-switch" aria-hidden="true"><i></i></span>
     </button>`;
-}
-
-function gates() {
-  return html`
-    <div class="gates" role="list" aria-labelledby="tikanma-baslik">
-      ${GATES.map(gate => html`
-        <a class="gate" role="listitem" href="#/strateji/${gate.slug}" data-gate>
-          <span class="gate-text"><strong>“${gate.text}”</strong><small>${gate.hint}</small></span>
-          ${icon("arrow", "gate-arrow")}
-        </a>`)}
-    </div>`;
 }
 
 function welcomeCard() {
@@ -114,8 +95,7 @@ export function stationView() {
           <div data-dnd>${silenceCard(cachedReady, dndActive())}</div>
           ${sessionBanner()}
 
-          <h1 id="tikanma-baslik" tabindex="-1" data-autofocus>Şu an seni <em>ne tıkıyor?</em></h1>
-          ${gates()}
+          <h1 class="visually-hidden" tabindex="-1" data-autofocus>Moda Gir ana sayfa</h1>
 
           <button type="button" class="deck-button" data-ambience-deck data-tape-toggle
             aria-pressed="${isAmbience()}" aria-label="Kaseti tak ya da çıkar: Moda Gir ambiyansı">
@@ -124,7 +104,7 @@ export function stationView() {
           </button>
           <button type="button" class="random-button" data-random>
             <span class="tape-play" aria-hidden="true">${icon("shuffle", "random-icon")}</span>
-            <span><strong>Bugün beni rastgele bir moda sok</strong><small>Havuzdan bir strateji seçilir, hemen başlarsın</small></span>
+            <strong>Bugün beni rastgele bir moda sok</strong>
           </button>
         </section>
 
@@ -218,18 +198,6 @@ export function stationView() {
         });
       }
 
-      // A gate tap = choosing a mode: the cassette goes in on the way to the strategy.
-      root.querySelectorAll("[data-gate]").forEach(gate => gate.addEventListener("click", event => {
-        if (event.metaKey || event.ctrlKey) return;
-        event.preventDefault();
-        if (leaving) return;
-        leaving = true;
-        const target = gate.getAttribute("href").slice(1);
-        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!isAmbience()) setAmbience(true);
-        else { haptic(); playTapeSound("insert"); }
-        timers.push(setTimeout(() => app.navigate(target), reduce ? 0 : 600));
-      }));
 
 
       // Do Not Disturb toggle. The card is repainted from the real state (Android) once known.

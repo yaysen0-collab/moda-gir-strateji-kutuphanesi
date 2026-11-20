@@ -7,7 +7,7 @@ import { haptic, platform, saveCalendarEvent } from "../device.js";
 import { deck, isAmbience, toggleAmbience } from "../cassette.js";
 import { quickSilence, quickSilenceState } from "../silence.js";
 import { closeGaze, openGaze } from "../gaze.js";
-import { holdMove, mountMove, moveCard, moveMeta, releaseMove } from "../move.js";
+import { SQUAT_FIGURE, moveMeta } from "../move.js";
 import { ambientVolume, holdAmbient, isPlaying, onAmbientChange, releaseAmbient, setAmbientVolume, startAmbient, stopAmbient } from "../ambient.js";
 import { notFoundView } from "./not-found.js";
 
@@ -69,7 +69,7 @@ function focusMeta(action) {
 function primaryAction(item, state) {
   const actions = item.steps.try.actions;
   const move = actions.find(a => a.type === "move");
-  if (move) return { kind: "move", action: move, label: "Hareket ritmini başlat", meta: moveMeta(move) };
+  if (move) return { kind: "move", action: move, label: "Hareket kasetini başlat", meta: moveMeta(move) };
   const focus = actions.find(a => a.type === "focus");
   if (focus) return { kind: "focus", action: focus, label: "Odaklanmaya başla", meta: focusMeta(focus) };
   if (actions.some(a => a.type === "silence")) return { kind: "silence", label: "Rahatsız Etme'yi aç", meta: "Sayaç yok · telefonunu bırak" };
@@ -98,8 +98,13 @@ function secondaryActions(item, state, primaryKind) {
         </button>`;
     }
     if (action.type === "move") {
-      // Squat figure + countdown (move.js); the worksheet below follows it.
-      return moveCard(action, item.slug);
+      // Opens the full-screen movement tape (views/move.js); a small still figure hints at it.
+      return html`
+        <button type="button" class="try-option try-focus try-move-open" data-move-open>
+          <span class="try-focus-play" aria-hidden="true">▶</span>
+          <span><strong>${action.label}</strong><small>${moveMeta(action)}</small></span>
+          <span class="try-move-thumb" aria-hidden="true">${SQUAT_FIGURE}</span>
+        </button>`;
     }
     if (action.type === "gaze") {
       // Full screen, nothing but a breathing ring and a still point (gaze.js).
@@ -178,7 +183,6 @@ export function strategyView(slug, startStep = 1) {
   const inserted = isAmbience();
   const primary = primaryAction(item, state);
   const tryStep = item.steps.try;
-  const theme = themeOf(item);
   const next = strategies[(strategies.indexOf(item) + 1) % strategies.length]; // the last one leads back to the first
 
   return {
@@ -197,15 +201,9 @@ export function strategyView(slug, startStep = 1) {
         </header>
 
         <div class="reader-scroll" data-scroll>
-          <header class="reader-hero">
-            ${item.coverUrl ? html`<img class="reader-cover" src="${item.coverUrl}" alt="${item.cover.alt}">` : html`
-              <div class="hero-label accent-cover" style="${accentStyle(item)}" aria-hidden="true">
-                ${cover(theme, "cover-art", "xMaxYMid meet")}
-                <span class="cover-cat">A · ${CATEGORIES[item.category]}</span>
-                ${item.person ? html`<span class="cover-person">${item.person}</span>` : ""}
-              </div>`}
-            <p class="issue">${CATEGORIES[item.category]} · ${item.minutes} dk okuma</p>
+          <header class="reader-hero strategy-hero" style="${accentStyle(item)}">
             <h1 tabindex="-1" data-autofocus>${item.title}</h1>
+            <p class="issue">${CATEGORIES[item.category]} · ${item.minutes} dk okuma</p>
             <p class="summary">${item.summary}</p>
             ${item.person ? html`<p class="person">Kaynak kişi · ${item.person}</p>` : ""}
             <button type="button" class="deck-button reader-deck" data-ambience-deck data-tape-toggle
@@ -352,17 +350,13 @@ export function strategyView(slug, startStep = 1) {
       ambientBox?.querySelector("[data-ambient-toggle]").addEventListener("click", toggleAmbientSound);
       ambientBox?.querySelector("[data-ambient-volume]").addEventListener("input", event => setAmbientVolume(event.target.value / 100));
 
-      // Movement card ("move"): when the countdown ends, the worksheet comes into view.
-      holdMove(item.slug);
-      const moveAction = actions.find(a => a.type === "move");
-      const move = moveAction ? mountMove(root, item.slug, moveAction, {
-        onDone: () => root.querySelector("[data-worksheet]")?.scrollIntoView({ block: "center", behavior: "smooth" }),
-      }) : null;
+      // Movement tape ("move"): its own full-screen cassette scene with the countdown.
+      const openMove = () => { haptic(); app.navigate(`/hareket/${item.slug}`); };
+      root.querySelector("[data-move-open]")?.addEventListener("click", openMove);
 
       root.querySelector("[data-primary]").addEventListener("click", () => {
         if (primary.kind === "move") {
-          move.box.scrollIntoView({ block: "center", behavior: "smooth" });
-          move.start();
+          openMove();
         } else if (primary.kind === "focus") {
           startFocus();
         } else if (primary.kind === "silence") {
@@ -513,8 +507,6 @@ export function strategyView(slug, startStep = 1) {
         observer.disconnect();
         unsubscribeAmbient();
         releaseAmbient(item.slug); // leaving the screen stops the sound and closes its AudioContext
-        move?.cleanup();
-        releaseMove(item.slug);
         closeGaze();
       };
     },

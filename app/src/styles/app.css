@@ -274,20 +274,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   padding: calc(var(--safe-top) + 10px) var(--pad-r) 30px var(--pad-l);
   color: #fff; background: var(--tape-bg);
 }
-.station-top h1 { font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1; margin-top: 6px; }
-.station-top h1 em { display: block; color: var(--lime); }
-
-/* Three threshold gates: what's blocking you → that strategy */
-.gates { display: grid; gap: 8px; }
-.gate {
-  display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px 10px 16px;
-  border-radius: 18px; background: #ffffff12; border: 1px solid #ffffff26; color: #fff; text-decoration: none;
-}
-.gate:active { transform: scale(.975); background: #ffffff1f; }
-.gate-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.gate-text strong { font: 700 1rem/1.25 var(--display); letter-spacing: -.01em; }
-.gate-text small { font-size: .8rem; color: #c9c2f2; }
-.gate-arrow { width: 20px; height: 20px; stroke-width: 2.2; flex: none; color: var(--lime); }
 
 /* First launch: the pitch as a single full-screen card */
 .welcome {
@@ -340,14 +326,17 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 }
 /* Strategy screen: the same full-width deck as on the home screen */
 .reader-deck { margin-top: 8px; }
+/* Tek satırlık aksiyon: lime hap, solda koyu karıştır ikonu, metin taşmadan tek satırda. */
 .random-button {
-  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px;
-  padding: 10px 20px 10px 10px; border: 0; border-radius: 999px; background: var(--lime); color: var(--lime-ink); text-align: left;
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px;
+  padding: 8px 20px 8px 8px; border: 0; border-radius: 999px; background: var(--lime); color: var(--lime-ink); text-align: left;
 }
-.random-button .tape-play { width: 52px; height: 52px; background: var(--lime-ink); color: var(--lime); }
-.random-icon { width: 24px; height: 24px; stroke-width: 2; }
-.random-button strong { display: block; font: 700 1.08rem/1.2 var(--display); letter-spacing: -.02em; }
-.random-button small { display: block; font-size: .82rem; color: #3d4a17; }
+.random-button .tape-play { flex: none; width: 44px; height: 44px; background: var(--lime-ink); color: var(--lime); }
+.random-icon { width: 22px; height: 22px; stroke-width: 2; }
+.random-button strong {
+  min-width: 0; font: 700 clamp(.94rem, 4.1vw, 1.08rem)/1.2 var(--display); letter-spacing: -.02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 
 /* Two doors */
 .station-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 28px var(--pad-r) 0 var(--pad-l); }
@@ -441,6 +430,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .reader-hero h1 { font-size: clamp(2.1rem, 9.5vw, 2.7rem); line-height: 1; }
 .reader-hero .summary { color: #e1dbf7; font-size: 1.06rem; }
 .reader-hero .person { color: #c9c2f2; font-size: .92rem; font-weight: 600; }
+/* Strateji: kapak görseli yok; sayfa doğrudan büyük başlıkla açılır, altında imza renginde ince çizgi. */
+.strategy-hero { padding-top: 22px; }
+.strategy-hero h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
+.strategy-hero h1::after { content: ""; display: block; width: 56px; height: 5px; margin-top: 16px; border-radius: 999px; background: var(--accent-c, var(--lime)); }
 .reader-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; margin-bottom: 6px; }
 /* Kaset etiketi kapak: düz renk + tek satır içi SVG */
 .hero-label { position: relative; height: 150px; margin-bottom: 6px; overflow: hidden; border-radius: 16px; box-shadow: 0 0 0 5px #ffffff14; }
@@ -686,14 +679,31 @@ body.ambience {
 .tape-progress { width: min(260px, 70vw); height: 4px; margin: 16px auto 0; border-radius: 2px; background: #ffffff1f; overflow: hidden; }
 .tape-progress i { display: block; height: 100%; background: var(--lime); transform-origin: left; transform: scaleX(0); }
 .focus-controls { width: 100%; max-width: 440px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; }
+.focus-controls.single { grid-template-columns: 1fr; } /* geri sayımda tek ana buton: Duraklat / Devam Et */
+/* Sağ üstte sade kapatma (×): kasedi çıkarıp oturumu bitirir. */
+.focus-top .focus-close { grid-column: 3; grid-row: 1 / span 2; justify-self: end; color: #ffffffb3; }
+.focus-top .focus-close svg { width: 22px; height: 22px; }
 .focus-controls .ghost { color: #fff; border-color: #ffffff55; }
 .focus-controls .primary { background: var(--lime); color: var(--lime-ink); }
 
-.silence-card { width: 100%; max-width: 440px; display: grid; gap: 6px; justify-items: start; padding: 16px 18px; border-radius: 18px; background: #ffffff14; border: 1px solid #ffffff2a; }
-.silence-card p { color: #ddd8fb; font-size: .92rem; }
-.silence-card .row-actions { margin-top: 6px; }
-.silence-card .button { background: var(--lime); color: var(--lime-ink); }
-.silence-card .button.ghost { background: transparent; color: #fff; border-color: #ffffff55; }
+/* Rahatsız Etme: başlığın altında tek satırlık küçük rozet. Durum sessizce, istek tek dokunuşla;
+   "×" ya da "sessize aldım" cihazda hatırlanır ve bir daha gösterilmez. */
+.silence-pill {
+  display: inline-flex; align-items: center; max-width: 100%; min-height: 36px; margin: -4px auto 0;
+  border-radius: 999px; background: #ffffff12; border: 1px solid #ffffff26; color: #e7e3ff; font-size: .82rem; font-weight: 600;
+}
+.silence-pill.is-on { gap: 7px; padding: 0 14px; color: #d9f99d; background: #bef2641a; border-color: #bef26440; }
+.silence-pill-main {
+  display: inline-flex; align-items: center; gap: 7px; min-width: 0; min-height: 36px; padding: 0 4px 0 14px;
+  border: 0; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer;
+}
+.silence-pill-main span, .silence-pill.is-on span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.silence-pill-icon { flex: none; width: 15px; height: 15px; color: var(--lime); }
+.silence-pill-x {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: #ffffff8c; font-size: 1.1rem; line-height: 1; cursor: pointer;
+}
+.silence-pill-main:focus-visible, .silence-pill-x:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; border-radius: 999px; }
 
 /* ---------------------------------------------------------------- kaset çalar (odak ekranı) — flat 2D layers */
 .deck { position: relative; display: block; width: 100%; aspect-ratio: 1.5; background: var(--plum) url("../assets/kaset/deck.webp") center / 100% 100% no-repeat; }
@@ -725,9 +735,29 @@ body.ambience {
 .cassette { transform: translate(0, 0) perspective(600px) rotateX(0deg) scale(1); transform-origin: 50% 60%; }
 .deck[data-state="open"] .cassette { transform: translate(-7%, 168%) perspective(600px) rotateX(64deg) scale(1.08); transition-delay: .15s; }
 .deck-floor-shadow {
-  position: absolute; left: 33%; top: 80%; width: 31%; height: 8%;
-  background: radial-gradient(ellipse, #0b0712e0 15%, #0e091466 50%, transparent 75%);
+  position: absolute; left: 28%; top: 79%; width: 40%; height: 12%;
+  background:
+    radial-gradient(50% 42% at 50% 46%, #05030ae6 0%, #05030a99 45%, transparent 75%),
+    radial-gradient(50% 50% at 52% 60%, #0b071270 0%, transparent 80%);
   opacity: 0; transition: opacity .25s ease;
+}
+/* Gerçek bir nesne: kasetin yüzüne üstten ışık, kenarlarda pah ve ince etiket dokusu;
+   altında kendi gövde kalınlığı (::after, kasetle aynı 3B düzlemde 90° kıvrılmış kenar).
+   Kaset yuvadayken kenar izleyiciye tam yandan bakar ve görünmez; çıkınca masada kalın durur. */
+.cassette { transform-style: preserve-3d; }
+.cassette::before {
+  content: ""; position: absolute; inset: 0; border-radius: 4.5% / 9%; pointer-events: none;
+  background:
+    linear-gradient(172deg, #ffffff30 0%, #ffffff0a 30%, #ffffff00 48%, #00000026 100%),
+    repeating-linear-gradient(90deg, #ffffff07 0 1px, transparent 1px 4px);
+  box-shadow: inset 0 1.5px 0 #ffffff45, inset 0 -2.5px 0 #00000059, inset 1.5px 0 0 #ffffff1f, inset -1.5px 0 0 #00000047;
+}
+.cassette::after {
+  content: ""; position: absolute; left: 1.2%; right: 1.2%; top: calc(100% - 1px); height: 13%;
+  border-radius: 0 0 14% 14% / 0 0 60% 60%;
+  background: linear-gradient(180deg, #4a3d58 0%, #2a2034 45%, #120c18 100%);
+  box-shadow: inset 0 1px 0 #ffffff26;
+  transform-origin: 50% 0; transform: rotateX(-90deg);
 }
 .deck[data-state="open"] .deck-floor-shadow { opacity: 1; transition-delay: .4s; }
 .deck[data-state="open"] .deck-lid, .deck[data-state="open"] .deck-trim, .deck[data-state="open"] .deck-led { opacity: 0; transition-delay: 0s; }
@@ -858,38 +888,41 @@ body.ambience {
    ince lime halka. Yazı yok, sayaç yok. Halka kendi katmanında: yalnızca transform/opacity. */
 body.gaze-open { overflow: hidden; }
 .gaze {
-  position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
-  background: radial-gradient(circle at 50% 50%, #1a1030 0%, #0d0818 60%);
+  position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden;
+  background: #c9b6d3; /* the scene's own mid tone while it paints */
 }
-.gaze-stage { position: relative; width: min(68vmin, 320px); aspect-ratio: 1; }
-.gaze-ring, .gaze-point { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.gaze-ring circle { fill: none; stroke: #bef264; stroke-width: 1.1; vector-effect: non-scaling-stroke; }
-.gaze-ring {
-  opacity: .5; transform: scale(.84); will-change: transform, opacity;
-  animation: gaze-breathe 9s ease-in-out infinite; /* ~4.5 s in, ~4.5 s out: a calm breath */
-}
-@keyframes gaze-breathe {
-  0%, 100% { transform: scale(.84); opacity: .38; }
-  50%      { transform: scale(1.02); opacity: .72; }
-}
+/* Calm dawn lake, cropped to fill any screen; the horizon and the point stay in the exact centre. */
+.gaze-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gaze-point { position: relative; width: min(30vmin, 140px); aspect-ratio: 1; }
+.gaze-scene, .gaze-point { stroke: none; } /* the global svg rule outlines icons, not the scene */
 .gaze-exit {
-  position: absolute; top: calc(var(--safe-top) + 10px); right: calc(var(--safe-right) + 10px);
+  position: absolute; z-index: 1; top: calc(var(--safe-top) + 10px); right: calc(var(--safe-right) + 10px);
   min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px;
-  background: none; color: #ffffff4d; font: 600 .85rem/1 var(--sans); letter-spacing: .04em;
+  background: #1a103040; color: #ffffffcc; font: 600 .85rem/1 var(--sans); letter-spacing: .04em;
 }
-.gaze-exit:focus-visible { outline: 2px solid #bef26488; color: #ffffffb3; }
-@media (prefers-reduced-motion: reduce) { .gaze-ring { animation: none; opacity: .55; transform: none; } }
+.gaze-exit:focus-visible { outline: 2px solid #ffffffb3; color: #fff; }
 
-/* ---------------------------------------------------------------- hareket kartı ("move")
-   Lime Dene zemininde koyu #141C07 çerçeveli kart; üstte koyu mor sahnede satır içi SVG
-   silüet ~3 sn'lik döngüyle squat yapar, çevresinde lime nabız halkası atar.
+/* ---------------------------------------------------------------- hareket kaseti ("move")
+   Dene alanında lime zeminde koyu çerçeveli tek bir düğme (yanında sabit küçük silüet);
+   basınca tam ekran kaset sahnesi açılır (views/move.js): satır içi SVG silüet ~3 sn'lik
+   döngüyle squat yapar, çevresinde lime nabız halkası atar, altında geri sayım.
    Yalnızca transform / opacity (GPU katmanı); azaltılmış harekette figür ayakta sabit durur. */
-.reader .flow-try .try-option.try-move {
-  flex-direction: column; align-items: stretch; gap: 10px;
-  background: #ffffff38; border: 2px solid #141c07; color: #141c07;
+.reader .flow-try .try-option.try-move-open { background: #ffffff38; border: 2px solid #141c07; color: #141c07; }
+.reader .flow-try .try-move-open .try-focus-play { background: #141c07; color: #bef264; }
+.reader .flow-try .try-move-open small { color: #141c07; opacity: .8; }
+.try-move-thumb { flex: none; width: 52px; margin-left: auto; }
+.try-move-thumb .move-figure { width: 100%; }
+.try-move-thumb .move-figure line, .try-move-thumb .move-head { stroke: #141c07; stroke-width: 6; }
+.try-move-thumb .move-ring, .try-move-thumb .move-ground { display: none; }
+.try-move-thumb .move-figure * { animation: none !important; }
+
+.move-scene {
+  width: 100%; max-width: 440px; display: grid; place-items: center; padding: 18px 0 10px;
+  border-radius: var(--radius); border: 1px solid #c5afe272; background: var(--tape-bg);
 }
-.move-stage { display: grid; place-items: center; padding: 8px; border-radius: 14px; background: #1e1633; }
-.move-figure { width: min(180px, 60%); height: auto; overflow: visible; }
+.move-figure { width: min(240px, 62vw); height: auto; overflow: visible; }
+.move-screen:not([data-state="running"]) .move-figure * { animation-play-state: paused; }
+.move-screen[data-state="done"] .clock { opacity: .6; }
 .move-figure line, .move-head { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .move-figure .move-ground { stroke: #ffffff33; stroke-width: 2; }
 .move-ring { fill: none; stroke: #bef264; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
@@ -911,15 +944,6 @@ body.gaze-open { overflow: hidden; }
 @keyframes move-torso { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(110deg); } }
 @keyframes move-arm   { 0%, 100% { transform: rotate(-14deg); } 45%, 55% { transform: rotate(-118deg); } }
 @keyframes move-pulse { 0% { transform: scale(.78); opacity: .6; } 100% { transform: scale(1.06); opacity: 0; } }
-.move-clock { margin: 0; text-align: center; font: 700 2rem/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
-.move-toggle {
-  display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--tap); padding: 10px 12px;
-  border: 0; border-radius: 14px; background: #141c07; color: #bef264; font: inherit; text-align: left; cursor: pointer;
-}
-.move-toggle small { color: #bef264; opacity: .85; }
-.move-toggle .try-focus-play { background: #bef264; color: #141c07; }
-.move-toggle:focus-visible { outline: 3px solid #1e1633; outline-offset: 2px; }
-.try-move[data-state="done"] .move-clock { opacity: .6; }
 @media (prefers-reduced-motion: reduce) {
   .move-shin, .move-thigh, .move-torso, .move-arm, .move-ring { animation: none !important; will-change: auto; }
 }

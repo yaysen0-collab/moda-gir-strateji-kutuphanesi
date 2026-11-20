@@ -164,6 +164,25 @@ export async function requestSilencePermission() {
   if (platform === "android") await FocusMode.requestPermission().catch(() => {});
 }
 
+/**
+ * Android: opens the system Do Not Disturb settings directly (native intent; falls back to the
+ * access screen). Resolves true if a system screen opened. iOS has no public link to Focus
+ * settings (App-prefs URLs are private API), so there the in-app shortcut setup is the path.
+ */
+export async function openDndSettings() {
+  if (platform !== "android") return false;
+  try {
+    await FocusMode.openSettings();
+    return true;
+  } catch {
+    return FocusMode.requestPermission().then(() => true, () => false);
+  }
+}
+
+/** The user said they silence the phone themselves (or dismissed the hint): never ask again. */
+export const silenceAcknowledged = () => Boolean(getState().settings.silenceAck);
+export const acknowledgeSilenceForGood = () => setSetting("silenceAck", true);
+
 /** Runs the shortcut once, for testing it from the setup screen. */
 export function testShortcut() {
   return FocusMode.runShortcut({ name: SHORTCUT_NAME, input: "1", returnUrl: `${RETURN_URL}/sessiz` });
