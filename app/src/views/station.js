@@ -5,7 +5,7 @@
 //   4. two doors: strategies / original content, and a short intro to the original content
 // The "not a timer" pitch appears only once, as a full-screen card on the very first launch.
 import { html } from "../html.js";
-import { articles, byId, bySlug, strategies } from "../content.js";
+import { articles, bySlug, sessionOrigin, strategies } from "../content.js";
 import { getState, setSetting } from "../store.js";
 import { currentSession, formatClock, isPaused, remainingMs } from "../timer.js";
 import { haptic } from "../device.js";
@@ -84,14 +84,17 @@ function welcomeCard() {
 function sessionBanner() {
   const session = currentSession();
   if (!session) return "";
-  const strategy = session.strategyId ? byId.get(session.strategyId) : null;
+  const origin = sessionOrigin(session);
   return html`
     <a class="session-banner" href="#/odak">
       <span class="tape-kicker">${isPaused(session) ? "Duraklatıldı" : "Şerit dönüyor"}</span>
-      <strong>${strategy ? strategy.title : "Odak oturumu"}</strong>
+      <strong>${origin ? origin.title : "Odak oturumu"}</strong>
       <span class="session-time"><span data-session-time>${formatClock(remainingMs(session))}</span> ${icon("arrow", "dnd-arrow")}</span>
     </a>`;
 }
+
+// App Store "Privacy Nutrition Label": Data Not Collected. Keep this text in step with it.
+const PRIVACY_TEXT = "Moda Gir hesap veya giriş gerektirmez. Çalışma kartlarına yazdığınız tüm notlar, odak geçmişiniz ve tercihleriniz yalnızca kendi cihazınızda saklanır; hiçbir sunucuya gönderilmez ve üçüncü taraflarla paylaşılmaz.";
 
 export function stationView() {
   const state = getState();
@@ -155,6 +158,13 @@ export function stationView() {
               ${articles.slice(0, 6).map(item => html`<div role="listitem">${articleCard(item, "feature")}</div>`)}
             </div>
           </section>` : ""}
+
+        <footer class="station-foot">
+          <details class="privacy-note">
+            <summary>${icon("lock", "privacy-icon")}Gizlilik ve Veri Güvenliği</summary>
+            <p>${PRIVACY_TEXT}</p>
+          </details>
+        </footer>
       </div>
       ${showWelcome ? welcomeCard() : ""}`,
 

@@ -1,7 +1,8 @@
 """Moda Gir mobil uygulamasının içeriğini üretir ve doğrular.
 
-    python icerik-aktar.py            # Yerel yönetimdeki hazır yazıları content/ klasörüne aktarır
-    python icerik-aktar.py --kontrol  # content/strategies.json dosyasını yalnızca doğrular
+    python icerik-aktar.py            # Yerel yönetimdeki hazır yazıları content/strategies.json ile birleştirir
+                                      # (JSON'daki diğer stratejiler ve kapakları korunur)
+    python icerik-aktar.py --kontrol  # strategies.json + articles.json doğrular, yönetimle senkron durumunu yazar
 
 Şema açıklaması için content/README.md dosyasına bak.
 """
@@ -296,21 +297,63 @@ def export(source):
     if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
         raise Invalid("Yerel yönetimin strateji listesi okunamadı.")
     covers = {}
-    strategies = [convert(row, covers) for row in rows if row.get("ready") is True]
-    if not strategies:
+    exported = [convert(row, covers) for row in rows if row.get("ready") is True]
+    if not exported:
         raise Invalid("Önce yerel yönetimde en az bir yazıyı yayına hazır olarak kaydet. "
                       "content/strategies.json değiştirilmedi.")
+
+    # Birleştirme: content/strategies.json içindeki elle yazılmış stratejiler (yönetimin
+    # taşıyamadığı tema, renk, ses/gaze/sessiz aksiyonları ve özel buton metinleriyle)
+    # korunur. Yönetim yalnızca kendi kimliğiyle eşleşen kaydı günceller; yeni yazılar
+    # listenin başına (öne çıkanlara) eklenir.
+    current = json.loads(OUTPUT.read_text(encoding="utf-8"))["strategies"] if OUTPUT.exists() else []
+    position = {item["id"]: index for index, item in enumerate(current)}
+    merged, added = list(current), []
+    for item in exported:
+        if item["id"] in position:
+            previous = merged[position[item["id"]]]
+            for key in ("theme", "accentColor"):  # yönetim ekranında olmayan isteğe bağlı alanlar
+                if key in previous:
+                    item[key] = previous[key]
+            merged[position[item["id"]]] = item
+        else:
+            taken = next((s for s in current if s["slug"] == item["slug"]), None)
+            if taken:
+                raise Invalid(f"“{item['title']}” adresi ({item['slug']}) content/strategies.json içindeki "
+                              f"“{taken['title']}” stratejisinde kullanılıyor. Başlığı değiştirip yeniden kaydet; "
+                              "content/strategies.json değiştirilmedi.")
+            added.append(item)
+    merged = added + merged
 
     COVERS.mkdir(parents=True, exist_ok=True)
     for name, blob in covers.items():
         atomic_write(COVERS / name, blob)
-    document = {"schemaVersion": SCHEMA_VERSION, "strategies": strategies}
+    document = {"schemaVersion": SCHEMA_VERSION, "strategies": merged}
     validate(document)  # Yazmadan önce doğrula: hatalı içerik uygulamaya girmez.
     atomic_write(OUTPUT, (json.dumps(document, ensure_ascii=False, indent=2) + "\n").encode())
+    # Yalnızca artık hiçbir stratejinin kullanmadığı kapaklar silinir.
+    in_use = {item["cover"]["src"].split("/")[-1] for item in merged if item.get("cover")}
     for file in COVERS.glob("kapak-*"):
-        if COVER_NAME.fullmatch(file.name) and file.name not in covers:
+        if COVER_NAME.fullmatch(file.name) and file.name not in in_use:
             file.unlink()
-    return len(strategies)
+    return len(added), len(exported) - len(added), len(merged)
+
+
+def sync_report():
+    """Yönetim taslakları ile content/strategies.json arasındaki durumu tek satırda özetler."""
+    strategies = json.loads(OUTPUT.read_text(encoding="utf-8"))["strategies"]
+    ids = {item["id"] for item in strategies}
+    if not DRAFTS.exists():
+        return (f"Yönetim taslağı yok · {len(strategies)} stratejinin tamamı content/strategies.json içinde "
+                "(özgün içerikler articles.json'da elle düzenlenir).")
+    rows = json.loads(DRAFTS.read_text(encoding="utf-8-sig"))
+    ready = [row for row in rows if row.get("ready") is True]
+    waiting = [row["title"] for row in ready if row.get("id") not in ids]
+    line = (f"Yönetim: {len(rows)} taslak, {len(ready)} yayına hazır · "
+            f"{len(strategies) - len(ready) + len(waiting)} strateji yalnızca JSON'da (aktarım bunları korur).")
+    if waiting:
+        line += " Aktarılmayı bekleyen: " + ", ".join(waiting) + " (çalıştır: python icerik-aktar.py)"
+    return line
 
 
 def atomic_write(path, data):
@@ -335,14 +378,16 @@ if __name__ == "__main__":
             article_doc = json.loads(ARTICLES.read_text(encoding="utf-8"))
             articles = validate_articles(article_doc, slugs)
             print(f"İçerik geçerli · {count} strateji, {articles} özgün içerik.")
+            print(sync_report())
             # Placeholders written for the design must not ship under the "founder's own stories" banner.
             samples = [a["title"] for a in article_doc["articles"] if a["sample"]]
             samples += [s["title"] for s in strategies["strategies"] if s["sample"]]
             if samples:
                 print("UYARI · yayından önce değiştirilmesi gereken örnek içerik: " + ", ".join(samples))
         else:
-            count = export(args.source)
-            print(f"{count} strateji content/strategies.json dosyasına aktarıldı.")
+            added, updated, total = export(args.source)
+            print(f"Aktarıldı · {added} yeni, {updated} güncellenen strateji; "
+                  f"content/strategies.json toplam {total} strateji.")
     except FileNotFoundError as error:
         parser.exit(1, f"Dosya bulunamadı: {error.filename}\n")
     except (json.JSONDecodeError, KeyError, TypeError, ValueError) as error:

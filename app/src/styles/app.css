@@ -353,6 +353,16 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .station-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 28px var(--pad-r) 0 var(--pad-l); }
 .station-section:last-child { padding-bottom: 32px; }
 .station-section > h2, .section-head h2 { font-size: 1.35rem; }
+/* Ana ekranın en altı: tek dokunuşla açılan "Gizlilik ve Veri Güvenliği" notu. */
+.station-foot { padding: 28px var(--pad-r) calc(32px + var(--safe-bottom)) var(--pad-l); }
+.privacy-note { border-top: 1px solid var(--line); padding-top: 6px; color: var(--muted); font-size: .9rem; }
+.privacy-note summary { display: flex; align-items: center; gap: 8px; min-height: var(--tap); cursor: pointer; font-weight: 700; color: var(--ink); list-style: none; }
+.privacy-note summary::-webkit-details-marker { display: none; }
+.privacy-note summary::after { content: "+"; margin-left: auto; font-size: 1.2rem; font-weight: 500; }
+.privacy-note[open] summary::after { content: "−"; }
+.privacy-note summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.privacy-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.privacy-note p { margin: 0 0 4px; line-height: 1.55; max-width: 60ch; }
 .doors { display: grid; gap: 12px; }
 .door {
   position: relative; overflow: hidden; display: grid; gap: 6px; padding: 20px 20px 18px;

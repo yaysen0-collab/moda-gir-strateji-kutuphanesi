@@ -93,7 +93,7 @@ export function articleView(slug) {
           if (!confirm("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?")) return;
           finishSession(false);
         }
-        startSession({ minutes: focus.minutes, silence: focus.silence, keepAwake: focus.keepAwake });
+        startSession({ minutes: focus.minutes, articleSlug: item.slug, silence: focus.silence, keepAwake: focus.keepAwake });
         haptic();
         app.navigate("/odak");
       };

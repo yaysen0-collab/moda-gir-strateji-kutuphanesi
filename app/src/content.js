@@ -58,3 +58,16 @@ export const ARTICLE_KINDS = { hikaye: "Hikâye", kitap: "Kitap notu", makale: "
 
 export const articles = articleData.articles;
 export const articleBySlug = new Map(articles.map(item => [item.slug, item]));
+
+/**
+ * Where a focus session (or its history entry) came from: a strategy's "04 Dene" or an
+ * article's own "Dene" card. Returns { title, href, kind } or null for a free session.
+ * An article's title is shortened to the part before the colon ("Ritüelsiz Derin Odak").
+ */
+export function sessionOrigin(session) {
+  const strategy = session?.strategyId ? byId.get(session.strategyId) : null;
+  if (strategy) return { kind: "strategy", title: strategy.title, href: `#/strateji/${strategy.slug}/4` };
+  const article = session?.articleSlug ? articleBySlug.get(session.articleSlug) : null;
+  if (article) return { kind: "article", title: article.title.split(":")[0].trim(), href: `#/icerik/${article.slug}` };
+  return null;
+}

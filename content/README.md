@@ -3,11 +3,13 @@
 Mobil uygulamanın tek veri kaynağı bu klasördür. Dosyayı elle düzenleyebilir ya da yerel yönetimden üretebilirsin.
 
 ```text
-python icerik-aktar.py            # yönetimde "Yayın paketine dahil et" işaretli yazıları aktarır
-python icerik-aktar.py --kontrol  # dosyayı değiştirmeden doğrular
+python icerik-aktar.py            # yönetimde "Yayın paketine dahil et" işaretli yazıları strategies.json ile birleştirir
+python icerik-aktar.py --kontrol  # dosyayı değiştirmeden doğrular ve yönetimle senkron durumunu yazar
 ```
 
 Aktarım, yazmadan önce içeriği doğrular. Hata varsa mevcut dosya olduğu gibi kalır. Kapaklar `kapaklar/` klasörüne yazılır.
+
+**Aktarım dosyayı ezmez, birleştirir.** Yönetim yalnızca kendi kaydettiği yazıları (aynı `id`) günceller; yeni yazılar listenin başına eklenir. Elle yazılmış stratejiler ve kapakları olduğu gibi kalır. Bu stratejilerdeki `theme`, `accentColor`, `silence` / `gaze` / `ambient` aksiyonları ve özel buton metinleri yönetim ekranında yoktur. Bu kayıtlar yalnızca bu dosyada düzenlenir. Bir stratejiyi kaldırmak için kaydı bu dosyadan sil. Yeni bir yazının adresi mevcut bir stratejiyle çakışırsa aktarım durur.
 
 ## Strateji
 

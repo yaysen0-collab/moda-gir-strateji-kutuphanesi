@@ -1,12 +1,12 @@
 // Focus sessions are stored as an absolute end time, not a ticking counter, so
 // they survive the app being backgrounded, the WebView being suspended or a reload.
 import { getState, update } from "./store.js";
-import { byId } from "./content.js";
+import { sessionOrigin } from "./content.js";
 import { cancelFocusEnd, scheduleFocusEnd } from "./device.js";
 import { silenceOff, silenceOn } from "./silence.js";
 
 function remind(session) {
-  const title = session.strategyId ? byId.get(session.strategyId)?.title : null;
+  const title = sessionOrigin(session)?.title;
   scheduleFocusEnd(session.endAt, title ? `${title} · ${session.minutes} dakikalık kaset bitti. Eşiği geçtin.` : `${session.minutes} dakikalık kaset bitti. Eşiği geçtin.`);
 }
 
@@ -19,11 +19,11 @@ export function remainingMs(session = currentSession(), now = Date.now()) {
 
 export const isPaused = (session = currentSession()) => session?.pausedRemaining != null;
 
-export function startSession({ minutes, strategyId = null, silence = false, keepAwake = true }) {
+export function startSession({ minutes, strategyId = null, articleSlug = null, silence = false, keepAwake = true }) {
   const now = Date.now();
   update(s => {
     s.session = {
-      strategyId, minutes, silence, keepAwake,
+      strategyId, articleSlug, minutes, silence, keepAwake,
       startedAt: now, endAt: now + minutes * 60_000, pausedRemaining: null,
       silenceState: null, silenceSeen: false,
     };
@@ -62,6 +62,7 @@ export function finishSession(completed) {
   const focusedMs = completed ? session.minutes * 60_000 : session.minutes * 60_000 - remainingMs(session);
   const entry = {
     strategyId: session.strategyId,
+    articleSlug: session.articleSlug ?? null,
     minutes: session.minutes,
     focusedMinutes: Math.round(focusedMs / 60_000),
     completed,

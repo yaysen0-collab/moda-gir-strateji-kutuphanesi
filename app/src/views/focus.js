@@ -1,5 +1,5 @@
 import { html } from "../html.js";
-import { byId } from "../content.js";
+import { sessionOrigin } from "../content.js";
 import {
   acknowledgeSilence, currentSession, finishSession, formatClock, isPaused,
   pauseSession, remainingMs, resumeSession,
@@ -45,7 +45,7 @@ let lastResult = null;
 
 /** After a session: a short result, then back to the strategy or home. No tab, no settings. */
 function resultView(result) {
-  const strategy = result?.strategyId ? byId.get(result.strategyId) : null;
+  const origin = sessionOrigin(result);
   return {
     immersive: true,
     dark: true,
@@ -55,12 +55,12 @@ function resultView(result) {
         <section class="timer">
           <p class="label">${result.completed ? "Kaset sona erdi" : "Kasedi erken çıkardın"}</p>
           <h1 class="clock" tabindex="-1" data-autofocus>${result.focusedMinutes ? `${result.focusedMinutes} dk` : "<1 dk"}</h1>
-          <p class="clock-state">${result.completed && strategy ? `Eşiği geçtin: ${strategy.title} için ilk adımı attın.` : result.completed ? "Eşiği geçtin: masaya oturdun ve işe başladın." : "Masaya oturdun, bu da bir başlangıç. Bir dahaki sefere kaseti sonuna kadar dinle."}</p>
+          <p class="clock-state">${result.completed && origin ? `Eşiği geçtin: ${origin.title} için ilk adımı attın.` : result.completed ? "Eşiği geçtin: masaya oturdun ve işe başladın." : "Masaya oturdun, bu da bir başlangıç. Bir dahaki sefere kaseti sonuna kadar dinle."}</p>
         </section>
         <div class="focus-controls">
           <a class="button ghost" href="#/">Ana sayfa</a>
-          ${strategy
-            ? html`<a class="button primary big" href="#/strateji/${strategy.slug}/4">Stratejiye dön</a>`
+          ${origin
+            ? html`<a class="button primary big" href="${origin.href}">${origin.kind === "article" ? "İçeriğe dön" : "Stratejiye dön"}</a>`
             : html`<a class="button primary big" href="#/stratejiler">Stratejiler</a>`}
         </div>
       </div>`,
@@ -68,7 +68,7 @@ function resultView(result) {
 }
 
 function runningView(session) {
-  const strategy = session.strategyId ? byId.get(session.strategyId) : null;
+  const origin = sessionOrigin(session);
   const paused = isPaused(session);
 
   return {
@@ -77,11 +77,11 @@ function runningView(session) {
     html: html`
       <div class="focus-screen ${paused ? "is-paused" : ""}">
         <header class="focus-top">
-          <a class="icon-button" href="${strategy ? `#/strateji/${strategy.slug}/4` : "#/"}"
+          <a class="icon-button" href="${origin ? origin.href : "#/"}"
             aria-label="Oturumu arka planda sürdür ve geri dön">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </a>
-          <p class="label">${strategy ? strategy.title : "Serbest ritüel"}</p>
+          <p class="label">${origin ? origin.title : "Serbest ritüel"}</p>
           <p class="focus-length">${session.minutes} dakikalık kaset</p>
         </header>
 
