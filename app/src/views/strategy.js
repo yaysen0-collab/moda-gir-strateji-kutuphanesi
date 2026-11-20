@@ -149,10 +149,10 @@ function secondaryActions(item, state, primaryKind) {
     const answers = state.answers[item.slug] ?? [];
     const total = action.prompts.length;
     return html`
-      <div class="try-option try-reflect" data-worksheet>
+      <div class="try-option try-reflect" data-worksheet style="${accentStyle(item)}">
         <strong>Kendine sor</strong>
         <ol class="ws-stack" data-stack aria-label="Çalışma kartları">${action.prompts.map((prompt, i) => html`
-          <li class="ws-card${i === 0 ? " is-front" : ""}" style="--offset:${i}" ${i === 0 ? "" : html`inert aria-hidden="true"`}>
+          <li class="ws-card${i === 0 ? " is-front" : ""}" style="--offset:${i}" data-offset="${i}" ${i === 0 ? "" : html`inert aria-hidden="true"`}>
             <span class="ws-count">${i + 1} / ${total}</span>
             <label for="cevap-${index}-${i}">${prompt}</label>
             <textarea id="cevap-${index}-${i}" class="note" rows="3" data-answer="${i}"
@@ -161,7 +161,8 @@ function secondaryActions(item, state, primaryKind) {
         ${total > 1 ? html`
           <div class="ws-dots" role="group" aria-label="Kart seç">${action.prompts.map((_, i) => html`
             <button type="button" class="ws-dot" data-card-go="${i}" aria-label="Kart ${i + 1} / ${total}" aria-current="${String(i === 0)}"><i></i></button>`)}
-          </div>` : ""}
+          </div>
+          <p class="ws-hint" aria-hidden="true"><span class="ws-hint-arrow">←</span> Sola kaydır</p>` : ""}
         <button type="button" class="worksheet-clear" data-worksheet-clear ${answers.some(Boolean) ? "" : "disabled"}>Temizle · yeni oturum</button>
       </div>`;
   });
@@ -432,6 +433,7 @@ export function strategyView(slug, startStep = 1) {
         cards.forEach((card, i) => {
           const offset = (i - active + cards.length) % cards.length;
           card.style.setProperty("--offset", offset);
+          card.dataset.offset = offset; // back layers get their own colour (styles/app.css)
           card.classList.toggle("is-front", offset === 0);
           card.classList.toggle("is-far", offset > 2);
           card.inert = offset !== 0;

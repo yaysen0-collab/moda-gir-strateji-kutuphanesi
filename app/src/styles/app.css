@@ -923,3 +923,51 @@ body.gaze-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .move-shin, .move-thigh, .move-torso, .move-arm, .move-ring { animation: none !important; will-change: auto; }
 }
+
+/* ---------------------------------------------------------------- renkli çalışma kartı destesi
+   Lime Dene zemininde: önde radyal derin mor kart, üstte stratejinin imza rengiyle başlayan
+   4px şerit, sağ üstte lime "1 / 3" rozeti. Arkada mor (#4C1D95) ve turkuaz (#0E7490)
+   kenarlı katmanlar görünür. Uçan kart ön yüzünü korur (kurallar katmanlardan sonra gelir). */
+.reader .flow-try .ws-stack { padding-bottom: 24px; }
+.reader .flow-try .ws-card {
+  --ws-stripe: linear-gradient(90deg, var(--accent-c, #8b5cf6) 0%, #06b6d4 55%, #8b5cf6 100%);
+  position: relative; overflow: hidden; padding: 20px 16px 16px;
+  background: radial-gradient(130% 100% at 0% 0%, #261745 0%, #1a1030 72%);
+  border: 2px solid #ffffff1f; color: #fff;
+  box-shadow: 0 12px 26px -14px #141c07b3;
+  transform: translateY(calc(var(--offset) * 10px)) scale(calc(1 - var(--offset) * .05));
+}
+.reader .flow-try .ws-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--ws-stripe); }
+.reader .flow-try .ws-card[data-offset="1"] { background: #2a1157; border-color: #4c1d95; }
+.reader .flow-try .ws-card[data-offset="1"]::before { background: #7c3aed; }
+.reader .flow-try .ws-card[data-offset="2"] { background: #0c2e3a; border-color: #0e7490; }
+.reader .flow-try .ws-card[data-offset="2"]::before { background: #06b6d4; }
+.reader .flow-try .ws-card.is-front,
+.reader .flow-try .ws-card.is-leaving-next,
+.reader .flow-try .ws-card.is-leaving-prev {
+  background: radial-gradient(130% 100% at 0% 0%, #261745 0%, #1a1030 72%); border-color: #ffffff1f;
+}
+.reader .flow-try .ws-card.is-front::before,
+.reader .flow-try .ws-card.is-leaving-next::before,
+.reader .flow-try .ws-card.is-leaving-prev::before { background: var(--ws-stripe); }
+
+.reader .flow-try .ws-count {
+  align-self: flex-end; padding: 4px 11px; border-radius: 999px;
+  background: #bef264; color: #141c07; font-size: .74rem; font-weight: 800; letter-spacing: .08em;
+  box-shadow: 0 0 0 3px #bef26433;
+}
+.reader .flow-try .ws-card label { margin-top: -4px; font-size: 1.06rem; font-weight: 700; line-height: 1.4; color: #fff; }
+.reader .flow-try .ws-card .note {
+  font-size: 1rem; background: #120a22; color: #fff; border: 1.5px solid #8b5cf680;
+}
+.reader .flow-try .ws-card .note::placeholder { color: #b8b0d4; }
+.reader .flow-try .ws-card .note:focus { border-color: #bef264; box-shadow: 0 0 0 3px #bef26466, 0 0 18px #bef26440; }
+
+.reader .flow-try .ws-dot i { background: #141c07; opacity: .3; }
+.reader .flow-try .ws-dot[aria-current="true"] i {
+  width: 26px; height: 8px; opacity: 1;
+  background: linear-gradient(90deg, var(--accent-c, #8b5cf6), #8b5cf6); box-shadow: 0 0 0 1.5px #141c07;
+}
+.ws-hint { margin: -4px 0 0; text-align: center; font-size: .8rem; font-weight: 700; letter-spacing: .04em; color: #141c07; opacity: .78; }
+.ws-hint-arrow { display: inline-block; animation: ws-nudge 1.8s ease-in-out infinite; }
+@keyframes ws-nudge { 0%, 60%, 100% { transform: translateX(0); } 30% { transform: translateX(-5px); } }

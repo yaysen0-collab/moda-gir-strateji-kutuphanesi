@@ -2,55 +2,6 @@
   "schemaVersion": 1,
   "strategies": [
     {
-      "id": "surekli-yari-dikkat-tuzagi",
-      "slug": "surekli-yari-dikkat-tuzagi",
-      "title": "Sürekli Yarı Dikkat Tuzağı",
-      "category": "odaklanma",
-      "theme": "dikkat",
-      "accentColor": "#2563EB",
-      "summary": "Ekrandaki bildirimleri takip ederken elindeki işe odaklanamama halini fark et ve zihnini tek bir merkeze topla.",
-      "minutes": 1,
-      "person": "Linda Stone",
-      "source": {
-        "note": "Farklı Düşün İyi Yaşa (İnsan ve Hayat Kitaplığı, s. 45) — Linda Stone & Londra Üniversitesi Araştırması",
-        "url": null
-      },
-      "intents": [
-        "bildirimler dikkatimi dağıtıyor",
-        "telefon bağımlılığı",
-        "odaklanamamak"
-      ],
-      "cover": null,
-      "sample": false,
-      "steps": {
-        "discover": {
-          "title": "Yöntemin özü",
-          "body": "Zihnin neden çabuk yoruluyor? Farkında olmadan 'acaba önemli bir gelişme ya da mesaj kaçırıyor muyum' düşüncesiyle sürekli çevreni ve ekranını tarıyor olabilirsin.\nBölünmüş dikkatin bedeli: Araştırmalar, sürekli e-posta ve mesaj akışına maruz kalmanın zihinsel kapasiteyi geçici olarak 10 IQ puanına kadar düşürdüğünü gösteriyor."
-        },
-        "understand": {
-          "title": "Neden işe yarar?",
-          "body": "Tek bir işi merkeze al: Gerçek ustalık ve hızlı karar alma becerisi, zihnin o alandaki parçaları kesintisiz pratikle birleştirmesiyle gelişir.\nUlaşılabilirlik dürtüsünü kapat: İletişim kanallarını aynı anda takip etmek yerine günün belirli saatlerinde toplu olarak kontrol etmelisin."
-        },
-        "adapt": {
-          "title": "Kendi hayatına taşı",
-          "body": "Fiziksel ve dijital sınır çiz: Çalışmaya başlamadan önce telefonunu Rahatsız Etme moduna al ve mesajlaşma sekmelerini tamamen kapat.\nOrtamını sadeleştir: Telefonunu ekranı aşağı bakacak şekilde uzağa koy."
-        },
-        "try": {
-          "title": "Bugün ne yapabilirsin?",
-          "body": "Telefonunu şimdi Rahatsız Etme moduna al ve 45 dakikalık kesintisiz odaklanma oturumunu başlat.",
-          "actions": [
-            {
-              "type": "focus",
-              "label": "Odaklanmaya Başla (45 dk)",
-              "minutes": 45,
-              "silence": true,
-              "keepAwake": true
-            }
-          ]
-        }
-      }
-    },
-    {
       "id": "once-malzemeyi-topla-sonra-yola-cik",
       "slug": "once-malzemeyi-topla-sonra-yola-cik",
       "title": "Önce Malzemeyi Topla, Sonra Yola Çık (Arşiv Kuralı)",
@@ -102,50 +53,49 @@
       }
     },
     {
-      "id": "gunun-ilk-isigiyla-biyolojik-odak-saatini-kur",
-      "slug": "gunun-ilk-isigiyla-biyolojik-odak-saatini-kur",
-      "title": "Günün İlk Işığıyla Biyolojik Odak Saatini Kur",
-      "category": "zaman-yonetimi",
-      "theme": "baslama",
-      "accentColor": "#B45309",
-      "summary": "Sabah uyandıktan sonraki ilk saat içinde gün ışığına çıkmak, gün boyu uyanıklık sağlayan kortizol zirvesini ve gece uyku kalitesini yöneten biyolojik saatini kalibre eder.",
+      "id": "surekli-yari-dikkat-tuzagi",
+      "slug": "surekli-yari-dikkat-tuzagi",
+      "title": "Sürekli Yarı Dikkat Tuzağı",
+      "category": "odaklanma",
+      "theme": "dikkat",
+      "accentColor": "#2563EB",
+      "summary": "Ekrandaki bildirimleri takip ederken elindeki işe odaklanamama halini fark et ve zihnini tek bir merkeze topla.",
       "minutes": 1,
-      "person": "Till Roenneberg",
+      "person": "Linda Stone",
       "source": {
-        "note": "Sirkadiyen Nörobiyoloji & Current Biology / Journal of Clinical Sleep Medicine — Prof. Till Roenneberg & Prof. Mariana Figueiro",
+        "note": "Farklı Düşün İyi Yaşa (İnsan ve Hayat Kitaplığı, s. 45) — Linda Stone & Londra Üniversitesi Araştırması",
         "url": null
       },
       "intents": [
-        "sabah rutini",
-        "sabah sisi",
-        "uyku düzeni"
+        "bildirimler dikkatimi dağıtıyor",
+        "telefon bağımlılığı",
+        "odaklanamamak"
       ],
       "cover": null,
       "sample": false,
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Sabah kahveni içmene rağmen öğlene kadar zihnindeki o sis perdesi neden dağılmıyor?\nUyandıktan sonra doğrudan telefon ekranına bakıp kapalı odada kaldığında, beynin hâlâ gece modunda olduğunu sanır ve odaklanma hormonlarını tam kapasiteyle devreye sokmaz."
+          "body": "Zihnin neden çabuk yoruluyor? Farkında olmadan 'acaba önemli bir gelişme ya da mesaj kaçırıyor muyum' düşüncesiyle sürekli çevreni ve ekranını tarıyor olabilirsin.\nBölünmüş dikkatin bedeli: Araştırmalar, sürekli e-posta ve mesaj akışına maruz kalmanın zihinsel kapasiteyi geçici olarak 10 IQ puanına kadar düşürdüğünü gösteriyor."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Biyolojik saatin ışık anahtarı: Kronobiyoloji araştırmaları, gözdeki ışığa duyarlı hücrelerin (ipRGC) sabah ilk 30–60 dakika içinde açık havada aldığı doğal gün ışığının beynin ana biyolojik saatini (suprakiazmatik çekirdek) sıfırladığını ve gün içi dikkat performansını doğrudan yükselttiğini kanıtlıyor.\nAkşam uykusunun da garantisi: Sabah alınan bu doğal ışık sinyali, yaklaşık 14–16 saat sonra gece derin uykuya geçişi de kolaylaştırarak ertesi günün odak enerjisini korur."
+          "body": "Tek bir işi merkeze al: Gerçek ustalık ve hızlı karar alma becerisi, zihnin o alandaki parçaları kesintisiz pratikle birleştirmesiyle gelişir.\nUlaşılabilirlik dürtüsünü kapat: İletişim kanallarını aynı anda takip etmek yerine günün belirli saatlerinde toplu olarak kontrol etmelisin."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Ekrandan önce gökyüzüne bak: Sabah uyandığında telefona sarılmadan önce pencereyi aç, balkona çık veya 10 dakikalık kısa bir yürüyüşle gözlerinin doğrudan gün ışığı almasını sağla (güneşe doğrudan bakmadan).\nSabah ışık bloğunu takvimine sabitle: Günün ilk iş bloğundan hemen önce 10–15 dakikalık sabit bir gün ışığı molası tanımla."
+          "body": "Fiziksel ve dijital sınır çiz: Çalışmaya başlamadan önce telefonunu Rahatsız Etme moduna al ve mesajlaşma sekmelerini tamamen kapat.\nOrtamını sadeleştir: Telefonunu ekranı aşağı bakacak şekilde uzağa koy."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Yarın sabah uyandıktan sonraki ilk saat için takvimine 15 dakikalık 'Gün Işığı ve Zihin Açma' bloğu ekle.",
+          "body": "Telefonunu şimdi Rahatsız Etme moduna al ve 45 dakikalık kesintisiz odaklanma oturumunu başlat.",
           "actions": [
             {
-              "type": "calendar",
-              "label": "Takvime Gün Işığı Bloğu Ekle",
-              "title": "Gün Işığı ve Zihin Açma",
-              "minutes": 15,
-              "dayOffset": 1,
-              "time": "07:30"
+              "type": "focus",
+              "label": "Odaklanmaya Başla (45 dk)",
+              "minutes": 45,
+              "silence": true,
+              "keepAwake": true
             }
           ]
         }
@@ -203,47 +153,50 @@
       }
     },
     {
-      "id": "ates-citirtisiyla-sinir-sistemini-sakinlestir",
-      "slug": "ates-citirtisiyla-sinir-sistemini-sakinlestir",
-      "title": "Ateş Çıtırtısıyla Sinir Sistemini Sakinleştir",
-      "category": "odaklanma",
-      "theme": "zihin",
-      "accentColor": "#C2410C",
-      "summary": "Kamp ateşi veya şömine çıtırtısı beynin tehdit algısını düşürür ve parasempatik sinir sistemini devreye sokarak stres kaynaklı dikkat dağınıklığını yatıştırır.",
+      "id": "gunun-ilk-isigiyla-biyolojik-odak-saatini-kur",
+      "slug": "gunun-ilk-isigiyla-biyolojik-odak-saatini-kur",
+      "title": "Günün İlk Işığıyla Biyolojik Odak Saatini Kur",
+      "category": "zaman-yonetimi",
+      "theme": "baslama",
+      "accentColor": "#B45309",
+      "summary": "Sabah uyandıktan sonraki ilk saat içinde gün ışığına çıkmak, gün boyu uyanıklık sağlayan kortizol zirvesini ve gece uyku kalitesini yöneten biyolojik saatini kalibre eder.",
       "minutes": 1,
-      "person": "Christopher D. Lynn",
+      "person": "Till Roenneberg",
       "source": {
-        "note": "Evolutionary Psychology Dergisi (2014) — Prof. Christopher D. Lynn (Alabama Üniversitesi Antropoloji Bölümü — Hearth and Campfire Influences on Arterial Blood Pressure)",
+        "note": "Sirkadiyen Nörobiyoloji & Current Biology / Journal of Clinical Sleep Medicine — Prof. Till Roenneberg & Prof. Mariana Figueiro",
         "url": null
       },
       "intents": [
-        "stresliyken çalışmak",
-        "gerginlik",
-        "ateş sesi"
+        "sabah rutini",
+        "sabah sisi",
+        "uyku düzeni"
       ],
       "cover": null,
       "sample": false,
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Kafan yoğun, gergin veya stresliyken masanın başına oturduğunda neden satırları okuyup hiçbir şey anlamıyorsun?\nBeynin stres altındayken ('savaş ya da kaç' modunda) derin düşünme merkezini kısar ve çevredeki her uyarana karşı tetikte kalır; gergin bir sinir sistemiyle zorla odaklanmaya çalışmak zihni daha çok yorar."
+          "body": "Sabah kahveni içmene rağmen öğlene kadar zihnindeki o sis perdesi neden dağılmıyor?\nUyandıktan sonra doğrudan telefon ekranına bakıp kapalı odada kaldığında, beynin hâlâ gece modunda olduğunu sanır ve odaklanma hormonlarını tam kapasiteyle devreye sokmaz."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Ateşin sinir sistemini yatıştıran frekansı: Alabama Üniversitesi'nden antropolog Prof. Christopher D. Lynn'in 226 katılımcıyla yaptığı kontrollü deneylerde, doğal ateş çıtırtısının kan basıncını düşürdüğü ve parasempatik sinir sistemini (dinlen ve odaklan modu) hızla devreye soktuğu kanıtlandı.\nGüvenli odak ortamı: Ritimli ama tekdüze olmayan çıtırtı sesleri, dış dünyadaki ani gürültüleri yumuşatırken zihne 'burası güvenli, sadece önündeki işe bakabilirsin' sinyali verir."
+          "body": "Biyolojik saatin ışık anahtarı: Kronobiyoloji araştırmaları, gözdeki ışığa duyarlı hücrelerin (ipRGC) sabah ilk 30–60 dakika içinde açık havada aldığı doğal gün ışığının beynin ana biyolojik saatini (suprakiazmatik çekirdek) sıfırladığını ve gün içi dikkat performansını doğrudan yükselttiğini kanıtlıyor.\nAkşam uykusunun da garantisi: Sabah alınan bu doğal ışık sinyali, yaklaşık 14–16 saat sonra gece derin uykuya geçişi de kolaylaştırarak ertesi günün odak enerjisini korur."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Gergin zihni önce yumuşat: Özellikle akşam saatlerinde, yorgunken veya stresli bir günün ardından çalışmaya otururken önce sinir sistemini sakinleştir.\nSüre baskısı olmadan ateş başı odağı kur: Kronometreye bakmadan ateş sesini aç, omuzlarını gevşet ve sakin bir ritimle işine gömül."
+          "body": "Ekrandan önce gökyüzüne bak: Sabah uyandığında telefona sarılmadan önce pencereyi aç, balkona çık veya 10 dakikalık kısa bir yürüyüşle gözlerinin doğrudan gün ışığı almasını sağla (güneşe doğrudan bakmadan).\nSabah ışık bloğunu takvimine sabitle: Günün ilk iş bloğundan hemen önce 10–15 dakikalık sabit bir gün ışığı molası tanımla."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Kulaklığını tak, aşağıdan ateş çıtırtısını başlat ve sinir sistemin sakinleşirken işine odaklan.",
+          "body": "Yarın sabah uyandıktan sonraki ilk saat için takvimine 15 dakikalık 'Gün Işığı ve Zihin Açma' bloğu ekle.",
           "actions": [
             {
-              "type": "ambient",
-              "label": "Ateş Sesini Başlat",
-              "sound": "fire"
+              "type": "calendar",
+              "label": "Takvime Gün Işığı Bloğu Ekle",
+              "title": "Gün Işığı ve Zihin Açma",
+              "minutes": 15,
+              "dayOffset": 1,
+              "time": "07:30"
             }
           ]
         }
@@ -294,6 +247,104 @@
                 "Şu an gözümde büyüyen veya zihnimi tıkayan karmaşık iş hangisi?",
                 "Bu işi sadece 3 küçük parçaya bölsem 1., 2. ve 3. adımlar neler olur?",
                 "Diğer ikisini unutup şu an sadece hangi 1. parçayı tamamlayacağım?"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ates-citirtisiyla-sinir-sistemini-sakinlestir",
+      "slug": "ates-citirtisiyla-sinir-sistemini-sakinlestir",
+      "title": "Ateş Çıtırtısıyla Sinir Sistemini Sakinleştir",
+      "category": "odaklanma",
+      "theme": "zihin",
+      "accentColor": "#C2410C",
+      "summary": "Kamp ateşi veya şömine çıtırtısı beynin tehdit algısını düşürür ve parasempatik sinir sistemini devreye sokarak stres kaynaklı dikkat dağınıklığını yatıştırır.",
+      "minutes": 1,
+      "person": "Christopher D. Lynn",
+      "source": {
+        "note": "Evolutionary Psychology Dergisi (2014) — Prof. Christopher D. Lynn (Alabama Üniversitesi Antropoloji Bölümü — Hearth and Campfire Influences on Arterial Blood Pressure)",
+        "url": null
+      },
+      "intents": [
+        "stresliyken çalışmak",
+        "gerginlik",
+        "ateş sesi"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Kafan yoğun, gergin veya stresliyken masanın başına oturduğunda neden satırları okuyup hiçbir şey anlamıyorsun?\nBeynin stres altındayken ('savaş ya da kaç' modunda) derin düşünme merkezini kısar ve çevredeki her uyarana karşı tetikte kalır; gergin bir sinir sistemiyle zorla odaklanmaya çalışmak zihni daha çok yorar."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Ateşin sinir sistemini yatıştıran frekansı: Alabama Üniversitesi'nden antropolog Prof. Christopher D. Lynn'in 226 katılımcıyla yaptığı kontrollü deneylerde, doğal ateş çıtırtısının kan basıncını düşürdüğü ve parasempatik sinir sistemini (dinlen ve odaklan modu) hızla devreye soktuğu kanıtlandı.\nGüvenli odak ortamı: Ritimli ama tekdüze olmayan çıtırtı sesleri, dış dünyadaki ani gürültüleri yumuşatırken zihne 'burası güvenli, sadece önündeki işe bakabilirsin' sinyali verir."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Gergin zihni önce yumuşat: Özellikle akşam saatlerinde, yorgunken veya stresli bir günün ardından çalışmaya otururken önce sinir sistemini sakinleştir.\nSüre baskısı olmadan ateş başı odağı kur: Kronometreye bakmadan ateş sesini aç, omuzlarını gevşet ve sakin bir ritimle işine gömül."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Kulaklığını tak, aşağıdan ateş çıtırtısını başlat ve sinir sistemin sakinleşirken işine odaklan.",
+          "actions": [
+            {
+              "type": "ambient",
+              "label": "Ateş Sesini Başlat",
+              "sound": "fire"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "en-kuvvetli-aninda-hamle-yap",
+      "slug": "en-kuvvetli-aninda-hamle-yap",
+      "title": "En Kuvvetli Anında Hamle Yap (Tetkik Kuralı)",
+      "category": "odaklanma",
+      "theme": "hazirlik",
+      "accentColor": "#B91C1C",
+      "summary": "Hazırlıksız ve yorgun bir zihinle işe atılmak yerine, işin tüm detaylarını önceden tetkik et ve enerjinin en yüksek olduğu anda harekete geç.",
+      "minutes": 1,
+      "person": "Fatih Sultan Mehmed",
+      "source": {
+        "note": "Osmanlı Dâhileri (Çamlıca Yayınları, s. 74–75) — Fatih Sultan Mehmed Han'ın Sefer Disiplini",
+        "url": null
+      },
+      "intents": [
+        "hazırlık yapmak",
+        "enerjimi doğru kullanmak",
+        "işe başlamadan önce"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Neden çabuk tıkanıyorsun? Yapacağın işin zorluklarını ve olası engellerini önceden analiz etmeden masaya oturduğunda ilk pürüzde dikkatin dağılır.\nYanlış zamanlama hatası: Zihninin en yorgun olduğu saatlerde en kritik işlere kalkışmak, elindeki işi olduğundan ağır gösterir."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "En ince noktasına kadar tetkik et: Fatih Sultan Mehmed, gideceği yeri, engelleri ve kendi kuvvetini önceden en ince detayına kadar planlardı.\nTam zamanı gelince atıl: Aceleyle dağılmak yerine koşulları olgunlaştırır ve en kuvvetli olduğu anda kararlı hamle yapardı."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "İşe başlamadan önce 3 dakikalık keşif yap: Görevin engellerini ve kendi enerji seviyeni dürüstçe kontrol et.\nKuvvetli saatini belirle: En derin odak gerektiren işini zihninin en berrak olduğu saate yerleştir."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Oturuma başlamadan önce aşağıdaki soruları kendine sor.",
+          "actions": [
+            {
+              "type": "reflect",
+              "label": "Hazırlık Kartını Gözden Geçir",
+              "prompts": [
+                "Yapacağım işin engellerini ve ihtiyaçlarını en ince noktasına kadar tetkik ettim mi?",
+                "Şu an zihnen gerçekten kuvvetli bir zamanımda mıyım, yoksa dağınık ve yorgun bir anımda mıyım?",
+                "Beni bu oturumda en çok ne bölebilir ve onu şu an nasıl ortadan kaldırabilirim?"
               ]
             }
           ]
@@ -648,50 +699,57 @@
       }
     },
     {
-      "id": "en-kuvvetli-aninda-hamle-yap",
-      "slug": "en-kuvvetli-aninda-hamle-yap",
-      "title": "En Kuvvetli Anında Hamle Yap (Tetkik Kuralı)",
+      "id": "uc-dakikalik-tempolu-hareketle-odak-yakiti-pompala",
+      "slug": "uc-dakikalik-tempolu-hareketle-odak-yakiti-pompala",
+      "title": "3 Dakikalık Tempolu Hareketle Beynine Odak Yakıtı Pompala",
       "category": "odaklanma",
-      "theme": "hazirlik",
-      "accentColor": "#B91C1C",
-      "summary": "Hazırlıksız ve yorgun bir zihinle işe atılmak yerine, işin tüm detaylarını önceden tetkik et ve enerjinin en yüksek olduğu anda harekete geç.",
+      "theme": "baslama",
+      "accentColor": "#DC2626",
+      "summary": "Uzun süre hareketsiz oturmak beyne giden kan akışını ve uyanıklık kimyasallarını yavaşlatır; çalışmaya başlamadan önce 3 dakikalık kısa ve tempolu fiziksel hareket odak kimyasallarını anında yükseltir.",
       "minutes": 1,
-      "person": "Fatih Sultan Mehmed",
+      "person": "Wendy Suzuki & Charles H. Hillman",
       "source": {
-        "note": "Osmanlı Dâhileri (Çamlıca Yayınları, s. 74–75) — Fatih Sultan Mehmed Han'ın Sefer Disiplini",
+        "note": "New York Üniversitesi Sinirbilim Merkezi — Prof. Wendy Suzuki & Prof. Charles H. Hillman (Acute Exercise & Prefrontal Cortex)",
         "url": null
       },
       "intents": [
-        "hazırlık yapmak",
-        "enerjimi doğru kullanmak",
-        "işe başlamadan önce"
+        "beyin sisi",
+        "öğleden sonra çöküşü",
+        "hareket",
+        "enerji düşük"
       ],
       "cover": null,
       "sample": false,
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Neden çabuk tıkanıyorsun? Yapacağın işin zorluklarını ve olası engellerini önceden analiz etmeden masaya oturduğunda ilk pürüzde dikkatin dağılır.\nYanlış zamanlama hatası: Zihninin en yorgun olduğu saatlerde en kritik işlere kalkışmak, elindeki işi olduğundan ağır gösterir."
+          "body": "Saatlerdir sandalyede otururken beyninin sislenmiş gibi ağırlaştığını ve basit bir cümleyi bile toparlayamadığını fark ettin mi?\nHareket etmeyen bir bedende kan dolaşımı yavaşlar; beyin bunu 'dinlenme/uyku yaklaşıyor' sinyali olarak algılayıp dikkat merkezini kısar."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "En ince noktasına kadar tetkik et: Fatih Sultan Mehmed, gideceği yeri, engelleri ve kendi kuvvetini önceden en ince detayına kadar planlardı.\nTam zamanı gelince atıl: Aceleyle dağılmak yerine koşulları olgunlaştırır ve en kuvvetli olduğu anda kararlı hamle yapardı."
+          "body": "Prefrontal korteksin hareket yakıtı: New York Üniversitesi'nden sinirbilimci Prof. Wendy Suzuki'nin çalışmaları, yalnızca birkaç dakikalık tempolu hareketin bile beyindeki dopamin ve norepinefrin kimyasallarını tetikleyerek odaklanma süresini doğrudan uzattığını kanıtlıyor.\nKahveden daha hızlı ve temiz etki: Kısa fiziksel aktivite, sinir sistemini titretmeden beyni derin çalışma frekansına taşır."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "İşe başlamadan önce 3 dakikalık keşif yap: Görevin engellerini ve kendi enerji seviyeni dürüstçe kontrol et.\nKuvvetli saatini belirle: En derin odak gerektiren işini zihninin en berrak olduğu saate yerleştir."
+          "body": "Masaya oturmadan önce 3 dakika hareket et: Tempolu squat, yerinde hızlı yürüyüş veya omuz-bacak esnetme ile kalp atışını hafifçe yükselt.\nÖğleden sonra çöküşünde kullan: Enerjin düştüğünde ekrana bakmaya devam etmek yerine ayağa kalkıp 180 saniyelik fiziksel reset at."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Oturuma başlamadan önce aşağıdaki soruları kendine sor.",
+          "body": "Aşağıdaki hareketli ritmi takip ederek 3 dakika boyunca tempolu squat veya yerinde hareket yap; ardından çalışma kartını doldurup masana dön.",
           "actions": [
             {
+              "type": "move",
+              "label": "3 Dakikalık Hareket Ritmini Başlat",
+              "exercise": "squat",
+              "seconds": 180
+            },
+            {
               "type": "reflect",
-              "label": "Hazırlık Kartını Gözden Geçir",
+              "label": "Fiziksel Reset Kartını Doldur",
               "prompts": [
-                "Yapacağım işin engellerini ve ihtiyaçlarını en ince noktasına kadar tetkik ettim mi?",
-                "Şu an zihnen gerçekten kuvvetli bir zamanımda mıyım, yoksa dağınık ve yorgun bir anımda mıyım?",
-                "Beni bu oturumda en çok ne bölebilir ve onu şu an nasıl ortadan kaldırabilirim?"
+                "Şu an bedenimde en çok uyuşmuş veya ağırlaşmış hissettiğim bölge neresi?",
+                "3 dakikalık hareket ritmi (squat / esneme) sonrasında zihnimdeki uyanıklık nasıl değişti?",
+                "Canlanan bu enerjiyle şimdi masaya oturup hangi tek işe başlayacağım?"
               ]
             }
           ]
@@ -847,57 +905,51 @@
       }
     },
     {
-      "id": "uc-dakikalik-tempolu-hareketle-odak-yakiti-pompala",
-      "slug": "uc-dakikalik-tempolu-hareketle-odak-yakiti-pompala",
-      "title": "3 Dakikalık Tempolu Hareketle Beynine Odak Yakıtı Pompala",
+      "id": "sesli-dusunerek-zihnindeki-sisi-dagit",
+      "slug": "sesli-dusunerek-zihnindeki-sisi-dagit",
+      "title": "Sesli Düşünerek Zihnindeki Sisi Dağıt",
       "category": "odaklanma",
-      "theme": "baslama",
-      "accentColor": "#DC2626",
-      "summary": "Uzun süre hareketsiz oturmak beyne giden kan akışını ve uyanıklık kimyasallarını yavaşlatır; çalışmaya başlamadan önce 3 dakikalık kısa ve tempolu fiziksel hareket odak kimyasallarını anında yükseltir.",
+      "theme": "zihin",
+      "accentColor": "#9333EA",
+      "summary": "Karmaşık bir sorunu içinden düşünürken beyin aynı döngüde sıkışıp kalır; problemi sanki karşında biri varmış gibi sesli olarak 2 cümlede açıklamak mantık hatalarını ve odak dağınıklığını anında çözer.",
       "minutes": 1,
-      "person": "Wendy Suzuki & Charles H. Hillman",
+      "person": "Michelene T. H. Chi",
       "source": {
-        "note": "New York Üniversitesi Sinirbilim Merkezi — Prof. Wendy Suzuki & Prof. Charles H. Hillman (Acute Exercise & Prefrontal Cortex)",
+        "note": "Cognitive Science Dergisi (1994) — Prof. Michelene T. H. Chi (Self-Explanation Effect)",
         "url": null
       },
       "intents": [
-        "beyin sisi",
-        "öğleden sonra çöküşü",
-        "hareket",
-        "enerji düşük"
+        "aynı düşüncede dönmek",
+        "sesli düşünmek",
+        "tıkanmak",
+        "netleşmek"
       ],
       "cover": null,
       "sample": false,
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Saatlerdir sandalyede otururken beyninin sislenmiş gibi ağırlaştığını ve basit bir cümleyi bile toparlayamadığını fark ettin mi?\nHareket etmeyen bir bedende kan dolaşımı yavaşlar; beyin bunu 'dinlenme/uyku yaklaşıyor' sinyali olarak algılayıp dikkat merkezini kısar."
+          "body": "Zihninde aynı düşünceyi dakikalarca evirip çeviriyor ama bir türlü somut bir cümleye veya eyleme dönüştüremiyor musun?\nİç sesimiz çok hızlıdır ve mantık boşluklarının üzerinden atlar; bu yüzden beyin aynı bulanık döngüde dönüp durur."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Prefrontal korteksin hareket yakıtı: New York Üniversitesi'nden sinirbilimci Prof. Wendy Suzuki'nin çalışmaları, yalnızca birkaç dakikalık tempolu hareketin bile beyindeki dopamin ve norepinefrin kimyasallarını tetikleyerek odaklanma süresini doğrudan uzattığını kanıtlıyor.\nKahveden daha hızlı ve temiz etki: Kısa fiziksel aktivite, sinir sistemini titretmeden beyni derin çalışma frekansına taşır."
+          "body": "Kendine Açıklama (Self-Explanation) Etkisi: Bilişsel bilimci Prof. Michelene Chi'nin araştırmaları, insanın ne yapacağını veya ne öğrendiğini yüksek sesle kendine anlattığında beynin yüzeysel düşünmeyi bırakıp derin analiz moduna geçtiğini gösteriyor.\nSese dökülen düşünce netleşir: Yapacağın işi odada yüksek sesle 2 cümlede tarif ettiğin an, belirsizlik ortadan kalkar."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Masaya oturmadan önce 3 dakika hareket et: Tempolu squat, yerinde hızlı yürüyüş veya omuz-bacak esnetme ile kalp atışını hafifçe yükselt.\nÖğleden sonra çöküşünde kullan: Enerjin düştüğünde ekrana bakmaya devam etmek yerine ayağa kalkıp 180 saniyelik fiziksel reset at."
+          "body": "Başlamadan önce 15 saniye sesli özet geç: Masaya oturduğunda ekrana dokunmadan önce yüksek sesle 'Şu an sadece şunu yapacağım ve bittiğinde elimde şu olacak' de.\nTıkandığında problemi sesli anlat: Takıldığın noktayı sanki bir arkadaşına anlatıyormuş gibi 30 saniye sesli konuş."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Aşağıdaki hareketli ritmi takip ederek 3 dakika boyunca tempolu squat veya yerinde hareket yap; ardından çalışma kartını doldurup masana dön.",
+          "body": "Şimdi bulunduğun odada yüksek sesle 'Şu an önümdeki tek görev şu ve ilk adımım bu' diyerek odağını sesli mühürle ve aşağıdaki karta o tek cümleyi yaz.",
           "actions": [
             {
-              "type": "move",
-              "label": "3 Dakikalık Hareket Ritmini Başlat",
-              "exercise": "squat",
-              "seconds": 180
-            },
-            {
               "type": "reflect",
-              "label": "Fiziksel Reset Kartını Doldur",
+              "label": "Sesli Mühür Kartını Doldur",
               "prompts": [
-                "Şu an bedenimde en çok uyuşmuş veya ağırlaşmış hissettiğim bölge neresi?",
-                "3 dakikalık hareket ritmi (squat / esneme) sonrasında zihnimdeki uyanıklık nasıl değişti?",
-                "Canlanan bu enerjiyle şimdi masaya oturup hangi tek işe başlayacağım?"
+                "Yüksek sesle kurduğum 'Şu an sadece şunu yapacağım...' cümlesi tam olarak nedir?",
+                "Bu işi sesli anlatırken fark ettiğim en gereksiz detay veya belirsizlik neydi?",
+                "Bu oturum bittiğinde elimde hangi somut çıktı olacak?"
               ]
             }
           ]
@@ -1161,51 +1213,154 @@
       }
     },
     {
-      "id": "sesli-dusunerek-zihnindeki-sisi-dagit",
-      "slug": "sesli-dusunerek-zihnindeki-sisi-dagit",
-      "title": "Sesli Düşünerek Zihnindeki Sisi Dağıt",
+      "id": "gozunu-uzaga-cevirerek-zihinsel-yorgunlugu-sifirla",
+      "slug": "gozunu-uzaga-cevirerek-zihinsel-yorgunlugu-sifirla",
+      "title": "Gözünü Uzağa Çevirerek Zihinsel Yorgunluğu Sıfırla",
       "category": "odaklanma",
-      "theme": "zihin",
-      "accentColor": "#9333EA",
-      "summary": "Karmaşık bir sorunu içinden düşünürken beyin aynı döngüde sıkışıp kalır; problemi sanki karşında biri varmış gibi sesli olarak 2 cümlede açıklamak mantık hatalarını ve odak dağınıklığını anında çözer.",
+      "theme": "dikkat",
+      "accentColor": "#0284C7",
+      "summary": "Yakındaki bir ekrana kesintisiz odaklanmak göz kaslarını ve sinir sistemini kilitler; başını kaldırıp en az 6 metre uzağa 20 saniye bakmak odak yorgunluğunu anında gevşetir.",
       "minutes": 1,
-      "person": "Michelene T. H. Chi",
+      "person": "Dr. Jeffrey Anshel",
       "source": {
-        "note": "Cognitive Science Dergisi (1994) — Prof. Michelene T. H. Chi (Self-Explanation Effect)",
+        "note": "Optometry and Vision Science & Amerikan Oftalmoloji Akademisi — Dr. Jeffrey Anshel (20-20-20 Kuralı)",
         "url": null
       },
       "intents": [
-        "aynı düşüncede dönmek",
-        "sesli düşünmek",
-        "tıkanmak",
-        "netleşmek"
+        "göz yorgunluğu",
+        "ekran yorgunluğu",
+        "20-20-20",
+        "zihinsel yorgunluk"
       ],
       "cover": null,
       "sample": false,
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Zihninde aynı düşünceyi dakikalarca evirip çeviriyor ama bir türlü somut bir cümleye veya eyleme dönüştüremiyor musun?\nİç sesimiz çok hızlıdır ve mantık boşluklarının üzerinden atlar; bu yüzden beyin aynı bulanık döngüde dönüp durur."
+          "body": "Bilgisayar ekranına 40–50 dakika aralıksız baktıktan sonra neden gözlerin yanıyor, başın ağırlaşıyor ve okuduğun cümleyi anlamak zorlaşıyor?\nYakın mesafeye kilitlenen göz kasları sürekli kasılı kalır ve beyne 'hâlâ yüksek alarm durumundayız' sinyali göndererek zihinsel yorgunluğu hızlandırır."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Kendine Açıklama (Self-Explanation) Etkisi: Bilişsel bilimci Prof. Michelene Chi'nin araştırmaları, insanın ne yapacağını veya ne öğrendiğini yüksek sesle kendine anlattığında beynin yüzeysel düşünmeyi bırakıp derin analiz moduna geçtiğini gösteriyor.\nSese dökülen düşünce netleşir: Yapacağın işi odada yüksek sesle 2 cümlede tarif ettiğin an, belirsizlik ortadan kalkar."
+          "body": "Yakın odak sinir sistemini gerer: Göz ergonomisi ve görsel sinirbilim araştırmaları, bakışı yakın bir ekrandan kaldırıp en az 6 metre uzağa (pencereden dışarıya veya odanın en uzak köşesine) çevirmenin hem göz kaslarını hem de beyindeki stres tepkisini gevşettiğini kanıtlıyor.\nMikro görsel mola: Telefona bakarak verilen mola gözü yakın odakta tuttuğu için beyni dinlendirmez; gerçek dinlenme yalnızca uzağa bakmakla başlar."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Başlamadan önce 15 saniye sesli özet geç: Masaya oturduğunda ekrana dokunmadan önce yüksek sesle 'Şu an sadece şunu yapacağım ve bittiğinde elimde şu olacak' de.\nTıkandığında problemi sesli anlat: Takıldığın noktayı sanki bir arkadaşına anlatıyormuş gibi 30 saniye sesli konuş."
+          "body": "Her blok arasında pencereye dön: Ekrandan başını kaldır, 20 saniye boyunca gökyüzüne, ağaçlara veya uzaktaki bir binaya geniş açıyla bak.\nMola sırasında telefona bakma: Dinlenme saniyelerini yine 30 santimetre mesafedeki telefon ekranına harcama."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Şimdi bulunduğun odada yüksek sesle 'Şu an önümdeki tek görev şu ve ilk adımım bu' diyerek odağını sesli mühürle ve aşağıdaki karta o tek cümleyi yaz.",
+          "body": "Şimdi başını ekrandan kaldır, en az 6 metre uzağa 20 saniye boyunca bak ve gözlerin gevşedikten sonra aşağıdaki renkli çalışma kartını tamamla.",
           "actions": [
             {
               "type": "reflect",
-              "label": "Sesli Mühür Kartını Doldur",
+              "label": "Uzak Bakış Kartını Doldur",
               "prompts": [
-                "Yüksek sesle kurduğum 'Şu an sadece şunu yapacağım...' cümlesi tam olarak nedir?",
-                "Bu işi sesli anlatırken fark ettiğim en gereksiz detay veya belirsizlik neydi?",
-                "Bu oturum bittiğinde elimde hangi somut çıktı olacak?"
+                "Şu an çalıştığım masadan başımı kaldırdığımda en az 6 metre uzakta bakabileceğim nokta (pencere, uzak duvar, manzara) neresi?",
+                "20 saniye boyunca uzağa ve geniş açıyla baktıktan sonra gözlerimdeki ve alnımdaki gerginlik nasıl değişti?",
+                "Yenilenen zihnimle şimdi ekrana dönüp hangi tek adımı tamamlayacağım?"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gorevi-degil-zamanini-takvime-muhurle-zaman-bloklama",
+      "slug": "gorevi-degil-zamanini-takvime-muhurle-zaman-bloklama",
+      "title": "Görevi Değil, Zamanını Takvime Mühürle",
+      "category": "zaman-yonetimi",
+      "theme": "planlama",
+      "accentColor": "#0D9488",
+      "summary": "Ucu açık yapılacaklar listeleri zihni sürekli 'sıradaki ne?' kararsızlığına iter; kritik işine takvimde net başlangıç ve bitiş saati ayırarak karar yükünü sıfırla.",
+      "minutes": 1,
+      "person": "Daniel Kahneman & Cal Newport",
+      "source": {
+        "note": "Üretkenlik Psikolojisi & Karar Bilimi — Prof. Daniel Kahneman (Planlama Yanılgısı) & Cal Newport (Timeboxing)",
+        "url": null
+      },
+      "intents": [
+        "yapılacaklar listesi",
+        "erteleme",
+        "zaman bloklama",
+        "takvim"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Yapılacaklar listende 12 madde yazılı olmasına rağmen gün sonunda neden en önemli işine hiç dokunmamış oluyorsun?\nKlasik listeler sana 'ne yapacağını' söyler ama 'ne zaman ve ne kadar süre yapacağını' söylemez; beyin de kolay ve hızlı maddeleri seçip zor olanı sürekli erteler."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Listeden takvime geçiş: Nobel ödüllü psikolog Daniel Kahneman'ın zaman algısı araştırmaları ve derin çalışma pratikleri, bir işin yalnızca takvimde yeri ve bitiş saati belli olduğunda gerçek bir taahhüde dönüştüğünü gösteriyor.\nZamanı koruma kalkanı: Takvimde kapalı bir blok oluşturduğunda o saat aralığı başka taleplere ve dağınıklığa kapanır."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "En önemli işine takvim randevusu ver: Tıpkı bir toplantı gibi, en kritik işine bugün veya yarın için 60 dakikalık net bir saat aralığı ayır.\nSadece o bloktaki tek işe bak: Blok başladığında listendeki diğer tüm maddeleri görünmez kabul et."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Bugün veya yarınki en kritik işin için takvimine hemen 60 dakikalık sabit bir 'Derin Odak Bloğu' ekle.",
+          "actions": [
+            {
+              "type": "calendar",
+              "label": "Takvime Derin Odak Bloğu Ekle",
+              "title": "Derin Odak Bloğu",
+              "minutes": 60,
+              "dayOffset": 1,
+              "time": "09:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "yeni-bir-uyaran-geldiginde-bes-dakika-bekle",
+      "slug": "yeni-bir-uyaran-geldiginde-bes-dakika-bekle",
+      "title": "Yeni Bir Uyaran Geldiğinde 5 Dakika Bekle",
+      "category": "disiplin",
+      "theme": "dikkat",
+      "accentColor": "#E11D48",
+      "summary": "Çalışırken aklına gelen 'şuna bir bakayım' dürtüsüne anında teslim olmak yerine yalnızca 5 dakika erteleme kuralı koymak, beynin dopamin dalgasının kendiliğinden sönmesini sağlar.",
+      "minutes": 1,
+      "person": "Walter Mischel & Judson Brewer",
+      "source": {
+        "note": "Nörobilim & Özdenetim Araştırmaları — Prof. Walter Mischel & Dr. Judson Brewer (Dürtü Sörfü)",
+        "url": null
+      },
+      "intents": [
+        "dürtü",
+        "telefona bakmak",
+        "sekme açmak",
+        "erteleme kuralı"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Tam işin ortasındayken aklına gelen alakasız bir soruyu aratmak veya telefona bakmak için elin neden saniyeler içinde hareket ediyor?\nBeynin sıkılma veya zorlanma anında hızlı bir dopamin ödülü arar; o anki dürtü sana 'şimdi bakmazsan olmaz' gibi acil hissettirir ama aslında geçici bir dalgadır."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Dürtü dalgası kendiliğinden söner: Sinirbilimci Dr. Judson Brewer ve psikolog Walter Mischel'in araştırmaları, dikkat dağıtıcı bir dürtüye 'hayır' diye savaşmak yerine '5 dakika sonra bakacağım' diyerek zaman tanımanın dürtünün şiddetini hızla düşürdüğünü gösteriyor.\nYasaklamak yerine ertelemek: Beynine 'asla bakamazsın' dediğinde direnç artar; '5 dakika daha çalış, sonra bak' dediğinde odak kesintisiz devam eder."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Yanına küçük bir 'Sonra Bak' kağıdı koy: Çalışırken aklına gelen her merakı veya mesajı o an açmak yerine kağıda tek kelimeyle yaz ve 5 dakika daha işine devam et.\n5 dakika kuralını işlet: 5 dakika geçtiğinde o şeye bakma isteğinin büyük oranda kaybolduğunu göreceksin."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Aşağıdaki renkli çalışma kartına çalışma sırasında seni en sık bölen 1 dürtüyü ve ona karşı koyacağın '5 Dakika Bekle' kuralını yaz.",
+          "actions": [
+            {
+              "type": "reflect",
+              "label": "5 Dakika Bekle Kartını Doldur",
+              "prompts": [
+                "Çalışırken beni en sık bölen otomatik dürtü (mesaj kontrolü, sekme açma, sosyal medya vb.) hangisi?",
+                "Bu dürtü geldiğinde hemen açmak yerine not alacağım 'Sonra Bak' kağıdım veya alanım neresi?",
+                "Dürtüyü 5 dakika erteledikten sonra bile hâlâ gerçekten bakmam gereken bir şey var mı?"
               ]
             }
           ]
