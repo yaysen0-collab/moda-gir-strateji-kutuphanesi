@@ -7,23 +7,36 @@ import { html } from "../html.js";
 import { articles, randomStrategy, sessionOrigin, strategies } from "../content.js";
 import { getState, setSetting } from "../store.js";
 import { currentSession, formatClock, isPaused, remainingMs } from "../timer.js";
-import { haptic } from "../device.js";
+import { haptic, platform } from "../device.js";
+import { closeFocusGuide, focusReady, openFocusGuide } from "../focus-guide.js";
 import { dndActive, dndOff, dndOn, refreshSilenceReady, syncDnd } from "../silence.js";
 import { deck, isAmbience, playTapeSound, setAmbience, toggleAmbience } from "../cassette.js";
 import { articleCard } from "../cards.js";
 import { icon, pattern } from "../art.js";
 
 export const ARTICLES_INTRO =
-  "Kurucunun bizzat iletişime geçerek başarılı isimlerden e-posta yoluyla aldığı gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.";
+  "Başarılı isimlerden alınan gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.";
 
 const PITCH_TITLE = "Bu bir kronometre değil; masaya oturamadığın, elinin sürekli telefona gittiği o ilk anı kırma istasyonu.";
 const PITCH_TEXT = "Kafan mı dağınık? Sana uyan stratejiyi seç, 2 dakikada mantığını çöz ve tek tuşla bildirimleri susturup kasedi tak. Gerisini uygulamaya bırak.";
 
 /**
- * Do Not Disturb on/off, one line. Not set up yet → leads to the setup screen ("Kur →").
- * Set up → a toggle: "Rahatsız Etme Modunu Aç", and once on (lime) "Rahatsız Etme Aktif · Kapat".
+ * Do Not Disturb, one line.
+ * Android without access → the setup screen ("Kur →"); with access → a real on/off toggle.
+ * iPhone without the shortcut, and the web → never a dead tap: a one-step guide card opens;
+ * after "Açtım, Hazırım" the badge stays "✓ Odak modu hazır" (saved on the device).
+ * iPhone with the shortcut → the same toggle as Android.
  */
 function silenceCard(ready, active) {
+  if (!ready && platform !== "android") {
+    const done = focusReady();
+    return html`
+      <button type="button" class="dnd-pill dnd-guide ${done ? "is-ready" : ""}" data-focus-guide>
+        <span class="dnd-pill-icon">${icon("moon")}</span>
+        <span class="dnd-pill-text">${done ? "✓ Odak modu hazır" : "Rahatsız Etme Modunu Aç"}</span>
+        <span class="dnd-state">${done ? "Nasıl?" : "Aç →"}</span>
+      </button>`;
+  }
   if (!ready) {
     return html`
       <a class="dnd-pill" href="#/odak/sessiz">
@@ -195,6 +208,15 @@ export function stationView() {
       const paintDnd = () => { if (dndSlot) dndSlot.innerHTML = silenceCard(getState().settings.dndReady, dndActive()).toString(); };
       Promise.all([refreshSilenceReady(), syncDnd()]).then(paintDnd).catch(() => {});
       dndSlot?.addEventListener("click", async event => {
+        if (event.target.closest("[data-focus-guide]")) {
+          openFocusGuide({
+            onReady: () => {
+              paintDnd();
+              dndSlot.querySelector("[data-focus-guide]")?.focus({ preventScroll: true });
+            },
+          });
+          return;
+        }
         const toggle = event.target.closest("[data-dnd-toggle]");
         if (!toggle || toggle.disabled) return;
         toggle.disabled = true;
@@ -221,7 +243,10 @@ export function stationView() {
         }, 1000);
         timers.push(interval);
       }
-      return () => timers.forEach(id => { clearTimeout(id); clearInterval(id); });
+      return () => {
+        timers.forEach(id => { clearTimeout(id); clearInterval(id); });
+        closeFocusGuide();
+      };
     },
   };
 }

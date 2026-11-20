@@ -17,6 +17,7 @@ const empty = () => ({
     dnd: { on: false, until: 0 }, // home screen Do Not Disturb toggle (silence.js)
     welcomed: false, // the first-launch "this is not a timer" card was dismissed
     silenceAck: false, // the user confirmed silencing by hand / dismissed the hint: don't ask again
+    focusReady: false, // iPhone / web: "Açtım, Hazırım" in the Do Not Disturb guide (focus-guide.js)
   },
   filterConsumedAt: 0, // last iOS Focus filter activation that already started a session
 });

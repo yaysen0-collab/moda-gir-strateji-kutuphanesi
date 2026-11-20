@@ -1052,3 +1052,45 @@ body.gaze-open { overflow: hidden; }
 .reader .flow-try .try-calendar .try-status small { color: #cbd5e1; opacity: 1; }
 /* Kaset modunda seçili kategori de lime olduğundan rastgele düğmesi mercana döner. */
 .ambience .chip.chip-random { background: #fb7185; border-color: #fb7185; color: #1b1427; box-shadow: 0 6px 14px -8px #e11d4899; }
+
+/* ---------------------------------------------------------------- Rahatsız Etme rehberi (iPhone / web)
+   Ana ekrandaki rozet hiç tepkisiz kalmaz: alttan kompakt bir kart açılır, tek görsel adım ve
+   "Açtım, Hazırım". Onaydan sonra rozet "✓ Odak modu hazır" olarak kalır. */
+.dnd-guide { width: 100%; font: inherit; font-size: .9rem; font-weight: 600; text-align: left; cursor: pointer; }
+.dnd-guide.is-ready { border-color: #bef26459; color: #ecfccb; }
+.dnd-guide.is-ready .dnd-pill-icon { background: #bef2642e; }
+
+.guide { position: fixed; inset: 0; z-index: 60; display: grid; align-items: end; justify-items: center; }
+.guide-backdrop { position: absolute; inset: 0; background: #0b0716a6; animation: fade-in .18s ease-out both; }
+.guide-card {
+  position: relative; width: min(100%, 440px); display: grid; gap: 14px; justify-items: center;
+  margin: 0 8px calc(var(--safe-bottom) + 8px); padding: 22px 20px 18px;
+  border-radius: 26px; background: radial-gradient(130% 90% at 0% 0%, #2a1c4d 0%, #17102a 70%);
+  border: 1px solid #ffffff1f; color: #fff; box-shadow: 0 24px 60px -20px #000000b3;
+  animation: guide-up .22s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes guide-up { from { opacity: 0; transform: translateY(24px); } }
+.guide-card h2 { font: 700 1.3rem/1.2 var(--display); letter-spacing: -.01em; outline: none; }
+.guide-x {
+  position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: none; color: #ffffffa6; font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
+.guide-art { width: min(220px, 70%); height: auto; }
+.guide-art .guide-phone { fill: #ffffff0d; stroke: #ffffff59; stroke-width: 2; }
+.guide-art .guide-notch { fill: #ffffff33; stroke: none; }
+.guide-art .guide-touch { fill: #bef264; stroke: #bef26466; stroke-width: 6; }
+.guide-art .guide-trail, .guide-art .guide-head { fill: none; stroke: #bef264; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.guide-art .guide-trail { stroke-dasharray: 4 5; }
+.guide-art .guide-tile { fill: #bef264; stroke: none; }
+.guide-art .guide-moon { fill: #141c07; stroke: none; }
+.guide-art .guide-label { fill: #141c07; stroke: none; font: 700 13px var(--sans); }
+.guide-steps { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 10px; }
+.guide-steps li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: #ffffff0f; }
+.guide-steps span {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: #bef264; color: #141c07; font-weight: 800; font-size: .85rem;
+}
+.guide-steps p { margin: 0; font-size: .95rem; line-height: 1.4; color: #e7e3ff; }
+.guide-steps strong { color: #fff; }
+.guide-ok { width: 100%; background: var(--lime); color: var(--lime-ink); }
+.guide-more { min-height: 44px; display: inline-flex; align-items: center; color: #d9f99d; font-size: .88rem; font-weight: 600; text-underline-offset: 3px; }
