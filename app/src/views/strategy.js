@@ -3,7 +3,7 @@ import { CATEGORIES, STEPS, bySlug, paragraphs, strategies } from "../content.js
 import { accentStyle, cover, icon, themeOf } from "../art.js";
 import { clearAnswers, getState, markDone, setAnswer, visit } from "../store.js";
 import { currentSession, finishSession, startSession } from "../timer.js";
-import { haptic, platform, saveCalendarEvent } from "../device.js";
+import { googleCalendarUrl, haptic, platform, saveCalendarEvent } from "../device.js";
 import { deck, isAmbience, toggleAmbience } from "../cassette.js";
 import { quickSilence, quickSilenceState } from "../silence.js";
 import { closeGaze, openGaze } from "../gaze.js";
@@ -54,6 +54,24 @@ function defaultStart(action) {
   const pad = value => String(value).padStart(2, "0");
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(hours)}:${pad(minutes)}`;
 }
+
+/** The event a calendar action creates, starting at `start`. */
+const calendarEvent = (item, action, start) => ({ title: action.title, description: `Moda Gir · ${item.title}`, start, minutes: action.minutes });
+
+/** "Cmt 21 Kas · 09:00–10:00": the block as the in-app confirmation shows it. */
+function blockText(start, minutes) {
+  const end = new Date(start.getTime() + minutes * 60_000);
+  const day = start.toLocaleDateString("tr-TR", { weekday: "short", day: "numeric", month: "short" });
+  const time = date => date.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+  return `${day} · ${time(start)}–${time(end)}`;
+}
+
+// What the user still has to do in each hand-over (see saveCalendarEvent).
+const CALENDAR_NEXT = {
+  native: "Açılan takvim ekranında Kaydet'e dokun.",
+  shared: "Paylaşım menüsünden Takvim'i seç ve etkinliği ekle.",
+  download: "İnen takvim dosyasını aç; etkinlik takvimine eklenir.",
+};
 
 /** Whether starting a session will try to silence the phone on this device. */
 function silencesPhone(action) {
@@ -147,7 +165,12 @@ function secondaryActions(item, state, primaryKind) {
           <label class="field">Ne zaman?
             <input type="datetime-local" name="start" value="${defaultStart(action)}" required>
           </label>
-          <button class="button dark" type="submit">Takvim dosyasını oluştur</button>
+          <div class="calendar-actions">
+            <button class="button dark" type="submit">Takvime Ekle</button>
+            <a class="calendar-alt" data-google-calendar target="_blank" rel="noopener"
+              href="${googleCalendarUrl(calendarEvent(item, action, new Date(defaultStart(action))))}">Google Takvim ↗</a>
+          </div>
+          <p class="try-status calendar-status" role="status" data-calendar-status></p>
         </form>`;
     }
     // Writing is optional: a stack of cards with one prompt in front; each note is saved on the device per strategy.
@@ -381,13 +404,21 @@ export function strategyView(slug, startStep = 1) {
         const pad = value => String(value).padStart(2, "0");
         return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
       };
+      // The Google Calendar link follows the chosen time of its own form.
+      const syncGoogleLink = form => {
+        const start = new Date(form.elements.start.value);
+        if (Number.isNaN(start.getTime())) return;
+        form.querySelector("[data-google-calendar]").href = googleCalendarUrl(calendarEvent(item, actions[Number(form.dataset.calendar)], start));
+      };
       calendarForms.forEach((form, position) => form.elements.start.addEventListener("change", () => {
         const start = new Date(form.elements.start.value);
+        syncGoogleLink(form);
         if (Number.isNaN(start.getTime())) return;
         const base = new Date(defaultStart(actions[Number(form.dataset.calendar)]));
         for (const later of calendarForms.slice(position + 1)) {
           const gap = new Date(defaultStart(actions[Number(later.dataset.calendar)])) - base;
           later.elements.start.value = toInput(new Date(start.getTime() + gap));
+          syncGoogleLink(later);
         }
       }));
 
@@ -396,9 +427,14 @@ export function strategyView(slug, startStep = 1) {
         const action = actions[Number(form.dataset.calendar)];
         const start = new Date(form.elements.start.value);
         if (Number.isNaN(start.getTime())) return;
-        saveCalendarEvent({ title: action.title, description: `Moda Gir · ${item.title}`, start, minutes: action.minutes })
-          .then(() => haptic("success"))
-          .catch(() => {}); // Share sheet dismissed: nothing to do.
+        const status = form.querySelector("[data-calendar-status]");
+        const block = blockText(start, action.minutes);
+        saveCalendarEvent(calendarEvent(item, action, start))
+          .then(mode => {
+            haptic("success");
+            status.innerHTML = String(html`<strong>✓ ${action.title} bloklandı · ${block}</strong><small>${CALENDAR_NEXT[mode]}</small>`);
+          })
+          .catch(() => { status.textContent = "Takvime eklenmedi. İstersen yeniden dene ya da Google Takvim'i kullan."; });
       }));
 
       // Worksheet notes: saved as the user types, grown to fit, cleared in one tap.

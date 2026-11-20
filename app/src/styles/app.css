@@ -995,3 +995,26 @@ body.gaze-open { overflow: hidden; }
 .ws-hint { margin: -4px 0 0; text-align: center; font-size: .8rem; font-weight: 700; letter-spacing: .04em; color: #141c07; opacity: .78; }
 .ws-hint-arrow { display: inline-block; animation: ws-nudge 1.8s ease-in-out infinite; }
 @keyframes ws-nudge { 0%, 60%, 100% { transform: translateX(0); } 30% { transform: translateX(-5px); } }
+
+/* ---------------------------------------------------------------- takvim kartı ("calendar")
+   360–430px'te taşmaz: kart ve alan min-width 0; iOS WebKit'in datetime-local alanına
+   dayattığı içsel genişlik appearance:none ile kaldırılır. Düğmeler sığmazsa alt satıra iner. */
+.try-calendar { min-width: 0; max-width: 100%; overflow: hidden; }
+.try-calendar > * { min-width: 0; max-width: 100%; }
+.try-calendar .field { grid-template-columns: minmax(0, 1fr); }
+.try-calendar input[type="datetime-local"] {
+  display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box;
+  -webkit-appearance: none; appearance: none; text-align: left;
+}
+.try-calendar input[type="datetime-local"]::-webkit-date-and-time-value { text-align: left; }
+.calendar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px; }
+.calendar-actions .button { flex: 1 1 180px; min-width: 0; }
+.calendar-alt {
+  flex: 0 1 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px;
+  color: var(--try-ink); font-weight: 700; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px;
+}
+.calendar-status { margin-top: 4px; }
+/* Koyu takvim kartının içindeki onay: lime başlık, açık gri yönlendirme (lime zemindeki durum satırı kuralını ezer). */
+.reader .flow-try .try-calendar .try-status { color: #fff; }
+.reader .flow-try .try-calendar .try-status strong { color: #bef264; }
+.reader .flow-try .try-calendar .try-status small { color: #cbd5e1; opacity: 1; }

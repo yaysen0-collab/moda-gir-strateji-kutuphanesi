@@ -1,6 +1,6 @@
 // Device features behind one interface: Capacitor plugins inside the iOS/Android
 // app, browser APIs when running as a web page (npm run dev).
-import { Capacitor, SystemBars, SystemBarsStyle } from "@capacitor/core";
+import { Capacitor, SystemBars, SystemBarsStyle, registerPlugin } from "@capacitor/core";
 import { App } from "@capacitor/app";
 import { Haptics, ImpactStyle, NotificationType } from "@capacitor/haptics";
 import { KeepAwake } from "@capacitor-community/keep-awake";
@@ -167,18 +167,48 @@ export function calendarFile({ title, description, start, minutes }) {
   ].join("\r\n");
 }
 
-/** Web: downloads the .ics file. App: writes it to the cache and opens the share sheet. */
+// Android only (MainActivity registers it): the calendar app's own "new event" screen, pre-filled.
+const NativeCalendar = registerPlugin("NativeCalendar");
+
+/** A Google Calendar "new event" link (works on every platform, opens the app or the web). */
+export function googleCalendarUrl({ title, description, start, minutes }) {
+  const end = new Date(start.getTime() + minutes * 60_000);
+  const params = new URLSearchParams({
+    action: "TEMPLATE", text: title, details: description, dates: `${floating(start)}/${floating(end)}`,
+  });
+  return `https://calendar.google.com/calendar/render?${params}`;
+}
+
+/**
+ * Starts a real calendar entry and resolves to how it was handed over:
+ *   "native"   Android: the calendar app opened on a filled-in new event (user taps Save there)
+ *   "shared"   iOS (or Android without a calendar app): the .ics file went to the share sheet
+ *   "download" web: the .ics file was downloaded; opening it adds the event
+ * Rejects if the user dismissed the share sheet.
+ */
 export async function saveCalendarEvent(event) {
+  if (platform === "android") {
+    try {
+      await NativeCalendar.insert({
+        title: event.title, description: event.description,
+        begin: event.start.getTime(), end: event.start.getTime() + event.minutes * 60_000,
+      });
+      return "native";
+    } catch {
+      // No calendar app answered the intent: fall back to the .ics file below.
+    }
+  }
   const body = calendarFile(event);
   if (isNative) {
     const { uri } = await Filesystem.writeFile({
       path: "moda-gir.ics", data: body, directory: Directory.Cache, encoding: Encoding.UTF8,
     });
     await Share.share({ title: event.title, files: [uri], dialogTitle: "Takvime ekle" });
-    return;
+    return "shared";
   }
   const url = URL.createObjectURL(new Blob([body], { type: "text/calendar;charset=utf-8" }));
   const link = Object.assign(document.createElement("a"), { href: url, download: "moda-gir.ics" });
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return "download";
 }
