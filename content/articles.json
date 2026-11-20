@@ -2,6 +2,54 @@
   "schemaVersion": 1,
   "articles": [
     {
+      "id": "bager-akbay-rituelsiz-derin-odak",
+      "slug": "bager-akbay-rituelsiz-derin-odak",
+      "kind": "hikaye",
+      "title": "Ritüelsiz Derin Odak: İçsel ve Dışsal Motivasyon Dengesi",
+      "person": "Bager Akbay",
+      "role": "Tasarımcı, Sanatçı & Eğitmen",
+      "summary": "Katı kurallar ve mekanik ritüeller yerine; içten gelen merak ya da en az bir kişiyi mutlu etme arzusuyla kendiliğinden tetiklenen derin dalış (hiper-odak) yaklaşımı.",
+      "minutes": 3,
+      "accentColor": "#0D9488",
+      "sections": [
+        {
+          "heading": "Alıntı",
+          "body": "“Genelde otomatik oluyor. Ağır çekimde bakarsam iki farklı durum var: Motivasyon dışarıdaysa, problemi çözersem en az bir kişinin çok mutlu olacağını düşünmek önemli. ‘Ben mutlu değilim, bir şey başaramıyorum ama şunu yaparsam en azından biri mutlu olacak’ hissi ve bulduğum şeylerin topluluğum tarafından beğenileceği duygusu beni harekete geçiriyor. Motivasyon içerideyse zaten özel bir şey yapmıyorum, kendiliğinden oluveriyor. Benden pek ritüel ya da kural çıkmayacak galiba. Bir de şu var: Ben bir probleme dalarsam ‘ölmeyiz değil mi?’ diye düşünmek gerekiyor. Çünkü o kadar derin dalıyorum ki her şeyi unutabiliyorum.” — Bager Akbay"
+        },
+        {
+          "heading": "Kuralsız ve Ritüelsiz Başlamak",
+          "body": "Tasarımcı, sanatçı ve eğitmen Bager Akbay, odaklanmayı katı rutinlere ve mekanik kurallara bağlayan klasik yaklaşımları tersyüz ediyor. Onun için üretim ve odaklanma, önceden hazırlanmış bir listeden ziyade o anki motivasyonun kaynağıyla otomatik olarak devreye giriyor."
+        },
+        {
+          "heading": "İçsel ve Dışsal Motivasyon Dengesi",
+          "body": "Bager Akbay'ın “ağır çekimde” tarif ettiği odaklanma iki ana kanaldan besleniyor.\nİçsel motivasyon: Merak ve problem çözme arzusu içerideyse hiçbir zorlamaya gerek kalmadan hiper-odak kendiliğinden başlıyor.\nDışsal motivasyon: Kişi kendini enerjisiz veya yetersiz hissettiğinde bile, üreteceği çözümün en az bir kişiyi mutlu edeceğini bilmek ve topluluğuna değer katma isteği güçlü bir ateşleyiciye dönüşüyor.\nÖte yandan bu derin dalışın önemli bir yan etkisi var: Her şeyi unutacak kadar probleme gömülmek, temel fiziksel ihtiyaçları bile unutturabiliyor."
+        },
+        {
+          "heading": "Motivasyonunu Fark Et, Arkanı Sağlama Al",
+          "body": "Şu anki işinde motivasyonunun içeride mi (merak) yoksa dışarıda mı (birine fayda sağlama) olduğunu fark et; tıkandığın anlarda kendine “Bunu çözersem kimin hayatı kolaylaşacak?” diye sor.\nDerin dalışa geçmeden önce de mutlaka “arkamı sağlama alma” kontrolü yap: suyunu yanına al, telefonunu sessize çek ve zaman sınırını belirle."
+        }
+      ],
+      "try": {
+        "title": "Bugün ne yapabilirsin?",
+        "body": "Suyun yanında mı, Rahatsız Etme modu açık mı? Arkanı sağlama aldıysan “Bunu çözersem bir kişi mutlu olacak” niyetiyle 45 dakikalık kesintisiz derin dalışa başla.",
+        "actions": [
+          {
+            "type": "focus",
+            "label": "Derin Dalışa Başla (45 dk)",
+            "minutes": 45,
+            "silence": true,
+            "keepAwake": true
+          }
+        ]
+      },
+      "source": {
+        "note": "Bager Akbay — Tasarımcı, Sanatçı & Eğitmen — Moda Gir Özel Röportaj",
+        "url": null
+      },
+      "relatedStrategy": null,
+      "sample": false
+    },
+    {
       "id": "murat-gulsoy-defter-tutmak",
       "slug": "murat-gulsoy-defter-tutmak",
       "kind": "hikaye",

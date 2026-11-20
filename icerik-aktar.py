@@ -183,7 +183,7 @@ def validate_articles(document, strategy_slugs):
     for index, item in enumerate(articles):
         where = f"articles[{index}]"
         keys(item, where, ("id", "slug", "kind", "title", "person", "summary", "minutes",
-                           "sections", "source", "relatedStrategy", "sample"), optional=("accentColor", "role"))
+                           "sections", "source", "relatedStrategy", "sample"), optional=("accentColor", "role", "try"))
         text(item["id"], f"{where}.id", 64)
         check(isinstance(item["slug"], str) and SLUG.fullmatch(item["slug"]), f"{where}.slug",
               "küçük harf, rakam ve tire içermeli.")
@@ -210,6 +210,17 @@ def validate_articles(document, strategy_slugs):
             text(source["note"], f"{where}.source.note", 600, required=False)
             check(source["url"] is None or https_url(source["url"]), f"{where}.source.url",
                   "null veya https:// ile başlayan bir adres olmalı.")
+        if "try" in item:
+            # İsteğe bağlı "Dene" alanı: okuma ekranının sonunda lime zeminli odak oturumu.
+            try_step = item["try"]
+            keys(try_step, f"{where}.try", ("title", "body", "actions"))
+            text(try_step["title"], f"{where}.try.title", 120)
+            text(try_step["body"], f"{where}.try.body", 2000)
+            actions = try_step["actions"]
+            check(isinstance(actions, list) and len(actions) == 1, f"{where}.try.actions", "tek aksiyonluk bir liste olmalı.")
+            check(isinstance(actions[0], dict) and actions[0].get("type") == "focus", f"{where}.try.actions[0].type",
+                  "özgün içeriklerde yalnızca focus desteklenir.")
+            validate_action(actions[0], f"{where}.try.actions[0]")
         related = item["relatedStrategy"]
         check(related is None or related in strategy_slugs, f"{where}.relatedStrategy",
               "null veya strategies.json içindeki bir stratejinin slug değeri olmalı.")

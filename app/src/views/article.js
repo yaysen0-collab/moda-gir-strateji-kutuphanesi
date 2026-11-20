@@ -1,14 +1,26 @@
 // Reading screen for one original article. Same calm reading layout as a strategy;
-// if it links to a strategy, the fixed bottom button leads straight to "04 Dene".
+// an optional "try" block ends it with a lime "Dene" card that starts a focus session,
+// otherwise a linked strategy's fixed bottom button leads straight to "04 Dene".
 import { html } from "../html.js";
 import { ARTICLE_KINDS, articleBySlug, bySlug, paragraphs } from "../content.js";
 import { accentStyle, icon } from "../art.js";
+import { getState } from "../store.js";
+import { currentSession, finishSession, startSession } from "../timer.js";
+import { haptic, platform } from "../device.js";
 import { notFoundView } from "./not-found.js";
+
+/** Same wording as a strategy's focus button: whether the phone will also be silenced. */
+function focusMeta(action) {
+  const silences = action.silence && (platform === "android" || (platform === "ios" && getState().settings.iosShortcut));
+  return silences ? `${action.minutes} dk · Rahatsız Etme açılır` : `${action.minutes} dakikalık odak`;
+}
 
 export function articleView(slug) {
   const item = articleBySlug.get(slug);
   if (!item) return notFoundView();
-  const related = item.relatedStrategy ? bySlug.get(item.relatedStrategy) : null;
+  const tryStep = item.try ?? null;
+  const focus = tryStep?.actions.find(a => a.type === "focus") ?? null;
+  const related = !focus && item.relatedStrategy ? bySlug.get(item.relatedStrategy) : null;
 
   return {
     immersive: true,
@@ -38,6 +50,16 @@ export function articleView(slug) {
                 <h2>${section.heading}</h2>
                 <div class="prose">${paragraphs(section.body).map(p => html`<p>${p}</p>`)}</div>
               </section>`)}
+            ${focus ? html`
+              <section class="flow-card flow-try" id="dene">
+                <p class="flow-label">Dene</p>
+                <h2>${tryStep.title}</h2>
+                <div class="prose">${paragraphs(tryStep.body).map(p => html`<p>${p}</p>`)}</div>
+                <button type="button" class="try-option try-focus" data-focus-start>
+                  <span class="try-focus-play" aria-hidden="true">▶</span>
+                  <span><strong>${focus.label}</strong><small>${focusMeta(focus)}</small></span>
+                </button>
+              </section>` : ""}
           </article>
 
           ${item.source ? html`
@@ -48,6 +70,13 @@ export function articleView(slug) {
             </aside>` : ""}
         </div>
 
+        ${focus ? html`
+          <footer class="cta-bar">
+            <button type="button" class="cta" data-focus-start>
+              <span class="tape-play" aria-hidden="true">▶</span>
+              <span class="cta-text"><strong><span class="cta-step">Dene —</span> Odaklanmaya başla</strong><small>${focusMeta(focus)}</small></span>
+            </button>
+          </footer>` : ""}
         ${related ? html`
           <footer class="cta-bar">
             <a class="cta" href="#/strateji/${related.slug}">
@@ -56,5 +85,19 @@ export function articleView(slug) {
             </a>
           </footer>` : ""}
       </div>`,
+
+    mount(root, app) {
+      if (!focus) return;
+      const startFocus = () => {
+        if (currentSession()) {
+          if (!confirm("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?")) return;
+          finishSession(false);
+        }
+        startSession({ minutes: focus.minutes, silence: focus.silence, keepAwake: focus.keepAwake });
+        haptic();
+        app.navigate("/odak");
+      };
+      root.querySelectorAll("[data-focus-start]").forEach(button => button.addEventListener("click", startFocus));
+    },
   };
 }

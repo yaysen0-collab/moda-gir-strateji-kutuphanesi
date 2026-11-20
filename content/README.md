@@ -79,6 +79,7 @@ Uygulamadaki **Özgün İçerikler** sekmesi bu dosyadan beslenir. Dosya elle d�
 | `sections` | `[{heading, body}]` | 1–12 bölüm. `body` içindeki her satır bir paragraftır. |
 | `source` | `{note, url}` veya `null` | |
 | `relatedStrategy` | strateji `slug` değeri veya `null` | Okuma ekranının altında "04 Dene" düğmesi bu stratejiye götürür |
+| `try` | `{title, body, actions}`, isteğe bağlı | Okuma ekranının sonunda lime zeminli "Dene" alanı. `actions` tek bir `focus` aksiyonudur (stratejilerdeki gibi `label`, `minutes`, `silence`, `keepAwake`). Varsa alttaki düğme oturumu doğrudan başlatır ve `relatedStrategy` bağlantısının yerini alır. |
 | `sample` | true/false | |
 
 **Sıralama:** Ana ekran, iki dosyada da ilk 6 kaydı "öne çıkanlar" olarak gösterir. Öne çıkarmak istediğin içeriği dosyanın başına taşı.
