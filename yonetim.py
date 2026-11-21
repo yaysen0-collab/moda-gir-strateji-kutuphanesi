@@ -37,7 +37,9 @@ EXAMPLES = (
 )
 PUBLIC_ASSETS = (
     "assets/css/site.css", "assets/css/visual.css", "assets/js/site.js",
+    "assets/css/web-content.css",
     "assets/images/moda-gir-icon.png", "assets/images/moda-gir-paylasim.png",
+    "assets/images/moda-gir-app-icon.png",
     "assets/images/kaset-deck.jpg", "assets/images/kaset-serit.png", "assets/images/kaset-hazne-kapagi.jpg",
     "assets/audio/moda-gir-kaset.wav",
 )
@@ -303,14 +305,18 @@ def how_it_works(item):
 
 def build(site_url=""):
     items = [item for item in drafts() if item["ready"]]
-    if not items:
+    manifest = ROOT / "web-content-manifest.json"
+    imported = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else []
+    if not items and not imported:
         raise ValueError("Yayın paketi için en az bir stratejiyi yayına hazır olarak kaydet.")
     site_url = site_url.strip()
     if site_url:
         if not https_url(site_url) or urlsplit(site_url).query or urlsplit(site_url).fragment:
             raise ValueError("Yayın adresini https:// ile başlayan bir site adresi olarak gir.")
         site_url = site_url.rstrip("/") + "/"
-    pages = {path: public_page(path, items) for path in PUBLIC_PAGES}
+    pages = {path: read(path) for path in imported}
+    if items:
+        pages.update({path: public_page(path, items) for path in PUBLIC_PAGES})
     images = {}
     for item in items:
         path = f"stratejiler/{item['slug']}.html"

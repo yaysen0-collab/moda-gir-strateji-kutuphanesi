@@ -29,7 +29,8 @@ if (controls) {
 
     for (const card of cards) {
       const matchesCategory = !category || card.category === category;
-      const matchesText = terms.every(term => card.text.includes(term));
+      const searchable = [card.text, ...card.intents].join(" ");
+      const matchesText = intentTerms.every(term => searchable.includes(term));
       const matchesIntent = intentTerms.length > 0 && card.intents.some(intent =>
         intentTerms.every(term => intent.includes(term))
       );

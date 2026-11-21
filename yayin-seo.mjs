@@ -11,15 +11,10 @@ if (base.protocol !== "https:" || base.username || base.password || base.search 
 }
 if (!base.pathname.endsWith("/")) base.pathname += "/";
 
-const pages = [
-  ["index.html", "assets/images/moda-gir-paylasim.png"],
-  ["stratejiler.html", "assets/images/moda-gir-paylasim.png"],
-  ["kategoriler.html", "assets/images/moda-gir-paylasim.png"],
-  ["hakkimizda.html", "assets/images/moda-gir-paylasim.png"],
-  ["stratejiler/iki-yonlu-kapi-kararlari.html", "assets/images/karar.jpg"],
-  ["stratejiler/zinciri-kirma.html", "assets/images/disiplin.jpg"],
-  ["stratejiler/zaman-yonetimi.html", "assets/images/zaman.jpg"]
-];
+const rootManifest = new URL("web-content-manifest.json", import.meta.url);
+const pages = existsSync(rootManifest)
+  ? JSON.parse(readFileSync(rootManifest, "utf8")).filter(path => !path.startsWith("calisma-kartlari/") && path !== "en.html" && path !== "hakkinda.html").map(path => [path, "assets/images/moda-gir-paylasim.png"])
+  : ["index.html", "stratejiler.html", "kategoriler.html", "hakkimizda.html"].map(path => [path, "assets/images/moda-gir-paylasim.png"]);
 const root = new URL("./", import.meta.url);
 for (const [file, image] of [...pages, ["calisma-karti.html", "assets/images/karar.jpg"]]) {
   if (!existsSync(new URL(file, root)) || !existsSync(new URL(image, root))) {
