@@ -410,8 +410,10 @@ if (tapeHome || tapeIntro || tapeStory) {
   const KEY = "modagir:cerez-izni"; // "kabul" | "ret"
   const english = document.documentElement.lang === "en";
   const text = english
-    ? { label: "Cookie preferences", body: "We’d like to use Umami, a privacy-friendly analytics tool, to see anonymous visit statistics and improve the site. Nothing is measured unless you accept.", accept: "Accept", reject: "Decline" }
-    : { label: "Çerez tercihleri", body: "Siteyi geliştirmek için gizlilik dostu Umami ile anonim ziyaret istatistikleri tutmak istiyoruz. Kabul etmezsen hiçbir ölçüm yapılmaz.", accept: "Kabul Et", reject: "Reddet" };
+    ? { label: "Cookie preferences", body: "We’d like to use Umami, a privacy-friendly analytics tool, to see anonymous visit statistics and improve the site. Nothing is measured unless you accept.", accept: "Accept", reject: "Decline", more: "Privacy & cookies", page: "en/privacy.html#website-and-cookies" }
+    : { label: "Çerez tercihleri", body: "Siteyi geliştirmek için gizlilik dostu Umami ile anonim ziyaret istatistikleri tutmak istiyoruz. Kabul etmezsen hiçbir ölçüm yapılmaz.", accept: "Kabul Et", reject: "Reddet", more: "Gizlilik ve çerezler", page: "gizlilik.html#web-ve-cerezler" };
+  // Site root from this script’s own address, so the policy link works from any folder depth.
+  const siteRoot = (document.querySelector('script[src*="assets/js/site.js"]')?.src || location.href).replace(/assets\/js\/site\.js.*$/, "");
   const storage = {
     get: key => { try { return localStorage.getItem(key); } catch { return null; } },
     set: (key, value) => { try { localStorage.setItem(key, value); } catch { /* özel mod: yalnızca bu sayfa */ } },
@@ -450,10 +452,13 @@ if (tapeHome || tapeIntro || tapeStory) {
     banner.setAttribute("role", "region");
     banner.setAttribute("aria-label", text.label);
     const current = storage.get(KEY);
-    banner.innerHTML = `<p class="cookie-text"></p><div class="cookie-actions">
+    banner.innerHTML = `<p class="cookie-text"><span></span> <a class="cookie-more"></a></p><div class="cookie-actions">
       <button type="button" class="cookie-reject" data-consent="ret"${current === "ret" ? ' aria-pressed="true"' : ""}></button>
       <button type="button" class="cookie-accept" data-consent="kabul"${current === "kabul" ? ' aria-pressed="true"' : ""}></button></div>`;
-    banner.querySelector(".cookie-text").textContent = text.body;
+    banner.querySelector(".cookie-text span").textContent = text.body;
+    const more = banner.querySelector(".cookie-more");
+    more.textContent = text.more;
+    more.href = siteRoot + text.page;
     banner.querySelector(".cookie-reject").textContent = text.reject;
     banner.querySelector(".cookie-accept").textContent = text.accept;
     banner.addEventListener("click", event => {

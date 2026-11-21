@@ -161,5 +161,18 @@
 .cookie-reject{border:1px solid #ffffff4d;background:transparent;color:#f3f0fa}
 .cookie-reject:hover{border-color:#f3f0fa}.cookie-accept:hover{background:#d4f78f}
 .cookie-actions button:focus-visible{outline:2px solid #bef264;outline-offset:3px}
-.cookie-prefs{margin-left:auto;margin-right:24px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cookie-prefs{margin-right:24px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media(max-width:640px){.cookie-banner{flex-direction:column;align-items:stretch;padding:16px}.cookie-actions button{flex:1}.cookie-prefs{margin:0}}
+.cookie-more{color:#bef264;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.footer-privacy{margin-left:auto;color:inherit}
+.footer-privacy + .cookie-prefs{margin-left:18px}
+/* Gizlilik ve çerez politikası */
+.policy-section .page-read{display:grid;gap:clamp(16px,2vw,22px)}
+.policy-updated{margin:0;color:#6b6589;font-size:.85rem}
+.policy-card{display:grid;gap:14px;padding:clamp(22px,3vw,34px);border-radius:24px;background:#fff;border:1px solid #2f235421;box-shadow:0 12px 30px #28214f0f}
+.article-content .policy-card,.policy-section .policy-card{border-top:1px solid #2f235421}
+.policy-card h2{margin:0;font-size:clamp(1.35rem,1.05rem + 1vw,1.8rem);line-height:1.15}
+.policy-block h3{margin:0 0 4px;font-size:1rem;line-height:1.3}
+.policy-block p,.policy-card > p{margin:0;max-width:72ch;color:#3b3654;line-height:1.6}
+.policy-cookie-button{justify-self:start;background:#bef264;color:#16141d;border:0;cursor:pointer}
+@media(max-width:640px){.footer-privacy{margin-left:0}.footer-privacy + .cookie-prefs{margin-left:0}}

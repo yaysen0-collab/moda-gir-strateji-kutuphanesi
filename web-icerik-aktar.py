@@ -99,9 +99,12 @@ def decorate(html, nested=False, current=""):
                       lambda m: f'<script defer src="{m.group(2)}assets/js/ayarlar.js"></script>' + m.group(1), html, count=1)
     # Alt bilgi: çerez tercihlerini sonradan değiştirme bağlantısı (çerez bildirimini yeniden açar).
     html = re.sub(r'<button type="button" class="cookie-prefs"[^>]*>[^<]*</button>', '', html)
+    html = re.sub(r'<a class="footer-privacy"[^>]*>[^<]*</a>', '', html)
     label = 'Cookie preferences' if english else 'Çerez Tercihleri'
+    policy = (f'<a class="footer-privacy" href="{prefix}en/privacy.html">Privacy &amp; cookies</a>' if english
+              else f'<a class="footer-privacy" href="{prefix}gizlilik.html">Gizlilik ve Çerezler</a>')
     html = re.sub(r'(<div class="footer-bottom"><span>[^<]*</span>)',
-                  lambda m: m.group(1) + f'<button type="button" class="cookie-prefs" data-cookie-prefs>{label}</button>', html, count=1)
+                  lambda m: m.group(1) + policy + f'<button type="button" class="cookie-prefs" data-cookie-prefs>{label}</button>', html, count=1)
     # Alt bilgide sosyal medya ikonları (her sayfa, iki dil): önce eskisini sil, sonra marka sütununa ekle.
     html = re.sub(r'<div class="footer-social"[^>]*>[\s\S]*?</div>', '', html)
     icons = footer_social('en' if '<html lang="en"' in html else 'tr')
@@ -498,6 +501,74 @@ def contact_page(lang):
     return web.page(lang, t['title'], t['description'], body, prefix=prefix, current=t['path'], alternate=t['other'])
 
 
+# ---------------------------------------------------------------- gizlilik ve çerez politikası (gizlilik.html, en/privacy.html)
+# Uygulama bölümü uygulamanın kendi politikasından (app/src/app-info.js PRIVACY_POLICY) okunur, böylece
+# iki metin ayrışmaz. "Web Sitesi ve Çerez Tercihleri" bölümü yalnızca modagir.app için geçerlidir.
+PRIVACY_UPDATED = {'tr': '21 Kasım 2026', 'en': '21 November 2026'}
+
+def app_privacy_items():
+    text = (ROOT/'app/src/app-info.js').read_text(encoding='utf-8')
+    block = text[text.index('export const PRIVACY_POLICY'):]
+    block = block[:block.index('];')]
+    return [(t, b) for t, b in re.findall(r'\["([^"]+)", "([^"]+)"\]', block) if not t.startswith('Web sitesi')]
+
+PRIVACY_EN_APP = [
+    ('Summary', 'The Moda Gir iOS app does not ask for an account, login or sign-up. It collects no personal data, shows no ads and uses no analytics or tracking tools.'),
+    ('What stays on your device', 'Your worksheet notes, focus session history and preferences (e.g. sound, Do Not Disturb setting) are stored only on your device. They are never sent to a server or shared with third parties. Deleting the app removes them permanently.'),
+    ('Permissions', 'The notification permission is used only to tell you when a focus session ends. “Add to calendar” opens your device’s own calendar screen or a calendar file; Moda Gir does not read your calendar.'),
+    ('Feedback', 'When you send feedback, your message opens ready in your email app; it reaches us only if you tap Send. We use these emails only to reply and to improve the app.'),
+    ('Children', 'Moda Gir is not directed at children and does not knowingly collect personal data from anyone.'),
+]
+PRIVACY = {
+    'tr': {
+        'title': 'Gizlilik ve Çerez Politikası · Moda Gir', 'h1': 'Gizlilik ve Çerez Politikası', 'eyebrow': 'Moda Gir · Gizlilik',
+        'intro': 'Moda Gir iOS uygulamasının ve modagir.app web sitesinin verilerine nasıl yaklaştığı.',
+        'updated': 'Son güncelleme', 'app': 'Mobil uygulama (iOS)', 'web': 'Web Sitesi ve Çerez Tercihleri', 'web_id': 'web-ve-cerezler',
+        'web_items': [
+            ('Kısaca', 'modagir.app’i hesap açmadan okuyabilirsin. Site reklam göstermez ve kişisel veri satmaz. Bu bölüm yalnızca web sitesi için geçerlidir; mobil uygulamada hiçbir analiz ya da izleme aracı kullanılmaz.'),
+            ('Umami Analytics (yalnızca onayla)', 'Yalnızca sayfanın altındaki çerez bildiriminde “Kabul Et”e basarsan, siteyi geliştirmek için Umami Analytics ile anonim ziyaret istatistiği tutulur. Umami çerez kullanmaz ve seni tanıyan bir profil oluşturmaz: ziyaret edilen sayfa, yönlendiren site, tarayıcı, işletim sistemi, cihaz türü, ekran boyutu, dil ve ülke gibi toplu bilgiler kaydedilir; IP adresin saklanmaz.'),
+            ('Reddedersen', '“Reddet”e basarsan ya da hiçbir seçim yapmazsan Umami yüklenmez ve hiçbir ölçüm isteği gönderilmez.'),
+            ('Tercihini değiştirmek', 'Seçimin yalnızca bu tarayıcıda (localStorage) saklanır. Dilediğin zaman sayfanın altındaki “Çerez Tercihleri” bağlantısıyla ya da aşağıdaki düğmeyle değiştirebilirsin; tarayıcı verilerini temizlemek de seçimi siler.'),
+            ('Formlar', 'İletişim ve bülten formlarına yazdıkların, bir form servisi tanımlı değilse e-posta uygulamanda hazır olarak açılır ve yalnızca sen Gönder’e basarsan bize ulaşır. Bu e-postaları yalnızca yanıt vermek için kullanırız.'),
+        ],
+        'button': 'Çerez tercihlerimi değiştir', 'contact': 'İletişim', 'contact_text': 'Sorular ve silme talepleri için:',
+        'path': 'gizlilik.html', 'other': 'en/privacy.html',
+        'description': 'Moda Gir gizlilik ve çerez politikası: uygulamada analiz aracı yok; web sitesinde yalnızca onayla çerezsiz Umami istatistiği.',
+    },
+    'en': {
+        'title': 'Privacy & Cookie Policy · Moda Gir', 'h1': 'Privacy & Cookie Policy', 'eyebrow': 'Moda Gir · Privacy',
+        'intro': 'How the Moda Gir iOS app and the modagir.app website handle your data.',
+        'updated': 'Last updated', 'app': 'Mobile app (iOS)', 'web': 'Website and Cookie Preferences', 'web_id': 'website-and-cookies',
+        'web_items': [
+            ('In short', 'You can read modagir.app without an account. The site shows no ads and sells no personal data. This section applies to the website only; the mobile app uses no analytics or tracking tools.'),
+            ('Umami Analytics (only with your consent)', 'Only if you choose “Accept” in the cookie notice at the bottom of the page do we use Umami Analytics to keep anonymous visit statistics and improve the site. Umami uses no cookies and builds no profile of you: it records aggregate information such as the page visited, referring site, browser, operating system, device type, screen size, language and country; your IP address is not stored.'),
+            ('If you decline', 'If you choose “Decline”, or make no choice at all, Umami is not loaded and no measurement request is sent.'),
+            ('Changing your choice', 'Your choice is stored only in this browser (localStorage). You can change it at any time with the “Cookie preferences” link at the bottom of the page or the button below; clearing your browser data also removes it.'),
+            ('Forms', 'What you write in the contact and newsletter forms opens ready in your email app when no form service is configured, and reaches us only if you tap Send. We use these emails only to reply to you.'),
+        ],
+        'button': 'Change my cookie preferences', 'contact': 'Contact', 'contact_text': 'For questions and deletion requests:',
+        'path': 'en/privacy.html', 'other': 'gizlilik.html',
+        'description': 'Moda Gir privacy and cookie policy: no analytics in the app; on the website, cookieless Umami statistics only with your consent.',
+    },
+}
+
+def privacy_page(lang):
+    t = PRIVACY[lang]
+    prefix = '../' if '/' in t['path'] else ''
+    email = app_config()[2]
+    app_items = app_privacy_items() if lang == 'tr' else PRIVACY_EN_APP
+    item = lambda title, body: f'<div class="policy-block"><h3>{e(title)}</h3><p>{e(body)}</p></div>'
+    body = f"""<section class="about-hero contact-hero" aria-labelledby="privacy-title"><div class="wrap page-read">
+<p class="eyebrow">{t["eyebrow"]}</p><h1 id="privacy-title">{t["h1"]}</h1><p>{e(t["intro"])}</p></div></section>
+<section class="section paper policy-section"><div class="wrap page-read">
+<p class="policy-updated">{t["updated"]}: {PRIVACY_UPDATED[lang]}</p>
+<section class="policy-card" aria-labelledby="{t["web_id"]}"><h2 id="{t["web_id"]}">{t["web"]}</h2>{''.join(item(a, b) for a, b in t["web_items"])}
+<button type="button" class="action button policy-cookie-button" data-cookie-prefs>{t["button"]}</button></section>
+<section class="policy-card" aria-labelledby="policy-app"><h2 id="policy-app">{t["app"]}</h2>{''.join(item(a, b) for a, b in app_items)}</section>
+<section class="policy-card" aria-labelledby="policy-contact"><h2 id="policy-contact">{t["contact"]}</h2><p>{t["contact_text"]} <a href="mailto:{email}">{email}</a></p></section>
+</div></section>"""
+    return web.page(lang, t['title'], t['description'], body, prefix=prefix, current=t['path'], alternate=t['other'])
+
 def pages():
     strategies, articles = load()
     items = list(map(adapt,strategies))
@@ -535,6 +606,8 @@ def pages():
     output['hakkinda.html']=about_redirect()
     output['iletisim.html']=contact_page('tr')
     output['en/contact.html']=contact_page('en')
+    output['gizlilik.html']=privacy_page('tr')
+    output['en/privacy.html']=privacy_page('en')
     # Ana sayfadaki özgün içerik listesi; id, yeniden üretimde bölümü bulup yenilemek için.
     home_listing = listing.replace('<h1>', '<h2>').replace('</h1>', '</h2>').replace('<section class="section paper">', '<section class="section paper" id="ozgun-icerikler">', 1)
     # The home "App Store'da" badge follows the same link as the app card.

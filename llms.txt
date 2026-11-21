@@ -17,6 +17,7 @@
 - [İletişim](https://modagir.app/iletisim): destek, iş birliği ve röportaj talepleri
 - [English](https://modagir.app/en): English overview of Moda Gir
 - [Contact](https://modagir.app/en/contact): contact page in English
+- [Gizlilik ve çerezler](https://modagir.app/gizlilik): uygulamada analiz aracı yok; web sitesinde yalnızca onayla çerezsiz Umami istatistiği
 
 ## Stratejiler
 

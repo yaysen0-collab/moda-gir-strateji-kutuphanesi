@@ -18,6 +18,6 @@ window.MODA_GIR_AYARLAR = {
 
   // Umami Analytics (çerezsiz, anonim ziyaret istatistiği). Ziyaretçi alttaki çerez bildiriminde
   // "Kabul Et" demeden script yüklenmez ve hiçbir istek gönderilmez. Site kimliği boşsa hiç yüklenmez.
-  umamiWebsiteId: "",
+  umamiWebsiteId: "b8a89073-a61d-47d1-8131-1342042ed238",
   umamiScriptUrl: "https://cloud.umami.is/script.js",
 };
