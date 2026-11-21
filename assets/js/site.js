@@ -198,6 +198,14 @@ if (newsletterForm) {
       return;
     }
     input.removeAttribute("aria-invalid");
+    const consent = newsletterForm.querySelector("input[name=consent]");
+    if (consent && !consent.checked) {
+      consent.setAttribute("aria-invalid", "true");
+      say(text.msgConsent, "error");
+      consent.focus();
+      return;
+    }
+    consent?.removeAttribute("aria-invalid");
     if (!endpoint) {
       // No subscription service configured yet: the request goes out by e-mail.
       location.href = mailto(text.mailSubject, `${text.mailBody}\n\n${email}`);

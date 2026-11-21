@@ -16,6 +16,10 @@ export const FEEDBACK_ENDPOINT = "";
 export const APP_STORE_URL = "";
 export const APP_WAITLIST_URL = "";
 
+// Web'deki tam metinler (App Store Connect'teki gizlilik politikası URL'si de bu adres).
+export const PRIVACY_URL = "https://modagir.app/gizlilik";
+export const TERMS_URL = "https://modagir.app/kullanim-kosullari";
+
 export const TAGLINE ="Odaklanma & Başlama İstasyonu";
 
 // Short form, shown on the home screen footer.
@@ -29,6 +33,6 @@ export const PRIVACY_POLICY = [
   ["İzinler", "Bildirim izni yalnızca odak oturumu bittiğinde haber vermek için kullanılır. Takvime ekleme, cihazının kendi takvim ekranını ya da bir takvim dosyasını açar; Moda Gir takvimini okumaz."],
   ["Geri bildirim", "Geri bildirim formunu gönderdiğinde mesajın e-posta uygulamanda hazır olarak açılır; yalnızca sen Gönder'e dokunursan, yazdığın mesaj (ve istersen e-posta adresin) bize ulaşır. Bu e-postaları yalnızca yanıt vermek ve uygulamayı geliştirmek için kullanırız."],
   ["Çocuklar", "Moda Gir çocuklara yönelik değildir ve kimseden bilerek kişisel veri toplamaz."],
-  ["Web sitesi ve çerez tercihleri", "Bu politika iOS uygulaması içindir; uygulamada hiçbir analiz ya da izleme aracı kullanılmaz. modagir.app web sitesinde ise yalnızca çerez bildiriminde “Kabul Et” dersen Umami Analytics ile anonim, çerezsiz ziyaret istatistiği tutulur. Ayrıntılar: modagir.app/gizlilik"],
-  ["İletişim", `Sorular ve silme talepleri için: ${SUPPORT_EMAIL}`],
+  ["Web sitesi ve çerez tercihleri", "Bu politika iOS uygulaması içindir; uygulamada hiçbir analiz ya da izleme aracı kullanılmaz. modagir.app web sitesinde ise yalnızca çerez bildiriminde “Kabul Et” dersen Umami Analytics ile anonim, çerezsiz ziyaret istatistiği tutulur. Ayrıntılar ve KVKK aydınlatma metni: modagir.app/gizlilik"],
+  ["İletişim", `Veri sorumlusu: Ayşen Yeşil (Moda Gir), Adapazarı / Sakarya. Sorular ve silme talepleri için: ${SUPPORT_EMAIL}`],
 ];

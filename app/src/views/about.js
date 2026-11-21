@@ -1,7 +1,7 @@
 // "Hakkında & Destek": feedback entry, support contact, the full privacy policy and the version.
 // Reached from the small icon at the top right of the home screen and from its footer.
 import { html } from "../html.js";
-import { APP_VERSION, PRIVACY_POLICY, SUPPORT_EMAIL, TAGLINE } from "../app-info.js";
+import { APP_VERSION, PRIVACY_POLICY, PRIVACY_URL, SUPPORT_EMAIL, TAGLINE, TERMS_URL } from "../app-info.js";
 import { icon } from "../art.js";
 
 export function aboutView() {
@@ -36,6 +36,13 @@ export function aboutView() {
         <section class="group" id="gizlilik">
           <h2>Gizlilik Politikası</h2>
           ${PRIVACY_POLICY.map(([title, body]) => html`<div class="policy-item"><h3>${title}</h3><p>${body}</p></div>`)}
+        </section>
+
+        <section class="group">
+          <h2>Yasal metinler</h2>
+          <p>Gizlilik politikası, KVKK aydınlatma metni ve kullanım koşullarının güncel tam metinleri web sitemizde.</p>
+          <a class="button ghost" href="${PRIVACY_URL}" target="_blank" rel="noopener">Gizlilik Politikası ve KVKK ↗</a>
+          <a class="button ghost" href="${TERMS_URL}" target="_blank" rel="noopener">Kullanım Koşulları ↗</a>
         </section>
 
         <p class="about-version">Moda Gir · Sürüm ${APP_VERSION}</p>
