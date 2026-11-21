@@ -80,18 +80,24 @@ def decorate(html, nested=False, current=""):
     return html
 
 
-def card_art(strategy, number):
-    theme = strategy.get('theme','')
-    variant = 'begin' if theme=='baslama' else 'prepare' if theme=='hazirlik' else 'focus'
-    labels = {'begin':('İlk adımı at.','BAŞLANGIÇ'), 'prepare':('Doğru anı yakala.','HAZIRLIK'), 'focus':('Dikkatine yer aç.','ODAK')}
-    caption, tag = labels[variant]
-    drawings = {
-        'focus':'<circle cx="120" cy="88" r="63"/><circle cx="120" cy="88" r="40"/><circle cx="120" cy="88" r="15" fill="currentColor"/><path d="M120 10v24m0 108v24M42 88h24m108 0h24"/>',
-        'begin':'<path d="M37 143V99h51V70h51V40h51"/><path d="M151 40h39v39M108 119l82-79"/><circle cx="37" cy="143" r="9" fill="currentColor"/>',
-        'prepare':'<circle cx="120" cy="88" r="62"/><path d="M120 26v15m62 47h-15m-47 62v-15M58 88h15m47 0 28-30m-28 30v-37"/><circle cx="120" cy="88" r="6" fill="currentColor"/><path d="m190 18 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="currentColor"/>'
-    }
-    return f'<span class="strategy-art strategy-art--{variant}" aria-hidden="true"><span class="art-meta"><span>{number:02}</span><span>{tag}</span></span><svg viewBox="0 0 240 176" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">{drawings[variant]}</svg><span class="art-caption">{caption}</span><span class="art-orbit"></span></span>'
+# Strateji ve hikâye görselleri uygulamanın kendi arayüzünden üretilir:
+# app/scripts/web-gorselleri.mjs → assets/images/kapaklar/<slug>.webp, assets/images/ekranlar/<slug>.webp
+def cover_path(slug, prefix=''):
+    path = f'assets/images/kapaklar/{slug}.webp'
+    if not (ROOT/path).is_file():
+        raise SystemExit(f'Kapak görseli yok: {path} (app/ içinde: node scripts/web-gorselleri.mjs)')
+    return prefix + path
 
+def screen_path(slug, prefix=''):
+    path = f'assets/images/ekranlar/{slug}.webp'
+    if not (ROOT/path).is_file():
+        raise SystemExit(f'Uygulama ekranı yok: {path} (app/ içinde: node scripts/web-gorselleri.mjs)')
+    return prefix + path
+
+def card_art(strategy, prefix=''):
+    """Kart kapağı: uygulamadaki strateji kartının kapağıyla aynı görsel."""
+    return (f'<img class="strategy-cover" src="{cover_path(strategy["slug"], prefix)}" width="720" height="360" '
+            'alt="" loading="lazy" decoding="async">')
 
 def app_promo():
     return '''<section class="section app-launch" id="uygulama" aria-labelledby="app-launch-title"><div class="wrap"><div class="app-launch-panel"><div class="app-launch-copy"><p class="eyebrow">Moda Gir · Çok yakında</p><h2 id="app-launch-title">Biraz daha az gürültü.<br><em>Biraz daha sen.</em></h2><p>Sevdiğin stratejiler ve kendi odak alanın, yakında cebinde. Moda Gir uygulaması için hazırlanıyoruz.</p><div class="app-store-soon"><svg aria-hidden="true" viewBox="0 0 24 28" fill="currentColor"><path d="M17 6c1-1 2-3 2-5-2 0-4 1-5 2-1 1-2 3-2 5 2 0 4-1 5-2ZM21 16c0-3 2-5 3-5-1-2-3-3-5-3-2 0-3 1-5 1s-3-1-5-1c-3 0-6 3-6 7 0 3 1 7 3 10 1 2 2 3 4 3s3-1 5-1 3 1 5 1c2 0 3-2 4-4 1-2 2-4 2-4-3-1-5-2-5-4Z"/></svg><span><small>Uygulamamız yakında</small><strong>App Store’da</strong></span><span class="soon-dot" aria-hidden="true"></span></div></div><div class="app-launch-visual"><span class="app-orbit app-orbit--one" aria-hidden="true"></span><span class="app-orbit app-orbit--two" aria-hidden="true"></span><span class="app-spark" aria-hidden="true">✦</span><img src="assets/images/moda-gir-app-icon-512.png" srcset="assets/images/moda-gir-app-icon-512.png 512w, assets/images/moda-gir-app-icon-1024.png 1024w" sizes="(max-width:700px) 138px, 158px" width="512" height="512" alt="Moda Gir uygulama logosu" loading="lazy" decoding="async"><span class="app-icon-caption">Kendi moduna geç.</span></div></div></div></section>'''
@@ -106,6 +112,9 @@ def pages():
     for s,item in zip(strategies,items):
         related = [x for x in items if x['id'] != item['id'] and x['category']==item['category']][:3]
         html = web.article(item,related)
+        banner = (f'<img class="strategy-banner" src="{cover_path(s["slug"], "../")}" width="720" height="360" '
+                  f'alt="{e(s["title"])}: uygulamadaki strateji kapağı" decoding="async">')
+        html = html.replace('<div class="article-content">', '<div class="article-content">'+banner, 1)
         marker = '</section></div>'
         html = html.replace(marker, app_try_card()+marker,1)
         output[f'stratejiler/{s["slug"]}.html'] = html
@@ -114,7 +123,11 @@ def pages():
     cards=[]
     for a in articles:
         href=f'icerikler/{a["slug"]}.html'
-        cards.append(f'<article class="card"><div class="card-body"><p class="label">Hikâye · {a["minutes"]} dk</p><h3><a href="{href}">{e(a["title"])}</a></h3><p>{e(a["summary"])}</p><p class="credit">{e(a["person"])}</p><a class="action" href="{href}">Hikâyeyi oku →</a></div></article>')
+        shot = screen_path(a['slug'])
+        cards.append(f'<article class="story-feature"><a class="story-phone" href="{href}" tabindex="-1" aria-hidden="true">'
+                     f'<img src="{shot}" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>'
+                     f'<div class="story-copy"><p class="label">Özgün söyleşi · {a["minutes"]} dk</p><h3><a href="{href}">{e(a["title"])}</a></h3>'
+                     f'<p>{e(a["summary"])}</p><p class="credit">{e(a["person"])}</p><a class="action" href="{href}">Hikâyeyi oku →</a></div></article>')
         sections=''.join(f'<section class="strategy-step"><h2>{e(s["heading"])}</h2>{web.paragraphs(s["body"])}</section>' for s in a['sections'])
         related=next((s for s in strategies if s['slug']==a.get('relatedStrategy')),None)
         cta=f'<a class="action" href="../stratejiler/{related["slug"]}.html">İlgili strateji: {e(related["title"])} →</a>' if related else ''
@@ -124,7 +137,7 @@ def pages():
         body=f'<section class="section paper"><div class="wrap"><a href="../icerikler.html" class="action back">← Özgün içerikler</a><div class="page-intro"><p class="eyebrow">Hikâye · {a["minutes"]} dk · {e(a["person"])}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div><div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Kaynak</h2>{web.paragraphs(a["source"]["note"])}</section>{cta}</div></div></section>'
         output[href]=web.shell(a['title'],a['summary'],body)
     intro='Kurucunun bizzat iletişime geçerek başarılı isimlerden e-posta yoluyla aldığı gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.'
-    listing=f'<section class="section paper"><div class="wrap"><div class="page-intro"><p class="eyebrow">Kurucunun seçkisinden · Özgün içerikler</p><h1>Gerçek isimler,<br>gerçek hikâyeler.</h1><p>{intro}</p></div><div class="cards">{"".join(cards)}</div></div></section>'
+    listing=f'<section class="section paper"><div class="wrap"><div class="page-intro"><p class="eyebrow">Kurucunun seçkisinden · Özgün içerikler</p><h1>Gerçek isimler,<br>gerçek hikâyeler.</h1><p>{intro}</p></div><div class="story-list">{"".join(cards)}</div></div></section>'
     root_shell=web.shell('Özgün İçerikler',intro,listing)
     root_shell=re.sub(r'(href|src)="\.\./',r'\1="',root_shell)
     output['icerikler.html']=root_shell
@@ -152,7 +165,7 @@ def pages():
         for number, strategy in enumerate(strategies,1):
             search = e(" ".join((strategy['title'],web.CATEGORIES[strategy['category']],strategy['summary'],strategy['person'])))
             pattern = r'(<article class="card"[^>]*data-search="' + re.escape(search) + r'"[^>]*><div class="generated-card-cover">)<span class="generated-cover" aria-hidden="true"></span>'
-            html = re.sub(pattern, lambda match: match[1]+card_art(strategy,number), html)
+            html = re.sub(pattern, lambda match: match[1]+card_art(strategy, '../' if '/' in path else ''), html)
             if path=='index.html' and strategy['slug'] in short_titles:
                 original=f'<h3><a href="stratejiler/{strategy["slug"]}.html">{e(strategy["title"])}</a></h3>'
                 html=html.replace(original,f'<h3><a href="stratejiler/{strategy["slug"]}.html">{short_titles[strategy["slug"]]}</a></h3>')
