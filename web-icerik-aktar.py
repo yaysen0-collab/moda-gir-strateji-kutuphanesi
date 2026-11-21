@@ -164,25 +164,6 @@ COVER_MOTIFS = {
 THEME_BY_CATEGORY = {'odaklanma': 'dikkat', 'disiplin': 'baslama', 'zaman-yonetimi': 'planlama',
                      'karar-verme': 'hazirlik', 'ogrenme': 'zihin', 'yaraticilik': 'zihin'}
 
-def cassette_body(c, line, ink, motif):
-    """Kaset gövdesi (merkez 0,0; ~356×224): etiket, renkli bant, motif, pencere, makaralar, vidalar.
-    Strateji kapakları, hikâye bantları ve alıntı kartları aynı çizimi kullanır."""
-    teeth = lambda cx: ''.join(
-        f'<rect x="{cx - 2.5}" y="34" width="5" height="9" rx="1.5" transform="rotate({k * 60} {cx} 46)"/>' for k in range(6))
-    return f"""<rect x="-178" y="-112" width="356" height="224" rx="24" fill="#0D0A1C" fill-opacity=".34" stroke="{line}" stroke-width="3.5"/>
-<g fill="{line}" fill-opacity=".85"><circle cx="-156" cy="-90" r="5"/><circle cx="156" cy="-90" r="5"/><circle cx="-156" cy="90" r="5"/><circle cx="156" cy="90" r="5"/></g>
-<rect x="-150" y="-90" width="300" height="100" rx="12" fill="#FFF8EC"/>
-<path d="M-150 -78a12 12 0 0 1 12-12h276a12 12 0 0 1 12 12v12h-300z" fill="{c['bright']}"/>
-<path d="M-150 -66h300" stroke="{ink}" stroke-opacity=".25" stroke-width="2"/>
-<g stroke="{ink}" stroke-opacity=".32" stroke-width="2.5" stroke-linecap="round"><path d="M-132 -46h112M-132 -30h112M-132 -14h80"/></g>
-<g fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">{motif}</g>
-<rect x="-84" y="24" width="168" height="44" rx="22" fill="#0B0816" fill-opacity=".62" stroke="{line}" stroke-width="2.5"/>
-<circle cx="-55" cy="46" r="31" fill="{c['deep']}" stroke="{line}" stroke-width="2.5"/><circle cx="55" cy="46" r="20" fill="{c['deep']}" stroke="{line}" stroke-width="2.5"/>
-<g fill="#FFF8EC">{teeth(-55)}{teeth(55)}</g>
-<circle cx="-55" cy="46" r="8" fill="#FFF8EC"/><circle cx="55" cy="46" r="8" fill="#FFF8EC"/>
-<path d="M-98 112l14-26h168l14 26" fill="none" stroke="{line}" stroke-width="3" stroke-linejoin="round"/>
-<g fill="none" stroke="{line}" stroke-width="2.5"><circle cx="-52" cy="99" r="5"/><circle cx="52" cy="99" r="5"/></g>"""
-
 def cover_svg(strategy):
     c = palette(strategy['accentColor'])
     line = '#1A1230' if c['light'] else '#FFFFFF'
@@ -191,6 +172,8 @@ def cover_svg(strategy):
     theme = strategy.get('theme') or THEME_BY_CATEGORY.get(strategy['category'], 'dikkat')
     motif = COVER_MOTIFS.get(theme, COVER_MOTIFS['dikkat']).replace('{ink}', ink)
     ticks = ''.join(f'<path d="M{44 + i * 9} {326 if i % 5 else 318}V334"/>' for i in range(26))
+    teeth = lambda cx: ''.join(
+        f'<rect x="{cx - 2.5}" y="34" width="5" height="9" rx="1.5" transform="rotate({k * 60} {cx} 46)"/>' for k in range(6))
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360">
 <defs>
 <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="{c['deep']}"/><stop offset=".55" stop-color="{c['mid']}"/><stop offset="1" stop-color="{c['bright']}"/></linearGradient>
@@ -202,56 +185,29 @@ def cover_svg(strategy):
 <g stroke="{line}" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round">{ticks}</g>
 <g transform="translate(452 180) rotate(-7) scale(1.12)">
 <path d="M-620 168C-430 168-260 70-55 46" fill="none" stroke="{ribbon}" stroke-width="8" stroke-linecap="round"/>
-{cassette_body(c, line, ink, motif)}
+<rect x="-178" y="-112" width="356" height="224" rx="24" fill="#0D0A1C" fill-opacity=".34" stroke="{line}" stroke-width="3.5"/>
+<g fill="{line}" fill-opacity=".85"><circle cx="-156" cy="-90" r="5"/><circle cx="156" cy="-90" r="5"/><circle cx="-156" cy="90" r="5"/><circle cx="156" cy="90" r="5"/></g>
+<rect x="-150" y="-90" width="300" height="100" rx="12" fill="#FFF8EC"/>
+<path d="M-150 -78a12 12 0 0 1 12-12h276a12 12 0 0 1 12 12v12h-300z" fill="{c['bright']}"/>
+<path d="M-150 -66h300" stroke="{ink}" stroke-opacity=".25" stroke-width="2"/>
+<g stroke="{ink}" stroke-opacity=".32" stroke-width="2.5" stroke-linecap="round"><path d="M-132 -46h112M-132 -30h112M-132 -14h80"/></g>
+<g fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">{motif}</g>
+<rect x="-84" y="24" width="168" height="44" rx="22" fill="#0B0816" fill-opacity=".62" stroke="{line}" stroke-width="2.5"/>
+<circle cx="-55" cy="46" r="31" fill="{c['deep']}" stroke="{line}" stroke-width="2.5"/><circle cx="55" cy="46" r="20" fill="{c['deep']}" stroke="{line}" stroke-width="2.5"/>
+<g fill="#FFF8EC">{teeth(-55)}{teeth(55)}</g>
+<circle cx="-55" cy="46" r="8" fill="#FFF8EC"/><circle cx="55" cy="46" r="8" fill="#FFF8EC"/>
+<path d="M-98 112l14-26h168l14 26" fill="none" stroke="{line}" stroke-width="3" stroke-linejoin="round"/>
+<g fill="none" stroke="{line}" stroke-width="2.5"><circle cx="-52" cy="99" r="5"/><circle cx="52" cy="99" r="5"/></g>
 </g>
 </svg>
 """
 
-# Hikâyelerin etiket motifi: iki tırnak işareti (“).
-QUOTE_MOTIF = ('<g fill="{ink}" stroke="none"><circle cx="58" cy="-22" r="10"/><path d="M48.5 -25c0-15 7-26 19-32l3.5 5.5c-8 4.5-12 11-12 19z"/>'
-               '<circle cx="90" cy="-22" r="10"/><path d="M80.5 -25c0-15 7-26 19-32l3.5 5.5c-8 4.5-12 11-12 19z"/></g>')
-
-def story_colors(article):
-    c = palette(article.get('accentColor') or '#4936B9')
-    line = '#1A1230' if c['light'] else '#FFFFFF'
-    return c, line
-
-def story_cassette(article, css_class='quote-cassette'):
-    """Alıntı kartının üstündeki küçük, ortalı kaset (satır içi SVG, kartın renk ve yazı tonunda)."""
-    c, line = story_colors(article)
-    motif = QUOTE_MOTIF.replace('{ink}', c['label_ink'])
-    return (f'<svg class="{css_class}" viewBox="-200 -132 400 264" aria-hidden="true" focusable="false">'
-            f'<g transform="rotate(-5)">{cassette_body(c, line, c["label_ink"], motif)}</g></svg>')
-
-def story_banner_svg(article):
-    """Hikâye sayfasının başlık bandı (1080×360): konuğun imza rengi, ortada kaset, iki yanda analog izler."""
-    c, line = story_colors(article)
-    ribbon = '#1A1230' if c['light'] else '#E2FC83'
-    motif = QUOTE_MOTIF.replace('{ink}', c['label_ink'])
-    ticks = lambda x0: ''.join(f'<path d="M{x0 + i * 9} {322 if i % 5 else 314}V330"/>' for i in range(22))
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 360" width="1080" height="360">
-<defs>
-<linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="{c['deep']}"/><stop offset=".55" stop-color="{c['mid']}"/><stop offset="1" stop-color="{c['bright']}"/></linearGradient>
-<radialGradient id="glow" cx=".5" cy=".1" r=".55"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".42"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
-<radialGradient id="shade" cx=".5" cy="1.15" r=".7"><stop offset="0" stop-color="#05030C" stop-opacity=".32"/><stop offset="1" stop-color="#05030C" stop-opacity="0"/></radialGradient>
-</defs>
-<rect width="1080" height="360" fill="url(#g)"/><rect width="1080" height="360" fill="url(#shade)"/><rect width="1080" height="360" fill="url(#glow)"/>
-<g fill="none" stroke="{line}" stroke-opacity=".15" stroke-width="2"><circle cx="90" cy="330" r="120"/><circle cx="90" cy="330" r="185" stroke-dasharray="3 9"/><circle cx="990" cy="30" r="120"/><circle cx="990" cy="30" r="185" stroke-dasharray="3 9"/></g>
-<g stroke="{line}" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round">{ticks(44)}{ticks(848)}</g>
-<path d="M-10 250C170 250 300 222 430 214" fill="none" stroke="{ribbon}" stroke-width="7" stroke-linecap="round"/>
-<path d="M1090 120C910 120 780 150 650 160" fill="none" stroke="{ribbon}" stroke-width="7" stroke-linecap="round" stroke-opacity=".55"/>
-<g transform="translate(540 184) rotate(-4) scale(1.08)">
-{cassette_body(c, line, c['label_ink'], motif)}
-</g>
-</svg>
-"""
-
-def write_covers(strategies, articles=()):
-    """Strateji kapakları (kapaklar/<slug>.svg) ve hikâye başlık bantları (hikayeler/<slug>.svg)."""
-    jobs = [(ROOT/'assets/images/kapaklar'/f'{x["slug"]}.svg', cover_svg(x)) for x in strategies]
-    jobs += [(ROOT/'assets/images/hikayeler'/f'{a["slug"]}.svg', story_banner_svg(a)) for a in articles]
-    for target, svg in jobs:
-        target.parent.mkdir(parents=True, exist_ok=True)
+def write_covers(strategies):
+    folder = ROOT/'assets/images/kapaklar'
+    folder.mkdir(parents=True, exist_ok=True)
+    for strategy in strategies:
+        target = folder/f'{strategy["slug"]}.svg'
+        svg = cover_svg(strategy)
         if not target.exists() or target.read_text(encoding='utf-8') != svg:
             target.write_text(svg, encoding='utf-8')
 
@@ -305,7 +261,6 @@ def quote_card(article, number, lang='tr'):
     size = 'is-short' if len(quote) < 40 else 'is-long' if len(quote) > 110 else ''
     role = f'<small>{e(role_text)}</small>' if role_text else ''
     return (f'<article class="quote-card {size}" style="--q-deep:{c["deep"]};--q:{c["mid"]};--q-bright:{c["bright"]};--q-ink:{ink};--q-on-ink:{on_ink}">'
-            f'{story_cassette(article)}'
             f'<div class="quote-head"><p class="quote-person"><strong>{e(article["person"])}</strong>{role}</p>'
             f'<span class="quote-tape">{CASSETTE_ICON}{archive} {number:02}</span></div>'
             f'<blockquote class="quote-text"><p>“{e(quote)}”</p></blockquote>'
@@ -560,7 +515,7 @@ def pages():
         if a.get('try'):  # an article's own "Dene" (e.g. Bager Akbay): the app card, as in the app
             tr=a['try']
             sections+=f'<section class="strategy-step"><h2>{e(tr["title"])}</h2>{web.paragraphs(tr["body"])}{app_try_card("Bu Ritüeli Moda Gir Uygulamasında Dene")}</section>'
-        body=f'<section class="section paper"><div class="wrap strategy-read story-read"><a href="../icerikler.html" class="action back">← Özgün içerikler</a><img class="story-banner" src="../assets/images/hikayeler/{a["slug"]}.svg" width="1080" height="360" alt="" decoding="async"><div class="page-intro"><p class="eyebrow">Hikâye · {a["minutes"]} dk · {e(a["person"])}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div><div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Kaynak</h2>{web.paragraphs(a["source"]["note"])}</section>{cta}</div></div></section>'
+        body=f'<section class="section paper"><div class="wrap"><a href="../icerikler.html" class="action back">← Özgün içerikler</a><div class="page-intro"><p class="eyebrow">Hikâye · {a["minutes"]} dk · {e(a["person"])}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div><div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Kaynak</h2>{web.paragraphs(a["source"]["note"])}</section>{cta}</div></div></section>'
         output[href]=web.shell(a['title'],a['summary'],body)
     intro='Kurucunun bizzat iletişime geçerek başarılı isimlerden e-posta yoluyla aldığı gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.'
     listing=f'<section class="section paper"><div class="wrap"><div class="page-intro"><p class="eyebrow">Kurucunun seçkisinden · Özgün içerikler</p><h1>Gerçek isimler,<br>gerçek hikâyeler.</h1><p>{intro}</p></div><div class="quote-list">{"".join(cards)}</div></div></section>'
@@ -608,7 +563,7 @@ def pages():
     return {p:decorate(h,'/' in p,p) for p,h in output.items()}
 
 if __name__=='__main__':
-    write_covers(*load())
+    write_covers(load()[0])
     result=pages()
     for path,html in result.items():
         target=ROOT/path
