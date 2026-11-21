@@ -3,7 +3,7 @@
 > Moda Gir, başarılı insanların odaklanma ve başlama yöntemlerini dört adımda (Keşfet • Anla • Kendine Uyarla • Dene) günlük hayatta denenebilir hâle getiren bir odaklanma istasyonudur: modagir.app'te Türkçe bir strateji kütüphanesi ve özgün konuk hikâyeleri, iOS'ta aynı içerikle çalışan bir uygulama.
 
 - Dil: Türkçe (İngilizce tanıtım: https://modagir.app/en)
-- 27 strateji, 5 özgün konuk hikâyesi. Her strateji bir kaynağa (kişi, kitap ya da araştırma) dayanır.
+- 27 strateji, 4 özgün konuk hikâyesi. Her strateji bir kaynağa (kişi, kitap ya da araştırma) dayanır.
 - Her stratejinin dört adımı: Keşfet (yöntemin özü), Anla (neden işe yarar), Kendine Uyarla (kendi hayatına taşı), Dene (bugün atılacak somut adım).
 - İletişim: iletisim@modagir.app
 
@@ -53,7 +53,6 @@
 
 - [Ritüelsiz Derin Odak: İçsel ve Dışsal Motivasyon Dengesi](https://modagir.app/icerikler/bager-akbay-rituelsiz-derin-odak): Katı kurallar ve mekanik ritüeller yerine; içten gelen merak ya da en az bir kişiyi mutlu etme arzusuyla kendiliğinden tetiklenen derin dalış (hiper-odak) yaklaşımı. (Bager Akbay, Tasarımcı, Sanatçı & Eğitmen)
 - [Defter Tutmak: Zihni Dağınıklıktan Arındırma Ritüeli](https://modagir.app/icerikler/murat-gulsoy-defter-tutmak): Zihni dağınıklıktan arındırmak ve üretim disiplinini korumak için düzenli olarak defter tutuyor. (Murat Gülsoy, Yazar ve Akademisyen)
-- [İyileşmek İçin İstikrar, Gelişmek İçin Hayal Gücü](https://modagir.app/icerikler/ebru-ataca-istikrar-tekrar-ve-hayal-gucu): Mevcut işte derinleşmek için istikrar ve tekrarı; üretkenliği artırmak için ise sürekli hayal etmeyi ve araştırmayı esas alıyor. (Ebru Ataca, Okul Destek Derneği Kurucusu & Eğitimci)
 - [“Çok Yoğunum” Düşüncesi Zihnin Bir Üretimi: 6 Yılda Gelen Dingin Odak](https://modagir.app/icerikler/cok-yogunum-dusuncesi-zihnin-bir-uretimi): Hız ve sürekli yetişme telaşının yerine; değiştiremeyeceği şeyleri bırakıp yalnızca yapabileceğine sakinlikle odaklanarak kendi dingin limanını kuran bir anlatıcının hikâyesi. (Alper Tolga Akkuş, Radyo Programcısı & Hikâye Anlatıcısı)
 - [10 Ay Boyunca Tükenmeden Üretmenin Sırrı: 2 Aylık Tam Kapanış](https://modagir.app/icerikler/10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis): Üretimi masaya kapanıp kendini zorlamakta değil; yılın 10 ayı farklı insanlardan ve yolculuklardan beslenip, Temmuz-Ağustos aylarında tüm dijital gürültüyü kapatmakta bulan bir üretim felsefesi. (Dr. Sertaç Doğanay, Teknoloji ve Sürdürülebilirlik İletişimcisi)
 

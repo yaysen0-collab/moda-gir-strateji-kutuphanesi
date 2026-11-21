@@ -28,7 +28,7 @@ for (const file of [...pages, OG_IMAGE, LOGO]) {
   if (!existsSync(new URL(file, root))) throw new Error(`Sayfa veya görsel eksik: ${file}`);
 }
 const strategies = JSON.parse(read("content/strategies.json")).strategies;
-const articles = JSON.parse(read("content/articles.json")).articles;
+const articles = JSON.parse(read("content/articles.json")).articles.filter(a => !a.hidden); // gizlenen içerik yok sayılır
 const settings = read("assets/js/ayarlar.js");
 const setting = name => (settings.match(new RegExp(`${name}:\\s*"(https://[^"\\s]+|[^"\\s]*@[^"\\s]+)"`)) || [])[1] || "";
 

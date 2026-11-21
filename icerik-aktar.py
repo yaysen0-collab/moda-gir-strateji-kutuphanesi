@@ -196,7 +196,7 @@ def validate_articles(document, strategy_slugs):
     for index, item in enumerate(articles):
         where = f"articles[{index}]"
         keys(item, where, ("id", "slug", "kind", "title", "person", "summary", "minutes",
-                           "sections", "source", "relatedStrategy", "sample"), optional=("accentColor", "role", "try"))
+                           "sections", "source", "relatedStrategy", "sample"), optional=("accentColor", "role", "try", "hidden"))
         text(item["id"], f"{where}.id", 64)
         check(isinstance(item["slug"], str) and SLUG.fullmatch(item["slug"]), f"{where}.slug",
               "küçük harf, rakam ve tire içermeli.")
@@ -211,6 +211,8 @@ def validate_articles(document, strategy_slugs):
             check(isinstance(item["accentColor"], str) and HEX_COLOR.fullmatch(item["accentColor"]),
                   f"{where}.accentColor", "#RRGGBB biçiminde bir renk olmalı (ör. #0F766E).")
         check(isinstance(item["sample"], bool), f"{where}.sample", "true veya false olmalı.")
+        if "hidden" in item:  # geçici olarak yayından kaldırılmış içerik (site ve uygulamada gösterilmez)
+            check(isinstance(item["hidden"], bool), f"{where}.hidden", "true veya false olmalı.")
         sections = item["sections"]
         check(isinstance(sections, list) and 1 <= len(sections) <= 12, f"{where}.sections", "1–12 bölüm içermeli.")
         for i, section in enumerate(sections):

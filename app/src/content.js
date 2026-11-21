@@ -66,7 +66,8 @@ import articleData from "@content/articles.json";
 
 export const ARTICLE_KINDS = { hikaye: "Hikâye", kitap: "Kitap notu", makale: "Makale" };
 
-export const articles = articleData.articles;
+// "hidden": true olan içerik geçici olarak gösterilmez (content/articles.json).
+export const articles = articleData.articles.filter(item => !item.hidden);
 export const articleBySlug = new Map(articles.map(item => [item.slug, item]));
 
 /**

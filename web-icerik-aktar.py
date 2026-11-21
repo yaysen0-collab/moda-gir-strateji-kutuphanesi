@@ -10,7 +10,9 @@ import web_sablon as web
 ROOT = Path(__file__).resolve().parent
 
 def load():
-    return json.loads((ROOT/'content/strategies.json').read_text(encoding='utf-8'))['strategies'], json.loads((ROOT/'content/articles.json').read_text(encoding='utf-8'))['articles']
+    # "hidden": true olan özgün içerik geçici olarak yayında değildir (sayfası, kartı ve listelerdeki yeri üretilmez).
+    articles = [a for a in json.loads((ROOT/'content/articles.json').read_text(encoding='utf-8'))['articles'] if not a.get('hidden')]
+    return json.loads((ROOT/'content/strategies.json').read_text(encoding='utf-8'))['strategies'], articles
 
 def adapt(s):
     item = {**s, 'image':'', 'source':s['source']['note'], 'source_url':s['source'].get('url') or '', 'intents':', '.join(s['intents']), 'worksheet':'', 'ready':True}
