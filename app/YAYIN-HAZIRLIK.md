@@ -100,7 +100,7 @@ Uygulama veri toplamadığı için bu metrikler **anonim ve isteğe bağlı** yo
 ### App Store Connect
 - [ ] Yeni uygulama: ad "Moda Gir", birincil dil Türkçe, kategori **Üretkenlik** (ikincil: Eğitim veya Sağlık ve Fitness).
 - [ ] **Gizlilik Politikası URL'si:** `public/gizlilik.html`'in yayındaki adresi (ör. `https://<alan-adın>/gizlilik.html`). Yayına almadan önce adresin açıldığını kontrol et.
-- [ ] **Destek URL'si** (zorunlu): web sitendeki bir iletişim sayfası ya da gizlilik sayfasının adresi; e-posta: `yaysen0@gmail.com`.
+- [ ] **Destek URL'si** (zorunlu): web sitendeki bir iletişim sayfası ya da gizlilik sayfasının adresi; e-posta: `iletisim@modagir.app`.
 - [ ] **Uygulama Gizliliği:** "Veri toplamıyoruz" (Data Not Collected). Geri bildirim kullanıcının kendi e-posta uygulamasından gittiği için toplanan veri sayılmaz. `FEEDBACK_ENDPOINT` açarsan "Kullanıcı İçeriği › Müşteri Desteği" ve "E-posta Adresi" eklemen gerekir.
 - [ ] Yaş derecelendirmesi anketi (beklenen: 4+).
 - [ ] İhracat uyumluluğu: Info.plist'te `ITSAppUsesNonExemptEncryption = NO` olduğu için soru sorulmamalı.

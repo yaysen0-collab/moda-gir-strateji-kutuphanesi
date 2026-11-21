@@ -2,7 +2,7 @@
 import { version } from "../package.json";
 
 export const APP_VERSION = version;
-export const SUPPORT_EMAIL = "yaysen0@gmail.com";
+export const SUPPORT_EMAIL = "iletisim@modagir.app";
 
 // Optional: a Formspree / webhook URL that accepts a JSON POST. Empty → the form hands the
 // message to the mail app (mailto) and copies it to the clipboard. If you set this, update the
