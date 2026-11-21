@@ -280,6 +280,24 @@ def quote_card(article, number, lang='tr'):
             f'<div class="quote-foot"><p>{e(summary)}</p>'
             f'<a class="quote-link" href="{href}"{extra}>{read} <span aria-hidden="true">→</span></a></div></article>')
 
+APPLE_LOGO = ('<svg aria-hidden="true" viewBox="0 0 24 28" fill="currentColor"><path d="M17 6c1-1 2-3 2-5-2 0-4 1-5 2-1 1-2 3-2 5 2 0 4-1 5-2ZM21 16c0-3 2-5 3-5-1-2-3-3-5-3-2 0-3 1-5 1s-3-1-5-1c-3 0-6 3-6 7 0 3 1 7 3 10 1 2 2 3 4 3s3-1 5-1 3 1 5 1c2 0 3-2 4-4 1-2 2-4 2-4-3-1-5-2-5-4Z"/></svg>')
+
+def hero_app_badge(lang='tr'):
+    """Ana sayfanın en üstünde (hero) "Yakında App Store'da" rozeti; mağaza adresi girilince "Şimdi"."""
+    store = app_config()[0]
+    if store:
+        href, attrs = e(store), ' target="_blank" rel="noopener"'
+        small, strong = ('Şimdi indir', 'App Store’da') if lang == 'tr' else ('Download now', 'on the App Store')
+    else:
+        href, attrs = ('#uygulama' if lang == 'tr' else '#app'), ''
+        small, strong = ('Moda Gir iOS uygulaması', 'Yakında App Store’da') if lang == 'tr' else ('Moda Gir for iOS', 'Coming soon to the App Store')
+    return (f'<a class="hero-app-soon" href="{href}"{attrs}>{APPLE_LOGO}<span><small>{small}</small>'
+            f'<strong>{strong}</strong></span><i class="soon-dot" aria-hidden="true"></i></a>')
+
+def add_hero_badge(html, lang):
+    html = re.sub(r'<a class="hero-app-soon"[\s\S]*?</a>', '', html)
+    return re.sub(r'(<div class="hero-actions">[\s\S]*?</div>)', lambda m: m.group(1) + hero_app_badge(lang), html, count=1)
+
 def app_promo():
     return '''<section class="section app-launch" id="uygulama" aria-labelledby="app-launch-title"><div class="wrap"><div class="app-launch-panel"><div class="app-launch-copy"><p class="eyebrow">Moda Gir · Çok yakında</p><h2 id="app-launch-title">Biraz daha az gürültü.<br><em>Biraz daha sen.</em></h2><p>Sevdiğin stratejiler ve kendi odak alanın, yakında cebinde. Moda Gir uygulaması için hazırlanıyoruz.</p><div class="app-store-soon"><svg aria-hidden="true" viewBox="0 0 24 28" fill="currentColor"><path d="M17 6c1-1 2-3 2-5-2 0-4 1-5 2-1 1-2 3-2 5 2 0 4-1 5-2ZM21 16c0-3 2-5 3-5-1-2-3-3-5-3-2 0-3 1-5 1s-3-1-5-1c-3 0-6 3-6 7 0 3 1 7 3 10 1 2 2 3 4 3s3-1 5-1 3 1 5 1c2 0 3-2 4-4 1-2 2-4 2-4-3-1-5-2-5-4Z"/></svg><span><small>Uygulamamız yakında</small><strong>App Store’da</strong></span><span class="soon-dot" aria-hidden="true"></span></div></div><div class="app-launch-visual"><span class="app-orbit app-orbit--one" aria-hidden="true"></span><span class="app-orbit app-orbit--two" aria-hidden="true"></span><span class="app-spark" aria-hidden="true">✦</span><img src="assets/images/moda-gir-app-icon-512.png" srcset="assets/images/moda-gir-app-icon-512.png 512w, assets/images/moda-gir-app-icon-1024.png 1024w" sizes="(max-width:700px) 138px, 158px" width="512" height="512" alt="Moda Gir uygulama logosu" loading="lazy" decoding="async"><span class="app-icon-caption">Kendi moduna geç.</span></div></div></div></section>'''
 
@@ -418,6 +436,7 @@ def en_home(strategies, articles):
   </div>
 </section>
 {promo}"""
+    body = add_hero_badge(body, 'en')
     return web.page('en', 'Moda Gir · Strategy Library', 'Discover the concrete methods successful people use, adapt them to yourself and try them in your own life.',
                     body, current='en.html', alternate='index.html')
 
@@ -766,7 +785,7 @@ def pages():
     if not featured_end:
         raise SystemExit('Ana sayfada "Öne çıkan stratejiler" bölümü bulunamadı.')
     home=home[:featured_end.end()]+home_listing+home[featured_end.end():]
-    output['index.html']=home.replace('</main>',additions+'</main>')
+    output['index.html']=add_hero_badge(home.replace('</main>',additions+'</main>'), 'tr')
     output['en.html']=en_home(strategies, articles)
     # Web presentation titles remain independent from protected mobile content.
     short_titles = {
