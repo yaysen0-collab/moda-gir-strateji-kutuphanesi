@@ -197,6 +197,41 @@
       },
       "relatedStrategy": "surekli-yari-dikkat-tuzagi",
       "sample": false
+    },
+    {
+      "id": "turker-kilic-zorluk-denizlerinden-inci",
+      "slug": "turker-kilic-zorluk-denizlerinden-inci",
+      "kind": "hikaye",
+      "title": "Zorluk Denizlerinden İnci Çıkarmak: Kahve, Müzik ve Derin Odak",
+      "person": "Prof. Dr. Türker Kılıç",
+      "role": "Nöroşirürji Profesörü, İstinye Üni. Tıp Fakültesi Dekanı",
+      "summary": "Bir fincan bol köpüklü Türk kahvesi ve müzikle başlayan çalışma ritüeli; kolay yoldan üretmek yerine zorluğun içine dalıp derinlerden “inciyi” çıkarmayı seçen bir üretim anlayışı.",
+      "minutes": 2,
+      "accentColor": "#9A3412",
+      "sections": [
+        {
+          "heading": "Alıntı",
+          "body": "“Ben kendimi üretirken Beethoven’ın stiline yakın görüyorum; uğraşarak derinlerden ‘zorluk denizlerinden’ inci çıkaranlara...” — Türker Kılıç"
+        },
+        {
+          "heading": "Kişisel Odak Ritüeli",
+          "body": "Nöroşirürji Profesörü Türker Kılıç, çalışma rutinini net bir ritüele bağlıyor: Bir fincan bol köpüklü Türk kahvesi ve müzik. Müzik seçimi çoğu zaman Pink Floyd, bazen Beethoven, ara sıra Max Bruch üzerinden şekilleniyor."
+        },
+        {
+          "heading": "Kolaycılığa Karşı Derinleşme",
+          "body": "Kendiliğinden kolayca üretiverenlerin (örneğin Mozart’ın) aksine, Kılıç kendi üretim stilini Beethoven’a benzetiyor. Ona göre gerçek üretim; zorluk denizlerine dalarak, emek vererek ve uğraşarak derinlerden o “inciyi” çıkarmakla mümkün oluyor."
+        },
+        {
+          "heading": "Moda Gir Çıkarımı",
+          "body": "Zihnini kolay yoldan akan fikirlere teslim etme. Sen de kendi “kahve ve müzik” ritüelini kur; odaklanmak, zorlukların içine dalıp derinlerden o değerli fikri (inciyi) çıkarmayı gerektirir. Kendi üretim modunu tasarla ve çalışmaya öyle başla."
+        }
+      ],
+      "source": {
+        "note": "Prof. Dr. Türker Kılıç — Nöroşirürji Profesörü; İstinye Üniversitesi Tıp Fakültesi Dekanı; European Academy of Sciences and Arts üyesi; World Academy of Art and Science üyesi ve Mütevelli Heyeti üyesi — Moda Gir Özel Röportaj",
+        "url": null
+      },
+      "relatedStrategy": "zihnini-yoran-sesi-birak-isitsel-maskeleme",
+      "sample": false
     }
   ]
 }

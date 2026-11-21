@@ -3,7 +3,7 @@
 > Moda Gir, başarılı insanların odaklanma ve başlama yöntemlerini dört adımda (Keşfet • Anla • Kendine Uyarla • Dene) günlük hayatta denenebilir hâle getiren bir odaklanma istasyonudur: modagir.app'te Türkçe bir strateji kütüphanesi ve özgün konuk hikâyeleri, iOS'ta aynı içerikle çalışan bir uygulama.
 
 - Dil: Türkçe (İngilizce tanıtım: https://modagir.app/en)
-- 27 strateji, 4 özgün konuk hikâyesi. Her strateji bir kaynağa (kişi, kitap ya da araştırma) dayanır.
+- 27 strateji, 5 özgün konuk hikâyesi. Her strateji bir kaynağa (kişi, kitap ya da araştırma) dayanır.
 - Her stratejinin dört adımı: Keşfet (yöntemin özü), Anla (neden işe yarar), Kendine Uyarla (kendi hayatına taşı), Dene (bugün atılacak somut adım).
 - İletişim: iletisim@modagir.app
 
@@ -1016,3 +1016,28 @@ Sürekli yeni deneyimler biriktirmenin zihni doldurduğu bir gerçek. Sertaç Be
 Sürekli çevrimiçi kalmak ve her an içerik tüketmek zihinsel kapasiteyi tüketir. Zihnine tıpkı Sertaç Bey gibi bilinçli “kapanış pencereleri” açmadığın sürece, üretme hevesin yerini tükenmişliğe bırakır.
 
 **Kaynak:** Dr. Sertaç Doğanay (Teknoloji ve Sürdürülebilirlik İletişimcisi) — Moda Gir Özel Röportaj
+
+## Zorluk Denizlerinden İnci Çıkarmak: Kahve, Müzik ve Derin Odak
+
+- Adres: https://modagir.app/icerikler/turker-kilic-zorluk-denizlerinden-inci
+- Konuk: Prof. Dr. Türker Kılıç (Nöroşirürji Profesörü, İstinye Üni. Tıp Fakültesi Dekanı)
+
+**Özet:** Bir fincan bol köpüklü Türk kahvesi ve müzikle başlayan çalışma ritüeli; kolay yoldan üretmek yerine zorluğun içine dalıp derinlerden “inciyi” çıkarmayı seçen bir üretim anlayışı.
+
+### Alıntı
+
+“Ben kendimi üretirken Beethoven’ın stiline yakın görüyorum; uğraşarak derinlerden ‘zorluk denizlerinden’ inci çıkaranlara...” — Türker Kılıç
+
+### Kişisel Odak Ritüeli
+
+Nöroşirürji Profesörü Türker Kılıç, çalışma rutinini net bir ritüele bağlıyor: Bir fincan bol köpüklü Türk kahvesi ve müzik. Müzik seçimi çoğu zaman Pink Floyd, bazen Beethoven, ara sıra Max Bruch üzerinden şekilleniyor.
+
+### Kolaycılığa Karşı Derinleşme
+
+Kendiliğinden kolayca üretiverenlerin (örneğin Mozart’ın) aksine, Kılıç kendi üretim stilini Beethoven’a benzetiyor. Ona göre gerçek üretim; zorluk denizlerine dalarak, emek vererek ve uğraşarak derinlerden o “inciyi” çıkarmakla mümkün oluyor.
+
+### Moda Gir Çıkarımı
+
+Zihnini kolay yoldan akan fikirlere teslim etme. Sen de kendi “kahve ve müzik” ritüelini kur; odaklanmak, zorlukların içine dalıp derinlerden o değerli fikri (inciyi) çıkarmayı gerektirir. Kendi üretim modunu tasarla ve çalışmaya öyle başla.
+
+**Kaynak:** Prof. Dr. Türker Kılıç — Nöroşirürji Profesörü; İstinye Üniversitesi Tıp Fakültesi Dekanı; European Academy of Sciences and Arts üyesi; World Academy of Art and Science üyesi ve Mütevelli Heyeti üyesi — Moda Gir Özel Röportaj

@@ -246,6 +246,7 @@ QUOTES = {
     'ebru-ataca-istikrar-tekrar-ve-hayal-gucu': '…sürekli hayal etmek, araştırmak ve ‘bundan daha fazlası ne olabilir?’i düşünmek.',
     'cok-yogunum-dusuncesi-zihnin-bir-uretimi': '‘Çok yoğunum’ düşüncesi de zihnin bir üretimi bence.',
     '10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis': 'Ben bildiklerimi insanlara aktarırken ve onlara faydalı olurken motive oluyorum.',
+    'turker-kilic-zorluk-denizlerinden-inci': 'Ben kendimi üretirken Beethoven’ın stiline yakın görüyorum; uğraşarak derinlerden ‘zorluk denizlerinden’ inci çıkaranlara...',
 }
 
 def story_quote(article):
@@ -353,6 +354,11 @@ EN_ARTICLES = {
         'role': 'Technology & Sustainability Communicator',
         'quote': 'I get motivated when I’m passing on what I know to people and being useful to them.',
         'summary': 'A way of producing that isn’t about forcing himself at the desk: ten months a year fed by people and travel, then July and August with all the digital noise switched off.',
+    },
+    'turker-kilic-zorluk-denizlerinden-inci': {
+        'role': 'Professor of Neurosurgery & Medical School Dean',
+        'quote': 'When I produce, I see myself as close to Beethoven’s style; among those who, through effort, bring up pearls from the depths, from ‘seas of difficulty’…',
+        'summary': 'A work ritual that starts with a cup of frothy Turkish coffee and music, and a way of producing that chooses to dive into difficulty and bring up the “pearl” rather than take the easy path.',
     },
 }
 EN_STEP_NAMES = ['Discover', 'Understand', 'Adapt it', 'Try']
