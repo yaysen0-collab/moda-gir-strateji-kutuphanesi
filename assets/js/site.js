@@ -402,3 +402,71 @@ if (tapeHome || tapeIntro || tapeStory) {
     tapeIntro.before(tape);
   }
 }
+
+// ---------------------------------------------------------------- çerez izni + Umami Analytics
+// KVKK/GDPR: Umami, ziyaretçi "Kabul Et" demeden yüklenmez ve hiçbir istek göndermez. Tercih bu
+// tarayıcıda saklanır; alt bilgideki "Çerez Tercihleri" bildirimi yeniden açar.
+(() => {
+  const KEY = "modagir:cerez-izni"; // "kabul" | "ret"
+  const english = document.documentElement.lang === "en";
+  const text = english
+    ? { label: "Cookie preferences", body: "We’d like to use Umami, a privacy-friendly analytics tool, to see anonymous visit statistics and improve the site. Nothing is measured unless you accept.", accept: "Accept", reject: "Decline" }
+    : { label: "Çerez tercihleri", body: "Siteyi geliştirmek için gizlilik dostu Umami ile anonim ziyaret istatistikleri tutmak istiyoruz. Kabul etmezsen hiçbir ölçüm yapılmaz.", accept: "Kabul Et", reject: "Reddet" };
+  const storage = {
+    get: key => { try { return localStorage.getItem(key); } catch { return null; } },
+    set: (key, value) => { try { localStorage.setItem(key, value); } catch { /* özel mod: yalnızca bu sayfa */ } },
+    remove: key => { try { localStorage.removeItem(key); } catch {} },
+  };
+
+  const loadUmami = () => {
+    const id = siteSettings.umamiWebsiteId;
+    const src = httpsSetting(siteSettings.umamiScriptUrl);
+    storage.remove("umami.disabled");
+    if (!id || !src || document.querySelector("script[data-umami]")) return;
+    const script = document.createElement("script");
+    script.defer = true;
+    script.src = src;
+    script.dataset.websiteId = id;
+    script.dataset.umami = "";
+    document.head.append(script);
+  };
+  const stopUmami = () => {
+    storage.set("umami.disabled", "1"); // Umami'nin kendi devre dışı anahtarı: yüklenmiş script de ölçmez
+    document.querySelector("script[data-umami]")?.remove();
+  };
+
+  let banner = null;
+  const close = () => { banner?.remove(); banner = null; };
+  const choose = choice => {
+    storage.set(KEY, choice);
+    if (choice === "kabul") loadUmami();
+    else stopUmami();
+    close();
+  };
+  const open = ({ focus = false } = {}) => {
+    if (banner) return;
+    banner = document.createElement("div");
+    banner.className = "cookie-banner";
+    banner.setAttribute("role", "region");
+    banner.setAttribute("aria-label", text.label);
+    const current = storage.get(KEY);
+    banner.innerHTML = `<p class="cookie-text"></p><div class="cookie-actions">
+      <button type="button" class="cookie-reject" data-consent="ret"${current === "ret" ? ' aria-pressed="true"' : ""}></button>
+      <button type="button" class="cookie-accept" data-consent="kabul"${current === "kabul" ? ' aria-pressed="true"' : ""}></button></div>`;
+    banner.querySelector(".cookie-text").textContent = text.body;
+    banner.querySelector(".cookie-reject").textContent = text.reject;
+    banner.querySelector(".cookie-accept").textContent = text.accept;
+    banner.addEventListener("click", event => {
+      const button = event.target.closest("[data-consent]");
+      if (button) choose(button.dataset.consent);
+    });
+    document.body.append(banner);
+    if (focus) banner.querySelector(".cookie-accept").focus();
+  };
+
+  const saved = storage.get(KEY);
+  if (saved === "kabul") loadUmami();
+  else if (saved !== "ret") open();
+  document.querySelectorAll("[data-cookie-prefs]").forEach(button =>
+    button.addEventListener("click", () => open({ focus: true })));
+})();

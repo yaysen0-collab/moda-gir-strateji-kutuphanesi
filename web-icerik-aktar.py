@@ -92,6 +92,16 @@ def decorate(html, nested=False, current=""):
     links = web.NAV['tr']
     nav = ''.join(f'<a href="{prefix}{href}"'+(' aria-current="page"' if current==href else '')+f'>{label}</a>' for href,label in links)
     html = re.sub(r'<nav aria-label="Ana menü">[\s\S]*?</nav>',lambda _: '<nav aria-label="Ana menü">'+nav+'</nav>',html,count=1)
+    english = '<html lang="en"' in html
+    # Site ayarları (form adresleri, sosyal hesaplar, Umami) her sayfada site.js'ten önce yüklenir.
+    if 'assets/js/ayarlar.js' not in html:
+        html = re.sub(r'(<script defer src="((?:\.\./)*)assets/js/site\.js"></script>)',
+                      lambda m: f'<script defer src="{m.group(2)}assets/js/ayarlar.js"></script>' + m.group(1), html, count=1)
+    # Alt bilgi: çerez tercihlerini sonradan değiştirme bağlantısı (çerez bildirimini yeniden açar).
+    html = re.sub(r'<button type="button" class="cookie-prefs"[^>]*>[^<]*</button>', '', html)
+    label = 'Cookie preferences' if english else 'Çerez Tercihleri'
+    html = re.sub(r'(<div class="footer-bottom"><span>[^<]*</span>)',
+                  lambda m: m.group(1) + f'<button type="button" class="cookie-prefs" data-cookie-prefs>{label}</button>', html, count=1)
     # Alt bilgide sosyal medya ikonları (her sayfa, iki dil): önce eskisini sil, sonra marka sütununa ekle.
     html = re.sub(r'<div class="footer-social"[^>]*>[\s\S]*?</div>', '', html)
     icons = footer_social('en' if '<html lang="en"' in html else 'tr')

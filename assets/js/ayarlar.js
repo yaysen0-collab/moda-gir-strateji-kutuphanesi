@@ -15,4 +15,9 @@ window.MODA_GIR_AYARLAR = {
   INSTAGRAM_URL: "https://www.instagram.com/modagir0/",
   YOUTUBE_URL: "https://www.youtube.com/@modagir0",
   TIKTOK_URL: "https://www.tiktok.com/@ayvarseng",
+
+  // Umami Analytics (çerezsiz, anonim ziyaret istatistiği). Ziyaretçi alttaki çerez bildiriminde
+  // "Kabul Et" demeden script yüklenmez ve hiçbir istek gönderilmez. Site kimliği boşsa hiç yüklenmez.
+  umamiWebsiteId: "",
+  umamiScriptUrl: "https://cloud.umami.is/script.js",
 };

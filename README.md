@@ -19,7 +19,7 @@ Yerel önizleme için `index.html` dosyasını tarayıcıda aç ya da proje klas
 - Strateji (`stratejiler/`), özgün içerik (`icerikler/`) ve çalışma kartı (`calisma-kartlari/`) sayfaları `web-icerik-aktar.py` ile üretilir; elle düzenleme bir sonraki üretimde ezilir. Ortak üst menü ve alt bilgi `web_sablon.py` içindedir.
 - Web etkileşimli "Dene" araçları sunmaz: her stratejinin sonunda Moda Gir iOS uygulamasına yönlendiren kart vardır. Bağlantı `app/src/app-info.js` içindeki `APP_STORE_URL` / `APP_WAITLIST_URL` alanlarından gelir.
 - Strateji kapakları (`assets/images/kapaklar/<slug>.svg`) her stratejinin `accentColor` renginden `web-icerik-aktar.py` tarafından üretilir; "Gerçek isimler, gerçek hikâyeler" kartlarındaki alıntılar aynı dosyadaki `QUOTES` listesinden gelir (hikâyedeki "Alıntı" metninden birebir kesit olmalı).
-- **Site ayarları:** `assets/js/ayarlar.js` — `NEWSLETTER_FORM_URL` (bülten), `CONTACT_FORM_URL` (iletişim formu), `CONTACT_EMAIL`, `INSTAGRAM_URL`, `YOUTUBE_URL`, `TIKTOK_URL`. Form adresleri boşken istekler e-posta uygulamasında hazır açılır; sosyal hesap adresi boşsa bağlantı gösterilmez. İletişim formuna bir servis adresi girersen gizlilik metnini de güncelle.
+- **Site ayarları:** `assets/js/ayarlar.js` — `NEWSLETTER_FORM_URL` (bülten), `CONTACT_FORM_URL` (iletişim formu), `CONTACT_EMAIL`, `INSTAGRAM_URL`, `YOUTUBE_URL`, `TIKTOK_URL`. Umami için `umamiWebsiteId` ve `umamiScriptUrl`: script yalnızca ziyaretçi çerez bildiriminde "Kabul Et" dedikten sonra yüklenir; site kimliği boşsa hiç yüklenmez. Form adresleri boşken istekler e-posta uygulamasında hazır açılır; sosyal hesap adresi boşsa bağlantı gösterilmez. İletişim formuna bir servis adresi girersen gizlilik metnini de güncelle.
 - İletişim sayfaları: `iletisim.html` ve `en/contact.html`; İngilizce ana sayfa: `en.html` (öne çıkan strateji ve hikâye çevirileri `web-icerik-aktar.py` içindeki `EN_STRATEGIES` / `EN_ARTICLES`).
 - Google Fonts erişilemediğinde sistem yazı tipleri kullanılır.
 
@@ -35,6 +35,8 @@ npm run build:app  # iOS uygulamasının web derlemesi (app/dist)
 ```
 
 Alan adı `yayin-seo.mjs` içindeki `SITE_URL` değerindedir. `firebase deploy` her seferinde önce `yayin-seo.mjs` ve `web-hazirla.py` dosyalarını çalıştırır; yayına yalnızca `hosting/` klasörü (site sayfaları, `assets/`, robots ve sitemap) gider. Proje: `modagir-69ff6` (`.firebaserc`).
+
+`npm run seo` ayrıca `llms.txt` / `llms-full.txt` (yapay zekâ arama motorları için içerik dizini), `hreflang`, Twitter Card ve JSON-LD (`Article`, `WebSite`, `Organization`) üretir; `seo-lastmod.json` her sayfanın içeriğinin son değiştiği günü tutar (site haritasındaki `lastmod`).
 
 ## Bülten
 

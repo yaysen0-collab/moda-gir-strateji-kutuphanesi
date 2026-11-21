@@ -152,3 +152,14 @@
 .story-tape .strategy-tape{margin:0}
 /* Kaset çalar (strateji ve hikâye sayfaları): "Kaseti tak" 1080 px sütunun sağ panelinde tek satır. */
 .strategy-tape:not(.hero-tape) .tape-copy strong{font-size:clamp(1.85rem,1rem + 2.15vw,3.05rem);white-space:nowrap}
+/* Çerez bildirimi: ekranı kapatmayan, alt kenarda ince kart (antrasit zemin, lime vurgu). */
+.cookie-banner{position:fixed;z-index:60;left:50%;bottom:clamp(12px,2vw,20px);transform:translateX(-50%);display:flex;align-items:center;gap:clamp(12px,2vw,20px);width:min(760px,calc(100% - 24px));box-sizing:border-box;padding:14px 16px 14px 20px;border-radius:18px;background:#16141d;color:#f3f0fa;border:1px solid #bef26459;box-shadow:0 16px 40px #0b081659}
+.cookie-text{margin:0;flex:1;font-size:.86rem;line-height:1.5}
+.cookie-actions{display:flex;flex:none;gap:8px}
+.cookie-actions button{min-height:42px;padding:9px 18px;border-radius:999px;font:800 .72rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.cookie-accept{border:1px solid #bef264;background:#bef264;color:#16141d}
+.cookie-reject{border:1px solid #ffffff4d;background:transparent;color:#f3f0fa}
+.cookie-reject:hover{border-color:#f3f0fa}.cookie-accept:hover{background:#d4f78f}
+.cookie-actions button:focus-visible{outline:2px solid #bef264;outline-offset:3px}
+.cookie-prefs{margin-left:auto;margin-right:24px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:640px){.cookie-banner{flex-direction:column;align-items:stretch;padding:16px}.cookie-actions button{flex:1}.cookie-prefs{margin:0}}
