@@ -1,9 +1,7 @@
 [
-  "index.html",
   "stratejiler.html",
   "kategoriler.html",
   "hakkimizda.html",
-  "en.html",
   "stratejiler/once-malzemeyi-topla-sonra-yola-cik.html",
   "calisma-kartlari/once-malzemeyi-topla-sonra-yola-cik.html",
   "stratejiler/surekli-yari-dikkat-tuzagi.html",
@@ -56,5 +54,7 @@
   "gizlilik.html",
   "en/privacy.html",
   "kullanim-kosullari.html",
-  "en/terms.html"
+  "en/terms.html",
+  "index.html",
+  "en.html"
 ]

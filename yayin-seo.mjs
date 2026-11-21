@@ -69,7 +69,16 @@ const bySlug = list => Object.fromEntries(list.map(item => [item.slug, item]));
 const strategyBySlug = bySlug(strategies);
 const articleBySlug = bySlug(articles);
 
-function structuredData(path, title, description, dates) {
+// Ana sayfadaki SSS akordeonu (<details class="faq-item">) → FAQPage (yapay zekâ aramaları ve zengin sonuçlar).
+const plain = value => unescape(value.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
+function faqPage(html, path) {
+  const items = [...html.matchAll(/<details class="faq-item"[^>]*><summary>([\s\S]*?)<\/summary><div class="faq-a">([\s\S]*?)<\/div><\/details>/g)];
+  if (!items.length) return [];
+  return [{ "@type": "FAQPage", "@id": `${canonical(path)}#faq`, inLanguage: isEnglish(path) ? "en" : "tr",
+    mainEntity: items.map(([, q, a]) => ({ "@type": "Question", name: plain(q), acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }];
+}
+
+function structuredData(path, title, description, dates, html = "") {
   const url = canonical(path);
   const page = { url, mainEntityOfPage: { "@type": "WebPage", "@id": url }, inLanguage: isEnglish(path) ? "en" : "tr" };
   let match = path.match(/^stratejiler\/(.+)\.html$/);
@@ -106,6 +115,7 @@ function structuredData(path, title, description, dates) {
           ...(setting("CONTACT_EMAIL") ? { email: setting("CONTACT_EMAIL") } : {}) },
         { "@type": "WebSite", "@id": `${absolute("./")}#website`, url: absolute("./"), name: "Moda Gir",
           inLanguage: ["tr", "en"], publisher: { "@id": publisher["@id"] }, description: unescape(description) },
+        ...faqPage(html, path),
       ],
     };
   }
@@ -148,7 +158,7 @@ for (const file of pages) {
     `  <meta name="twitter:title" content="${title}">`,
     `  <meta name="twitter:description" content="${description}">`,
     `  <meta name="twitter:image" content="${escape(image)}">`,
-    `  <script type="application/ld+json">${JSON.stringify(structuredData(file, title, description, dates)).replace(/</g, "\\u003c")}</script>`,
+    `  <script type="application/ld+json">${JSON.stringify(structuredData(file, title, description, dates, html)).replace(/</g, "\\u003c")}</script>`,
     "  <!-- /yayın-seo -->",
     "",
   ];

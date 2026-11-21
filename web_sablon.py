@@ -8,6 +8,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 
@@ -27,29 +28,49 @@ WEEKLY = ('<div class="weekly"><p class="label">Moda Gir bülteni</p>'
 
 # Üst menü ve alt bilgi, iki dilde. "tr_only": İngilizce sayfadan Türkçe içeriğe giden bağlantı (hreflang="tr").
 NAV = {
-    'tr': [('index.html', 'Ana Sayfa'), ('stratejiler.html', 'Stratejileri Keşfet'), ('icerikler.html', 'Özgün İçerikler'),
-           ('kategoriler.html', 'Kategoriler'), ('hakkimizda.html', 'Hakkımızda'), ('iletisim.html', 'İletişim'),
-           ('index.html#bulten', 'Bülten')],
-    'en': [('en.html', 'Home'), ('stratejiler.html', 'Strategies', 'tr_only'), ('en.html#stories', 'Stories'),
-           ('hakkimizda.html', 'About', 'tr_only'), ('en/contact.html', 'Contact'), ('en.html#newsletter', 'Newsletter')],
+    'tr': [('index.html#nasil-calisir', 'Nasıl Çalışır'), ('stratejiler.html', 'Strateji Kütüphanesi'),
+           ('icerikler.html', 'Özgün İçerikler'), ('gizlilik.html', 'Gizlilik')],
+    'en': [('en.html#how-it-works', 'How It Works'), ('stratejiler.html', 'Strategy Library', 'tr_only'),
+           ('en.html#stories', 'Original Stories'), ('en/privacy.html', 'Privacy')],
 }
 COPY = {
-    'tr': {'home': 'index.html', 'home_label': 'Moda Gir ana sayfa', 'library': 'STRATEJİ KÜTÜPHANESİ', 'menu': 'Menü',
-           'nav_label': 'Ana menü', 'cta': 'Kütüphaneye Git', 'skip': 'İçeriğe geç', 'lang_group': 'Dil',
-           'tagline': 'Güçlü fikirleri keşfet, özünü anla<br>ve kendi hayatında dene.',
-           'explore': 'Keşfet', 'all': 'Tüm Stratejiler', 'cats': 'Kategoriler', 'how': 'Nasıl Çalışır?',
-           'about': 'Hakkımızda', 'contact': 'İletişim', 'copyright': '© 2026 Moda Gir. Tüm hakları saklıdır.', 'top': 'Yukarı dön ↑'},
-    'en': {'home': 'en.html', 'home_label': 'Moda Gir home', 'library': 'STRATEGY LIBRARY', 'menu': 'Menu',
-           'nav_label': 'Main menu', 'cta': 'Go to the library', 'skip': 'Skip to content', 'lang_group': 'Language',
-           'tagline': 'Discover powerful ideas, grasp their essence<br>and try them in your own life.',
-           'explore': 'Explore', 'all': 'All strategies', 'cats': 'Stories', 'how': 'How it works',
-           'about': 'About', 'contact': 'Contact', 'copyright': '© 2026 Moda Gir. All rights reserved.', 'top': 'Back to top ↑'},
+    'tr': {'home': 'index.html', 'home_label': 'Moda Gir ana sayfa', 'menu': 'Menü',
+           'nav_label': 'Ana menü', 'cta': 'Erken Erişim', 'skip': 'İçeriğe geç', 'lang_group': 'Dil',
+           'tagline': 'Bildirim gürültüsünü kapat, kendi moduna gir.',
+           'explore': 'Keşfet', 'all': 'Strateji Kütüphanesi', 'cats': 'Kategoriler', 'stories': 'Özgün İçerikler',
+           'how': 'Nasıl Çalışır', 'newsletter': 'Bülten', 'about': 'Hakkımızda', 'contact': 'İletişim',
+           'copyright': '© 2026 Moda Gir', 'top': 'Yukarı ↑', 'strip': 'Sisli yeşil tepelerden oluşan dingin bir doğa şeridi'},
+    'en': {'home': 'en.html', 'home_label': 'Moda Gir home', 'menu': 'Menu',
+           'nav_label': 'Main menu', 'cta': 'Early Access', 'skip': 'Skip to content', 'lang_group': 'Language',
+           'tagline': 'Silence the noise. Get into your mode.',
+           'explore': 'Explore', 'all': 'Strategy Library', 'cats': 'Categories', 'stories': 'Original Stories',
+           'how': 'How It Works', 'newsletter': 'Newsletter', 'about': 'About', 'contact': 'Contact',
+           'copyright': '© 2026 Moda Gir', 'top': 'Back to top ↑', 'strip': 'A calm strip of misty green hills'},
 }
+
+# ---------------------------------------------------------------- uygulama bağlantısı (app/src/app-info.js)
+def app_config():
+    text = (ROOT / 'app/src/app-info.js').read_text(encoding='utf-8')
+    value = lambda name: (re.search(rf'export const {name} = "([^"]*)"', text) or [None, ''])[1]
+    return value('APP_STORE_URL'), value('APP_WAITLIST_URL'), value('SUPPORT_EMAIL')
+
+def app_link():
+    """Store page → waiting list → "notify me" e-mail, exactly like the app's appLink()."""
+    store, waitlist, email = app_config()
+    if store:
+        return {'href': store, 'label': "App Store'da Aç", 'meta': 'iOS · ücretsiz indir', 'external': True}
+    if waitlist:
+        return {'href': waitlist, 'label': 'Uygulamada Dene', 'meta': 'iOS uygulaması · indirme bağlantısı', 'external': True}
+    subject = quote('[Moda Gir] iOS uygulaması çıkınca haber ver')
+    return {'href': f'mailto:{email}?subject={subject}', 'label': 'Uygulamada Dene', 'meta': 'iOS uygulaması yakında · çıkınca haber al', 'external': False}
+
+def link_attrs(link):
+    return ' target="_blank" rel="noopener"' if link['external'] else ''
 
 def brand(lang, prefix):
     c = COPY[lang]
     return (f'<a class="brand" href="{prefix}{c["home"]}" aria-label="{c["home_label"]}"><span class="brand-mark mode-mark" aria-hidden="true">'
-            f'<span></span><span></span><span></span></span><span><strong>MODA GİR</strong><small>{c["library"]}</small></span></a>')
+            f'<span></span><span></span><span></span></span><strong>Moda Gir</strong></a>')
 
 def _link(item, prefix, current):
     href, label, *flag = item
@@ -64,43 +85,44 @@ def header_html(lang, prefix='', current='', alternate=''):
     if lang == 'tr':
         switch = ('<span aria-current="true" aria-label="Türkçe">TR</span>'
                   f'<a href="{prefix}{alternate or "en.html"}" lang="en" hreflang="en" aria-label="English">EN</a>')
-        library = f'{prefix}stratejiler.html'
     else:
         switch = (f'<a href="{prefix}{alternate or "index.html"}" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a>'
                   '<span aria-current="true" aria-label="English">EN</span>')
-        library = f'{prefix}stratejiler.html" hreflang="tr'
+    link = app_link()
     return (f'<header id="ust"><div class="wrap header-row">{brand(lang, prefix)}<details class="menu"><summary>{c["menu"]}</summary></details>'
             f'<nav aria-label="{c["nav_label"]}">{nav}</nav>'
-            f'<a class="action header-cta" href="{library}">{c["cta"]}<span aria-hidden="true">→</span></a>'
-            f'<div class="language-switch" role="group" aria-label="{c["lang_group"]}">\n      {switch}\n    </div></div></header>')
+            f'<div class="language-switch" role="group" aria-label="{c["lang_group"]}">\n      {switch}\n    </div>'
+            f'<a class="header-cta" href="{escape(link["href"])}"{link_attrs(link)}>{c["cta"]}</a></div></header>')
 
 def footer_html(lang, prefix=''):
+    """Sade alt bilgi: bağlantılar, yasal satır, tam genişlikte "moda gir" imzası ve doğa şeridi.
+    decorate() (web-icerik-aktar.py) .footer-brand <p>'sine sosyal ikonları, .footer-bottom <span>'ine
+    gizlilik/koşullar/çerez bağlantılarını ekler."""
     c = COPY[lang]
     if lang == 'tr':
         explore = (f'<a href="{prefix}stratejiler.html">{c["all"]}</a><a href="{prefix}kategoriler.html">{c["cats"]}</a>'
-                   f'<a href="{prefix}index.html#nasil-calisir">{c["how"]}</a>')
+                   f'<a href="{prefix}icerikler.html">{c["stories"]}</a><a href="{prefix}index.html#nasil-calisir">{c["how"]}</a>')
         about = (f'<a href="{prefix}hakkimizda.html">{c["about"]}</a><a href="{prefix}iletisim.html">{c["contact"]}</a>'
-                 f'<a href="{prefix}index.html#manifesto">Manifesto</a>')
-        weekly = WEEKLY.format(prefix=prefix)
+                 f'<a href="{prefix}index.html#bulten">{c["newsletter"]}</a>')
     else:
-        explore = (f'<a href="{prefix}stratejiler.html" hreflang="tr">{c["all"]}</a><a href="{prefix}en.html#stories">{c["cats"]}</a>'
-                   f'<a href="{prefix}en.html#how-it-works">{c["how"]}</a>')
+        explore = (f'<a href="{prefix}stratejiler.html" hreflang="tr">{c["all"]}</a><a href="{prefix}kategoriler.html" hreflang="tr">{c["cats"]}</a>'
+                   f'<a href="{prefix}en.html#stories">{c["stories"]}</a><a href="{prefix}en.html#how-it-works">{c["how"]}</a>')
         about = (f'<a href="{prefix}hakkimizda.html" hreflang="tr">{c["about"]}</a><a href="{prefix}en/contact.html">{c["contact"]}</a>'
-                 f'<a href="{prefix}en.html#manifesto">Manifesto</a>')
-        weekly = ('<div class="weekly"><p class="label">Moda Gir newsletter</p>'
-                  f'<a class="action" href="{prefix}en.html#newsletter">Get the newsletter <span aria-hidden="true">→</span></a></div>')
+                 f'<a href="{prefix}en.html#newsletter">{c["newsletter"]}</a>')
     return (f'<footer class="footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand">{brand(lang, prefix)}'
             f'<p>{c["tagline"]}</p></div>'
             f'<div class="footer-links"><p class="label">{c["explore"]}</p>{explore}</div>'
-            f'<div class="footer-links"><p class="label">Moda Gir</p>{about}</div>{weekly}'
+            f'<div class="footer-links"><p class="label">Moda Gir</p>{about}</div>'
             f'</div><div class="footer-bottom"><span>{c["copyright"]}</span>'
-            f'<a href="#ust">{c["top"]}</a></div></div></footer>')
+            f'<a href="#ust">{c["top"]}</a></div>'
+            f'<p class="footer-signature" aria-hidden="true">moda gir</p></div>'
+            f'<img class="footer-strip" src="{prefix}assets/images/doga/serit.svg" width="1600" height="240" alt="{c["strip"]}" loading="lazy" decoding="async"></footer>')
 
 # Alt klasördeki Türkçe sayfalar için (bağlantılar ../ ile başlar). Menüyü decorate() yeniden yazar.
 HEADER = header_html('tr', '../')
 FOOTER = footer_html('tr', '../')
 
-def page(lang, title, description, body, *, prefix='', current='', alternate='', body_class='hero'):
+def page(lang, title, description, body, *, prefix='', current='', alternate='', body_class=''):
     """Kök ya da alt klasördeki iki dilli sayfa kabuğu (iletişim, İngilizce ana sayfa)."""
     c = COPY[lang]
     locale = 'tr_TR' if lang == 'tr' else 'en_US'
@@ -110,7 +132,7 @@ def page(lang, title, description, body, *, prefix='', current='', alternate='',
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="{locale}"><meta property="og:site_name" content="Moda Gir">
 <link rel="icon" href="{prefix}assets/images/moda-gir-icon.png" type="image/png">
-<link rel="stylesheet" href="{prefix}assets/css/site.css"><link rel="stylesheet" href="{prefix}assets/css/visual.css"><link rel="stylesheet" href="{prefix}assets/css/web-content.css">
+<link rel="stylesheet" href="{prefix}assets/css/site.css"><link rel="stylesheet" href="{prefix}assets/css/visual.css"><link rel="stylesheet" href="{prefix}assets/css/web-content.css"><link rel="stylesheet" href="{prefix}assets/css/dingin.css">
 <script defer src="{prefix}assets/js/ayarlar.js"></script><script defer src="{prefix}assets/js/site.js"></script></head>
 <body class="{body_class}"><a class="skip" href="#icerik">{c["skip"]}</a>{header_html(lang, prefix, current, alternate)}
 <main id="icerik">{body}</main>{footer_html(lang, prefix)}</body></html>"""
