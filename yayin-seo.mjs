@@ -1,3 +1,12 @@
+// Teknik SEO + GEO: `npm run seo` (ve `npm run build`) çalıştırır.
+//   - Her kanonik sayfaya: canonical, hreflang (tr / en / x-default), og:url, og:image, eksikse
+//     og:title / og:description, Twitter Card ve JSON-LD (Article, WebSite, Organization)
+//   - sitemap.xml (lastmod: sayfa içeriği gerçekten değiştiği gün; seo-lastmod.json tutar)
+//   - robots.txt (arama motorları + yapay zekâ tarayıcıları, sitemap ve llms.txt referansı)
+//   - llms.txt ve llms-full.txt (https://llmstxt.org biçimi)
+// Çalışma kartı sayfaları noindex, hakkinda.html bir yönlendirme: ikisi de kapsam dışı.
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 // Canlı site adresi: modagir.app (Firebase Hosting). Başka bir adres için argüman olarak ver.
@@ -9,38 +18,248 @@ if (base.protocol !== "https:" || base.username || base.password || base.search 
 }
 if (!base.pathname.endsWith("/")) base.pathname += "/";
 
-const rootManifest = new URL("web-content-manifest.json", import.meta.url);
-const pages = existsSync(rootManifest)
-  ? JSON.parse(readFileSync(rootManifest, "utf8")).filter(path => !path.startsWith("calisma-kartlari/") && path !== "hakkinda.html").map(path => [path, "assets/images/moda-gir-paylasim.png"])
-  : ["index.html", "stratejiler.html", "kategoriler.html", "hakkimizda.html"].map(path => [path, "assets/images/moda-gir-paylasim.png"]);
 const root = new URL("./", import.meta.url);
-for (const [file, image] of pages) {
-  if (!existsSync(new URL(file, root)) || !existsSync(new URL(image, root))) {
-    throw new Error(`Sayfa veya görsel eksik: ${file}`);
-  }
+const read = path => readFileSync(new URL(path, root), "utf8");
+const pages = JSON.parse(read("web-content-manifest.json"))
+  .filter(path => !path.startsWith("calisma-kartlari/") && path !== "hakkinda.html");
+const OG_IMAGE = "assets/images/moda-gir-paylasim.png";
+const LOGO = "assets/images/moda-gir-app-icon-512.png";
+for (const file of [...pages, OG_IMAGE, LOGO]) {
+  if (!existsSync(new URL(file, root))) throw new Error(`Sayfa veya görsel eksik: ${file}`);
 }
-const escape = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+const strategies = JSON.parse(read("content/strategies.json")).strategies;
+const articles = JSON.parse(read("content/articles.json")).articles;
+const settings = read("assets/js/ayarlar.js");
+const setting = name => (settings.match(new RegExp(`${name}:\\s*"(https://[^"\\s]+|[^"\\s]*@[^"\\s]+)"`)) || [])[1] || "";
+
+const escape = value => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+const unescape = value => value.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const absolute = path => new URL(path, base).href;
 // Firebase Hosting cleanUrls: /stratejiler/x (no .html), the address the visitor actually lands on.
-const canonical = path => escape(new URL(path === "index.html" ? "./" : path.replace(/\.html$/, ""), base).href);
-for (const [file, image] of pages) {
+const canonical = path => absolute(path === "index.html" ? "./" : path.replace(/\.html$/, ""));
+const isEnglish = path => path === "en.html" || path.startsWith("en/");
+// Aynı sayfanın iki dildeki karşılığı (yalnızca çevirisi olan sayfalar).
+const PAIRS = { "index.html": "en.html", "iletisim.html": "en/contact.html" };
+const counterpart = path => PAIRS[path] || Object.keys(PAIRS).find(tr => PAIRS[tr] === path);
+
+const SEO_BLOCK = /[ \t]*<!-- yayın-seo -->[\s\S]*?<!-- \/yayın-seo -->\r?\n?/g;
+const LD_JSON = /<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
+const strip = html => html.replace(SEO_BLOCK, "").replace(LD_JSON, "");
+
+// ---------------------------------------------------------------- lastmod / datePublished
+const lastmodFile = new URL("seo-lastmod.json", root);
+const lastmod = existsSync(lastmodFile) ? JSON.parse(readFileSync(lastmodFile, "utf8")) : {};
+const today = new Date().toISOString().slice(0, 10);
+const firstCommit = path => {
+  try {
+    return execFileSync("git", ["log", "--diff-filter=A", "--follow", "--format=%cs", "--", path], { cwd: new URL(".", root), encoding: "utf8" })
+      .trim().split("\n").filter(Boolean).pop() || today;
+  } catch {
+    return today;
+  }
+};
+
+// ---------------------------------------------------------------- JSON-LD
+const publisher = {
+  "@type": "Organization", "@id": `${absolute("./")}#organization`, name: "Moda Gir", url: absolute("./"),
+  logo: { "@type": "ImageObject", url: absolute(LOGO), width: 512, height: 512 },
+};
+const sameAs = ["INSTAGRAM_URL", "YOUTUBE_URL", "TIKTOK_URL"].map(setting).filter(Boolean);
+const bySlug = list => Object.fromEntries(list.map(item => [item.slug, item]));
+const strategyBySlug = bySlug(strategies);
+const articleBySlug = bySlug(articles);
+
+function structuredData(path, title, description, dates) {
+  const url = canonical(path);
+  const page = { url, mainEntityOfPage: { "@type": "WebPage", "@id": url }, inLanguage: isEnglish(path) ? "en" : "tr" };
+  let match = path.match(/^stratejiler\/(.+)\.html$/);
+  if (match && strategyBySlug[match[1]]) {
+    const s = strategyBySlug[match[1]];
+    return {
+      "@context": "https://schema.org", "@type": "Article", ...page,
+      headline: s.title.slice(0, 110), description: s.summary,
+      image: [absolute(`assets/images/kapaklar/${s.slug}.svg`), absolute(OG_IMAGE)],
+      datePublished: dates.published, dateModified: dates.modified,
+      author: { "@id": publisher["@id"], "@type": "Organization", name: "Moda Gir", url: absolute("./") },
+      publisher, articleSection: s.category, keywords: s.intents.join(", "),
+      ...(s.person ? { about: { "@type": "Person", name: s.person } } : {}),
+      ...(s.source?.note ? { citation: s.source.note } : {}),
+    };
+  }
+  match = path.match(/^icerikler\/(.+)\.html$/);
+  if (match && articleBySlug[match[1]]) {
+    const a = articleBySlug[match[1]];
+    return {
+      "@context": "https://schema.org", "@type": "Article", ...page,
+      headline: a.title.slice(0, 110), description: a.summary, image: [absolute(OG_IMAGE)],
+      datePublished: dates.published, dateModified: dates.modified,
+      author: { "@id": publisher["@id"], "@type": "Organization", name: "Moda Gir", url: absolute("./") },
+      publisher, genre: "Röportaj",
+      about: { "@type": "Person", name: a.person, ...(a.role ? { jobTitle: a.role } : {}) },
+    };
+  }
+  if (path === "index.html" || path === "en.html") {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        { ...publisher, ...(sameAs.length ? { sameAs } : {}),
+          ...(setting("CONTACT_EMAIL") ? { email: setting("CONTACT_EMAIL") } : {}) },
+        { "@type": "WebSite", "@id": `${absolute("./")}#website`, url: absolute("./"), name: "Moda Gir",
+          inLanguage: ["tr", "en"], publisher: { "@id": publisher["@id"] }, description: unescape(description) },
+      ],
+    };
+  }
+  return { "@context": "https://schema.org", "@type": "WebPage", ...page, name: unescape(title), description: unescape(description),
+    isPartOf: { "@id": `${absolute("./")}#website` } };
+}
+
+// ---------------------------------------------------------------- sayfalara etiketler
+const sitemapEntries = [];
+for (const file of pages) {
   const target = new URL(file, root);
-  const html = readFileSync(target, "utf8").replace(/  <!-- yayın-seo -->[\s\S]*?  <!-- \/yayın-seo -->\r?\n/g, "");
+  const html = strip(readFileSync(target, "utf8"));
+  const hash = createHash("sha256").update(html).digest("hex").slice(0, 16);
+  const entry = lastmod[file];
+  const modified = entry?.hash === hash ? entry.date : today;
+  lastmod[file] = { hash, date: modified };
+  const dates = { published: firstCommit(file) > modified ? modified : firstCommit(file), modified };
+
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "Moda Gir";
+  const description = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
+  const self = canonical(file);
+  const other = counterpart(file);
+  const trUrl = isEnglish(file) ? canonical(other) : self;
+  const alternates = [
+    `  <link rel="alternate" hreflang="tr" href="${escape(trUrl)}">`,
+    ...(other || isEnglish(file) ? [`  <link rel="alternate" hreflang="en" href="${escape(isEnglish(file) ? self : canonical(other))}">`] : []),
+    `  <link rel="alternate" hreflang="x-default" href="${escape(trUrl)}">`,
+  ];
+  const image = absolute(OG_IMAGE);
   const tags = [
     "  <!-- yayın-seo -->",
-    `  <link rel="canonical" href="${canonical(file)}">`,
-    `  <meta property="og:url" content="${canonical(file)}">`,
-    `  <meta property="og:image" content="${escape(new URL(image, base).href)}">`,
+    `  <link rel="canonical" href="${escape(self)}">`,
+    ...alternates,
+    `  <meta property="og:url" content="${escape(self)}">`,
+    ...(html.includes('property="og:title"') ? [] : [`  <meta property="og:title" content="${title}">`]),
+    ...(html.includes('property="og:description"') ? [] : [`  <meta property="og:description" content="${description}">`]),
+    `  <meta property="og:image" content="${escape(image)}">`,
+    '  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
+    '  <meta name="twitter:card" content="summary_large_image">',
+    `  <meta name="twitter:title" content="${title}">`,
+    `  <meta name="twitter:description" content="${description}">`,
+    `  <meta name="twitter:image" content="${escape(image)}">`,
+    `  <script type="application/ld+json">${JSON.stringify(structuredData(file, title, description, dates)).replace(/</g, "\\u003c")}</script>`,
     "  <!-- /yayın-seo -->",
-    ""
+    "",
   ];
   writeFileSync(target, html.replace("</head>", tags.join("\n") + "</head>"));
+  const alt = other
+    ? [file, other].map(p => `    <xhtml:link rel="alternate" hreflang="${isEnglish(p) ? "en" : "tr"}" href="${escape(canonical(p))}"/>`)
+      .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${escape(trUrl)}"/>`) : [];
+  sitemapEntries.push([`  <url>`, `    <loc>${escape(self)}</loc>`, `    <lastmod>${modified}</lastmod>`, ...alt, `  </url>`].join("\n"));
 }
-const sitemap = pages.map(([file]) => `  <url><loc>${canonical(file)}</loc></url>`);
+writeFileSync(lastmodFile, JSON.stringify(Object.fromEntries(Object.entries(lastmod).filter(([p]) => pages.includes(p)).sort()), null, 2) + "\n");
+
 writeFileSync(new URL("sitemap.xml", root), [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...sitemap,
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  ...sitemapEntries,
   "</urlset>",
-  ""
+  "",
 ].join("\n"));
-writeFileSync(new URL("robots.txt", root), `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", base).href}\n`);
+
+// ---------------------------------------------------------------- robots.txt
+const AI_CRAWLERS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "Google-Extended", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Applebot-Extended"];
+writeFileSync(new URL("robots.txt", root), [
+  "# Moda Gir · arama motorları ve yapay zekâ tarayıcıları siteyi tarayabilir.",
+  `# LLM rehberi: ${absolute("llms.txt")} · tam metin: ${absolute("llms-full.txt")}`,
+  "",
+  "User-agent: *",
+  "Allow: /",
+  "",
+  ...AI_CRAWLERS.flatMap(bot => [`User-agent: ${bot}`, "Allow: /", ""]),
+  `Sitemap: ${absolute("sitemap.xml")}`,
+  "",
+].join("\n"));
+
+// ---------------------------------------------------------------- llms.txt / llms-full.txt
+const CATEGORY = { "odaklanma": "Odaklanma", "karar-verme": "Karar Verme", "ogrenme": "Öğrenme",
+  "zaman-yonetimi": "Zaman Yönetimi", "disiplin": "Disiplin", "yaraticilik": "Yaratıcılık" };
+const STEP = [["discover", "Keşfet"], ["understand", "Anla"], ["adapt", "Kendine Uyarla"], ["try", "Dene"]];
+const md = text => String(text).replace(/\r\n/g, "\n").trim();
+const email = setting("CONTACT_EMAIL");
+const intro = [
+  "# Moda Gir",
+  "",
+  "> Moda Gir, başarılı insanların odaklanma ve başlama yöntemlerini dört adımda (Keşfet • Anla • Kendine Uyarla • Dene) günlük hayatta denenebilir hâle getiren bir odaklanma istasyonudur: modagir.app'te Türkçe bir strateji kütüphanesi ve özgün konuk hikâyeleri, iOS'ta aynı içerikle çalışan bir uygulama.",
+  "",
+  "- Dil: Türkçe (İngilizce tanıtım: https://modagir.app/en)",
+  `- ${strategies.length} strateji, ${articles.length} özgün konuk hikâyesi. Her strateji bir kaynağa (kişi, kitap ya da araştırma) dayanır.`,
+  "- Her stratejinin dört adımı: Keşfet (yöntemin özü), Anla (neden işe yarar), Kendine Uyarla (kendi hayatına taşı), Dene (bugün atılacak somut adım).",
+  ...(email ? [`- İletişim: ${email}`] : []),
+  "",
+];
+const strategyLine = s => `- [${s.title}](${canonical(`stratejiler/${s.slug}.html`)}): ${s.summary} (${CATEGORY[s.category] || s.category}${s.person ? ` · ${s.person}` : ""})`;
+const articleLine = a => `- [${a.title}](${canonical(`icerikler/${a.slug}.html`)}): ${a.summary} (${a.person}${a.role ? `, ${a.role}` : ""})`;
+writeFileSync(new URL("llms.txt", root), [
+  ...intro,
+  "## Ana sayfalar",
+  "",
+  `- [Ana sayfa](${absolute("./")}): Moda Gir'in tanıtımı, öne çıkan stratejiler ve konuk hikâyeleri`,
+  `- [Stratejiler](${canonical("stratejiler.html")}): ${strategies.length} stratejinin tamamı, kategori ve arama ile`,
+  `- [Özgün içerikler](${canonical("icerikler.html")}): başarılı isimlerle yapılmış özgün odaklanma röportajları`,
+  `- [Kategoriler](${canonical("kategoriler.html")}): stratejilerin konulara göre dağılımı`,
+  `- [Hakkımızda](${canonical("hakkimizda.html")}): Moda Gir'in neden kurulduğu`,
+  `- [İletişim](${canonical("iletisim.html")}): destek, iş birliği ve röportaj talepleri`,
+  `- [English](${canonical("en.html")}): English overview of Moda Gir`,
+  `- [Contact](${canonical("en/contact.html")}): contact page in English`,
+  "",
+  "## Stratejiler",
+  "",
+  ...strategies.map(strategyLine),
+  "",
+  "## Özgün içerikler",
+  "",
+  ...articles.map(articleLine),
+  "",
+  "## Optional",
+  "",
+  `- [Tam metin](${absolute("llms-full.txt")}): tüm stratejilerin dört adımı, kaynakları ve konuk röportajlarının tam metni`,
+  "",
+].join("\n"));
+
+const strategyFull = s => {
+  const out = [`## ${s.title}`, "", `- Adres: ${canonical(`stratejiler/${s.slug}.html`)}`, `- Kategori: ${CATEGORY[s.category] || s.category}`];
+  if (s.person) out.push(`- Kaynak kişi: ${s.person}`);
+  if (s.intents?.length) out.push(`- Aranan ihtiyaçlar: ${s.intents.join(", ")}`);
+  out.push("", `**Özet:** ${md(s.summary)}`, "");
+  for (const [key, label] of STEP) {
+    const step = s.steps[key];
+    out.push(`### ${label}: ${step.title}`, "", md(step.body), "");
+    const prompts = (step.actions || []).flatMap(action => action.prompts || []);
+    if (prompts.length) out.push("Kendine sor:", "", ...prompts.map(p => `- ${p}`), "");
+  }
+  if (s.source?.note) out.push(`**Kaynak:** ${md(s.source.note)}${s.source.url ? ` (${s.source.url})` : ""}`, "");
+  return out.join("\n");
+};
+const articleFull = a => {
+  const out = [`## ${a.title}`, "", `- Adres: ${canonical(`icerikler/${a.slug}.html`)}`, `- Konuk: ${a.person}${a.role ? ` (${a.role})` : ""}`,
+    "", `**Özet:** ${md(a.summary)}`, ""];
+  for (const section of a.sections) out.push(`### ${section.heading}`, "", md(section.body), "");
+  if (a.try) out.push(`### ${a.try.title}`, "", md(a.try.body), "");
+  if (a.source?.note) out.push(`**Kaynak:** ${md(a.source.note)}${a.source.url ? ` (${a.source.url})` : ""}`, "");
+  return out.join("\n");
+};
+writeFileSync(new URL("llms-full.txt", root), [
+  ...intro,
+  `Bu dosya ${absolute("llms.txt")} dizinindeki her içeriğin tam metnidir.`,
+  "",
+  "# Stratejiler",
+  "",
+  ...strategies.map(strategyFull),
+  "# Özgün içerikler (konuk röportajları)",
+  "",
+  ...articles.map(articleFull),
+].join("\n"));
+
+console.log(`SEO: ${pages.length} sayfa · sitemap ${sitemapEntries.length} adres · robots.txt · llms.txt · llms-full.txt`);

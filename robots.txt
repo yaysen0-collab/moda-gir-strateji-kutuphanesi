@@ -1,4 +1,31 @@
+# Moda Gir · arama motorları ve yapay zekâ tarayıcıları siteyi tarayabilir.
+# LLM rehberi: https://modagir.app/llms.txt · tam metin: https://modagir.app/llms-full.txt
+
 User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://modagir.app/sitemap.xml

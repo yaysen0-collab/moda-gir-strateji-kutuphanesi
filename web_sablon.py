@@ -184,12 +184,7 @@ def article(item, related=()):
 <p class="eyebrow">{CATEGORIES[item["category"]]} · {item["minutes"]} dk</p>
 <h1>{title}</h1><p>{escape(item["summary"])}</p></div></div>
 <div class="article-content">{''.join(sections)}</div></div></section>""")
-    schema = json.dumps({
-        "@context": "https://schema.org", "@type": "Article", "headline": item["title"],
-        "description": item["summary"], "inLanguage": "tr", "articleSection": CATEGORIES[item["category"]],
-        "author": {"@type": "Organization", "name": "Moda Gir"},
-    }, ensure_ascii=False).replace("<", "\\u003c")
-    return html.replace("</head>", f'<script type="application/ld+json">{schema}</script></head>', 1)
+    return html  # JSON-LD yapısal veri yayin-seo.mjs tarafından eklenir
 
 
 def replace_example_cards(html, articles):

@@ -18,7 +18,7 @@ OUT = ROOT / "hosting"
 # hakkinda.html yalnızca yerel önizleme için bir yönlendirme sayfası; Firebase'de aynı işi
 # firebase.json içindeki 301 yönlendirmesi yapar.
 SKIP = {"hakkinda.html"}
-EXTRA = ("robots.txt", "sitemap.xml")
+EXTRA = ("robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt")
 
 
 def main():
