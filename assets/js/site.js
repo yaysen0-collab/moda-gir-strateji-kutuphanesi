@@ -423,8 +423,8 @@ if (tapeHome || tapeIntro || tapeStory) {
   const KEY = "modagir:cerez-izni"; // "kabul" | "ret"
   const english = document.documentElement.lang === "en";
   const text = english
-    ? { label: "Cookie preferences", body: "We’d like to use Umami, a privacy-friendly analytics tool, to see anonymous visit statistics and improve the site. Nothing is measured unless you accept.", accept: "Accept", reject: "Decline", more: "Privacy & cookies", page: "en/privacy.html#website-and-cookies" }
-    : { label: "Çerez tercihleri", body: "Siteyi geliştirmek için gizlilik dostu Umami ile anonim ziyaret istatistikleri tutmak istiyoruz. Kabul etmezsen hiçbir ölçüm yapılmaz.", accept: "Kabul Et", reject: "Reddet", more: "Gizlilik ve çerezler", page: "gizlilik.html#web-ve-cerezler" };
+    ? { label: "Cookie preferences", body: "We’d like to use Umami, a privacy-friendly analytics tool whose servers are outside Türkiye (USA), to see anonymous visit statistics and improve the site. Nothing is measured unless you accept.", accept: "Accept", reject: "Decline", more: "Privacy & cookies", page: "en/privacy.html#website-and-cookies" }
+    : { label: "Çerez tercihleri", body: "Siteyi geliştirmek için sunucuları yurt dışında (ABD) bulunan gizlilik dostu Umami ile anonim ziyaret istatistikleri tutmak istiyoruz. Kabul etmezsen hiçbir ölçüm yapılmaz ve veri aktarılmaz.", accept: "Kabul Et", reject: "Reddet", more: "Gizlilik ve çerezler", page: "gizlilik.html#web-ve-cerezler" };
   // Site root from this script’s own address, so the policy link works from any folder depth.
   const siteRoot = (document.querySelector('script[src*="assets/js/site.js"]')?.src || location.href).replace(/assets\/js\/site\.js.*$/, "");
   const storage = {

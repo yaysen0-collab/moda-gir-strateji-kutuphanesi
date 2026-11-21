@@ -410,7 +410,7 @@ def en_home(strategies, articles):
         <label for="newsletter-email">Your email address</label>
         <div><input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="action button" type="submit">Subscribe <span aria-hidden="true">→</span></button></div>
         <input type="hidden" name="embed" value="1">
-        <label class="newsletter-consent"><input type="checkbox" name="consent" value="1"><span>I consent to my email address being processed and stored in Google Sheets to receive the Moda Gir newsletter, as described in the <a href="en/privacy.html#personal-data">Privacy Policy</a>.</span></label>
+        <label class="newsletter-consent"><input type="checkbox" name="consent" value="1"><span>I consent to my email address being processed to receive the Moda Gir newsletter and stored in Google Sheets (Google LLC, USA), and therefore transferred abroad, as described in the <a href="en/privacy.html#international-transfers">Privacy Policy</a>.</span></label>
         <small>The newsletter sends content only. You can unsubscribe at any time.</small>
       </form>
       <p class="newsletter-status" data-newsletter-status role="status" aria-live="polite" tabindex="-1" hidden></p>
@@ -528,14 +528,21 @@ PRIVACY = {
         'data_title': 'İşlenen kişisel veriler, amaç ve hukuki sebep', 'data_id': 'kvkk',
         'data_head': ('Süreç', 'Veri', 'Amaç', 'Hukuki sebep', 'Aktarılan taraf', 'Saklama süresi'),
         'data_rows': [
-            ('Bülten aboneliği', 'E-posta adresi; aboneliğin geldiği sayfa ve dil', 'Moda Gir bültenini göndermek', 'Açık rıza (KVKK md. 5/1)', 'Google LLC (Google E-Tablolar)', 'Abonelikten çıkana ya da açık rızanı geri alana kadar'),
-            ('Ziyaret istatistiği', 'Kişiyi tanımlamayan toplu kullanım bilgisi (sayfa, yönlendiren site, tarayıcı, cihaz türü, dil, ülke)', 'Siteyi geliştirmek', 'Açık rıza (KVKK md. 5/1)', 'Umami Software (Umami Cloud)', 'Toplu ve anonim olarak tutulur'),
+            ('Bülten aboneliği', 'E-posta adresi; aboneliğin geldiği sayfa ve dil', 'Moda Gir bültenini göndermek', 'Açık rıza (KVKK md. 5/1)', 'Google LLC (Google E-Tablolar, ABD)', 'Abonelikten çıkana ya da açık rızanı geri alana kadar'),
+            ('Ziyaret istatistiği', 'Kişiyi tanımlamayan toplu kullanım bilgisi (sayfa, yönlendiren site, tarayıcı, cihaz türü, dil, ülke)', 'Siteyi geliştirmek', 'Açık rıza (KVKK md. 5/1)', 'Umami Software, Inc. (Umami Cloud, ABD)', 'Toplu ve anonim olarak tutulur'),
             ('İletişim', 'Ad, e-posta adresi, mesaj içeriği', 'Soru ve talepleri yanıtlamak', 'Bir hakkın tesisi ve meşru menfaat (KVKK md. 5/2-e, f)', 'E-posta hizmet sağlayıcısı', 'Talebin sonuçlanmasından itibaren 1 yıl'),
-            ('Siteyi barındırma', 'IP adresi, tarayıcı bilgisi, istek zamanı (sunucu kayıtları)', 'Siteyi güvenli ve kesintisiz sunmak', 'Meşru menfaat (KVKK md. 5/2-f)', 'Google LLC (Firebase Hosting)', 'Barındırma sağlayıcısının kayıt süreleri boyunca'),
+            ('Siteyi barındırma', 'IP adresi, tarayıcı bilgisi, istek zamanı (sunucu kayıtları)', 'Siteyi güvenli ve kesintisiz sunmak', 'Meşru menfaat (KVKK md. 5/2-f)', 'Google LLC (Firebase Hosting, ABD)', 'Barındırma sağlayıcısının kayıt süreleri boyunca'),
         ],
         'method': 'Veriler; bülten ve iletişim formlarına senin yazmanla ve siteyi ziyaret ettiğinde otomatik yollarla elektronik ortamda toplanır.',
         'transfer_title': 'Yurt dışına aktarım',
-        'transfer': 'Google ve Umami hizmetleri yurt dışındaki sunucuları kullanır. Bu nedenle yukarıdaki veriler, belirtilen amaçlarla sınırlı olarak yurt dışına aktarılır. Bülten ve ziyaret istatistiği için bu aktarım, verdiğin açık rızaya dayanır; rızanı istediğin an geri alabilirsin.',
+        'transfer': 'Moda Gir’in kullandığı aşağıdaki hizmet sağlayıcıların sunucuları Türkiye dışında bulunur. Bu nedenle kişisel verilerin, yalnızca tabloda yazan amaçlarla sınırlı olarak yurt dışına aktarılır. Bülten ve ziyaret istatistiği için aktarım, bülten kutusundaki onay kutusunda ve çerez bildiriminde verdiğin açık rızaya (KVKK md. 9) dayanır; rızanı istediğin an geri alabilirsin, geri aldığında ilgili aktarım durur. Siteyi barındırma ve iletişim e-postaları için aktarım, hizmetin sunulması ve talebinin yanıtlanması için gereklidir.',
+        'transfer_head': ('Alıcı', 'Ülke', 'Hizmet', 'Aktarılan veri', 'Dayanak'),
+        'transfer_rows': [
+            ('Google LLC', 'ABD', 'Google E-Tablolar · bülten listesi', 'E-posta adresi; aboneliğin geldiği sayfa ve dil', 'Açık rıza (bülten onay kutusu)'),
+            ('Umami Software, Inc.', 'ABD', 'Umami Cloud · ziyaret istatistiği', 'Kişiyi tanımlamayan kullanım bilgisi', 'Açık rıza (çerez bildiriminde “Kabul Et”)'),
+            ('Google LLC', 'ABD', 'Firebase Hosting · sitenin barındırılması', 'IP adresi, tarayıcı bilgisi, istek zamanı', 'Hizmetin sunulması'),
+            ('E-posta hizmet sağlayıcısı', 'Yurt dışı', 'iletisim@modagir.app posta kutusu', 'Ad, e-posta adresi, mesaj içeriği', 'Talebin yanıtlanması'),
+        ],
         'rights_title': 'KVKK md. 11 kapsamındaki hakların',
         'rights': ['Kişisel verilerinin işlenip işlenmediğini öğrenme', 'İşlenmişse buna ilişkin bilgi talep etme', 'İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme', 'Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme', 'Eksik veya yanlış işlenmişse düzeltilmesini isteme', 'KVKK md. 7 şartları çerçevesinde silinmesini veya yok edilmesini isteme', 'Düzeltme ve silme işlemlerinin aktarıldığı üçüncü kişilere bildirilmesini isteme', 'Münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhine bir sonuç çıkmasına itiraz etme', 'Kanuna aykırı işleme sebebiyle zarara uğrarsan zararın giderilmesini talep etme'],
         'apply': 'Başvurularını {email} adresine yazabilirsin. Talebin en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. Yanıttan memnun kalmazsan Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsin.',
@@ -571,14 +578,21 @@ PRIVACY = {
         'data_title': 'Personal data we process, purposes and legal bases', 'data_id': 'personal-data',
         'data_head': ('Activity', 'Data', 'Purpose', 'Legal basis', 'Recipient', 'Retention'),
         'data_rows': [
-            ('Newsletter', 'Email address; page and language of the sign-up', 'Sending the Moda Gir newsletter', 'Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1)', 'Google LLC (Google Sheets)', 'Until you unsubscribe or withdraw consent'),
-            ('Visit statistics', 'Aggregate usage data that does not identify you (page, referrer, browser, device type, language, country)', 'Improving the site', 'Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1)', 'Umami Software (Umami Cloud)', 'Kept in aggregate, anonymous form'),
+            ('Newsletter', 'Email address; page and language of the sign-up', 'Sending the Moda Gir newsletter', 'Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1)', 'Google LLC (Google Sheets, USA)', 'Until you unsubscribe or withdraw consent'),
+            ('Visit statistics', 'Aggregate usage data that does not identify you (page, referrer, browser, device type, language, country)', 'Improving the site', 'Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1)', 'Umami Software, Inc. (Umami Cloud, USA)', 'Kept in aggregate, anonymous form'),
             ('Contact', 'Name, email address, message', 'Answering your questions and requests', 'Legitimate interest (GDPR Art. 6(1)(f); KVKK Art. 5/2-e, f)', 'Email service provider', '1 year after your request is resolved'),
-            ('Hosting', 'IP address, browser information, request time (server logs)', 'Serving the site securely and reliably', 'Legitimate interest (GDPR Art. 6(1)(f); KVKK Art. 5/2-f)', 'Google LLC (Firebase Hosting)', 'For the hosting provider’s log retention period'),
+            ('Hosting', 'IP address, browser information, request time (server logs)', 'Serving the site securely and reliably', 'Legitimate interest (GDPR Art. 6(1)(f); KVKK Art. 5/2-f)', 'Google LLC (Firebase Hosting, USA)', 'For the hosting provider’s log retention period'),
         ],
         'method': 'Data is collected electronically when you fill in the newsletter or contact forms, and automatically when you visit the site.',
         'transfer_title': 'International transfers',
-        'transfer': 'Google and Umami use servers outside Türkiye. The data above is therefore transferred abroad, limited to the stated purposes. For the newsletter and visit statistics this transfer is based on your consent, which you can withdraw at any time.',
+        'transfer': 'The servers of the service providers below are located outside Türkiye, so your personal data is transferred abroad, limited to the purposes in the table. For the newsletter and visit statistics the transfer is based on the consent you give in the newsletter consent box and the cookie notice (KVKK Art. 9; GDPR Art. 49(1)(a) where applicable); you can withdraw it at any time and the transfer then stops. Transfers for hosting the site and for contact emails are necessary to provide the service and answer your request.',
+        'transfer_head': ('Recipient', 'Country', 'Service', 'Data transferred', 'Basis'),
+        'transfer_rows': [
+            ('Google LLC', 'USA', 'Google Sheets · newsletter list', 'Email address; page and language of the sign-up', 'Consent (newsletter consent box)'),
+            ('Umami Software, Inc.', 'USA', 'Umami Cloud · visit statistics', 'Usage data that does not identify you', 'Consent (“Accept” in the cookie notice)'),
+            ('Google LLC', 'USA', 'Firebase Hosting · hosting the site', 'IP address, browser information, request time', 'Providing the service'),
+            ('Email service provider', 'Outside Türkiye', 'iletisim@modagir.app mailbox', 'Name, email address, message', 'Answering your request'),
+        ],
         'rights_title': 'Your rights',
         'rights': ['Access the personal data we hold about you', 'Have inaccurate or incomplete data corrected', 'Have your data erased', 'Restrict or object to processing', 'Withdraw your consent at any time, without affecting earlier processing', 'Receive your data in a portable format', 'Learn who your data has been transferred to', 'Lodge a complaint with a supervisory authority (in Türkiye: the Personal Data Protection Board; in the EU: your local data protection authority)'],
         'apply': 'Send requests to {email}. We respond free of charge within 30 days at the latest.',
@@ -634,7 +648,7 @@ def privacy_page(lang):
 {card(t["controller_title"], f'<p>{controller}</p><div class="policy-block"><h3>{e(t["summary_title"])}</h3><p>{e(t["summary"])}</p></div>')}
 {card(t["web_title"], ''.join(item(a, b) for a, b in t["web_items"]) + f'<button type="button" class="action button policy-cookie-button" data-cookie-prefs>{t["button"]}</button>', t["web_id"])}
 {card(t["data_title"], _table(t["data_head"], t["data_rows"], t["data_title"]) + f'<p>{e(t["method"])}</p>', t["data_id"])}
-{card(t["transfer_title"], f'<p>{e(t["transfer"])}</p>')}
+{card(t["transfer_title"], f'<p>{e(t["transfer"])}</p>' + _table(t["transfer_head"], t["transfer_rows"], t["transfer_title"]), 'yurt-disi-aktarim' if lang == 'tr' else 'international-transfers')}
 {card(t["rights_title"], '<ul class="policy-list">' + ''.join(f'<li>{e(r)}</li>' for r in t["rights"]) + f'</ul><p>{apply_text}</p>')}
 {card(t["tech_title"], f'<p>{e(t["tech_note"])}</p>' + _table(t["tech_head"], t["tech_rows"], t["tech_title"]), t["tech_id"])}
 {card(t["app_title"], ''.join(item(a, b) for a, b in app_items))}
