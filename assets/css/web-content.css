@@ -1,4 +1,4 @@
-.web-gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}.web-gate{display:grid;gap:24px;padding:28px;background:#462878;color:#fff;border-radius:24px;text-decoration:none}.web-gate span{color:#ddf28c}.web-gate:hover,.web-gate:focus-visible{background:#d8ed8a;color:#17261e}.web-gate:hover span,.web-gate:focus-visible span{color:inherit}@media(max-width:800px){.web-gates{grid-template-columns:1fr}}
+
 /* Header: one clear row, with a dedicated compact menu on smaller screens. */
 .header-row{gap:18px}.header-row .brand{flex-shrink:0}.header-row nav{flex-wrap:nowrap;gap:clamp(12px,1.3vw,21px);align-items:center;margin-inline:auto}.header-row nav a{white-space:nowrap;font-size:.75rem}.header-row .header-cta{white-space:nowrap;font-size:.6rem;gap:10px}.header-row .language-switch{flex-shrink:0}
 @media(min-width:981px) and (max-width:1250px){.header-row .header-cta{display:none}}

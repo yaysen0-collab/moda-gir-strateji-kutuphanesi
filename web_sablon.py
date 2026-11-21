@@ -49,7 +49,7 @@ FOOTER = (
     '<div class="footer-links"><p class="label">Moda Gir</p><a href="../hakkimizda.html">Hakkımızda</a>'
     '<a href="../index.html#manifesto">Manifesto</a></div>'
     + WEEKLY.format(prefix="../") +
-    '</div><div class="footer-bottom"><span>© Moda Gir. Tüm hakları saklıdır.</span><span>İstanbul · Türkiye</span>'
+    '</div><div class="footer-bottom"><span>© 2026 Moda Gir. Tüm hakları saklıdır.</span>'
     '<a href="#ust">Yukarı dön ↑</a></div></div></footer>'
 )
 

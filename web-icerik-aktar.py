@@ -94,7 +94,7 @@ def card_art(strategy, number):
 
 
 def app_promo():
-    return '''<section class="section app-launch" id="uygulama" aria-labelledby="app-launch-title"><div class="wrap"><div class="app-launch-panel"><div class="app-launch-copy"><p class="eyebrow">Moda Gir · Çok yakında</p><h2 id="app-launch-title">Biraz daha az gürültü.<br><em>Biraz daha sen.</em></h2><p>Sevdiğin stratejiler ve kendi odak alanın, yakında cebinde. Moda Gir uygulaması için hazırlanıyoruz.</p><div class="app-store-soon"><svg aria-hidden="true" viewBox="0 0 24 28" fill="currentColor"><path d="M17 6c1-1 2-3 2-5-2 0-4 1-5 2-1 1-2 3-2 5 2 0 4-1 5-2ZM21 16c0-3 2-5 3-5-1-2-3-3-5-3-2 0-3 1-5 1s-3-1-5-1c-3 0-6 3-6 7 0 3 1 7 3 10 1 2 2 3 4 3s3-1 5-1 3 1 5 1c2 0 3-2 4-4 1-2 2-4 2-4-3-1-5-2-5-4Z"/></svg><span><small>Uygulamamız yakında</small><strong>App Store’da</strong></span><span class="soon-dot" aria-hidden="true"></span></div></div><div class="app-launch-visual"><span class="app-orbit app-orbit--one" aria-hidden="true"></span><span class="app-orbit app-orbit--two" aria-hidden="true"></span><span class="app-spark" aria-hidden="true">✦</span><img src="assets/images/moda-gir-app-icon.png" width="512" height="512" alt="Moda Gir uygulama logosu" loading="lazy"><span class="app-icon-caption">Kendi moduna geç.</span></div></div></div></section>'''
+    return '''<section class="section app-launch" id="uygulama" aria-labelledby="app-launch-title"><div class="wrap"><div class="app-launch-panel"><div class="app-launch-copy"><p class="eyebrow">Moda Gir · Çok yakında</p><h2 id="app-launch-title">Biraz daha az gürültü.<br><em>Biraz daha sen.</em></h2><p>Sevdiğin stratejiler ve kendi odak alanın, yakında cebinde. Moda Gir uygulaması için hazırlanıyoruz.</p><div class="app-store-soon"><svg aria-hidden="true" viewBox="0 0 24 28" fill="currentColor"><path d="M17 6c1-1 2-3 2-5-2 0-4 1-5 2-1 1-2 3-2 5 2 0 4-1 5-2ZM21 16c0-3 2-5 3-5-1-2-3-3-5-3-2 0-3 1-5 1s-3-1-5-1c-3 0-6 3-6 7 0 3 1 7 3 10 1 2 2 3 4 3s3-1 5-1 3 1 5 1c2 0 3-2 4-4 1-2 2-4 2-4-3-1-5-2-5-4Z"/></svg><span><small>Uygulamamız yakında</small><strong>App Store’da</strong></span><span class="soon-dot" aria-hidden="true"></span></div></div><div class="app-launch-visual"><span class="app-orbit app-orbit--one" aria-hidden="true"></span><span class="app-orbit app-orbit--two" aria-hidden="true"></span><span class="app-spark" aria-hidden="true">✦</span><img src="assets/images/moda-gir-app-icon-512.png" srcset="assets/images/moda-gir-app-icon-512.png 512w, assets/images/moda-gir-app-icon-1024.png 1024w" sizes="(max-width:700px) 138px, 158px" width="512" height="512" alt="Moda Gir uygulama logosu" loading="lazy" decoding="async"><span class="app-icon-caption">Kendi moduna geç.</span></div></div></div></section>'''
 
 
 def pages():
@@ -129,19 +129,18 @@ def pages():
     root_shell=re.sub(r'(href|src)="\.\./',r'\1="',root_shell)
     output['icerikler.html']=root_shell
     output['hakkinda.html']=about_redirect()
-    gates=[('iyi-giderken-durma-teknigi','Başlayamıyorum, gözümde büyüyor','5 dakikalık ilk adım'),('surekli-yari-dikkat-tuzagi','Telefon elimden düşmüyor','Bildirimlerini kapat ve moda gir'),('acik-donguleri-kapat-zeigarnik-etkisi','Kafam çok dolu, nereden başlasam?','Zihin boşaltma kartı')]
-    gate_html=''.join(f'<a class="web-gate" href="stratejiler/{slug}.html"><strong>{label}</strong><span>{hint} →</span></a>' for slug,label,hint in gates)
-    home_listing = listing.replace('<h1>', '<h2>').replace('</h1>', '</h2>')
+    # Ana sayfadaki özgün içerik listesi; id, yeniden üretimde bölümü bulup yenilemek için.
+    home_listing = listing.replace('<h1>', '<h2>').replace('</h1>', '</h2>').replace('<section class="section paper">', '<section class="section paper" id="ozgun-icerikler">', 1)
     # The home "App Store'da" badge follows the same link as the app card.
     link=app_link(); store=app_config()[0]
     promo=app_promo().replace('<div class="app-store-soon">', f'<a class="app-store-soon" href="{e(link["href"])}"{link_attrs(link)}>',1)
     promo=promo.replace('<span class="soon-dot" aria-hidden="true"></span></div>', '<span class="soon-dot" aria-hidden="true"></span></a>',1)
     if store: promo=promo.replace('<small>Uygulamamız yakında</small>','<small>Şimdi indir</small>',1).replace('Moda Gir · Çok yakında','Moda Gir · iOS',1)
-    additions=promo+f'<section class="section paper" id="nereden-baslasam"><div class="wrap"><p class="eyebrow">Bugün nereden başlayalım?</p><h2>Sana uyan ilk adımı bul.</h2><div class="web-gates">{gate_html}</div></div></section>{home_listing}'
+    additions=promo+home_listing
     home=output['index.html']
     home=re.sub(r'<section class="section app-launch"[\s\S]*?</section>', '', home)
-    if 'id="nereden-baslasam"' in home:
-        home=re.sub(r'<section class="section paper" id="nereden-baslasam">[\s\S]*?(?=</main>)','',home,count=1)
+    # Önceki üretimden kalan ana sayfa eklerini (eski "Sana uyan ilk adımı bul" dahil) </main>'e kadar sil.
+    home=re.sub(r'<section class="section paper" id="(?:nereden-baslasam|ozgun-icerikler)">[\s\S]*?(?=</main>)','',home,count=1)
     output['index.html']=home.replace('</main>',additions+'</main>')
     # Web presentation titles remain independent from protected mobile content.
     short_titles = {

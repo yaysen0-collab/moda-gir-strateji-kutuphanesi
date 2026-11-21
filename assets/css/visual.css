@@ -584,3 +584,10 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.how su
   }
   .strategy-flow .strategy-step:hover .label,.strategy-mode .article-content .strategy-flow .strategy-step:hover a:not(.button){color:#34401b}
 }
+
+/* Hero tipografisi: akıcı (clamp) boyutlar, hiçbir genişlikte taşma ya da yatay kaydırma yok. */
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.hero-copy,.hero-figure{min-width:0}
+.hero h1{font-size:clamp(2.25rem,1.1rem + 3.6vw,4.5rem);line-height:1.02;overflow-wrap:break-word}
+.strategy-sheet h2{font-size:clamp(1.6rem,1.05rem + 1.9vw,2.6rem);line-height:1.08;letter-spacing:-.02em;overflow-wrap:break-word;hyphens:auto}
