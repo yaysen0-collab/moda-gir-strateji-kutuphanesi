@@ -1,6 +1,6 @@
 import { html } from "../html.js";
 import { CATEGORIES, STEPS, bySlug, paragraphs, strategies } from "../content.js";
-import { accentStyle, cover, icon, themeOf } from "../art.js";
+import { accentStyle, cover, icon, safeLink, themeOf } from "../art.js";
 import { clearAnswers, getState, markDone, setAnswer, visit } from "../store.js";
 import { currentSession, finishSession, startSession } from "../timer.js";
 import { googleCalendarUrl, haptic, platform, saveCalendarEvent } from "../device.js";
@@ -255,7 +255,7 @@ export function strategyView(slug, startStep = 1) {
             <aside class="source">
               <p class="label">Kaynak</p>
               ${item.source.note ? html`<p>${item.source.note}</p>` : ""}
-              ${item.source.url ? html`<a href="${item.source.url}" target="_blank" rel="noopener">Kaynağı aç ↗</a>` : ""}
+              ${safeLink(item.source.url) ? html`<a href="${safeLink(item.source.url)}" target="_blank" rel="noopener">Kaynağı aç ↗</a>` : ""}
             </aside>` : ""}
           ${next !== item ? html`
             <a class="next-card" href="#/strateji/${next.slug}" style="${accentStyle(next)}">

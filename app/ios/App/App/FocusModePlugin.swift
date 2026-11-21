@@ -25,17 +25,30 @@ public class FocusModePlugin: CAPPlugin, CAPBridgedPlugin {
         call.resolve(result)
     }
 
-    /// Options: name (shortcut name), input (text passed to the shortcut), returnUrl (opened afterwards).
+    /// The only shortcut the app runs (src/silence.js SHORTCUT_NAME).
+    static let shortcutName = "Moda Gir Odak"
+
+    /// Options: name (must be shortcutName), input (minutes as a whole number 0–180),
+    /// returnUrl (a modagir:// address opened afterwards). Anything else is refused, so script
+    /// in the web view can never run the user's other shortcuts or bounce to another app.
     @objc func runShortcut(_ call: CAPPluginCall) {
-        guard let name = call.getString("name"), !name.isEmpty else {
-            call.reject("Kestirme adı eksik.")
+        guard call.getString("name") == Self.shortcutName else {
+            call.reject("Bu kestirme çalıştırılamaz.")
             return
         }
-        var query = [("name", name)]
+        var query = [("name", Self.shortcutName)]
         if let input = call.getString("input") {
-            query += [("input", "text"), ("text", input)]
+            guard input.count <= 3, input.allSatisfy(\.isASCII), let minutes = Int(input), (0...180).contains(minutes) else {
+                call.reject("Kestirme girdisi geçersiz.")
+                return
+            }
+            query += [("input", "text"), ("text", String(minutes))]
         }
         if let back = call.getString("returnUrl") {
+            guard URL(string: back)?.scheme?.lowercased() == "modagir" else {
+                call.reject("Dönüş adresi geçersiz.")
+                return
+            }
             query += [("x-success", back), ("x-cancel", back), ("x-error", back)]
         }
         let encoded = query.map { "\($0.0)=\(Self.encode($0.1))" }.joined(separator: "&")

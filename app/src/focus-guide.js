@@ -4,7 +4,7 @@
 // the app) so it is never asked again; the home badge then reads "✓ Odak modu hazır".
 import { html, raw } from "./html.js";
 import { getState, setSetting } from "./store.js";
-import { haptic } from "./device.js";
+import { haptic, platform } from "./device.js";
 import { acknowledgeSilenceForGood } from "./silence.js";
 
 // iPhone: Control Center comes down from the top-right corner.

@@ -3,7 +3,7 @@
 // otherwise a linked strategy's fixed bottom button leads straight to "04 Dene".
 import { html } from "../html.js";
 import { ARTICLE_KINDS, articleBySlug, bySlug, paragraphs } from "../content.js";
-import { accentStyle, icon } from "../art.js";
+import { accentStyle, icon, safeLink } from "../art.js";
 import { getState } from "../store.js";
 import { currentSession, finishSession, startSession } from "../timer.js";
 import { haptic, platform } from "../device.js";
@@ -68,7 +68,7 @@ export function articleView(slug) {
             <aside class="source">
               <p class="label">Kaynak</p>
               ${item.source.note ? html`<p>${item.source.note}</p>` : ""}
-              ${item.source.url ? html`<a href="${item.source.url}" target="_blank" rel="noopener">Kaynağı aç ↗</a>` : ""}
+              ${safeLink(item.source.url) ? html`<a href="${safeLink(item.source.url)}" target="_blank" rel="noopener">Kaynağı aç ↗</a>` : ""}
             </aside>` : ""}
         </div>
 
