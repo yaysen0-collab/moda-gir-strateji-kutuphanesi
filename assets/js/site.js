@@ -343,13 +343,15 @@ if (socialLinks.length) {
 
 const tapeHome = document.querySelector("[data-tape-home]");
 const tapeIntro = document.querySelector("[data-tape-intro]");
-if (tapeHome || tapeIntro) {
+// Story pages: the same deck at the bottom of the reading column (its own invitation text).
+const tapeStory = document.querySelector("[data-tape-story]");
+if (tapeHome || tapeIntro || tapeStory) {
   const english = document.documentElement.lang === "en";
   const words = english
     ? { insert: "Insert the tape", eject: "Eject the tape", back: "Back to the standard view", home: "Turn on reading mode", strategy: "Enter strategy mode" }
     : { insert: "Kaseti tak", eject: "Kaseti çıkar", back: "Standart görünüme dön", home: "Okuma modunu aç", strategy: "Strateji moduna gir" };
   const modeClass = tapeHome ? "home-strategy-mode" : "strategy-mode";
-  const invitation = tapeHome ? words.home : words.strategy;
+  const invitation = tapeHome ? words.home : tapeStory?.dataset.invitation || words.strategy;
   const tape = document.createElement("button");
   tape.type = "button";
   tape.className = tapeHome ? "strategy-tape hero-tape" : "strategy-tape";
@@ -392,9 +394,10 @@ if (tapeHome || tapeIntro) {
       themeSound.pause();
     }
   });
-  if (tapeHome) {
-    tapeHome.append(tape);
-    tapeHome.hidden = false;
+  if (tapeHome || tapeStory) {
+    const slot = tapeHome || tapeStory;
+    slot.append(tape);
+    slot.hidden = false;
   } else {
     tapeIntro.before(tape);
   }
