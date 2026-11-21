@@ -1,0 +1,17 @@
+// Moda Gir web sitesi ayarları. Değiştirip `npm run build` ve `npm run deploy` çalıştır.
+// Boş bırakılan adresler güvenli bir yedekle çalışır (aşağıdaki açıklamalara bak).
+window.MODA_GIR_AYARLAR = {
+  // Bülten aboneliği: formun POST edileceği adres (ör. Buttondown embed-subscribe ya da Formspree).
+  // Boşsa abonelik isteği e-posta uygulamasında hazır olarak açılır (CONTACT_EMAIL adresine).
+  NEWSLETTER_FORM_URL: "",
+
+  // İletişim formu: JSON kabul eden bir form servisi (ör. https://formspree.io/f/xxxx).
+  // Boşsa mesaj e-posta uygulamasında hazır olarak açılır. Doldurursan gizlilik metnini de güncelle.
+  CONTACT_FORM_URL: "",
+
+  CONTACT_EMAIL: "iletisim@modagir.app",
+
+  // Resmî hesaplar (https://…). Boş bırakılan bağlantı sayfada gösterilmez.
+  INSTAGRAM_URL: "",
+  YOUTUBE_URL: "",
+};

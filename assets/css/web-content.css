@@ -97,3 +97,44 @@
 .app-try-list{justify-content:center}
 .app-try-button{justify-self:center;text-align:left}
 @media(max-width:700px){.app-try-button{justify-self:stretch;justify-content:center}}
+[hidden]{display:none!important}
+/* İletişim sayfaları (/iletisim, /en/contact): Hakkımızda diliyle, 1080px ortalı sütun. */
+.wrap.page-read{width:min(1080px,calc(100% - 2 * clamp(20px,5.5vw,88px)));max-width:1080px;margin-inline:auto}
+.contact-hero .wrap{padding-block:clamp(56px,8vw,104px)}
+.contact-hero h1{margin:14px 0 18px;font-size:clamp(2.6rem,1.6rem + 4vw,4.6rem);line-height:1}
+.contact-hero p:not(.eyebrow){max-width:60ch;font-size:clamp(1rem,.95rem + .3vw,1.15rem);color:#efe9ff}
+.contact-section .contact-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(18px,2.8vw,34px);align-items:start}
+.contact-info{display:grid;gap:clamp(16px,2vw,22px)}
+.contact-card,.contact-form,.contact-success{display:grid;gap:12px;padding:clamp(22px,3vw,34px);border-radius:24px;background:#fff;border:1px solid #2f235421;box-shadow:0 12px 30px #28214f0f}
+.contact-card h2,.contact-form h2,.contact-success h2{margin:0;font-size:clamp(1.35rem,1.05rem + 1vw,1.8rem);line-height:1.15}
+.contact-card p{margin:0}
+.contact-email{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px;padding:10px 10px 10px 16px;border-radius:14px;background:#f4f1ff;border:1px dashed #6551dc66}
+.contact-email a{flex:1 1 180px;min-width:0;font-weight:700;color:#3b2a8f;overflow-wrap:anywhere;text-decoration:none}
+.copy-button{flex:none;min-height:40px;padding:8px 16px;border:0;border-radius:999px;background:#1a1230;color:#e2fc83;font:800 .7rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.copy-button.is-copied{background:#e2fc83;color:#1a1230}
+.copy-button:focus-visible,.social-link:focus-visible{outline:3px solid #6551dc;outline-offset:3px}
+.social-links{display:flex;flex-wrap:wrap;gap:10px}
+.social-link{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid #1a1230;color:#1a1230;font-weight:700;text-decoration:none}
+.social-link svg{width:20px;height:20px}.social-link:hover{background:#1a1230;color:#e2fc83}
+.contact-form{gap:16px}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:.88rem;color:#1d1838}
+.field input,.field select,.field textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #d7d1ee;border-radius:12px;background:#fff;color:#1d1838;font:inherit;font-size:1rem}
+.field textarea{resize:vertical;min-height:140px}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:3px solid #6551dc55;border-color:#6551dc}
+.field [aria-invalid=true]{border-color:#c0262d;background:#fff7f7}
+.field-error{min-height:1.1em;font-size:.8rem;font-weight:600;color:#b42318}
+.contact-submit{justify-self:start;min-height:50px;background:#e2fc83;color:#1a1230;border:0}
+.contact-submit:disabled{opacity:.6;cursor:progress}
+.form-status{margin:0;min-height:0;font-size:.88rem;font-weight:600;color:#b42318}.form-status:empty{display:none}
+.form-privacy{color:#6b6589;font-size:.8rem}
+.contact-success{justify-items:center;text-align:center;padding-block:clamp(34px,5vw,56px)}
+.contact-success p{margin:0;max-width:44ch;color:#4b4766}
+.success-mark{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#e2fc83;color:#1a1230;font:800 1.8rem/1 var(--sans);box-shadow:0 0 0 10px #e2fc8340}
+@media(max-width:860px){.contact-section .contact-grid{grid-template-columns:1fr}}
+/* Bülten: doğrulama ve onay mesajı */
+.newsletter-form input[aria-invalid=true]{outline:2px solid #ffb4b4;outline-offset:1px}
+.newsletter-status.is-error{color:#ffc9c9;font-weight:600}
+.newsletter-status.is-success{display:flex;align-items:center;gap:14px;max-width:520px;padding:16px 18px;border-radius:16px;background:#e2fc831f;border:1px solid #e2fc83;color:#fbf8ff;font-size:.95rem}
+.newsletter-status.is-success::before{content:"✓";flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e2fc83;color:#1a1230;font-weight:800}
+.en-note{margin-top:18px;font-size:.85rem;opacity:.75}

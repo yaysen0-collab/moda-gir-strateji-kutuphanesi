@@ -89,7 +89,7 @@ def decorate(html, nested=False, current=""):
     html = re.sub(r'<script defer src="(?:\.\./)?assets/js/web-content\.js"></script>', '', html)
     if 'assets/css/web-content.css' not in html:
         html = html.replace('</head>', f'<link rel="stylesheet" href="{prefix}assets/css/web-content.css"></head>')
-    links = [('index.html','Ana Sayfa'),('stratejiler.html','Stratejileri Keşfet'),('icerikler.html','Özgün İçerikler'),('kategoriler.html','Kategoriler'),('hakkimizda.html','Hakkımızda'),('index.html#bulten','Bülten')]
+    links = web.NAV['tr']
     nav = ''.join(f'<a href="{prefix}{href}"'+(' aria-current="page"' if current==href else '')+f'>{label}</a>' for href,label in links)
     html = re.sub(r'<nav aria-label="Ana menü">[\s\S]*?</nav>',lambda _: '<nav aria-label="Ana menü">'+nav+'</nav>',html,count=1)
     return html
@@ -218,23 +218,246 @@ def story_quote(article):
         raise SystemExit(f'Alıntı kesiti hikâyede yok: {article["slug"]}')
     return picked
 
-def quote_card(article, number):
+def quote_card(article, number, lang='tr'):
+    """Editoryal alıntı kartı. lang='en': EN_ARTICLES çevirisi (Türkçe hikâyeye bağlanır)."""
     c = palette(article.get('accentColor') or '#4936B9')
     href = f'icerikler/{article["slug"]}.html'
     ink = '#1A1230' if c['light'] else '#FFFFFF'
     on_ink = '#FFFFFF' if c['light'] else c['deep']  # "Hikâyeyi Oku" düğmesindeki yazı
-    quote = story_quote(article)
+    if lang == 'en':
+        tr = EN_ARTICLES[article['slug']]
+        quote, role_text, summary = tr['quote'], tr['role'], tr['summary']
+        archive, read, extra = 'Archive Nº', 'Read the story', ' hreflang="tr"'
+    else:
+        quote, role_text, summary = story_quote(article), article.get('role'), article['summary']
+        archive, read, extra = 'Arşiv Nº', 'Hikâyeyi Oku', ''
     size = 'is-short' if len(quote) < 40 else 'is-long' if len(quote) > 110 else ''
-    role = f'<small>{e(article["role"])}</small>' if article.get('role') else ''
+    role = f'<small>{e(role_text)}</small>' if role_text else ''
     return (f'<article class="quote-card {size}" style="--q-deep:{c["deep"]};--q:{c["mid"]};--q-bright:{c["bright"]};--q-ink:{ink};--q-on-ink:{on_ink}">'
             f'<div class="quote-head"><p class="quote-person"><strong>{e(article["person"])}</strong>{role}</p>'
-            f'<span class="quote-tape">{CASSETTE_ICON}Arşiv Nº {number:02}</span></div>'
+            f'<span class="quote-tape">{CASSETTE_ICON}{archive} {number:02}</span></div>'
             f'<blockquote class="quote-text"><p>“{e(quote)}”</p></blockquote>'
-            f'<div class="quote-foot"><p>{e(article["summary"])}</p>'
-            f'<a class="quote-link" href="{href}">Hikâyeyi Oku <span aria-hidden="true">→</span></a></div></article>')
+            f'<div class="quote-foot"><p>{e(summary)}</p>'
+            f'<a class="quote-link" href="{href}"{extra}>{read} <span aria-hidden="true">→</span></a></div></article>')
 
 def app_promo():
     return '''<section class="section app-launch" id="uygulama" aria-labelledby="app-launch-title"><div class="wrap"><div class="app-launch-panel"><div class="app-launch-copy"><p class="eyebrow">Moda Gir · Çok yakında</p><h2 id="app-launch-title">Biraz daha az gürültü.<br><em>Biraz daha sen.</em></h2><p>Sevdiğin stratejiler ve kendi odak alanın, yakında cebinde. Moda Gir uygulaması için hazırlanıyoruz.</p><div class="app-store-soon"><svg aria-hidden="true" viewBox="0 0 24 28" fill="currentColor"><path d="M17 6c1-1 2-3 2-5-2 0-4 1-5 2-1 1-2 3-2 5 2 0 4-1 5-2ZM21 16c0-3 2-5 3-5-1-2-3-3-5-3-2 0-3 1-5 1s-3-1-5-1c-3 0-6 3-6 7 0 3 1 7 3 10 1 2 2 3 4 3s3-1 5-1 3 1 5 1c2 0 3-2 4-4 1-2 2-4 2-4-3-1-5-2-5-4Z"/></svg><span><small>Uygulamamız yakında</small><strong>App Store’da</strong></span><span class="soon-dot" aria-hidden="true"></span></div></div><div class="app-launch-visual"><span class="app-orbit app-orbit--one" aria-hidden="true"></span><span class="app-orbit app-orbit--two" aria-hidden="true"></span><span class="app-spark" aria-hidden="true">✦</span><img src="assets/images/moda-gir-app-icon-512.png" srcset="assets/images/moda-gir-app-icon-512.png 512w, assets/images/moda-gir-app-icon-1024.png 1024w" sizes="(max-width:700px) 138px, 158px" width="512" height="512" alt="Moda Gir uygulama logosu" loading="lazy" decoding="async"><span class="app-icon-caption">Kendi moduna geç.</span></div></div></div></section>'''
+
+
+# ---------------------------------------------------------------- İngilizce ana sayfa (en.html)
+# İçerik Türkçe; İngilizce sayfa vitrinidir. Öne çıkan stratejiler ve hikâyeler bu çevirilerle gösterilir,
+# bağlantılar Türkçe sayfalara gider (hreflang="tr"). Çevirisi olmayan strateji/hikâye İngilizce
+# sayfada atlanır (uyarı yazılır). Alıntılar Türkçeden çevrilmiştir; bölüm girişinde belirtilir.
+CATEGORY_EN = {'odaklanma': 'Focus', 'karar-verme': 'Decision-making', 'ogrenme': 'Learning',
+               'zaman-yonetimi': 'Time management', 'disiplin': 'Discipline', 'yaraticilik': 'Creativity'}
+EN_STRATEGIES = {
+    'once-malzemeyi-topla-sonra-yola-cik': {
+        'title': 'Gather Your Material First, Then Set Off (The Archive Rule)',
+        'summary': 'Instead of getting lost between tabs looking things up mid-task, gather all your sources and notes in one place beforehand.',
+        'steps': ["Why does your focus break within seconds? The moment you start producing and reach for the browser to ‘just check something’, your brain switches into shallow search mode.",
+                  "Separate gathering from producing: Jules Verne collected newspaper clippings and scientific notes in boxes of more than 20,000 index cards in advance.",
+                  "Set up a materials desk before you work: prepare every document, link and note you need side by side in a single folder.",
+                  "Before you start a session, ask yourself the questions below."],
+    },
+    'surekli-yari-dikkat-tuzagi': {
+        'title': 'Win Your Attention Back',
+        'summary': 'Notice when following on-screen notifications keeps you from focusing on the task in front of you, and bring your mind back to a single centre.',
+    },
+    'odagini-tek-bir-mekana-muhurle-baglama-bagli-bellek': {
+        'title': 'Seal Your Focus to a Single Place',
+        'summary': 'Working in bed or at the dinner table mixes up your brain’s rest and focus signals; give it one dedicated work corner and sitting there will trigger focus automatically.',
+    },
+}
+EN_ARTICLES = {
+    'bager-akbay-rituelsiz-derin-odak': {
+        'role': 'Designer, Artist & Educator',
+        'quote': 'When I dive into a problem, someone needs to ask, ‘we’re not going to die, are we?’ Because I dive so deep that I can forget everything.',
+        'summary': 'Instead of strict rules and mechanical rituals: deep dives (hyperfocus) that start on their own, out of genuine curiosity or the wish to make at least one person happy.',
+    },
+    'murat-gulsoy-defter-tutmak': {
+        'role': 'Writer & Academic',
+        'quote': 'Keeping a notebook.',
+        'summary': 'He keeps a notebook regularly to clear his mind of clutter and protect his discipline as a writer.',
+    },
+    'ebru-ataca-istikrar-tekrar-ve-hayal-gucu': {
+        'role': 'Founder of Okul Destek Derneği & Educator',
+        'quote': '…constantly imagining, researching and asking ‘what more could this be?’',
+        'summary': 'She relies on consistency and repetition to go deeper in her work, and on constant imagining and research to become more productive.',
+    },
+    'cok-yogunum-dusuncesi-zihnin-bir-uretimi': {
+        'role': 'Radio Host & Storyteller',
+        'quote': 'The thought ‘I’m too busy’ is also a product of the mind, I think.',
+        'summary': 'The story of a storyteller who, instead of rushing to keep up, lets go of what he cannot change and calmly focuses on what he can do, building his own quiet harbour.',
+    },
+    '10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis': {
+        'role': 'Technology & Sustainability Communicator',
+        'quote': 'I get motivated when I’m passing on what I know to people and being useful to them.',
+        'summary': 'A way of producing that isn’t about forcing himself at the desk: ten months a year fed by people and travel, then July and August with all the digital noise switched off.',
+    },
+}
+EN_STEP_NAMES = ['Discover', 'Understand', 'Adapt it', 'Try']
+
+def en_card(strategy):
+    tr = EN_STRATEGIES[strategy['slug']]
+    href = f'stratejiler/{strategy["slug"]}.html'
+    title = e(tr['title'])
+    credit = f'<p class="credit">{e(strategy["person"])}</p>' if strategy.get('person') else ''
+    return (f'<article class="card" data-category="{strategy["category"]}"><div class="generated-card-cover">{card_art(strategy)}</div>'
+            f'<div class="card-body"><p class="label">{CATEGORY_EN[strategy["category"]]} · {strategy["minutes"]} min</p>'
+            f'<h3><a href="{href}" hreflang="tr">{title}</a></h3><p>{e(tr["summary"])}</p>{credit}'
+            f'<a class="action" href="{href}" hreflang="tr" aria-label="Explore {title} (in Turkish)">Explore the strategy<span aria-hidden="true">↗</span></a></div></article>')
+
+def en_home(strategies, articles):
+    featured = [x for x in strategies if x['slug'] in EN_STRATEGIES][:3]
+    stories = [a for a in articles if a['slug'] in EN_ARTICLES]
+    for missing in [a['title'] for a in articles if a['slug'] not in EN_ARTICLES]:
+        print(f'UYARI · İngilizce sayfada çevirisi olmayan hikâye atlandı: {missing}')
+    first = featured[0]
+    first_en = EN_STRATEGIES[first['slug']]
+    hero = (f'<a class="hero-figure strategy-preview" href="stratejiler/{first["slug"]}.html" hreflang="tr"><div class="strategy-sheet">'
+            f'<p class="eyebrow">{CATEGORY_EN[first["category"]]} · {first["minutes"]} min</p><h2>{e(first_en["title"])}</h2>'
+            f'<p>{e(first_en["summary"])}</p><span class="action">Explore the strategy <span aria-hidden="true">↗</span></span></div></a>')
+    topics = ''.join(f'<a href="stratejiler.html?kategori={key}" hreflang="tr">{label}</a>' for key, label in CATEGORY_EN.items())
+    steps = ''.join(
+        f'<li class="step"><details name="how"{" open" if n == 0 else ""}><summary><span class="num" aria-hidden="true">{n + 1:02}</span>{EN_STEP_NAMES[n]}</summary>'
+        f'<div class="step-copy"><p>{e(text)}</p><a href="stratejiler/{first["slug"]}.html" hreflang="tr">Open the strategy →</a></div></details></li>'
+        for n, text in enumerate(first_en.get('steps', [])))
+    link = app_link()
+    store = app_config()[0]
+    promo = app_promo().replace('<div class="app-store-soon">', f'<a class="app-store-soon" href="{e(link["href"])}"{link_attrs(link)}>', 1)
+    promo = promo.replace('<span class="soon-dot" aria-hidden="true"></span></div>', '<span class="soon-dot" aria-hidden="true"></span></a>', 1)
+    for a, b in [('Moda Gir · Çok yakında', 'Moda Gir · iOS' if store else 'Moda Gir · Coming soon'),
+                 ('Biraz daha az gürültü.<br><em>Biraz daha sen.</em>', 'A little less noise.<br><em>A little more you.</em>'),
+                 ('Sevdiğin stratejiler ve kendi odak alanın, yakında cebinde. Moda Gir uygulaması için hazırlanıyoruz.',
+                  'Your favourite strategies and your own focus space, soon in your pocket. We’re getting the Moda Gir app ready.'),
+                 ('<small>Uygulamamız yakında</small>', '<small>Download now</small>' if store else '<small>Coming soon</small>'),
+                 ('<strong>App Store’da</strong>', '<strong>on the App Store</strong>'),
+                 ('alt="Moda Gir uygulama logosu"', 'alt="Moda Gir app icon"'),
+                 ('Kendi moduna geç.', 'Switch into your mode.'),
+                 ('id="uygulama"', 'id="app"')]:
+        assert a in promo, a
+        promo = promo.replace(a, b, 1)
+    cards = ''.join(quote_card(a, n, 'en') for n, a in enumerate(stories, 1))
+    body = f"""<section class="hero-stage" aria-labelledby="hero-title"><div class="wrap hero-grid">
+<div class="hero-copy"><p class="eyebrow issue">Moda Gir strategy library</p>
+<h1 id="hero-title">Small ideas. <em>Real experiments.</em></h1>
+<p>Explore the methods successful people use. Pick one, adapt it to your life and try it today with one small step.</p>
+<div class="hero-actions"><a class="action button" href="stratejiler.html" hreflang="tr">Explore strategies<span aria-hidden="true">→</span></a><a class="action under" href="#how-it-works">How it works</a></div>
+</div>
+{hero}
+<div data-tape-home hidden></div>
+</div></section>
+<div class="topic-band"><div class="wrap"><strong>Explore by topic</strong>
+<div class="topic-links">{topics}</div></div></div>
+<section class="section dark featured"><div class="wrap"><p class="eyebrow">Editor’s picks</p><div class="section-head"><h2>Featured strategies</h2><a class="action under" href="stratejiler.html" hreflang="tr">See all strategies<span aria-hidden="true">→</span></a></div><div class="cards">{''.join(en_card(x) for x in featured)}</div><p class="en-note">The full strategy library and the stories are in Turkish.</p></div></section>
+<section class="section paper" id="ozgun-icerikler"><div class="wrap"><div class="page-intro"><p class="eyebrow" id="stories">From the founder’s selection · Original stories</p><h2>Real names,<br>real stories.</h2><p>Real focus stories and everyday strategies that our founder gathered directly from accomplished people by email. Quotes are translated from Turkish.</p></div><div class="quote-list">{cards}</div></div></section>
+<section class="section paper how" id="how-it-works"><div class="wrap how-layout">
+<div class="how-intro"><p class="eyebrow">How it works</p><h2>Put an idea <em>into action.</em></h2><p>See the four steps through {e(first_en["title"])}.</p></div><ol class="steps">{steps}</ol>
+</div></section>
+<section class="manifesto" id="manifesto" aria-label="Manifesto"><div class="wrap manifesto-inner"><p class="eyebrow">Manifesto</p><blockquote>“You can’t live the lives of successful people. But you can try <em>one method</em> from their experience in your own life.”</blockquote>
+</div></section>
+<section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+  <div class="wrap newsletter-grid">
+    <div>
+      <p class="eyebrow">Moda Gir newsletter</p>
+      <h2 id="newsletter-title">One person,<br> <span>one method, every week.</span></h2>
+      <p>We’ll email you one person’s approach, a small step you can try and a link to read more.</p>
+      <form class="newsletter-form" method="post" data-newsletter-form novalidate
+        data-msg-invalid="Please enter a valid email address." data-msg-ok="Thank you! Check your inbox to confirm your subscription."
+        data-msg-mail="Your email app has opened with your request ready. Tap Send and your subscription request will reach us."
+        data-msg-error="We couldn’t complete your subscription right now. Please try again in a moment."
+        data-mail-subject="[Moda Gir] Newsletter subscription" data-mail-body="I’d like to subscribe to the Moda Gir newsletter:">
+        <label for="newsletter-email">Your email address</label>
+        <div><input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="action button" type="submit">Subscribe <span aria-hidden="true">→</span></button></div>
+        <input type="hidden" name="embed" value="1">
+        <small>You can unsubscribe at any time with the link in our emails.</small>
+      </form>
+      <p class="newsletter-status" data-newsletter-status role="status" aria-live="polite" tabindex="-1" hidden></p>
+    </div>
+  </div>
+</section>
+{promo}"""
+    return web.page('en', 'Moda Gir · Strategy Library', 'Discover the concrete methods successful people use, adapt them to yourself and try them in your own life.',
+                    body, current='en.html', alternate='index.html')
+
+# ---------------------------------------------------------------- iletişim sayfaları (iletisim.html, en/contact.html)
+CONTACT = {
+    'tr': {
+        'title': 'İletişim · Moda Gir', 'eyebrow': 'Moda Gir · İletişim', 'h1': 'İletişim',
+        'intro': 'Moda Gir hakkında soruların, iş birliği önerilerin veya kendi odaklanma hikâyeni paylaşmak için bize ulaşabilirsin.',
+        'card_label': 'Destek & röportaj', 'card_title': 'Doğrudan yaz',
+        'card_text': 'Soruların, iş birliği önerilerin ve röportaj talepleri için:', 'copy': 'Kopyala', 'copied': 'Kopyalandı ✓',
+        'copy_label': 'E-posta adresini kopyala', 'follow': 'Bizi takip et',
+        'form_title': 'Hızlı iletişim formu', 'name': 'Adın', 'email': 'E-posta adresin', 'topic': 'Konu', 'topic_pick': 'Bir konu seç',
+        'topics': ['Genel soru', 'İş birliği önerisi', 'Odaklanma hikâyem / röportaj', 'Destek / hata bildirimi'],
+        'message': 'Mesajın', 'message_ph': 'Bize ne anlatmak istersin?', 'send': 'Gönder',
+        'privacy': 'Gönderdiğin bilgileri yalnızca sana yanıt vermek için kullanırız.',
+        'err_name': 'Lütfen adını yaz.', 'err_email': 'Lütfen geçerli bir e-posta adresi yaz.',
+        'err_topic': 'Lütfen bir konu seç.', 'err_message': 'Lütfen en az 10 karakterlik bir mesaj yaz.',
+        'msg_sent': 'Mesajın bize ulaştı. Yanıtımız yazdığın e-posta adresine gelecek.',
+        'msg_mail': 'E-posta uygulaman mesajın hazır şekilde açıldı. Orada Gönder’e dokunduğunda mesajın bize ulaşır.',
+        'msg_error': 'Mesajın şu an gönderilemedi. Lütfen yeniden dene ya da doğrudan e-posta ile yaz.',
+        'thanks': 'Teşekkürler!', 'again': 'Yeni mesaj yaz', 'path': 'iletisim.html', 'other': 'en/contact.html',
+        'description': 'Moda Gir ile iletişime geç: sorular, iş birliği önerileri ve odaklanma hikâyeleri için.',
+    },
+    'en': {
+        'title': 'Contact · Moda Gir', 'eyebrow': 'Moda Gir · Contact', 'h1': 'Contact',
+        'intro': 'Have a question about Moda Gir, an idea for working together, or a focus story of your own to share? Get in touch.',
+        'card_label': 'Support & interviews', 'card_title': 'Write to us directly',
+        'card_text': 'For questions, collaboration ideas and interview requests:', 'copy': 'Copy', 'copied': 'Copied ✓',
+        'copy_label': 'Copy the email address', 'follow': 'Follow us',
+        'form_title': 'Quick contact form', 'name': 'Your name', 'email': 'Your email address', 'topic': 'Topic', 'topic_pick': 'Choose a topic',
+        'topics': ['General question', 'Collaboration idea', 'My focus story / interview', 'Support / bug report'],
+        'message': 'Your message', 'message_ph': 'What would you like to tell us?', 'send': 'Send',
+        'privacy': 'We only use what you send us to reply to you.',
+        'err_name': 'Please enter your name.', 'err_email': 'Please enter a valid email address.',
+        'err_topic': 'Please choose a topic.', 'err_message': 'Please write a message of at least 10 characters.',
+        'msg_sent': 'Your message has reached us. Our reply will come to the email address you entered.',
+        'msg_mail': 'Your email app has opened with your message ready. Tap Send there and it will reach us.',
+        'msg_error': 'Your message couldn’t be sent right now. Please try again or write to us by email.',
+        'thanks': 'Thank you!', 'again': 'Write another message', 'path': 'en/contact.html', 'other': 'iletisim.html',
+        'description': 'Get in touch with Moda Gir: questions, collaboration ideas and focus stories.',
+    },
+}
+SOCIAL_ICONS = {
+    'instagram': '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
+    'youtube': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>',
+}
+
+def contact_page(lang):
+    t = CONTACT[lang]
+    email = app_config()[2]
+    prefix = '../' if '/' in t['path'] else ''
+    options = ''.join(f'<option>{e(x)}</option>' for x in t['topics'])
+    social = ''.join(f'<a class="social-link" data-social="{key}" href="#" target="_blank" rel="noopener" hidden>{SOCIAL_ICONS[key]}<span>{label}</span></a>'
+                     for key, label in (('instagram', 'Instagram'), ('youtube', 'YouTube')))
+    field_error = lambda name: f'<small class="field-error" data-error-for="{name}" id="{name}-hata" aria-live="polite"></small>'
+    body = f"""<section class="about-hero contact-hero" aria-labelledby="contact-title"><div class="wrap page-read">
+<p class="eyebrow">{t["eyebrow"]}</p><h1 id="contact-title">{t["h1"]}</h1><p>{e(t["intro"])}</p></div></section>
+<section class="section paper contact-section"><div class="wrap page-read contact-grid">
+<div class="contact-info">
+<div class="contact-card"><p class="label">{t["card_label"]}</p><h2>{t["card_title"]}</h2><p>{t["card_text"]}</p>
+<div class="contact-email"><a href="mailto:{email}">{email}</a><button type="button" class="copy-button" data-copy="{email}" data-copied="{t["copied"]}" aria-label="{t["copy_label"]}">{t["copy"]}</button></div></div>
+<div class="contact-card" data-social-list hidden><p class="label">{t["follow"]}</p><div class="social-links">{social}</div></div>
+</div>
+<div class="contact-main">
+<form class="contact-form" data-contact-form novalidate
+ data-err-name="{e(t["err_name"])}" data-err-email="{e(t["err_email"])}" data-err-topic="{e(t["err_topic"])}" data-err-message="{e(t["err_message"])}"
+ data-msg-sent="{e(t["msg_sent"])}" data-msg-mail="{e(t["msg_mail"])}" data-msg-error="{e(t["msg_error"])}">
+<h2>{t["form_title"]}</h2>
+<div class="field"><label for="contact-name">{t["name"]}</label><input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="name-hata">{field_error('name')}</div>
+<div class="field"><label for="contact-email">{t["email"]}</label><input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="email-hata">{field_error('email')}</div>
+<div class="field"><label for="contact-topic">{t["topic"]}</label><select id="contact-topic" name="topic" required aria-describedby="topic-hata"><option value="">{t["topic_pick"]}</option>{options}</select>{field_error('topic')}</div>
+<div class="field"><label for="contact-message">{t["message"]}</label><textarea id="contact-message" name="message" rows="6" required placeholder="{e(t["message_ph"])}" aria-describedby="message-hata"></textarea>{field_error('message')}</div>
+<button class="action button contact-submit" type="submit">{t["send"]} <span aria-hidden="true">→</span></button>
+<p class="form-status" data-form-status role="alert"></p>
+<small class="form-privacy">{t["privacy"]}</small>
+</form>
+<div class="contact-success" data-contact-success tabindex="-1" hidden><span class="success-mark" aria-hidden="true">✓</span>
+<h2>{t["thanks"]}</h2><p data-success-text></p><button type="button" class="action under" data-contact-again>{t["again"]}</button></div>
+</div>
+</div></section>"""
+    return web.page(lang, t['title'], t['description'], body, prefix=prefix, current=t['path'], alternate=t['other'])
 
 
 def pages():
@@ -272,6 +495,8 @@ def pages():
     root_shell=re.sub(r'(href|src)="\.\./',r'\1="',root_shell)
     output['icerikler.html']=root_shell
     output['hakkinda.html']=about_redirect()
+    output['iletisim.html']=contact_page('tr')
+    output['en/contact.html']=contact_page('en')
     # Ana sayfadaki özgün içerik listesi; id, yeniden üretimde bölümü bulup yenilemek için.
     home_listing = listing.replace('<h1>', '<h2>').replace('</h1>', '</h2>').replace('<section class="section paper">', '<section class="section paper" id="ozgun-icerikler">', 1)
     # The home "App Store'da" badge follows the same link as the app card.
@@ -291,6 +516,7 @@ def pages():
         raise SystemExit('Ana sayfada "Öne çıkan stratejiler" bölümü bulunamadı.')
     home=home[:featured_end.end()]+home_listing+home[featured_end.end():]
     output['index.html']=home.replace('</main>',additions+'</main>')
+    output['en.html']=en_home(strategies, articles)
     # Web presentation titles remain independent from protected mobile content.
     short_titles = {
         'surekli-yari-dikkat-tuzagi':'Dikkatini geri kazan',

@@ -22,37 +22,98 @@ STEP_TITLES = {
 }
 PUBLIC_PAGES = ("index.html", "stratejiler.html", "kategoriler.html", "hakkimizda.html", "en.html")
 
-BRAND = ('<a class="brand" href="../index.html" aria-label="Moda Gir ana sayfa"><span class="brand-mark mode-mark" aria-hidden="true">'
-         '<span></span><span></span><span></span></span><span><strong>MODA GİR</strong><small>STRATEJİ KÜTÜPHANESİ</small></span></a>')
-
-# Alt klasördeki sayfalar için (bağlantılar ../ ile başlar). Menü bağlantılarını
-# web-icerik-aktar.py içindeki decorate() her sayfada yeniden yazar.
-HEADER = (
-    f'<header id="ust"><div class="wrap header-row">{BRAND}<details class="menu"><summary>Menü</summary></details>'
-    '<nav aria-label="Ana menü"><a href="../index.html">Ana Sayfa</a><a href="../stratejiler.html">Stratejileri Keşfet</a>'
-    '<a href="../kategoriler.html">Kategoriler</a><a href="../hakkimizda.html">Hakkımızda</a><a href="../index.html#bulten">Bülten</a></nav>'
-    '<a class="action header-cta" href="../stratejiler.html">Kütüphaneye Git<span aria-hidden="true">→</span></a>'
-    '<div class="language-switch" role="group" aria-label="Dil">\n'
-    '      <span aria-current="true" aria-label="Türkçe">TR</span>\n'
-    '      <a href="../en.html" lang="en" hreflang="en" aria-label="English preview">EN</a>\n'
-    '    </div></div></header>'
-)
-
 WEEKLY = ('<div class="weekly"><p class="label">Moda Gir bülteni</p>'
           '<a class="action" href="{prefix}index.html#bulten">Bülteni keşfet <span aria-hidden="true">→</span></a></div>')
 
-FOOTER = (
-    f'<footer class="footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand">{BRAND}'
-    '<p>Güçlü fikirleri keşfet, özünü anla<br>ve kendi hayatında dene.</p></div>'
-    '<div class="footer-links"><p class="label">Keşfet</p><a href="../stratejiler.html">Tüm Stratejiler</a>'
-    '<a href="../kategoriler.html">Kategoriler</a><a href="../index.html#nasil-calisir">Nasıl Çalışır?</a></div>'
-    '<div class="footer-links"><p class="label">Moda Gir</p><a href="../hakkimizda.html">Hakkımızda</a>'
-    '<a href="../index.html#manifesto">Manifesto</a></div>'
-    + WEEKLY.format(prefix="../") +
-    '</div><div class="footer-bottom"><span>© 2026 Moda Gir. Tüm hakları saklıdır.</span>'
-    '<a href="#ust">Yukarı dön ↑</a></div></div></footer>'
-)
+# Üst menü ve alt bilgi, iki dilde. "tr_only": İngilizce sayfadan Türkçe içeriğe giden bağlantı (hreflang="tr").
+NAV = {
+    'tr': [('index.html', 'Ana Sayfa'), ('stratejiler.html', 'Stratejileri Keşfet'), ('icerikler.html', 'Özgün İçerikler'),
+           ('kategoriler.html', 'Kategoriler'), ('hakkimizda.html', 'Hakkımızda'), ('iletisim.html', 'İletişim'),
+           ('index.html#bulten', 'Bülten')],
+    'en': [('en.html', 'Home'), ('stratejiler.html', 'Strategies', 'tr_only'), ('en.html#stories', 'Stories'),
+           ('hakkimizda.html', 'About', 'tr_only'), ('en/contact.html', 'Contact'), ('en.html#newsletter', 'Newsletter')],
+}
+COPY = {
+    'tr': {'home': 'index.html', 'home_label': 'Moda Gir ana sayfa', 'library': 'STRATEJİ KÜTÜPHANESİ', 'menu': 'Menü',
+           'nav_label': 'Ana menü', 'cta': 'Kütüphaneye Git', 'skip': 'İçeriğe geç', 'lang_group': 'Dil',
+           'tagline': 'Güçlü fikirleri keşfet, özünü anla<br>ve kendi hayatında dene.',
+           'explore': 'Keşfet', 'all': 'Tüm Stratejiler', 'cats': 'Kategoriler', 'how': 'Nasıl Çalışır?',
+           'about': 'Hakkımızda', 'contact': 'İletişim', 'copyright': '© 2026 Moda Gir. Tüm hakları saklıdır.', 'top': 'Yukarı dön ↑'},
+    'en': {'home': 'en.html', 'home_label': 'Moda Gir home', 'library': 'STRATEGY LIBRARY', 'menu': 'Menu',
+           'nav_label': 'Main menu', 'cta': 'Go to the library', 'skip': 'Skip to content', 'lang_group': 'Language',
+           'tagline': 'Discover powerful ideas, grasp their essence<br>and try them in your own life.',
+           'explore': 'Explore', 'all': 'All strategies', 'cats': 'Stories', 'how': 'How it works',
+           'about': 'About', 'contact': 'Contact', 'copyright': '© 2026 Moda Gir. All rights reserved.', 'top': 'Back to top ↑'},
+}
 
+def brand(lang, prefix):
+    c = COPY[lang]
+    return (f'<a class="brand" href="{prefix}{c["home"]}" aria-label="{c["home_label"]}"><span class="brand-mark mode-mark" aria-hidden="true">'
+            f'<span></span><span></span><span></span></span><span><strong>MODA GİR</strong><small>{c["library"]}</small></span></a>')
+
+def _link(item, prefix, current):
+    href, label, *flag = item
+    extra = ' hreflang="tr"' if flag else ''
+    here = ' aria-current="page"' if href == current else ''
+    return f'<a href="{prefix}{href}"{extra}{here}>{label}</a>'
+
+def header_html(lang, prefix='', current='', alternate=''):
+    """alternate: the same page in the other language (path from the site root)."""
+    c = COPY[lang]
+    nav = ''.join(_link(item, prefix, current) for item in NAV[lang])
+    if lang == 'tr':
+        switch = ('<span aria-current="true" aria-label="Türkçe">TR</span>'
+                  f'<a href="{prefix}{alternate or "en.html"}" lang="en" hreflang="en" aria-label="English">EN</a>')
+        library = f'{prefix}stratejiler.html'
+    else:
+        switch = (f'<a href="{prefix}{alternate or "index.html"}" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a>'
+                  '<span aria-current="true" aria-label="English">EN</span>')
+        library = f'{prefix}stratejiler.html" hreflang="tr'
+    return (f'<header id="ust"><div class="wrap header-row">{brand(lang, prefix)}<details class="menu"><summary>{c["menu"]}</summary></details>'
+            f'<nav aria-label="{c["nav_label"]}">{nav}</nav>'
+            f'<a class="action header-cta" href="{library}">{c["cta"]}<span aria-hidden="true">→</span></a>'
+            f'<div class="language-switch" role="group" aria-label="{c["lang_group"]}">\n      {switch}\n    </div></div></header>')
+
+def footer_html(lang, prefix=''):
+    c = COPY[lang]
+    if lang == 'tr':
+        explore = (f'<a href="{prefix}stratejiler.html">{c["all"]}</a><a href="{prefix}kategoriler.html">{c["cats"]}</a>'
+                   f'<a href="{prefix}index.html#nasil-calisir">{c["how"]}</a>')
+        about = (f'<a href="{prefix}hakkimizda.html">{c["about"]}</a><a href="{prefix}iletisim.html">{c["contact"]}</a>'
+                 f'<a href="{prefix}index.html#manifesto">Manifesto</a>')
+        weekly = WEEKLY.format(prefix=prefix)
+    else:
+        explore = (f'<a href="{prefix}stratejiler.html" hreflang="tr">{c["all"]}</a><a href="{prefix}en.html#stories">{c["cats"]}</a>'
+                   f'<a href="{prefix}en.html#how-it-works">{c["how"]}</a>')
+        about = (f'<a href="{prefix}hakkimizda.html" hreflang="tr">{c["about"]}</a><a href="{prefix}en/contact.html">{c["contact"]}</a>'
+                 f'<a href="{prefix}en.html#manifesto">Manifesto</a>')
+        weekly = ('<div class="weekly"><p class="label">Moda Gir newsletter</p>'
+                  f'<a class="action" href="{prefix}en.html#newsletter">Get the newsletter <span aria-hidden="true">→</span></a></div>')
+    return (f'<footer class="footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand">{brand(lang, prefix)}'
+            f'<p>{c["tagline"]}</p></div>'
+            f'<div class="footer-links"><p class="label">{c["explore"]}</p>{explore}</div>'
+            f'<div class="footer-links"><p class="label">Moda Gir</p>{about}</div>{weekly}'
+            f'</div><div class="footer-bottom"><span>{c["copyright"]}</span>'
+            f'<a href="#ust">{c["top"]}</a></div></div></footer>')
+
+# Alt klasördeki Türkçe sayfalar için (bağlantılar ../ ile başlar). Menüyü decorate() yeniden yazar.
+HEADER = header_html('tr', '../')
+FOOTER = footer_html('tr', '../')
+
+def page(lang, title, description, body, *, prefix='', current='', alternate='', body_class='hero'):
+    """Kök ya da alt klasördeki iki dilli sayfa kabuğu (iletişim, İngilizce ana sayfa)."""
+    c = COPY[lang]
+    locale = 'tr_TR' if lang == 'tr' else 'en_US'
+    return f"""<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title><meta name="description" content="{escape(description)}">
+<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}">
+<meta property="og:type" content="website"><meta property="og:locale" content="{locale}"><meta property="og:site_name" content="Moda Gir">
+<link rel="icon" href="{prefix}assets/images/moda-gir-icon.png" type="image/png">
+<link rel="stylesheet" href="{prefix}assets/css/site.css"><link rel="stylesheet" href="{prefix}assets/css/visual.css"><link rel="stylesheet" href="{prefix}assets/css/web-content.css">
+<script defer src="{prefix}assets/js/ayarlar.js"></script><script defer src="{prefix}assets/js/site.js"></script></head>
+<body class="{body_class}"><a class="skip" href="#icerik">{c["skip"]}</a>{header_html(lang, prefix, current, alternate)}
+<main id="icerik">{body}</main>{footer_html(lang, prefix)}</body></html>"""
 
 def read(path):
     return (ROOT / path).read_text(encoding="utf-8")

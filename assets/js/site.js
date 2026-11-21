@@ -142,14 +142,76 @@ if (calendar) {
     setTimeout(() => URL.revokeObjectURL(href), 1000);
   });
 }
+// ---------------------------------------------------------------- ayarlar (assets/js/ayarlar.js)
+const siteSettings = window.MODA_GIR_AYARLAR || {};
+const contactEmail = siteSettings.CONTACT_EMAIL || "iletisim@modagir.app";
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/** An https:// address from the settings, or "" (anything else is ignored). */
+const httpsSetting = value => {
+  try {
+    return typeof value === "string" && new URL(value).protocol === "https:" ? value : "";
+  } catch {
+    return "";
+  }
+};
+const mailto = (subject, body) =>
+  `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+// ---------------------------------------------------------------- bülten
 const newsletterForm = document.querySelector("[data-newsletter-form]");
 if (newsletterForm) {
   const { buttondownUsername, issue } = window.modaGirBulten || {};
-  if (typeof buttondownUsername === "string" && /^[a-z0-9][a-z0-9_-]*$/i.test(buttondownUsername)) {
-    newsletterForm.action = "https://buttondown.com/api/emails/embed-subscribe/" + encodeURIComponent(buttondownUsername);
-    newsletterForm.hidden = false;
-    document.querySelector("[data-newsletter-status]").hidden = true;
-  }
+  const buttondown = typeof buttondownUsername === "string" && /^[a-z0-9][a-z0-9_-]*$/i.test(buttondownUsername)
+    ? "https://buttondown.com/api/emails/embed-subscribe/" + encodeURIComponent(buttondownUsername) : "";
+  const endpoint = httpsSetting(siteSettings.NEWSLETTER_FORM_URL) || buttondown;
+  const status = document.querySelector("[data-newsletter-status]");
+  const input = newsletterForm.querySelector("input[type=email]");
+  const submit = newsletterForm.querySelector("[type=submit]");
+  const text = newsletterForm.dataset;
+  if (endpoint) newsletterForm.action = endpoint;
+  newsletterForm.hidden = false;
+
+  const say = (message, kind) => {
+    status.textContent = message;
+    status.classList.toggle("is-success", kind === "success");
+    status.classList.toggle("is-error", kind === "error");
+    status.hidden = !message;
+  };
+  const done = message => {
+    newsletterForm.hidden = true;
+    say(message, "success");
+    status.focus({ preventScroll: true });
+  };
+  input.addEventListener("input", () => {
+    if (input.getAttribute("aria-invalid") === "true" && EMAIL_PATTERN.test(input.value.trim())) {
+      input.removeAttribute("aria-invalid");
+      say("", null);
+    }
+  });
+  newsletterForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const email = input.value.trim();
+    if (!EMAIL_PATTERN.test(email)) {
+      input.setAttribute("aria-invalid", "true");
+      say(text.msgInvalid, "error");
+      input.focus();
+      return;
+    }
+    input.removeAttribute("aria-invalid");
+    if (!endpoint) {
+      // No subscription service configured yet: the request goes out by e-mail.
+      location.href = mailto(text.mailSubject, `${text.mailBody}\n\n${email}`);
+      done(text.msgMail);
+      return;
+    }
+    submit.disabled = true;
+    // Subscription services answer cross-origin form posts without CORS headers: "no-cors" still
+    // delivers the request; only a network failure rejects.
+    fetch(endpoint, { method: "POST", mode: "no-cors", body: new FormData(newsletterForm) })
+      .then(() => done(text.msgOk))
+      .catch(() => say(text.msgError, "error"))
+      .finally(() => { submit.disabled = false; });
+  });
 
   const issueCard = document.querySelector("[data-newsletter-issue]");
   if (issueCard && issue?.person && issue.message && typeof issue.link === "string") {
@@ -169,11 +231,125 @@ if (newsletterForm) {
   }
 }
 
+// ---------------------------------------------------------------- iletişim formu (/iletisim, /en/contact)
+const contactForm = document.querySelector("[data-contact-form]");
+if (contactForm) {
+  const text = contactForm.dataset;
+  const success = document.querySelector("[data-contact-success]");
+  const status = contactForm.querySelector("[data-form-status]");
+  const submit = contactForm.querySelector("[type=submit]");
+  const endpoint = httpsSetting(siteSettings.CONTACT_FORM_URL);
+  const field = name => contactForm.elements[name];
+  const checks = {
+    name: value => value.trim().length >= 2,
+    email: value => EMAIL_PATTERN.test(value.trim()),
+    topic: value => Boolean(value),
+    message: value => value.trim().length >= 10,
+  };
+  const showError = (name, invalid) => {
+    const input = field(name);
+    const error = contactForm.querySelector(`[data-error-for="${name}"]`);
+    if (invalid) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+    error.textContent = invalid ? text[`err${name[0].toUpperCase()}${name.slice(1)}`] : "";
+  };
+  Object.keys(checks).forEach(name => {
+    const input = field(name);
+    const recheck = () => { if (input.getAttribute("aria-invalid") === "true") showError(name, !checks[name](input.value)); };
+    input.addEventListener("input", recheck);
+    input.addEventListener("change", recheck);
+  });
+
+  const finish = message => {
+    contactForm.hidden = true;
+    success.querySelector("[data-success-text]").textContent = message;
+    success.hidden = false;
+    success.focus({ preventScroll: true });
+    success.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  success.querySelector("[data-contact-again]").addEventListener("click", () => {
+    contactForm.reset();
+    status.textContent = "";
+    success.hidden = true;
+    contactForm.hidden = false;
+    field("name").focus();
+  });
+
+  contactForm.addEventListener("submit", event => {
+    event.preventDefault();
+    status.textContent = "";
+    const invalid = Object.keys(checks).filter(name => !checks[name](field(name).value));
+    Object.keys(checks).forEach(name => showError(name, invalid.includes(name)));
+    if (invalid.length) {
+      field(invalid[0]).focus();
+      return;
+    }
+    const data = Object.fromEntries(Object.keys(checks).map(name => [name, field(name).value.trim()]));
+    const topic = field("topic").selectedOptions[0].textContent.trim();
+    if (!endpoint) {
+      location.href = mailto(`[Moda Gir] ${topic}`, `${data.message}\n\n— ${data.name} <${data.email}>`);
+      finish(text.msgMail);
+      return;
+    }
+    submit.disabled = true;
+    // A plain form post (no JSON body, no custom content type) needs no CORS preflight, so form
+    // services such as Formspree accept it directly; "Accept: application/json" asks for a JSON reply.
+    const body = new FormData();
+    Object.entries({ ...data, topic, _subject: `[Moda Gir] ${topic}`, _replyto: data.email })
+      .forEach(([key, value]) => body.append(key, value));
+    fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body })
+      .then(response => { if (!response.ok) throw new Error(String(response.status)); finish(text.msgSent); })
+      .catch(() => { status.textContent = text.msgError; })
+      .finally(() => { submit.disabled = false; });
+  });
+}
+
+// Copy buttons ("Kopyala" / "Copy"): the clipboard API, or a hidden text field where it is missing.
+document.querySelectorAll("[data-copy]").forEach(button => {
+  const label = button.textContent;
+  button.addEventListener("click", async () => {
+    const value = button.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      const area = Object.assign(document.createElement("textarea"), { value });
+      area.setAttribute("readonly", "");
+      area.style.cssText = "position:fixed;opacity:0";
+      document.body.append(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+    }
+    button.textContent = button.dataset.copied;
+    button.classList.add("is-copied");
+    setTimeout(() => { button.textContent = label; button.classList.remove("is-copied"); }, 2200);
+  });
+});
+
+// Official social accounts from the settings; an account without an address stays hidden.
+const socialLinks = document.querySelectorAll("[data-social]");
+if (socialLinks.length) {
+  const accounts = { instagram: siteSettings.INSTAGRAM_URL, youtube: siteSettings.YOUTUBE_URL };
+  let shown = 0;
+  socialLinks.forEach(link => {
+    const url = httpsSetting(accounts[link.dataset.social]);
+    if (!url) return;
+    link.href = url;
+    link.hidden = false;
+    shown += 1;
+  });
+  document.querySelectorAll("[data-social-list]").forEach(list => { list.hidden = !shown; });
+}
+
 const tapeHome = document.querySelector("[data-tape-home]");
 const tapeIntro = document.querySelector("[data-tape-intro]");
 if (tapeHome || tapeIntro) {
+  const english = document.documentElement.lang === "en";
+  const words = english
+    ? { insert: "Insert the tape", eject: "Eject the tape", back: "Back to the standard view", home: "Turn on reading mode", strategy: "Enter strategy mode" }
+    : { insert: "Kaseti tak", eject: "Kaseti çıkar", back: "Standart görünüme dön", home: "Okuma modunu aç", strategy: "Strateji moduna gir" };
   const modeClass = tapeHome ? "home-strategy-mode" : "strategy-mode";
-  const invitation = tapeHome ? "Okuma modunu aç" : "Strateji moduna gir";
+  const invitation = tapeHome ? words.home : words.strategy;
   const tape = document.createElement("button");
   tape.type = "button";
   tape.className = tapeHome ? "strategy-tape hero-tape" : "strategy-tape";
@@ -191,7 +367,7 @@ if (tapeHome || tapeIntro) {
     </span>
     <span class="tape-copy">
       <span class="tape-kicker">Moda Gir</span>
-      <strong>Kaseti tak</strong>
+      <strong>${words.insert}</strong>
       <small>${invitation}</small>
       <span class="tape-play" aria-hidden="true">▶</span>
     </span>
@@ -204,8 +380,8 @@ if (tapeHome || tapeIntro) {
   tape.addEventListener("click", () => {
     const active = document.body.classList.toggle(modeClass);
     tape.setAttribute("aria-pressed", String(active));
-    title.textContent = active ? "Kaseti çıkar" : "Kaseti tak";
-    description.textContent = active ? "Standart görünüme dön" : invitation;
+    title.textContent = active ? words.eject : words.insert;
+    description.textContent = active ? words.back : invitation;
     play.textContent = active ? "⏏" : "▶";
 
     // The opening silence matches the lid animation. Skip it when motion is reduced.

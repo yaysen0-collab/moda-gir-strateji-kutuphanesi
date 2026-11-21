@@ -11,7 +11,7 @@ if (!base.pathname.endsWith("/")) base.pathname += "/";
 
 const rootManifest = new URL("web-content-manifest.json", import.meta.url);
 const pages = existsSync(rootManifest)
-  ? JSON.parse(readFileSync(rootManifest, "utf8")).filter(path => !path.startsWith("calisma-kartlari/") && path !== "en.html" && path !== "hakkinda.html").map(path => [path, "assets/images/moda-gir-paylasim.png"])
+  ? JSON.parse(readFileSync(rootManifest, "utf8")).filter(path => !path.startsWith("calisma-kartlari/") && path !== "hakkinda.html").map(path => [path, "assets/images/moda-gir-paylasim.png"])
   : ["index.html", "stratejiler.html", "kategoriler.html", "hakkimizda.html"].map(path => [path, "assets/images/moda-gir-paylasim.png"]);
 const root = new URL("./", import.meta.url);
 for (const [file, image] of pages) {

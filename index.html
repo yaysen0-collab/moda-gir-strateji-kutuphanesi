@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/visual.css">
   <script defer src="assets/js/bulten.js"></script>
+  <script defer src="assets/js/ayarlar.js"></script>
   <script defer src="assets/js/site.js"></script>
   <link rel="icon" href="assets/images/moda-gir-icon.png" type="image/png">
 <link rel="stylesheet" href="assets/css/web-content.css">  <!-- yayın-seo -->
@@ -24,9 +25,9 @@
   <!-- /yayın-seo -->
 </head>
 <body class="hero">
-<a class="skip" href="#icerik">İçeriğe geç</a><header id="ust"><div class="wrap header-row"><a class="brand" href="index.html" aria-label="Moda Gir ana sayfa"><span class="brand-mark mode-mark" aria-hidden="true"><span></span><span></span><span></span></span><span><strong>MODA GİR</strong><small>STRATEJİ KÜTÜPHANESİ</small></span></a><details class="menu"><summary>Menü</summary></details><nav aria-label="Ana menü"><a href="index.html" aria-current="page">Ana Sayfa</a><a href="stratejiler.html">Stratejileri Keşfet</a><a href="icerikler.html">Özgün İçerikler</a><a href="kategoriler.html">Kategoriler</a><a href="hakkimizda.html">Hakkımızda</a><a href="index.html#bulten">Bülten</a></nav><a class="action header-cta" href="stratejiler.html">Kütüphaneye Git<span aria-hidden="true">→</span></a><div class="language-switch" role="group" aria-label="Dil">
+<a class="skip" href="#icerik">İçeriğe geç</a><header id="ust"><div class="wrap header-row"><a class="brand" href="index.html" aria-label="Moda Gir ana sayfa"><span class="brand-mark mode-mark" aria-hidden="true"><span></span><span></span><span></span></span><span><strong>MODA GİR</strong><small>STRATEJİ KÜTÜPHANESİ</small></span></a><details class="menu"><summary>Menü</summary></details><nav aria-label="Ana menü"><a href="index.html" aria-current="page">Ana Sayfa</a><a href="stratejiler.html">Stratejileri Keşfet</a><a href="icerikler.html">Özgün İçerikler</a><a href="kategoriler.html">Kategoriler</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a><a href="index.html#bulten">Bülten</a></nav><a class="action header-cta" href="stratejiler.html">Kütüphaneye Git<span aria-hidden="true">→</span></a><div class="language-switch" role="group" aria-label="Dil">
       <span aria-current="true" aria-label="Türkçe">TR</span>
-      <a href="en.html" lang="en" hreflang="en" aria-label="English preview">EN</a>
+      <a href="en.html" lang="en" hreflang="en" aria-label="English">EN</a>
     </div></div></header>
 <main id="icerik">
 <section class="hero-stage" aria-labelledby="hero-title"><div class="wrap hero-grid">
@@ -60,18 +61,22 @@
       <p class="eyebrow">Moda Gir bülteni</p>
       <h2 id="bulten-baslik">Her hafta bir kişi,<br> <span>bir yöntem.</span></h2>
       <p>Bir kişinin yaklaşımını, deneyebileceğin küçük bir adımı ve devamını okuyacağın bağlantıyı e-postana gönderelim.</p>
-      <form class="newsletter-form" method="post" data-newsletter-form hidden>
+      <form class="newsletter-form" method="post" data-newsletter-form novalidate
+        data-msg-invalid="Lütfen geçerli bir e-posta adresi yaz." data-msg-ok="Teşekkürler! Aboneliğini onaylamak için e-posta kutunu kontrol et."
+        data-msg-mail="E-posta uygulaman isteğin hazır şekilde açıldı. Gönder’e dokunduğunda abonelik isteğin bize ulaşır."
+        data-msg-error="Abonelik şu an tamamlanamadı. Lütfen biraz sonra yeniden dene."
+        data-mail-subject="[Moda Gir] Bülten aboneliği" data-mail-body="Moda Gir bültenine abone olmak istiyorum:">
         <label for="bulten-eposta">E-posta adresin</label>
         <div><input id="bulten-eposta" name="email" type="email" autocomplete="email" placeholder="sen@ornek.com" required><button class="action button" type="submit">Abone ol <span aria-hidden="true">→</span></button></div>
         <input type="hidden" name="embed" value="1">
         <small>E-postalardaki bağlantıyla dilediğin zaman abonelikten çıkabilirsin.</small>
       </form>
-      <p class="newsletter-status" data-newsletter-status>Abonelik yakında açılacak.</p>
+      <p class="newsletter-status" data-newsletter-status role="status" aria-live="polite" tabindex="-1" hidden></p>
     </div>
     
   </div>
 </section>
 <section class="section app-launch" id="uygulama" aria-labelledby="app-launch-title"><div class="wrap"><div class="app-launch-panel"><div class="app-launch-copy"><p class="eyebrow">Moda Gir · Çok yakında</p><h2 id="app-launch-title">Biraz daha az gürültü.<br><em>Biraz daha sen.</em></h2><p>Sevdiğin stratejiler ve kendi odak alanın, yakında cebinde. Moda Gir uygulaması için hazırlanıyoruz.</p><a class="app-store-soon" href="mailto:iletisim@modagir.app?subject=%5BModa%20Gir%5D%20iOS%20uygulamas%C4%B1%20%C3%A7%C4%B1k%C4%B1nca%20haber%20ver"><svg aria-hidden="true" viewBox="0 0 24 28" fill="currentColor"><path d="M17 6c1-1 2-3 2-5-2 0-4 1-5 2-1 1-2 3-2 5 2 0 4-1 5-2ZM21 16c0-3 2-5 3-5-1-2-3-3-5-3-2 0-3 1-5 1s-3-1-5-1c-3 0-6 3-6 7 0 3 1 7 3 10 1 2 2 3 4 3s3-1 5-1 3 1 5 1c2 0 3-2 4-4 1-2 2-4 2-4-3-1-5-2-5-4Z"/></svg><span><small>Uygulamamız yakında</small><strong>App Store’da</strong></span><span class="soon-dot" aria-hidden="true"></span></a></div><div class="app-launch-visual"><span class="app-orbit app-orbit--one" aria-hidden="true"></span><span class="app-orbit app-orbit--two" aria-hidden="true"></span><span class="app-spark" aria-hidden="true">✦</span><img src="assets/images/moda-gir-app-icon-512.png" srcset="assets/images/moda-gir-app-icon-512.png 512w, assets/images/moda-gir-app-icon-1024.png 1024w" sizes="(max-width:700px) 138px, 158px" width="512" height="512" alt="Moda Gir uygulama logosu" loading="lazy" decoding="async"><span class="app-icon-caption">Kendi moduna geç.</span></div></div></div></section></main>
-<footer class="footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html" aria-label="Moda Gir ana sayfa"><span class="brand-mark mode-mark" aria-hidden="true"><span></span><span></span><span></span></span><span><strong>MODA GİR</strong><small>STRATEJİ KÜTÜPHANESİ</small></span></a><p>Güçlü fikirleri keşfet, özünü anla<br>ve kendi hayatında dene.</p></div><div class="footer-links"><p class="label">Keşfet</p><a href="stratejiler.html">Tüm Stratejiler</a><a href="kategoriler.html">Kategoriler</a><a href="index.html#nasil-calisir">Nasıl Çalışır?</a></div><div class="footer-links"><p class="label">Moda Gir</p><a href="hakkimizda.html">Hakkımızda</a><a href="index.html#manifesto">Manifesto</a><a href="#bulten">Bülten</a></div><div class="weekly"><p class="label">Moda Gir bülteni</p><a class="action" href="index.html#bulten">Bülteni keşfet <span aria-hidden="true">→</span></a></div></div><div class="footer-bottom"><span>© 2026 Moda Gir. Tüm hakları saklıdır.</span><a href="#ust">Yukarı dön ↑</a></div></div></footer>
+<footer class="footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html" aria-label="Moda Gir ana sayfa"><span class="brand-mark mode-mark" aria-hidden="true"><span></span><span></span><span></span></span><span><strong>MODA GİR</strong><small>STRATEJİ KÜTÜPHANESİ</small></span></a><p>Güçlü fikirleri keşfet, özünü anla<br>ve kendi hayatında dene.</p></div><div class="footer-links"><p class="label">Keşfet</p><a href="stratejiler.html">Tüm Stratejiler</a><a href="kategoriler.html">Kategoriler</a><a href="index.html#nasil-calisir">Nasıl Çalışır?</a></div><div class="footer-links"><p class="label">Moda Gir</p><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a><a href="index.html#manifesto">Manifesto</a><a href="#bulten">Bülten</a></div><div class="weekly"><p class="label">Moda Gir bülteni</p><a class="action" href="index.html#bulten">Bülteni keşfet <span aria-hidden="true">→</span></a></div></div><div class="footer-bottom"><span>© 2026 Moda Gir. Tüm hakları saklıdır.</span><a href="#ust">Yukarı dön ↑</a></div></div></footer>
 </body>
 </html>
