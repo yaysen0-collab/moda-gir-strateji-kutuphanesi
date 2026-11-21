@@ -62,13 +62,19 @@ def app_try_card(title=APP_TRY_TITLE, text=APP_TRY_TEXT):
             f'<span><strong>{e(link["label"])}</strong><small>{e(link["meta"])}</small></span></a></div>')
 
 def worksheet_page(s, item):
-    """calisma-kartlari/<slug>.html: the questions as a read-only preview, then the app card."""
-    questions = ''.join(f'<li><strong>{e(q)}</strong></li>' for q in item['worksheet'].splitlines() if q.strip())
+    """calisma-kartlari/<slug>.html: sorular editoryal bir kartta (salt okunur), ardından uygulama kartı.
+    Strateji sayfalarıyla aynı okuma sütunu (strategy-read): geri linki, başlık ve kart aynı hizada."""
+    questions = [q.strip() for q in item['worksheet'].splitlines() if q.strip()]
+    total = len(questions)
+    rows = ''.join(f'<li class="ws-q"><span class="ws-no" aria-hidden="true">{n:02}<small>/{total:02}</small></span>'
+                   f'<p>{e(q)}</p></li>' for n, q in enumerate(questions, 1))
+    steps = ''.join('<i></i>' for _ in questions)
     return web.shell(item['title'] + ' · Çalışma kartı', 'Bu stratejinin çalışma kartı soruları; kartları Moda Gir uygulamasında doldur.', f"""
-<section class="section paper"><div class="wrap"><a class="action back" href="../stratejiler/{s["slug"]}.html">← Stratejiye dön</a>
-<div class="page-intro"><p class="eyebrow">Moda Gir · Çalışma kartı</p><h1>{e(item["title"])}</h1>
-<p>Bu kartlardaki sorulara Moda Gir uygulamasında yanıt verebilir, notlarını cihazında saklayabilirsin.</p></div>
-<div class="article-content"><section class="strategy-step"><h2>Kartlardaki sorular</h2><ol class="worksheet-preview">{questions}</ol>{app_try_card()}</section></div></div></section>""", worksheet=True)
+<section class="section paper"><div class="wrap strategy-read"><a class="action back" href="../stratejiler/{s["slug"]}.html">← Stratejiye dön</a>
+<div class="article-lead article-lead--text"><div class="page-intro"><p class="eyebrow">Moda Gir · Çalışma kartı</p><h1>{e(item["title"])}</h1>
+<p>Bu kartlardaki sorulara Moda Gir uygulamasında yanıt verebilir, notlarını cihazında saklayabilirsin.</p></div></div>
+<div class="article-content"><section class="ws-sheet" aria-labelledby="ws-baslik"><div class="ws-sheet-head"><h2 id="ws-baslik">Kartlardaki sorular</h2>
+<span class="ws-progress" aria-hidden="true">{steps}</span></div><ol class="ws-questions">{rows}</ol></section>{app_try_card()}</div></div></section>""", worksheet=True)
 
 def about_redirect():
     """hakkinda.html → hakkimizda.html (Hakkında & Destek), for links that use the app's spelling."""

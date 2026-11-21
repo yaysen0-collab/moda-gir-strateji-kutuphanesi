@@ -12,7 +12,7 @@
 @media(prefers-reduced-motion:reduce){.card .strategy-cover{transition:none}.card:hover .strategy-cover{transform:none}}
 .app-store-soon{text-decoration:none}.app-store-soon:hover,.app-store-soon:focus-visible{background:#3a3152}
 /* Web vitrini: "Bu Stratejiyi Moda Gir Uygulamasında Dene" — the app's browser card (app/src/web-funnel.js). */
-.app-try{display:grid;gap:14px;max-width:620px;margin-top:26px;padding:22px 22px 20px;border-radius:24px;background:#1e1633;border:1px solid #ffffff1f;color:#f4f2fb;box-shadow:0 16px 34px #1b142729}.app-try h3{margin:4px 0 0;font:600 clamp(1.3rem,2.4vw,1.6rem)/1.18 var(--serif);letter-spacing:-.03em;color:#fff}.app-try p{margin:0;color:#d7cee7;font-size:.95rem;line-height:1.6}.app-try-list{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}.app-try-list li{padding:6px 11px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff1f;color:#e5dfff;font-size:.78rem;font-weight:600}.app-try-button{display:flex;align-items:center;gap:13px;justify-self:start;min-height:58px;margin-top:4px;padding:6px 22px 6px 6px;border-radius:999px;background:#e2fc83;color:#141c07;text-decoration:none}.app-try-button:hover,.app-try-button:focus-visible{background:#eeffb5}.app-try-button:focus-visible{outline:2px solid #e2fc83;outline-offset:4px}.app-try-play{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#141c07;color:#e2fc83;font-size:.9rem}.app-try-button strong{display:block;font-size:1rem;line-height:1.25}.app-try-button small{display:block;font-size:.78rem;font-weight:600;opacity:.8}.worksheet-preview{display:grid;gap:12px;padding-left:1.3em}.worksheet-preview li{line-height:1.5}
+.app-try{display:grid;gap:14px;max-width:620px;margin-top:26px;padding:22px 22px 20px;border-radius:24px;background:#1e1633;border:1px solid #ffffff1f;color:#f4f2fb;box-shadow:0 16px 34px #1b142729}.app-try h3{margin:4px 0 0;font:600 clamp(1.3rem,2.4vw,1.6rem)/1.18 var(--serif);letter-spacing:-.03em;color:#fff}.app-try p{margin:0;color:#d7cee7;font-size:.95rem;line-height:1.6}.app-try-list{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}.app-try-list li{padding:6px 11px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff1f;color:#e5dfff;font-size:.78rem;font-weight:600}.app-try-button{display:flex;align-items:center;gap:13px;justify-self:start;min-height:58px;margin-top:4px;padding:6px 22px 6px 6px;border-radius:999px;background:#e2fc83;color:#141c07;text-decoration:none}.app-try-button:hover,.app-try-button:focus-visible{background:#eeffb5}.app-try-button:focus-visible{outline:2px solid #e2fc83;outline-offset:4px}.app-try-play{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#141c07;color:#e2fc83;font-size:.9rem}.app-try-button strong{display:block;font-size:1rem;line-height:1.25}.app-try-button small{display:block;font-size:.78rem;font-weight:600;opacity:.8}
 @media(max-width:700px){.app-try{padding:18px 16px}.app-try-button{justify-self:stretch}}
 .article-content .app-try a.app-try-button,.article-content .app-try a.app-try-button *{text-decoration:none}.article-content .app-try .app-try-list li{margin:0;line-height:1.3}.article-content .app-try h3,.article-content .app-try p{max-width:none}
 /* "Gerçek isimler, gerçek hikâyeler": editorial quote cards in each guest's accent colour. */
@@ -78,3 +78,22 @@
 .app-try-tag-side{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1A1230;color:#E2FC83;font-size:.6rem;letter-spacing:0}
 /* Hikâye kartları: etiketteki küçük kaset ikonu (strateji kapaklarıyla aynı motif ailesi). */
 .quote-tape .cassette-icon{flex:none;width:18px;height:12px}
+/* Çalışma kartı sayfası: sorular dengeli iç boşluklu editoryal bir kartta. */
+.article-content .ws-sheet{display:grid;gap:clamp(18px,2.4vw,26px);padding:clamp(22px,3.6vw,44px);border-radius:24px;background:#fff;border:1px solid #2f235421;box-shadow:0 12px 30px #28214f0f}
+.ws-sheet-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:clamp(14px,2vw,20px);border-bottom:1px solid #2f235421}
+.ws-sheet-head h2{margin:0;font-size:clamp(1.5rem,1.1rem + 1.3vw,2.2rem);line-height:1.1}
+.ws-progress{display:flex;gap:6px}.ws-progress i{width:clamp(22px,3vw,34px);height:6px;border-radius:999px;background:#6551dc}
+.ws-questions{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.ws-q{display:grid;grid-template-columns:clamp(56px,7vw,76px) minmax(0,1fr);align-items:baseline;gap:clamp(12px,2vw,22px);padding:clamp(16px,2.2vw,22px) 0;border-bottom:1px dashed #2f235429}
+.ws-q:last-child{border-bottom:0;padding-bottom:0}.ws-q:first-child{padding-top:0}
+.ws-no{font:700 clamp(1.4rem,1.1rem + .9vw,1.9rem)/1 var(--serif);letter-spacing:-.02em;color:#4936b9;font-variant-numeric:tabular-nums}
+.ws-no small{font:700 .7rem/1 var(--sans);letter-spacing:.08em;color:#8a83a8;margin-left:2px}
+.ws-q p{margin:0;max-width:62ch;font-size:clamp(1rem,.94rem + .3vw,1.15rem);line-height:1.55;color:#1d1838;font-weight:600}
+.ws-sheet + .app-try{margin-top:clamp(22px,3vw,32px)}
+/* "Uygulamada Dene" kartı ve rozeti: bulunduğu alanda tam ortada, içerik simetrik. */
+.app-try{margin-inline:auto;justify-items:center;text-align:center}
+.app-try-tag{justify-self:center}
+.app-try p{max-width:52ch}
+.app-try-list{justify-content:center}
+.app-try-button{justify-self:center;text-align:left}
+@media(max-width:700px){.app-try-button{justify-self:stretch;justify-content:center}}
