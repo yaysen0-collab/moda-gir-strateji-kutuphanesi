@@ -61,6 +61,30 @@ def app_try_card(title=APP_TRY_TITLE, text=APP_TRY_TEXT):
             f'<a class="app-try-button" href="{e(link["href"])}"{link_attrs(link)}><span class="app-try-play" aria-hidden="true">▶</span>'
             f'<span><strong>{e(link["label"])}</strong><small>{e(link["meta"])}</small></span></a></div>')
 
+# Hikâye sayfalarının en altındaki "Kaseti Tak • Moda Gir" kartı: konuğun ritüeline göre çağrı.
+# Bileşen strateji sayfalarındaki "Uygulamada Dene" kartıyla aynı (app_try_card); yalnızca başlık ve metin değişir.
+STORY_CTA = {
+    '10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis': (
+        'Zihnini Boşalt ve Kasedi Tak',
+        'Dijital gürültüyü kapat, bildirimleri sustur ve derin odağa geç. Moda Gir’de tek dokunuşla Rahatsız Etme’yi aç, odak ritüelini başlat.'),
+    'cok-yogunum-dusuncesi-zihnin-bir-uretimi': (
+        'Dingin Zihinle Kasedi Tak',
+        '“Çok yoğunum” gürültüsünü durdur, yalnızca önündeki tek işe odaklan. Moda Gir’de kasedi tak ve sakin bir odak oturumu başlat.'),
+    'murat-gulsoy-defter-tutmak': (
+        'Defterini Aç ve Kasedi Tak',
+        'Düşüncelerini kâğıda dök, zihnini boşalt ve odaklan. Moda Gir’in çalışma kartlarıyla notlarını tut, odak ritüelini başlat.'),
+    'ebru-ataca-istikrar-tekrar-ve-hayal-gucu': (
+        'İstikrarla Kasedi Tak',
+        'Disiplinli bir tekrarla ve merakla üretime geç. Moda Gir’de odak ritüelini başlat, her gün aynı istikrarla devam et.'),
+    'bager-akbay-rituelsiz-derin-odak': (
+        'Merakına Dal ve Kasedi Tak',
+        'Kural ya da ritüel arama; seni çeken soruya dal. Moda Gir’de Rahatsız Etme’yi aç, kasedi tak ve derin dalışa geç.'),
+}
+
+def story_cta(article):
+    title, text = STORY_CTA.get(article['slug'], ('Bu Ritüeli Moda Gir Uygulamasında Dene', APP_TRY_TEXT))
+    return app_try_card(title, text)
+
 def worksheet_page(s, item):
     """calisma-kartlari/<slug>.html: sorular editoryal bir kartta (salt okunur), ardından uygulama kartı.
     Strateji sayfalarıyla aynı okuma sütunu (strategy-read): geri linki, başlık ve kart aynı hizada."""
@@ -514,8 +538,8 @@ def pages():
         cta=f'<a class="action" href="../stratejiler/{related["slug"]}.html">İlgili strateji: {e(related["title"])} →</a>' if related else ''
         if a.get('try'):  # an article's own "Dene" (e.g. Bager Akbay): the app card, as in the app
             tr=a['try']
-            sections+=f'<section class="strategy-step"><h2>{e(tr["title"])}</h2>{web.paragraphs(tr["body"])}{app_try_card("Bu Ritüeli Moda Gir Uygulamasında Dene")}</section>'
-        body=f'<section class="section paper"><div class="wrap"><a href="../icerikler.html" class="action back">← Özgün içerikler</a><div class="page-intro"><p class="eyebrow">Hikâye · {a["minutes"]} dk · {e(a["person"])}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div><div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Kaynak</h2>{web.paragraphs(a["source"]["note"])}</section>{cta}</div></div></section>'
+            sections+=f'<section class="strategy-step"><h2>{e(tr["title"])}</h2>{web.paragraphs(tr["body"])}</section>'
+        body=f'<section class="section paper"><div class="wrap strategy-read story-read"><a href="../icerikler.html" class="action back">← Özgün içerikler</a><div class="page-intro"><p class="eyebrow">Hikâye · {a["minutes"]} dk · {e(a["person"])}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div><div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Kaynak</h2>{web.paragraphs(a["source"]["note"])}</section>{cta}{story_cta(a)}</div></div></section>'
         output[href]=web.shell(a['title'],a['summary'],body)
     intro='Kurucunun bizzat iletişime geçerek başarılı isimlerden e-posta yoluyla aldığı gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.'
     listing=f'<section class="section paper"><div class="wrap"><div class="page-intro"><p class="eyebrow">Kurucunun seçkisinden · Özgün içerikler</p><h1>Gerçek isimler,<br>gerçek hikâyeler.</h1><p>{intro}</p></div><div class="quote-list">{"".join(cards)}</div></div></section>'
