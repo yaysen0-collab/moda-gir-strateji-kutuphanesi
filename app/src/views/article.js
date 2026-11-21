@@ -7,6 +7,7 @@ import { accentStyle, icon } from "../art.js";
 import { getState } from "../store.js";
 import { currentSession, finishSession, startSession } from "../timer.js";
 import { haptic, platform } from "../device.js";
+import { appCtaBar, appTryCard, webShowcase } from "../web-funnel.js";
 import { notFoundView } from "./not-found.js";
 
 /** Same wording as a strategy's focus button: whether the phone will also be silenced. */
@@ -55,10 +56,11 @@ export function articleView(slug) {
                 <p class="flow-label">Dene</p>
                 <h2>${tryStep.title}</h2>
                 <div class="prose">${paragraphs(tryStep.body).map(p => html`<p>${p}</p>`)}</div>
-                <button type="button" class="try-option try-focus" data-focus-start>
-                  <span class="try-focus-play" aria-hidden="true">▶</span>
-                  <span><strong>${focus.label}</strong><small>${focusMeta(focus)}</small></span>
-                </button>
+                ${webShowcase ? appTryCard({ title: "Bu Ritüeli Moda Gir Uygulamasında Dene" }) : html`
+                  <button type="button" class="try-option try-focus" data-focus-start>
+                    <span class="try-focus-play" aria-hidden="true">▶</span>
+                    <span><strong>${focus.label}</strong><small>${focusMeta(focus)}</small></span>
+                  </button>`}
               </section>` : ""}
           </article>
 
@@ -70,7 +72,8 @@ export function articleView(slug) {
             </aside>` : ""}
         </div>
 
-        ${focus ? html`
+        ${focus && webShowcase ? appCtaBar("Bu ritüeli Moda Gir iOS uygulamasında başlat") : ""}
+        ${focus && !webShowcase ? html`
           <footer class="cta-bar">
             <button type="button" class="cta" data-focus-start>
               <span class="tape-play" aria-hidden="true">▶</span>
@@ -87,7 +90,7 @@ export function articleView(slug) {
       </div>`,
 
     mount(root, app) {
-      if (!focus) return;
+      if (!focus || webShowcase) return;
       const startFocus = () => {
         if (currentSession()) {
           if (!confirm("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?")) return;

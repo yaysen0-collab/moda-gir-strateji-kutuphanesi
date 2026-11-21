@@ -9,6 +9,7 @@ import { quickSilence, quickSilenceState } from "../silence.js";
 import { closeGaze, openGaze } from "../gaze.js";
 import { SQUAT_FIGURE, moveMeta } from "../move.js";
 import { ambientVolume, holdAmbient, isPlaying, onAmbientChange, releaseAmbient, setAmbientVolume, startAmbient, stopAmbient } from "../ambient.js";
+import { appCtaBar, appTryCard, webShowcase } from "../web-funnel.js";
 import { notFoundView } from "./not-found.js";
 
 const BACK_TO_DESK = "şimdi telefonunu görüş alanından çıkarıp masana dön.";
@@ -247,8 +248,8 @@ export function strategyView(slug, startStep = 1) {
               <p class="flow-label">Dene</p>
               <h2>${tryStep.title}</h2>
               <div class="prose">${paragraphs(tryStep.body).map(p => html`<p>${p}</p>`)}</div>
-              ${secondaryActions(item, state, primary.kind)}
-              ${primary.kind === "done" ? "" : html`
+              ${webShowcase ? appTryCard() : secondaryActions(item, state, primary.kind)}
+              ${webShowcase || primary.kind === "done" ? "" : html`
                 <button type="button" class="done-toggle" data-done aria-pressed="${Boolean(progress.done)}">
                   ${progress.done ? "✓ Denendi" : "Denedim olarak işaretle"}
                 </button>`}
@@ -276,12 +277,13 @@ export function strategyView(slug, startStep = 1) {
           ${item.sample ? html`<p class="sample-note">Örnek içerik</p>` : ""}
         </div>
 
-        <footer class="cta-bar">
-          <button type="button" class="cta" data-primary>
-            <span class="tape-play" aria-hidden="true">▶</span>
-            <span class="cta-text"><strong><span class="cta-step">Dene —</span> <span data-cta-label>${primary.label}</span></strong><small>${primary.meta}</small></span>
-          </button>
-        </footer>
+        ${webShowcase ? appCtaBar("Bu stratejiyi Moda Gir iOS uygulamasında uygula") : html`
+          <footer class="cta-bar">
+            <button type="button" class="cta" data-primary>
+              <span class="tape-play" aria-hidden="true">▶</span>
+              <span class="cta-text"><strong><span class="cta-step">Dene —</span> <span data-cta-label>${primary.label}</span></strong><small>${primary.meta}</small></span>
+            </button>
+          </footer>`}
       </div>`,
 
     mount(root, app) {
@@ -377,7 +379,7 @@ export function strategyView(slug, startStep = 1) {
       const openMove = () => { haptic(); app.navigate(`/hareket/${item.slug}`); };
       root.querySelector("[data-move-open]")?.addEventListener("click", openMove);
 
-      root.querySelector("[data-primary]").addEventListener("click", () => {
+      root.querySelector("[data-primary]")?.addEventListener("click", () => {
         if (primary.kind === "move") {
           openMove();
         } else if (primary.kind === "focus") {

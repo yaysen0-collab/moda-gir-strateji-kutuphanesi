@@ -14,6 +14,7 @@ import { dndActive, dndOff, dndOn, refreshSilenceReady, syncDnd } from "../silen
 import { deck, isAmbience, playTapeSound, setAmbience, toggleAmbience } from "../cassette.js";
 import { articleCard } from "../cards.js";
 import { icon, pattern } from "../art.js";
+import { appPill, webShowcase } from "../web-funnel.js";
 
 export const ARTICLES_INTRO =
   "Başarılı isimlerden alınan gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.";
@@ -99,7 +100,7 @@ export function stationView() {
             </span>
             <a class="icon-button home-info" href="#/hakkinda" aria-label="Hakkında, destek ve geri bildirim">${icon("info")}</a>
           </header>
-          <div data-dnd>${silenceCard(cachedReady, dndActive())}</div>
+          ${webShowcase ? html`<div>${appPill()}</div>` : html`<div data-dnd>${silenceCard(cachedReady, dndActive())}</div>`}
           ${sessionBanner()}
 
           <h1 class="visually-hidden" tabindex="-1" data-autofocus>Moda Gir ana sayfa</h1>
@@ -213,9 +214,9 @@ export function stationView() {
 
 
       // Do Not Disturb toggle. The card is repainted from the real state (Android) once known.
-      const dndSlot = root.querySelector("[data-dnd]");
+      const dndSlot = root.querySelector("[data-dnd]"); // absent on the web (app pill instead)
       const paintDnd = () => { if (dndSlot) dndSlot.innerHTML = silenceCard(getState().settings.dndReady, dndActive()).toString(); };
-      Promise.all([refreshSilenceReady(), syncDnd()]).then(paintDnd).catch(() => {});
+      if (dndSlot) Promise.all([refreshSilenceReady(), syncDnd()]).then(paintDnd).catch(() => {});
       dndSlot?.addEventListener("click", async event => {
         if (event.target.closest("[data-focus-guide]")) {
           openFocusGuide({

@@ -9,7 +9,14 @@ export const SUPPORT_EMAIL = "yaysen0@gmail.com";
 // privacy text below and the App Store privacy label (feedback then leaves the device directly).
 export const FEEDBACK_ENDPOINT = "";
 
-export const TAGLINE = "Odaklanma & Başlama İstasyonu";
+// Web (browser) build only: where the "Bu Stratejiyi Moda Gir Uygulamasında Dene" cards send people.
+// APP_STORE_URL set → "App Store'da Aç" opens the store page (e.g. https://apps.apple.com/app/id…).
+// Empty → APP_WAITLIST_URL (a waiting list / download page) is used with "Uygulamada Dene";
+// both empty → a "notify me when it's out" e-mail to SUPPORT_EMAIL. The native app never shows these.
+export const APP_STORE_URL = "";
+export const APP_WAITLIST_URL = "";
+
+export const TAGLINE ="Odaklanma & Başlama İstasyonu";
 
 // Short form, shown on the home screen footer.
 export const PRIVACY_SHORT =

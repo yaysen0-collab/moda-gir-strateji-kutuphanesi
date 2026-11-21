@@ -19,6 +19,7 @@ import { moveView } from "./views/move.js";
 import { aboutView } from "./views/about.js";
 import { feedbackView } from "./views/feedback.js";
 import { notFoundView } from "./views/not-found.js";
+import { appOnlyView, webShowcase } from "./web-funnel.js";
 
 // A view is { html, tab?, immersive?, dark?, mount?(root, app) -> cleanup? }.
 // Route handlers get the regex captures, then the query (?kategori=…) as URLSearchParams.
@@ -28,9 +29,11 @@ const ROUTES = [
   [/^\/strateji\/([a-z0-9-]+)(?:\/([1-4]))?$/, (slug, step) => strategyView(slug, Number(step ?? 1))],
   [/^\/icerikler$/, () => articlesView()],
   [/^\/icerik\/([a-z0-9-]+)$/, slug => articleView(slug)],
-  [/^\/odak$/, () => focusView()],
-  [/^\/odak\/sessiz$/, () => silenceSetupView()],
-  [/^\/hareket\/([a-z0-9-]+)$/, slug => moveView(slug)],
+  // Focus session, Do Not Disturb setup and the movement tape exist only in the iOS/Android app;
+  // in a browser these addresses show the "Moda Gir uygulamasında dene" screen instead.
+  [/^\/odak$/, () => (webShowcase ? appOnlyView() : focusView())],
+  [/^\/odak\/sessiz$/, () => (webShowcase ? appOnlyView() : silenceSetupView())],
+  [/^\/hareket\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: "Stratejiye dön" }) : moveView(slug))],
   [/^\/hakkinda$/, () => aboutView()],
   [/^\/geri-bildirim$/, () => feedbackView()],
 ];
@@ -59,8 +62,27 @@ function currentPath() {
   return location.hash.replace(/^#/, "") || "/";
 }
 
+// Other spellings of the About & Support address (old links, the website's hakkimizda.html,
+// "#/strateji/hakkinda" from a slug-based link). They open the About screen, never "not found".
+const ABOUT_ALIASES = new Set(["hakkinda", "hakkimizda", "hakkinda-destek", "about", "info", "bilgi", "destek", "gizlilik"]);
+
+/** "/Hakkinda/", "/hakkımızda", "/strateji/hakkinda" → "/hakkinda"; other paths lose trailing slashes. */
+function normalizePath(route) {
+  let clean = route;
+  try { clean = decodeURIComponent(route); } catch { /* keep the raw address */ }
+  clean = clean.toLocaleLowerCase("tr").replaceAll("ı", "i").replace(/\.html$/, "").replace(/\/+$/, "") || "/";
+  if (!clean.startsWith("/")) clean = `/${clean}`;
+  const parts = clean.split("/").filter(Boolean);
+  const last = parts.at(-1);
+  if (parts.length && parts.length <= 2 && ABOUT_ALIASES.has(last) && (parts.length === 1 || /^(strateji|icerik|sayfa)$/.test(parts[0]))) {
+    return "/hakkinda";
+  }
+  return clean;
+}
+
 function resolve(path) {
-  const [route, query = ""] = path.split("?");
+  const [rawRoute, query = ""] = path.split("?");
+  const route = normalizePath(rawRoute);
   const params = new URLSearchParams(query);
   for (const [pattern, view] of ROUTES) {
     const match = route.match(pattern);
