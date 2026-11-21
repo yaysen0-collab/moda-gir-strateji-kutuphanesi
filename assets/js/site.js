@@ -329,7 +329,7 @@ document.querySelectorAll("[data-copy]").forEach(button => {
 // Official social accounts from the settings; an account without an address stays hidden.
 const socialLinks = document.querySelectorAll("[data-social]");
 if (socialLinks.length) {
-  const accounts = { instagram: siteSettings.INSTAGRAM_URL, youtube: siteSettings.YOUTUBE_URL };
+  const accounts = { instagram: siteSettings.INSTAGRAM_URL, youtube: siteSettings.YOUTUBE_URL, tiktok: siteSettings.TIKTOK_URL };
   let shown = 0;
   socialLinks.forEach(link => {
     const url = httpsSetting(accounts[link.dataset.social]);

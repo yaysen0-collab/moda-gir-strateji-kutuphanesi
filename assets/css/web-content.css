@@ -115,7 +115,7 @@
 .copy-button:focus-visible,.social-link:focus-visible{outline:3px solid #6551dc;outline-offset:3px}
 .social-links{display:flex;flex-wrap:wrap;gap:10px}
 .social-link{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid #1a1230;color:#1a1230;font-weight:700;text-decoration:none}
-.social-link svg{width:20px;height:20px}.social-link:hover{background:#1a1230;color:#e2fc83}
+.social-link svg{width:20px;height:20px}.social-link:hover{--yt-play:#1a1230;background:#1a1230;color:#e2fc83}
 .contact-form{gap:16px}
 .field{display:grid;gap:6px}
 .field label{font-weight:700;font-size:.88rem;color:#1d1838}
@@ -138,3 +138,10 @@
 .newsletter-status.is-success{display:flex;align-items:center;gap:14px;max-width:520px;padding:16px 18px;border-radius:16px;background:#e2fc831f;border:1px solid #e2fc83;color:#fbf8ff;font-size:.95rem}
 .newsletter-status.is-success::before{content:"✓";flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e2fc83;color:#1a1230;font-weight:800}
 .en-note{margin-top:18px;font-size:.85rem;opacity:.75}
+/* Alt bilgi: sosyal medya ikonları */
+.footer-social{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.footer-social a{--yt-play:#15122d;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff38;color:#fbf8ff;text-decoration:none;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.footer-social a:hover,.footer-social a:focus-visible{--yt-play:#e2fc83;background:#e2fc83;border-color:#e2fc83;color:#1a1230}
+.footer-social a:focus-visible{outline:2px solid #e2fc83;outline-offset:3px}
+.footer-social svg{width:19px;height:19px}
+@media(prefers-reduced-motion:reduce){.footer-social a{transition:none}}

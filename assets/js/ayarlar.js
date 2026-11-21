@@ -12,6 +12,7 @@ window.MODA_GIR_AYARLAR = {
   CONTACT_EMAIL: "iletisim@modagir.app",
 
   // Resmî hesaplar (https://…). Boş bırakılan bağlantı sayfada gösterilmez.
-  INSTAGRAM_URL: "",
-  YOUTUBE_URL: "",
+  INSTAGRAM_URL: "https://www.instagram.com/modagir0/",
+  YOUTUBE_URL: "https://www.youtube.com/@modagir0",
+  TIKTOK_URL: "https://www.tiktok.com/@ayvarseng",
 };

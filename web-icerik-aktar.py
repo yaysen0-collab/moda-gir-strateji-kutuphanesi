@@ -92,7 +92,34 @@ def decorate(html, nested=False, current=""):
     links = web.NAV['tr']
     nav = ''.join(f'<a href="{prefix}{href}"'+(' aria-current="page"' if current==href else '')+f'>{label}</a>' for href,label in links)
     html = re.sub(r'<nav aria-label="Ana menü">[\s\S]*?</nav>',lambda _: '<nav aria-label="Ana menü">'+nav+'</nav>',html,count=1)
+    # Alt bilgide sosyal medya ikonları (her sayfa, iki dil): önce eskisini sil, sonra marka sütununa ekle.
+    html = re.sub(r'<div class="footer-social"[^>]*>[\s\S]*?</div>', '', html)
+    icons = footer_social('en' if '<html lang="en"' in html else 'tr')
+    if icons:
+        html = re.sub(r'(<div class="footer-brand">[\s\S]*?</p>)', lambda m: m.group(1) + icons, html, count=1)
     return html
+
+# Resmî hesaplar assets/js/ayarlar.js'ten okunur (iletişim sayfasıyla aynı kaynak); boş adres gösterilmez.
+SOCIAL_ACCOUNTS = (('instagram', 'INSTAGRAM_URL', 'Instagram'), ('youtube', 'YOUTUBE_URL', 'YouTube'), ('tiktok', 'TIKTOK_URL', 'TikTok'))
+
+def social_urls():
+    text = (ROOT/'assets/js/ayarlar.js').read_text(encoding='utf-8')
+    urls = {}
+    for key, setting, _ in SOCIAL_ACCOUNTS:
+        m = re.search(rf'{setting}:\s*"(https://[^"\s]+)"', text)
+        if m:
+            urls[key] = m.group(1)
+    return urls
+
+def footer_social(lang):
+    urls = social_urls()
+    if not urls:
+        return ''
+    group = 'Sosyal medya' if lang == 'tr' else 'Social media'
+    label = (lambda name: f'Moda Gir {name} hesabı') if lang == 'tr' else (lambda name: f'Moda Gir on {name}')
+    links = ''.join(f'<a href="{e(urls[key])}" target="_blank" rel="noopener" aria-label="{label(name)}">{SOCIAL_ICONS[key]}</a>'
+                    for key, _, name in SOCIAL_ACCOUNTS if key in urls)
+    return f'<div class="footer-social" role="group" aria-label="{group}">{links}</div>'
 
 
 # ---------------------------------------------------------------- strateji kapakları (SVG)
@@ -421,7 +448,8 @@ CONTACT = {
 }
 SOCIAL_ICONS = {
     'instagram': '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
-    'youtube': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>',
+    'youtube': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" style="fill:var(--yt-play,#fff)"/></svg>',
+    'tiktok': '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14.5 3h3c.3 2 1.6 3.4 3.5 3.6v3c-1.3 0-2.5-.4-3.5-1v6.2A5.7 5.7 0 1 1 11.8 9.1v3.1a2.7 2.7 0 1 0 2.7 2.7z"/></svg>',
 }
 
 def contact_page(lang):
@@ -430,7 +458,7 @@ def contact_page(lang):
     prefix = '../' if '/' in t['path'] else ''
     options = ''.join(f'<option>{e(x)}</option>' for x in t['topics'])
     social = ''.join(f'<a class="social-link" data-social="{key}" href="#" target="_blank" rel="noopener" hidden>{SOCIAL_ICONS[key]}<span>{label}</span></a>'
-                     for key, label in (('instagram', 'Instagram'), ('youtube', 'YouTube')))
+                     for key, label in (('instagram', 'Instagram'), ('youtube', 'YouTube'), ('tiktok', 'TikTok')))
     field_error = lambda name: f'<small class="field-error" data-error-for="{name}" id="{name}-hata" aria-live="polite"></small>'
     body = f"""<section class="about-hero contact-hero" aria-labelledby="contact-title"><div class="wrap page-read">
 <p class="eyebrow">{t["eyebrow"]}</p><h1 id="contact-title">{t["h1"]}</h1><p>{e(t["intro"])}</p></div></section>
