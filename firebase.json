@@ -20,6 +20,15 @@
     ],
     "headers": [
       {
+        "regex": "^/(?:[^.]*|.*\\.html)$",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
         "source": "/assets/**/*.@(css|js)",
         "headers": [
           {

@@ -18,7 +18,7 @@ Yerel önizleme için `index.html` dosyasını tarayıcıda aç ya da proje klas
 - Ana sayfa, kütüphane, kategoriler ve hakkımızda sayfaları kök klasördedir. `hakkinda.html`, Hakkında & Destek sayfasına (`hakkimizda.html`) yönlendirir.
 - Strateji (`stratejiler/`), özgün içerik (`icerikler/`) ve çalışma kartı (`calisma-kartlari/`) sayfaları `web-icerik-aktar.py` ile üretilir; elle düzenleme bir sonraki üretimde ezilir. Ortak üst menü ve alt bilgi `web_sablon.py` içindedir.
 - Web etkileşimli "Dene" araçları sunmaz: her stratejinin sonunda Moda Gir iOS uygulamasına yönlendiren kart vardır. Bağlantı `app/src/app-info.js` içindeki `APP_STORE_URL` / `APP_WAITLIST_URL` alanlarından gelir.
-- Strateji kapakları (`assets/images/kapaklar/`) ve özgün içerik ekranları (`assets/images/ekranlar/`) uygulamanın kendi arayüzünden üretilir: `app/` içinde `npm run build && node scripts/web-gorselleri.mjs`. Yeni strateji ya da içerik eklediğinde bu komutu çalıştır, sonra kökte `npm run build`.
+- Strateji kapakları (`assets/images/kapaklar/<slug>.svg`) her stratejinin `accentColor` renginden `web-icerik-aktar.py` tarafından üretilir; "Gerçek isimler, gerçek hikâyeler" kartlarındaki alıntılar aynı dosyadaki `QUOTES` listesinden gelir (hikâyedeki "Alıntı" metninden birebir kesit olmalı).
 - Google Fonts erişilemediğinde sistem yazı tipleri kullanılır.
 
 ## Teknik yayın (Firebase Hosting · https://modagir.app)

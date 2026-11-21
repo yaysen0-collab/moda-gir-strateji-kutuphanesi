@@ -4,26 +4,77 @@
 @media(min-width:981px) and (max-width:1250px){.header-row .header-cta{display:none}}
 @media(max-width:980px){.header-row{flex-wrap:wrap;gap:0;min-height:76px}.header-row .menu{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;cursor:pointer;padding:12px;margin-left:auto;margin-right:12px}.header-row nav{order:4;width:100%;display:none;flex-wrap:wrap;gap:4px 10px;margin:0;padding:10px 0 18px}.header-row:has(details[open]) nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.header-row nav a{padding:10px 12px;border-radius:10px;border:0;background:#efecfa}.header-row nav a[aria-current]{background:#e2fc83;color:#242144}.header-row .header-cta{display:none}}
 @media(max-width:480px){.header-row:has(details[open]) nav{grid-template-columns:repeat(2,minmax(0,1fr))}.header-row .brand strong{font-size:.8rem}.header-row .brand small{font-size:.43rem}}
-/* Strategy covers and story screens come from the app itself (app/scripts/web-gorselleri.mjs). */
-.generated-card-cover{overflow:hidden}.card .strategy-cover,.strategy-banner{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;mix-blend-mode:normal;filter:none}.card:hover .strategy-cover{transform:scale(1.02)}.card .strategy-cover{transition:transform .4s ease}.strategy-banner{border-radius:22px;margin:0 0 28px;box-shadow:0 12px 30px #28214f1f}.featured .card h3{font-size:clamp(1.5rem,2.1vw,1.95rem);line-height:1.12;letter-spacing:-.04em}.featured .card-body{gap:14px}.featured .card .label{color:#5f4fa2}.featured .card-body>p:not(.label):not(.credit){font-size:.91rem;line-height:1.65}
+/* Strategy covers: vivid SVG cassette covers from each accent colour (web-icerik-aktar.py). No filters. */
+.generated-card-cover{overflow:hidden}.card .strategy-cover{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;opacity:1;filter:none;mix-blend-mode:normal}.card:hover .strategy-cover{transform:scale(1.02)}.card .strategy-cover{transition:transform .4s ease}.featured .card h3{font-size:clamp(1.5rem,2.1vw,1.95rem);line-height:1.12;letter-spacing:-.04em}.featured .card-body{gap:14px}.featured .card .label{color:#5f4fa2}.featured .card-body>p:not(.label):not(.credit){font-size:.91rem;line-height:1.65}
 /* App announcement uses the actual mobile icon; the store badge is a status. */
 .app-launch{background:#eeebf8}.app-launch-panel{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:clamp(30px,5vw,66px);border:1px solid #d0dba4;border-radius:32px;background:#e8f1cc}.app-launch-copy{z-index:1}.app-launch .eyebrow{font-size:.68rem;color:#4b5733}.app-launch h2{font-size:clamp(2.3rem,4.2vw,3.8rem);line-height:1.04;color:#27223c}.app-launch h2 em{color:#6550b8;font-style:normal}.app-launch-copy>p:not(.eyebrow){max-width:440px;font-size:.95rem;color:#535744;margin-top:23px}.app-store-soon{display:inline-flex;align-items:center;gap:13px;margin-top:28px;border-radius:15px;background:#282239;color:#fff;padding:14px 20px}.app-store-soon svg{width:23px;height:28px;flex:none}.app-store-soon small,.app-store-soon strong{display:block;line-height:1.35}.app-store-soon small{font-size:.64rem;color:#e1dbea}.app-store-soon strong{font-size:1.15rem;font-weight:600;letter-spacing:-.03em}.soon-dot{width:7px;height:7px;background:#e2fc83;border-radius:50%;margin-left:15px}.app-launch-visual{position:relative;min-height:310px;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate}.app-launch-visual img{width:158px;height:158px;border-radius:35px;box-shadow:0 23px 30px #42356925;transform:rotate(-7deg);z-index:1}.app-icon-caption{margin-top:27px;font:600 1rem var(--serif);color:#50446b;z-index:1}.app-orbit{position:absolute;width:290px;height:290px;border:1px solid #b4bca0;border-radius:50%;z-index:-1}.app-orbit--two{width:370px;height:370px;border-style:dashed;border-color:#b4bca070}.app-spark{position:absolute;top:22px;right:20%;font-size:32px;color:#6b50bd}
 @media(max-width:700px){.app-launch-panel{grid-template-columns:1fr;gap:30px}.app-launch-visual{min-height:270px;grid-row:1}.app-launch-visual img{width:138px;height:138px;border-radius:30px}.app-orbit{width:240px;height:240px}.app-orbit--two{width:300px;height:300px}.app-launch-copy{max-width:100%}.app-spark{top:12px}}
 @media(prefers-reduced-motion:reduce){.card .strategy-cover{transition:none}.card:hover .strategy-cover{transform:none}}
 .app-store-soon{text-decoration:none}.app-store-soon:hover,.app-store-soon:focus-visible{background:#3a3152}
 /* Web vitrini: "Bu Stratejiyi Moda Gir Uygulamasında Dene" — the app's browser card (app/src/web-funnel.js). */
-.app-try{display:grid;gap:14px;max-width:620px;margin-top:26px;padding:22px 22px 20px;border-radius:24px;background:#1e1633;border:1px solid #ffffff1f;color:#f4f2fb;box-shadow:0 16px 34px #1b142729}.app-try-tape{display:grid;gap:9px;padding:12px 14px 14px;border-radius:15px;background:linear-gradient(170deg,#3a2a6a,#241a57);border:1px solid #ffffff1a}.app-try-label{justify-self:start;padding:3px 10px;border-radius:6px;background:#e2fc83;color:#141c07;font:800 .66rem var(--sans);letter-spacing:.16em}.app-try-reels{display:flex;align-items:center;justify-content:center;gap:16px}.app-try-reels i{width:38px;height:38px;border-radius:50%;border:6px dotted #e5dfff;background:#120c1f;animation:app-try-spin 6s linear infinite}.app-try-window{width:80px;height:20px;border-radius:10px;background:#120c1f;border:1px solid #ffffff26}@keyframes app-try-spin{to{transform:rotate(360deg)}}.app-try h3{margin:4px 0 0;font:600 clamp(1.3rem,2.4vw,1.6rem)/1.18 var(--serif);letter-spacing:-.03em;color:#fff}.app-try p{margin:0;color:#d7cee7;font-size:.95rem;line-height:1.6}.app-try-list{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}.app-try-list li{padding:6px 11px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff1f;color:#e5dfff;font-size:.78rem;font-weight:600}.app-try-button{display:flex;align-items:center;gap:13px;justify-self:start;min-height:58px;margin-top:4px;padding:6px 22px 6px 6px;border-radius:999px;background:#e2fc83;color:#141c07;text-decoration:none}.app-try-button:hover,.app-try-button:focus-visible{background:#eeffb5}.app-try-button:focus-visible{outline:2px solid #e2fc83;outline-offset:4px}.app-try-play{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#141c07;color:#e2fc83;font-size:.9rem}.app-try-button strong{display:block;font-size:1rem;line-height:1.25}.app-try-button small{display:block;font-size:.78rem;font-weight:600;opacity:.8}.worksheet-preview{display:grid;gap:12px;padding-left:1.3em}.worksheet-preview li{line-height:1.5}
+.app-try{display:grid;gap:14px;max-width:620px;margin-top:26px;padding:22px 22px 20px;border-radius:24px;background:#1e1633;border:1px solid #ffffff1f;color:#f4f2fb;box-shadow:0 16px 34px #1b142729}.app-try h3{margin:4px 0 0;font:600 clamp(1.3rem,2.4vw,1.6rem)/1.18 var(--serif);letter-spacing:-.03em;color:#fff}.app-try p{margin:0;color:#d7cee7;font-size:.95rem;line-height:1.6}.app-try-list{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}.app-try-list li{padding:6px 11px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff1f;color:#e5dfff;font-size:.78rem;font-weight:600}.app-try-button{display:flex;align-items:center;gap:13px;justify-self:start;min-height:58px;margin-top:4px;padding:6px 22px 6px 6px;border-radius:999px;background:#e2fc83;color:#141c07;text-decoration:none}.app-try-button:hover,.app-try-button:focus-visible{background:#eeffb5}.app-try-button:focus-visible{outline:2px solid #e2fc83;outline-offset:4px}.app-try-play{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#141c07;color:#e2fc83;font-size:.9rem}.app-try-button strong{display:block;font-size:1rem;line-height:1.25}.app-try-button small{display:block;font-size:.78rem;font-weight:600;opacity:.8}.worksheet-preview{display:grid;gap:12px;padding-left:1.3em}.worksheet-preview li{line-height:1.5}
 @media(max-width:700px){.app-try{padding:18px 16px}.app-try-button{justify-self:stretch}}
-@media(prefers-reduced-motion:reduce){.app-try-reels i{animation:none}}
 .article-content .app-try a.app-try-button,.article-content .app-try a.app-try-button *{text-decoration:none}.article-content .app-try .app-try-list li{margin:0;line-height:1.3}.article-content .app-try h3,.article-content .app-try p{max-width:none}
-/* "Gerçek isimler, gerçek hikâyeler": each story beside its real Moda Gir screen in a phone frame. */
-.story-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(24px,3vw,40px)}
-.story-feature{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:clamp(18px,2.6vw,30px);align-items:center;padding:clamp(18px,2.4vw,26px);border-radius:26px;background:#fff;border:1px solid #2f235421;box-shadow:0 10px 28px #28214f0d}
-.story-phone{position:relative;display:block;padding:7px;border-radius:30px;background:#15121f;box-shadow:0 16px 30px #1b14273d,inset 0 0 0 1px #ffffff1a;transform:rotate(-2deg);transition:transform .3s ease}
-.story-phone::before{content:"";position:absolute;z-index:1;top:12px;left:50%;width:30%;height:9px;border-radius:9px;background:#15121f;transform:translateX(-50%)}
-.story-phone img{display:block;width:100%;height:auto;aspect-ratio:390/844;border-radius:24px;filter:none;mix-blend-mode:normal}
-.story-feature:hover .story-phone{transform:rotate(0) translateY(-3px)}
-.story-copy{display:grid;gap:10px;min-width:0}.story-copy h3{margin:0;font-size:clamp(1.15rem,1.6vw,1.45rem);line-height:1.2;overflow-wrap:break-word}.story-copy h3 a{color:inherit;text-decoration:none}.story-copy>p{margin:0}.story-copy>p:not(.label):not(.credit){font-size:.92rem;line-height:1.6;color:#4b4766}.story-copy .credit{font-weight:700}
-@media(max-width:900px){.story-list{grid-template-columns:1fr}}
-@media(max-width:520px){.story-feature{grid-template-columns:minmax(0,118px) minmax(0,1fr);gap:16px;padding:16px}.story-copy>p:not(.label):not(.credit){display:none}}
-@media(prefers-reduced-motion:reduce){.story-phone,.story-feature:hover .story-phone{transform:none;transition:none}}
+/* "Gerçek isimler, gerçek hikâyeler": editorial quote cards in each guest's accent colour. */
+.quote-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,26px);margin-top:clamp(24px,3vw,40px)}
+.quote-card{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(18px,2.4vw,28px);min-height:clamp(340px,34vw,420px);padding:clamp(24px,3.2vw,40px);border-radius:28px;color:var(--q-ink);background:radial-gradient(circle at 88% 8%,#ffffff55,transparent 42%),linear-gradient(135deg,var(--q-deep) 0%,var(--q) 58%,var(--q-bright) 100%);box-shadow:0 18px 40px #1b14272b}
+.quote-card:first-child{grid-column:1/-1}
+.quote-card::before{content:"“";position:absolute;z-index:-1;right:clamp(14px,2.4vw,34px);top:clamp(78px,7vw,96px);font:700 clamp(9rem,15vw,13rem)/.72 var(--serif);color:var(--q-ink);opacity:.14;pointer-events:none}
+.quote-card::after{content:"";position:absolute;z-index:-1;left:clamp(24px,3.2vw,40px);right:clamp(24px,3.2vw,40px);bottom:12px;height:9px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 11px);opacity:.32;pointer-events:none}
+.quote-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.quote-person{display:grid;gap:3px;margin:0;min-width:0}.quote-person strong{font:700 clamp(1.05rem,1.4vw,1.2rem)/1.2 var(--serif);letter-spacing:-.01em}.quote-person small{font-size:.8rem;line-height:1.35;opacity:.86}
+.quote-tape{flex:none;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1.5px solid currentColor;font:800 .64rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+
+.quote-text{margin:0;align-self:center}.quote-text p{margin:0;font:700 clamp(1.55rem,1rem + 1.7vw,2.45rem)/1.14 var(--serif);letter-spacing:-.03em;overflow-wrap:break-word;text-wrap:balance}
+.quote-card.is-short .quote-text p{font-size:clamp(2.4rem,1.4rem + 3.4vw,4.4rem);line-height:1.02}
+.quote-card.is-long .quote-text p{font-size:clamp(1.3rem,.95rem + 1.15vw,1.85rem);line-height:1.22}
+.quote-card:first-child .quote-text p{max-width:30ch}
+.quote-foot{display:grid;gap:14px;padding-bottom:10px}
+.quote-foot p{margin:0;max-width:60ch;font-size:.92rem;line-height:1.55;opacity:.92;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.quote-link{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--q-ink);color:var(--q-on-ink);font:800 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:transform .2s ease}
+.quote-link:hover,.quote-link:focus-visible{transform:translateX(3px)}.quote-link:focus-visible{outline:3px solid var(--q-ink);outline-offset:3px}
+@media(max-width:900px){.quote-list{grid-template-columns:1fr}.quote-card{min-height:0}}
+@media(prefers-reduced-motion:reduce){.quote-link{transition:none}}
+/* Ana sayfa: "Gerçek isimler, gerçek hikâyeler" kompakt ızgara (yalnızca ana sayfadaki bölüm):
+   masaüstü (≥1024px) 3 sütun, tablet 2 sütun, mobil 1 sütun; ilk kart da tek hücre. */
+#ozgun-icerikler .quote-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,20px)}
+#ozgun-icerikler .quote-card:first-child{grid-column:auto}
+#ozgun-icerikler .quote-card{min-height:0;gap:14px;padding:clamp(18px,1.7vw,24px);border-radius:20px;box-shadow:0 12px 28px #1b142722}
+#ozgun-icerikler .quote-card::before{top:52px;right:16px;font-size:clamp(5rem,7vw,6.5rem)}
+#ozgun-icerikler .quote-card::after{left:clamp(18px,1.7vw,24px);right:clamp(18px,1.7vw,24px);bottom:10px;height:7px}
+#ozgun-icerikler .quote-head{gap:10px}
+#ozgun-icerikler .quote-person strong{font-size:.95rem}#ozgun-icerikler .quote-person small{font-size:.72rem}
+#ozgun-icerikler .quote-tape{padding:5px 9px;font-size:.56rem;letter-spacing:.14em}
+#ozgun-icerikler .quote-text p,#ozgun-icerikler .quote-card:first-child .quote-text p{max-width:none;font-size:clamp(1.02rem,.82rem + .45vw,1.22rem);line-height:1.28;letter-spacing:-.015em}
+#ozgun-icerikler .quote-card.is-short .quote-text p{font-size:clamp(1.6rem,1.1rem + 1vw,2rem);line-height:1.05}
+#ozgun-icerikler .quote-card.is-long .quote-text p{font-size:clamp(.95rem,.8rem + .32vw,1.08rem);line-height:1.32}
+#ozgun-icerikler .quote-foot{gap:10px;padding-bottom:6px}#ozgun-icerikler .quote-foot p{font-size:.8rem;line-height:1.5}
+#ozgun-icerikler .quote-link{min-height:36px;padding:7px 14px;font-size:.62rem;gap:8px}
+@media(max-width:1023px){#ozgun-icerikler .quote-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#ozgun-icerikler .quote-list{grid-template-columns:1fr}}
+/* Strateji sayfaları: geri bağlantısı, başlık bloğu ve dört adım AYNI kapsayıcıda, aynı genişlikte (1080px).
+   1) sınıfla (yeni HTML), 2) sayfa yapısıyla (:has; önbellekteki eski HTML). Ayrı bloklar: :has desteklemeyen
+   bir tarayıcı yalnızca ikinci bloğu yok sayar. */
+.wrap.strategy-read{width:min(1080px,calc(100% - 2 * clamp(20px,5.5vw,88px)));max-width:1080px;margin-inline:auto}
+.wrap.strategy-read .article-lead,.wrap.strategy-read .article-lead--text{display:block;width:100%;max-width:none;margin-inline:0}
+.wrap.strategy-read .article-lead--text .page-intro p:last-child{max-width:68ch}
+.wrap.strategy-read .article-lead h1{font-size:clamp(1.9rem,1.2rem + 2.3vw,3rem);line-height:1.08;letter-spacing:-.03em;overflow-wrap:break-word}
+.wrap.strategy-read .article-content{width:100%;max-width:none;margin:clamp(26px,3.5vw,44px) 0 0}
+.wrap.strategy-read .strategy-flow,.wrap.strategy-read .strategy-step{width:100%;max-width:none;margin-inline:0;box-sizing:border-box}
+.wrap.strategy-read .strategy-step p{max-width:75ch}
+.section.paper>.wrap:has(>.action.back[data-tape-intro]){width:min(1080px,calc(100% - 2 * clamp(20px,5.5vw,88px)));max-width:1080px;margin-inline:auto}
+.section.paper>.wrap:has(>.action.back[data-tape-intro]) .article-lead,.section.paper>.wrap:has(>.action.back[data-tape-intro]) .article-lead--text{display:block;width:100%;max-width:none;margin-inline:0}
+.section.paper>.wrap:has(>.action.back[data-tape-intro]) .article-lead--text .page-intro p:last-child{max-width:68ch}
+.section.paper>.wrap:has(>.action.back[data-tape-intro]) .article-lead h1{font-size:clamp(1.9rem,1.2rem + 2.3vw,3rem);line-height:1.08;letter-spacing:-.03em;overflow-wrap:break-word}
+.section.paper>.wrap:has(>.action.back[data-tape-intro]) .article-content{width:100%;max-width:none;margin:clamp(26px,3.5vw,44px) 0 0}
+.section.paper>.wrap:has(>.action.back[data-tape-intro]) .strategy-flow,.section.paper>.wrap:has(>.action.back[data-tape-intro]) .strategy-step{width:100%;max-width:none;margin-inline:0;box-sizing:border-box}
+.section.paper>.wrap:has(>.action.back[data-tape-intro]) .strategy-step p{max-width:75ch}
+#ozgun-icerikler .page-intro h2{margin-bottom:clamp(12px,1.4vw,18px)}
+/* "Uygulamada Dene" kartı: sabit, editoryal analog etiket rozeti (animasyon yok). */
+.app-try-tag{position:relative;display:flex;align-items:center;gap:10px;justify-self:start;max-width:100%;padding:11px 44px 11px 14px;border-radius:8px;background:#FFF8EC;color:#1A1230;border-top:5px solid #E2FC83;box-shadow:inset 0 -1px 0 #1a12301f;font:800 .68rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.app-try-tag::after{content:"";position:absolute;left:14px;right:44px;bottom:5px;height:1px;background:repeating-linear-gradient(90deg,#1a123040 0 6px,transparent 6px 10px)}
+.app-try-tag .cassette-icon{flex:none;width:22px;height:15px}
+.app-try-tag-dot{color:#7A5CE0}
+.app-try-tag-side{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1A1230;color:#E2FC83;font-size:.6rem;letter-spacing:0}
+/* Hikâye kartları: etiketteki küçük kaset ikonu (strateji kapaklarıyla aynı motif ailesi). */
+.quote-tape .cassette-icon{flex:none;width:18px;height:12px}
