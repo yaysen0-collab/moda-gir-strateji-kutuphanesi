@@ -1,9 +1,9 @@
 // Moda Gir web sitesi ayarları. Değiştirip `npm run build` ve `npm run deploy` çalıştır.
 // Boş bırakılan adresler güvenli bir yedekle çalışır (aşağıdaki açıklamalara bak).
 window.MODA_GIR_AYARLAR = {
-  // Bülten aboneliği: formun POST edileceği adres (ör. Buttondown embed-subscribe ya da Formspree).
-  // Boşsa abonelik isteği e-posta uygulamasında hazır olarak açılır (CONTACT_EMAIL adresine).
-  NEWSLETTER_FORM_URL: "",
+  // Bülten aboneliği: Google Apps Script (Google E-Tablolar'a kayıt). Abonelik sayfadan ayrılmadan
+  // { email, source } JSON'u olarak gönderilir. Boşsa istek e-posta uygulamasında hazır açılır.
+  NEWSLETTER_FORM_URL: "https://script.google.com/macros/s/AKfycbzwCLit8BtAgXM4fPh2DdbN7yaVuxswba1ThZE2FSmhWXPyQPJh5tmFXRv2qWPNof2Y3Q/exec",
 
   // İletişim formu: JSON kabul eden bir form servisi (ör. https://formspree.io/f/xxxx).
   // Boşsa mesaj e-posta uygulamasında hazır olarak açılır. Doldurursan gizlilik metnini de güncelle.

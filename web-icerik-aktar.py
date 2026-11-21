@@ -403,7 +403,7 @@ def en_home(strategies, articles):
       <h2 id="newsletter-title">One person,<br> <span>one method, every week.</span></h2>
       <p>We’ll email you one person’s approach, a small step you can try and a link to read more.</p>
       <form class="newsletter-form" method="post" data-newsletter-form novalidate
-        data-msg-invalid="Please enter a valid email address." data-msg-ok="Thank you! Check your inbox to confirm your subscription."
+        data-msg-invalid="Please enter a valid email address." data-msg-ok="Subscribed, thank you!"
         data-msg-mail="Your email app has opened with your request ready. Tap Send and your subscription request will reach us."
         data-msg-error="We couldn’t complete your subscription right now. Please try again in a moment."
         data-mail-subject="[Moda Gir] Newsletter subscription" data-mail-body="I’d like to subscribe to the Moda Gir newsletter:">
@@ -529,7 +529,7 @@ PRIVACY = {
             ('Umami Analytics (yalnızca onayla)', 'Yalnızca sayfanın altındaki çerez bildiriminde “Kabul Et”e basarsan, siteyi geliştirmek için Umami Analytics ile anonim ziyaret istatistiği tutulur. Umami çerez kullanmaz ve seni tanıyan bir profil oluşturmaz: ziyaret edilen sayfa, yönlendiren site, tarayıcı, işletim sistemi, cihaz türü, ekran boyutu, dil ve ülke gibi toplu bilgiler kaydedilir; IP adresin saklanmaz.'),
             ('Reddedersen', '“Reddet”e basarsan ya da hiçbir seçim yapmazsan Umami yüklenmez ve hiçbir ölçüm isteği gönderilmez.'),
             ('Tercihini değiştirmek', 'Seçimin yalnızca bu tarayıcıda (localStorage) saklanır. Dilediğin zaman sayfanın altındaki “Çerez Tercihleri” bağlantısıyla ya da aşağıdaki düğmeyle değiştirebilirsin; tarayıcı verilerini temizlemek de seçimi siler.'),
-            ('Formlar', 'İletişim ve bülten formlarına yazdıkların, bir form servisi tanımlı değilse e-posta uygulamanda hazır olarak açılır ve yalnızca sen Gönder’e basarsan bize ulaşır. Bu e-postaları yalnızca yanıt vermek için kullanırız.'),
+            ('Formlar', 'Bülten kutusuna yazdığın e-posta adresi, abonelik listemizi tutmak için Google E-Tablolar (Google Sheets) altyapısında saklanır; yalnızca bülten göndermek için kullanılır ve silinmesini istediğinde listeden çıkarılır. İletişim formuna yazdıkların e-posta uygulamanda hazır olarak açılır ve yalnızca sen Gönder’e basarsan bize ulaşır; bu e-postaları yalnızca yanıt vermek için kullanırız.'),
         ],
         'button': 'Çerez tercihlerimi değiştir', 'contact': 'İletişim', 'contact_text': 'Sorular ve silme talepleri için:',
         'path': 'gizlilik.html', 'other': 'en/privacy.html',
@@ -544,7 +544,7 @@ PRIVACY = {
             ('Umami Analytics (only with your consent)', 'Only if you choose “Accept” in the cookie notice at the bottom of the page do we use Umami Analytics to keep anonymous visit statistics and improve the site. Umami uses no cookies and builds no profile of you: it records aggregate information such as the page visited, referring site, browser, operating system, device type, screen size, language and country; your IP address is not stored.'),
             ('If you decline', 'If you choose “Decline”, or make no choice at all, Umami is not loaded and no measurement request is sent.'),
             ('Changing your choice', 'Your choice is stored only in this browser (localStorage). You can change it at any time with the “Cookie preferences” link at the bottom of the page or the button below; clearing your browser data also removes it.'),
-            ('Forms', 'What you write in the contact and newsletter forms opens ready in your email app when no form service is configured, and reaches us only if you tap Send. We use these emails only to reply to you.'),
+            ('Forms', 'The email address you enter in the newsletter box is stored in Google Sheets to keep our subscriber list; it is used only to send the newsletter and is removed from the list whenever you ask. What you write in the contact form opens ready in your email app and reaches us only if you tap Send; we use these emails only to reply to you.'),
         ],
         'button': 'Change my cookie preferences', 'contact': 'Contact', 'contact_text': 'For questions and deletion requests:',
         'path': 'en/privacy.html', 'other': 'gizlilik.html',

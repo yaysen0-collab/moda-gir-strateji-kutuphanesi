@@ -205,9 +205,14 @@ if (newsletterForm) {
       return;
     }
     submit.disabled = true;
-    // Subscription services answer cross-origin form posts without CORS headers: "no-cors" still
-    // delivers the request; only a network failure rejects.
-    fetch(endpoint, { method: "POST", mode: "no-cors", body: new FormData(newsletterForm) })
+    // Google Apps Script (Google E-Tablolar): { email, source } JSON. Other services (Buttondown)
+    // get the form fields. Neither sends CORS headers: "no-cors" still delivers the request and
+    // only a network failure rejects.
+    const toSheets = new URL(endpoint).hostname === "script.google.com";
+    const body = toSheets
+      ? JSON.stringify({ email, source: document.documentElement.lang + " / " + location.pathname })
+      : new FormData(newsletterForm);
+    fetch(endpoint, { method: "POST", mode: "no-cors", body })
       .then(() => done(text.msgOk))
       .catch(() => say(text.msgError, "error"))
       .finally(() => { submit.disabled = false; });
