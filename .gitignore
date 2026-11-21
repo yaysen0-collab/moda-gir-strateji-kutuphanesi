@@ -1,4 +1,33 @@
-.moda-gir/
-__pycache__/
+# Bağımlılıklar ve derleme çıktıları
 node_modules/
 app/dist/
+.vite/
+__pycache__/
+*.py[cod]
+
+# Ortam değişkenleri ve gizli bilgiler
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+
+# Yerel veri (eski yönetim taslakları)
+.moda-gir/
+
+# Editör ve işletim sistemi dosyaları
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Günlük ve geçici dosyalar
+*.log
+npm-debug.log*
+*.tmp
+*.temp
+.cache/
