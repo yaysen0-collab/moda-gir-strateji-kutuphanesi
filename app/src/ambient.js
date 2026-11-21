@@ -212,7 +212,7 @@ export function releaseAmbient(owner) {
   pendingStop = setTimeout(() => { if (engine?.owner === owner) stopAmbient(); }, 0);
 }
 
-// iOS/Android may suspend audio while the app is in the background; pick it up again on return.
+// iOS may suspend audio while the app is in the background; pick it up again on return.
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && engine && engine.ctx.state !== "running") {
     engine.ctx.resume().catch(() => {});

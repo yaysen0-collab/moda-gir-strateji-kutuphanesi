@@ -1,6 +1,4 @@
 // Silencing the phone during focus sessions ("04 Dene" → one tap).
-//   Android: our FocusMode plugin switches Do Not Disturb on (priority only) and
-//            restores it when the session pauses or ends, even if the app is closed.
 //   iOS:     no public API exists. We run the user's "Moda Gir Odak" shortcut via
 //            x-callback-url, and a Focus filter can start a session when a Focus turns on.
 //   Web:     the user is asked to switch it on by hand.
@@ -38,14 +36,7 @@ export async function silenceOn(session, { resumed = false } = {}) {
   if (!session?.silence) return;
   const { startedAt } = session;
 
-  if (platform === "android") {
-    try {
-      const { state } = await FocusMode.enable({ until: session.endAt });
-      report(startedAt, state); // "on" | "already-on" | "needs-permission"
-    } catch {
-      report(startedAt, "manual");
-    }
-  } else if (platform === "ios") {
+  if (platform === "ios") {
     if (resumed) return; // the shortcut already set the Focus for the whole session
     if (!getState().settings.iosShortcut) return report(startedAt, "ios-setup");
     try {
@@ -59,10 +50,8 @@ export async function silenceOn(session, { resumed = false } = {}) {
   }
 }
 
-/** Called when a session pauses or ends. Android only undoes what the app itself switched on. */
-export async function silenceOff() {
-  if (platform === "android") await FocusMode.restore().catch(() => {});
-}
+/** Called when a session pauses or ends. Nothing to undo on iOS: the shortcut's Focus ends on its own timer. */
+export async function silenceOff() {}
 
 // ---------------------------------------------------------------- sayaçsız Rahatsız Etme ("silence" aksiyonu)
 
@@ -75,17 +64,11 @@ export const quickSilenceState = slug => (quick?.slug === slug ? quick.state : n
 
 /**
  * Turns Do Not Disturb on without starting a focus session.
- * Resolves to "on" | "already-on" | "needs-permission" | "shortcut" | "ios-setup" | "shortcut-error" | "manual".
+ * Resolves to "shortcut" | "ios-setup" | "shortcut-error" | "manual".
  */
 export async function quickSilence(slug) {
   let state = "manual";
-  if (platform === "android") {
-    try {
-      ({ state } = await FocusMode.enable({ until: Date.now() + QUICK_SILENCE_MINUTES * 60_000 }));
-    } catch {
-      state = "manual";
-    }
-  } else if (platform === "ios") {
+  if (platform === "ios") {
     if (!getState().settings.iosShortcut) state = "ios-setup";
     else {
       try {
@@ -97,7 +80,7 @@ export async function quickSilence(slug) {
     }
   }
   quick = { slug, state };
-  if (["on", "already-on", "shortcut"].includes(state)) markDnd(true);
+  if (state === "shortcut") markDnd(true);
   return state;
 }
 
@@ -108,35 +91,19 @@ function markDnd(on) {
   setSetting("dnd", on ? { on: true, until: Date.now() + QUICK_SILENCE_MINUTES * 60_000 } : { on: false, until: 0 });
 }
 
-/** Whether Do Not Disturb is on, as far as the app knows (Android corrects it with syncDnd). */
+/** Whether Do Not Disturb is on, as far as the app knows. */
 export function dndActive() {
   const dnd = getState().settings.dnd;
   return Boolean(dnd?.on) && (!dnd.until || dnd.until > Date.now());
 }
 
-/** Android can read the real state (it may have been changed in the system or ended on its own). */
-export async function syncDnd() {
-  if (platform !== "android") return dndActive();
-  const { dndOn } = await getSilenceStatus();
-  if (typeof dndOn === "boolean" && dndOn !== dndActive()) {
-    setSetting("dnd", dndOn ? { on: true, until: 0 } : { on: false, until: 0 });
-  }
-  return dndActive();
-}
-
 /**
- * Toggle "on". Resolves to "on" | "already-on" | "needs-permission" | "shortcut" | "ios-setup" | "shortcut-error" | "manual".
+ * Toggle "on". Resolves to "shortcut" | "ios-setup" | "shortcut-error" | "manual".
  * Like the strategy button, it switches itself off after QUICK_SILENCE_MINUTES so it is never forgotten.
  */
 export async function dndOn() {
   let state = "manual";
-  if (platform === "android") {
-    try {
-      ({ state } = await FocusMode.enable({ until: Date.now() + QUICK_SILENCE_MINUTES * 60_000 }));
-    } catch {
-      state = "manual";
-    }
-  } else if (platform === "ios") {
+  if (platform === "ios") {
     if (!getState().settings.iosShortcut) return "ios-setup";
     try {
       await FocusMode.runShortcut({ name: SHORTCUT_NAME, input: String(QUICK_SILENCE_MINUTES), returnUrl: "modagir://ana" });
@@ -145,38 +112,17 @@ export async function dndOn() {
       return "shortcut-error";
     }
   }
-  if (["on", "already-on", "shortcut"].includes(state)) markDnd(true);
+  if (state === "shortcut") markDnd(true);
   return state;
 }
 
 /** Toggle "off", from the same button. */
 export async function dndOff() {
-  if (platform === "android") {
-    await FocusMode.disable().catch(() => FocusMode.restore().catch(() => {}));
-  } else if (platform === "ios" && getState().settings.iosShortcut) {
+  if (platform === "ios" && getState().settings.iosShortcut) {
     // The shortcut keeps Do Not Disturb on for "input" minutes: 0 minutes ends it now.
     await FocusMode.runShortcut({ name: SHORTCUT_NAME, input: "0", returnUrl: "modagir://ana" }).catch(() => {});
   }
   markDnd(false);
-}
-
-export async function requestSilencePermission() {
-  if (platform === "android") await FocusMode.requestPermission().catch(() => {});
-}
-
-/**
- * Android: opens the system Do Not Disturb settings directly (native intent; falls back to the
- * access screen). Resolves true if a system screen opened. iOS has no public link to Focus
- * settings (App-prefs URLs are private API), so there the in-app shortcut setup is the path.
- */
-export async function openDndSettings() {
-  if (platform !== "android") return false;
-  try {
-    await FocusMode.openSettings();
-    return true;
-  } catch {
-    return FocusMode.requestPermission().then(() => true, () => false);
-  }
 }
 
 /** The user said they silence the phone themselves (or dismissed the hint): never ask again. */
@@ -195,13 +141,12 @@ export function setShortcutInstalled(installed) {
 
 /**
  * Whether one tap can silence the phone on this device:
- * Android → Do Not Disturb access granted; iOS → the user set up the shortcut; web → never.
+ * iOS → the user set up the shortcut; web → never.
  * The answer is cached in settings.dndReady so the home screen can render without waiting.
  */
 export async function refreshSilenceReady() {
   let ready = false;
-  if (platform === "android") ready = (await getSilenceStatus()).permission === "granted";
-  else if (platform === "ios") ready = Boolean(getState().settings.iosShortcut);
+  if (platform === "ios") ready = Boolean(getState().settings.iosShortcut);
   if (getState().settings.dndReady !== ready) setSetting("dndReady", ready);
   return ready;
 }
@@ -228,9 +173,6 @@ export async function connectSilence(app) {
   if (platform === "web") return;
 
   const onForeground = async () => {
-    const session = getState().session;
-    // Android: the user may just have granted access in system settings.
-    if (session?.silenceState === "needs-permission") await silenceOn(session, { resumed: true });
     const minutes = await focusFilterRequest();
     if (minutes) app.startFocus(minutes);
     else app.render({ keepScroll: true });

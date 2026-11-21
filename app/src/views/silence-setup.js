@@ -2,25 +2,10 @@ import { html } from "../html.js";
 import { getState } from "../store.js";
 import { platform } from "../device.js";
 import {
-  SHORTCUT_NAME, getSilenceStatus, refreshSilenceReady, requestSilencePermission, setShortcutInstalled, testShortcut,
+  SHORTCUT_NAME, getSilenceStatus, refreshSilenceReady, setShortcutInstalled, testShortcut,
 } from "../silence.js";
 
 const dateFormat = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
-
-function androidSection(status) {
-  const granted = status.permission === "granted";
-  return html`
-    <section class="group">
-      <h2>Tek dokunuşla Rahatsız Etme</h2>
-      <p>Bir odak oturumu başlattığında Moda Gir, Rahatsız Etme'yi <strong>öncelikli</strong> modda açar.
-        Oturum bitince ya da duraklatınca eski hâline döndürür. Uygulama kapalı olsa bile bunu yapar.
-        Rahatsız Etme ayarlarındaki istisnalar (alarmlar, yıldızlı kişiler) geçerli kalır.</p>
-      <p class="status-line ${granted ? "ok" : ""}">${granted ? "✓ İzin verildi" : "Henüz izin verilmedi"}</p>
-      ${granted ? "" : html`
-        <p class="hint">Açılan ekranda listeden Moda Gir'i seç, izni aç ve uygulamaya geri dön.</p>
-        <button type="button" class="button primary" data-permission>İzin ver</button>`}
-    </section>`;
-}
 
 function iosSections(status) {
   const installed = getState().settings.iosShortcut;
@@ -68,7 +53,7 @@ function iosSections(status) {
 function webSection() {
   return html`
     <section class="group">
-      <p>Rahatsız Etme'yi otomatik açma özelliği Moda Gir'in iPhone ve Android uygulamasında çalışır.
+      <p>Rahatsız Etme'yi otomatik açma özelliği Moda Gir'in iPhone uygulamasında çalışır.
         Tarayıcıda oturum başlarken telefonundan elle açmanı hatırlatırız.</p>
     </section>`;
 }
@@ -100,11 +85,9 @@ export function silenceSetupView() {
       getSilenceStatus().then(status => {
         if (!active) return;
         const content = root.querySelector("[data-content]");
-        const body = platform === "android" ? androidSection(status)
-          : platform === "ios" ? iosSections(status) : webSection();
+        const body = platform === "ios" ? iosSections(status) : webSection();
         content.innerHTML = body.toString();
 
-        content.querySelector("[data-permission]")?.addEventListener("click", requestSilencePermission);
         content.querySelector("[data-installed]")?.addEventListener("change", event => {
           setShortcutInstalled(event.target.checked);
         });

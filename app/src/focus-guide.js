@@ -4,26 +4,20 @@
 // the app) so it is never asked again; the home badge then reads "✓ Odak modu hazır".
 import { html, raw } from "./html.js";
 import { getState, setSetting } from "./store.js";
-import { haptic, platform, setBackHandler } from "./device.js";
+import { haptic } from "./device.js";
 import { acknowledgeSilenceForGood } from "./silence.js";
 
-const ua = typeof navigator === "undefined" ? "" : navigator.userAgent;
-const isAndroidWeb = platform === "web" && /Android/i.test(ua);
-
-// The gesture differs: iPhone pulls Control Center from the top-right corner, Android pulls
-// Quick Settings from the top edge.
-const STEPS = isAndroidWeb
-  ? { one: "Ekranın üstünden aşağı kaydır: <strong>Hızlı Ayarlar</strong>", two: "<strong>Rahatsız Etme</strong>'ye dokun" }
-  : { one: "Sağ üst köşeden aşağı kaydır: <strong>Denetim Merkezi</strong>", two: "<strong>Odak › Rahatsız Etme</strong>'yi aç" };
+// iPhone: Control Center comes down from the top-right corner.
+const STEPS = { one: "Sağ üst köşeden aşağı kaydır: <strong>Denetim Merkezi</strong>", two: "<strong>Odak › Rahatsız Etme</strong>'yi aç" };
 
 // Phone outline; a lime finger trail from the top-right corner down to the Focus tile.
 const GESTURE = raw(`
 <svg class="guide-art" viewBox="0 0 220 132" aria-hidden="true" focusable="false">
   <rect class="guide-phone" x="58" y="6" width="104" height="122" rx="18"/>
   <rect class="guide-notch" x="92" y="12" width="36" height="8" rx="4"/>
-  <circle class="guide-touch" cx="${isAndroidWeb ? 110 : 146}" cy="18" r="6"/>
-  <path class="guide-trail" d="M${isAndroidWeb ? 110 : 146} 26 V58"/>
-  <path class="guide-head" d="M${isAndroidWeb ? 104 : 140} 52 l6 8 6 -8"/>
+  <circle class="guide-touch" cx="146" cy="18" r="6"/>
+  <path class="guide-trail" d="M146 26 V58"/>
+  <path class="guide-head" d="M140 52 l6 8 6 -8"/>
   <rect class="guide-tile" x="74" y="72" width="72" height="36" rx="12"/>
   <path class="guide-moon" d="M96 84a8 8 0 1 0 9 10 6.5 6.5 0 0 1-9-10z"/>
   <text class="guide-label" x="111" y="95">Odak</text>
@@ -68,7 +62,6 @@ export function openFocusGuide({ onReady } = {}) {
     onReady?.();
   });
   document.addEventListener("keydown", onKey);
-  setBackHandler(() => { close(); return true; });
   haptic();
   layer.querySelector("#guide-title").focus({ preventScroll: true });
 }
@@ -78,7 +71,6 @@ export function closeFocusGuide() {
   const { layer, onKey, returnFocus } = open;
   open = null;
   document.removeEventListener("keydown", onKey);
-  setBackHandler(null);
   layer.remove();
   document.querySelector(".app")?.removeAttribute("inert");
   if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });

@@ -29,7 +29,7 @@ const ROUTES = [
   [/^\/strateji\/([a-z0-9-]+)(?:\/([1-4]))?$/, (slug, step) => strategyView(slug, Number(step ?? 1))],
   [/^\/icerikler$/, () => articlesView()],
   [/^\/icerik\/([a-z0-9-]+)$/, slug => articleView(slug)],
-  // Focus session, Do Not Disturb setup and the movement tape exist only in the iOS/Android app;
+  // Focus session, Do Not Disturb setup and the movement tape exist only in the iOS app;
   // in a browser these addresses show the "Moda Gir uygulamasında dene" screen instead.
   [/^\/odak$/, () => (webShowcase ? appOnlyView() : focusView())],
   [/^\/odak\/sessiz$/, () => (webShowcase ? appOnlyView() : silenceSetupView())],

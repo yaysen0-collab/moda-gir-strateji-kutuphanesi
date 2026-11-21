@@ -4,7 +4,7 @@ from pathlib import Path
 from html import escape as e
 from urllib.parse import quote
 import re
-import yonetim as web
+import web_sablon as web
 ROOT = Path(__file__).resolve().parent
 
 def load():
@@ -108,7 +108,6 @@ def pages():
         html = web.article(item,related)
         marker = '</section></div>'
         html = html.replace(marker, app_try_card()+marker,1)
-        html = html.replace('>Yazdırılabilir çalışma kartı <', '>Çalışma kartı sorularına göz at <')
         output[f'stratejiler/{s["slug"]}.html'] = html
         if item['worksheet']:
             output[f'calisma-kartlari/{s["slug"]}.html'] = worksheet_page(s, item)

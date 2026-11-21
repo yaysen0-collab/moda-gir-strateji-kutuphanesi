@@ -17,13 +17,8 @@ const BACK_TO_DESK = "şimdi telefonunu görüş alanından çıkarıp masana d�
 /** The status line under the one-tap Do Not Disturb button ("silence" action); no timer is shown. */
 function silenceStatus(state) {
   switch (state) {
-    case "on":
     case "shortcut":
       return html`<strong>Rahatsız Etme aktif</strong> — ${BACK_TO_DESK}<small>3 saat sonra kendiliğinden kapanır.</small>`;
-    case "already-on":
-      return html`<strong>Rahatsız Etme zaten açık</strong> — ${BACK_TO_DESK}`;
-    case "needs-permission":
-      return html`Rahatsız Etme'yi açabilmem için bir kez izin vermen gerekiyor. <a href="#/odak/sessiz">İzni ver →</a>`;
     case "ios-setup":
       return html`Tek dokunuşla açmak için bir kez “Moda Gir Odak” kestirmesini kur. <a href="#/odak/sessiz">Kur →</a>
         <small>Şimdilik Denetim Merkezi'nden Rahatsız Etme'yi aç; sonra telefonunu bırak.</small>`;
@@ -77,7 +72,7 @@ const CALENDAR_NEXT = {
 /** Whether starting a session will try to silence the phone on this device. */
 function silencesPhone(action) {
   if (!action.silence) return false;
-  return platform === "android" || (platform === "ios" && getState().settings.iosShortcut);
+  return platform === "ios" && Boolean(getState().settings.iosShortcut);
 }
 
 function focusMeta(action) {
@@ -347,7 +342,7 @@ export function strategyView(slug, startStep = 1) {
         const state = await quickSilence(item.slug);
         silenceStatusLine.innerHTML = String(silenceStatus(state));
         silenceButton.disabled = false;
-        haptic(state === "on" || state === "already-on" ? "success" : "light");
+        haptic(state === "shortcut" ? "success" : "light");
       };
       silenceButton?.addEventListener("click", runSilence);
       root.querySelector("[data-gaze-open]")?.addEventListener("click", () => { haptic(); openGaze(); });

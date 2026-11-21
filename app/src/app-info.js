@@ -26,7 +26,7 @@ export const PRIVACY_SHORT =
 export const PRIVACY_POLICY = [
   ["Özet", "Moda Gir hesap, giriş veya kayıt istemez. Kişisel veri toplamaz, reklam göstermez, analiz ya da izleme (tracking) aracı kullanmaz."],
   ["Cihazında kalanlar", "Çalışma kartı notların, odak oturumu geçmişin ve tercihlerin (ör. ses, Rahatsız Etme ayarı) yalnızca bu cihazda saklanır: uygulamada cihazın uygulama depolamasında, tarayıcıda localStorage içinde. Bu veriler hiçbir sunucuya gönderilmez ve üçüncü taraflarla paylaşılmaz. Uygulamayı silmek ya da tarayıcı verilerini temizlemek hepsini kalıcı olarak siler."],
-  ["İzinler", "Bildirim izni yalnızca odak oturumu bittiğinde haber vermek için kullanılır. Android'de Rahatsız Etme erişimi yalnızca oturum boyunca sessiz modu açıp kapatmak içindir. Takvime ekleme, cihazının kendi takvim ekranını ya da bir takvim dosyasını açar; Moda Gir takvimini okumaz."],
+  ["İzinler", "Bildirim izni yalnızca odak oturumu bittiğinde haber vermek için kullanılır. Takvime ekleme, cihazının kendi takvim ekranını ya da bir takvim dosyasını açar; Moda Gir takvimini okumaz."],
   ["Geri bildirim", "Geri bildirim formunu gönderdiğinde mesajın e-posta uygulamanda hazır olarak açılır; yalnızca sen Gönder'e dokunursan, yazdığın mesaj (ve istersen e-posta adresin) bize ulaşır. Bu e-postaları yalnızca yanıt vermek ve uygulamayı geliştirmek için kullanırız."],
   ["Çocuklar", "Moda Gir çocuklara yönelik değildir ve kimseden bilerek kişisel veri toplamaz."],
   ["İletişim", `Sorular ve silme talepleri için: ${SUPPORT_EMAIL}`],

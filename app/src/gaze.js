@@ -1,10 +1,10 @@
 // Full-screen focus point (the "gaze" action): a calm dawn lake fills the screen and a small,
 // still point sits on the far horizon, exactly in the centre. Nothing moves; no text, no numbers.
-// A faint "× Çık" in the corner, ESC or the Android back button closes it.
+// A faint "× Çık" in the corner or ESC closes it.
 // The scene is inline SVG (no image download), drawn so the horizon stays centred on any screen.
 // The screen is kept awake while it is open and allowed to sleep again when it closes.
 import { html } from "./html.js";
-import { keepAwake, setBackHandler } from "./device.js";
+import { keepAwake } from "./device.js";
 
 let open = null; // { layer, returnFocus, onKey }
 
@@ -62,7 +62,6 @@ export function openGaze() {
   document.querySelector(".app")?.setAttribute("inert", ""); // the page underneath is out of reach
   layer.querySelector("[data-gaze-exit]").addEventListener("click", closeGaze);
   document.addEventListener("keydown", onKey);
-  setBackHandler(() => { closeGaze(); return true; });
   keepAwake(true);
   layer.querySelector("[data-gaze-exit]").focus({ preventScroll: true });
 }
@@ -72,7 +71,6 @@ export function closeGaze() {
   const { layer, returnFocus, onKey } = open;
   open = null;
   document.removeEventListener("keydown", onKey);
-  setBackHandler(null);
   keepAwake(false);
   layer.remove();
   document.body.classList.remove("gaze-open");

@@ -1,6 +1,6 @@
-// Device features behind one interface: Capacitor plugins inside the iOS/Android
+// Device features behind one interface: Capacitor plugins inside the iOS
 // app, browser APIs when running as a web page (npm run dev).
-import { Capacitor, SystemBars, SystemBarsStyle, registerPlugin } from "@capacitor/core";
+import { Capacitor, SystemBars, SystemBarsStyle } from "@capacitor/core";
 import { App } from "@capacitor/app";
 import { Haptics, ImpactStyle, NotificationType } from "@capacitor/haptics";
 import { KeepAwake } from "@capacitor-community/keep-awake";
@@ -9,13 +9,7 @@ import { Filesystem, Directory, Encoding } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 
 export const isNative = Capacitor.isNativePlatform();
-export const platform = Capacitor.getPlatform(); // "ios" | "android" | "web"
-
-// ---------------------------------------------------------------- geri tuşu: açık katman önce kapanır
-
-let backHandler = null;
-/** A full-screen layer (e.g. the focus point) registers how to close itself; null to clear. */
-export function setBackHandler(fn) { backHandler = fn; }
+export const platform = Capacitor.getPlatform(); // "ios" | "web"
 
 // ---------------------------------------------------------------- ekranı açık tutma
 
@@ -127,18 +121,6 @@ export async function cancelFocusEnd() {
 export function connectApp(app) {
   if (!isNative) return;
 
-  // Android back button: leave the strategy/focus screen, then send the app to the background
-  // (instead of closing it) so a running focus session keeps its state.
-  // From a strategy or an article it goes straight home, however many were opened in a row.
-  App.addListener("backButton", ({ canGoBack }) => {
-    if (backHandler?.()) return; // an open full-screen layer closes first
-    const path = app.currentPath();
-    if (path === "/") App.minimizeApp();
-    else if (/^\/(strateji|icerik)\//.test(path)) app.navigate("/", { replace: true });
-    else if (canGoBack) history.back();
-    else app.navigate("/", { replace: true });
-  });
-
   LocalNotifications.addListener("localNotificationActionPerformed", ({ notification }) => {
     const route = notification.extra?.route;
     if (route) app.navigate(route);
@@ -167,9 +149,6 @@ export function calendarFile({ title, description, start, minutes }) {
   ].join("\r\n");
 }
 
-// Android only (MainActivity registers it): the calendar app's own "new event" screen, pre-filled.
-const NativeCalendar = registerPlugin("NativeCalendar");
-
 /** A Google Calendar "new event" link (works on every platform, opens the app or the web). */
 export function googleCalendarUrl({ title, description, start, minutes }) {
   const end = new Date(start.getTime() + minutes * 60_000);
@@ -181,23 +160,11 @@ export function googleCalendarUrl({ title, description, start, minutes }) {
 
 /**
  * Starts a real calendar entry and resolves to how it was handed over:
- *   "native"   Android: the calendar app opened on a filled-in new event (user taps Save there)
- *   "shared"   iOS (or Android without a calendar app): the .ics file went to the share sheet
+ *   "shared"   iOS: the .ics file went to the share sheet
  *   "download" web: the .ics file was downloaded; opening it adds the event
  * Rejects if the user dismissed the share sheet.
  */
 export async function saveCalendarEvent(event) {
-  if (platform === "android") {
-    try {
-      await NativeCalendar.insert({
-        title: event.title, description: event.description,
-        begin: event.start.getTime(), end: event.start.getTime() + event.minutes * 60_000,
-      });
-      return "native";
-    } catch {
-      // No calendar app answered the intent: fall back to the .ics file below.
-    }
-  }
   const body = calendarFile(event);
   if (isNative) {
     const { uri } = await Filesystem.writeFile({

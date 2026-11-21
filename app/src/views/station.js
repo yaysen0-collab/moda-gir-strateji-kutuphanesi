@@ -10,7 +10,7 @@ import { currentSession, formatClock, isPaused, remainingMs } from "../timer.js"
 import { haptic, platform } from "../device.js";
 import { closeFocusGuide, focusReady, openFocusGuide } from "../focus-guide.js";
 import { PRIVACY_SHORT, TAGLINE } from "../app-info.js";
-import { dndActive, dndOff, dndOn, refreshSilenceReady, syncDnd } from "../silence.js";
+import { dndActive, dndOff, dndOn, refreshSilenceReady } from "../silence.js";
 import { deck, isAmbience, playTapeSound, setAmbience, toggleAmbience } from "../cassette.js";
 import { articleCard } from "../cards.js";
 import { icon, pattern } from "../art.js";
@@ -24,13 +24,12 @@ const PITCH_TEXT = "Kafan mı dağınık? Sana uyan stratejiyi seç, 2 dakikada 
 
 /**
  * Do Not Disturb, one line.
- * Android without access → the setup screen ("Kur →"); with access → a real on/off toggle.
- * iPhone without the shortcut, and the web → never a dead tap: a one-step guide card opens;
+ * iPhone without the shortcut → never a dead tap: a one-step guide card opens;
  * after "Açtım, Hazırım" the badge stays "✓ Odak modu hazır" (saved on the device).
- * iPhone with the shortcut → the same toggle as Android.
+ * iPhone with the shortcut → a real on/off toggle.
  */
 function silenceCard(ready, active) {
-  if (!ready && platform !== "android") {
+  if (!ready) {
     const done = focusReady();
     return html`
       <button type="button" class="dnd-pill dnd-guide ${done ? "is-ready" : ""}" data-focus-guide>
@@ -38,14 +37,6 @@ function silenceCard(ready, active) {
         <span class="dnd-pill-text">${done ? "✓ Odak modu hazır" : "Rahatsız Etme Modunu Aç"}</span>
         <span class="dnd-state">${done ? "Nasıl?" : "Aç →"}</span>
       </button>`;
-  }
-  if (!ready) {
-    return html`
-      <a class="dnd-pill" href="#/odak/sessiz">
-        <span class="dnd-pill-icon">${icon("moon")}</span>
-        <span class="dnd-pill-text">Rahatsız Etme Modunu Aç</span>
-        <span class="dnd-state">Kur →</span>
-      </a>`;
   }
   return html`
     <button type="button" class="dnd-pill dnd-toggle ${active ? "is-on" : ""}" data-dnd-toggle aria-pressed="${String(active)}">
@@ -213,10 +204,10 @@ export function stationView() {
 
 
 
-      // Do Not Disturb toggle. The card is repainted from the real state (Android) once known.
+      // Do Not Disturb toggle. The card is repainted once the shortcut setting is read.
       const dndSlot = root.querySelector("[data-dnd]"); // absent on the web (app pill instead)
       const paintDnd = () => { if (dndSlot) dndSlot.innerHTML = silenceCard(getState().settings.dndReady, dndActive()).toString(); };
-      if (dndSlot) Promise.all([refreshSilenceReady(), syncDnd()]).then(paintDnd).catch(() => {});
+      if (dndSlot) refreshSilenceReady().then(paintDnd).catch(() => {});
       dndSlot?.addEventListener("click", async event => {
         if (event.target.closest("[data-focus-guide]")) {
           openFocusGuide({
@@ -235,7 +226,7 @@ export function stationView() {
           haptic();
         } else {
           const result = await dndOn();
-          if (["needs-permission", "ios-setup", "shortcut-error"].includes(result)) {
+          if (["ios-setup", "shortcut-error"].includes(result)) {
             app.navigate("/odak/sessiz"); // permission or shortcut missing: the setup screen explains
             return;
           }

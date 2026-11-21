@@ -16,7 +16,7 @@ const pages = existsSync(rootManifest)
   ? JSON.parse(readFileSync(rootManifest, "utf8")).filter(path => !path.startsWith("calisma-kartlari/") && path !== "en.html" && path !== "hakkinda.html").map(path => [path, "assets/images/moda-gir-paylasim.png"])
   : ["index.html", "stratejiler.html", "kategoriler.html", "hakkimizda.html"].map(path => [path, "assets/images/moda-gir-paylasim.png"]);
 const root = new URL("./", import.meta.url);
-for (const [file, image] of [...pages, ["calisma-karti.html", "assets/images/karar.jpg"]]) {
+for (const [file, image] of pages) {
   if (!existsSync(new URL(file, root)) || !existsSync(new URL(image, root))) {
     throw new Error(`Sayfa veya görsel eksik: ${file}`);
   }

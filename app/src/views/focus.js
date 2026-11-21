@@ -4,12 +4,12 @@ import {
   acknowledgeSilence, currentSession, finishSession, formatClock, isPaused,
   pauseSession, remainingMs, resumeSession,
 } from "../timer.js";
-import { haptic, keepAwake, platform } from "../device.js";
-import { acknowledgeSilenceForGood, openDndSettings, requestSilencePermission, silenceAcknowledged } from "../silence.js";
+import { haptic, keepAwake } from "../device.js";
+import { acknowledgeSilenceForGood, silenceAcknowledged } from "../silence.js";
 import { deck, playTapeSound } from "../cassette.js";
 
 // silenceState (set by silence.js) → one small line under the header, never a big box.
-// Status ("on") is shown quietly; a request is a single tap, and once the user has confirmed
+// Status ("shortcut") is shown quietly; a request is a single tap, and once the user has confirmed
 // or dismissed it (settings.silenceAck, saved on the device) it is never shown again.
 const MOON = '<svg class="silence-pill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
 const DISMISS = html`<button type="button" class="silence-pill-x" data-silence-dismiss aria-label="Bir daha gösterme">×</button>`;
@@ -18,19 +18,15 @@ function silencePill(session) {
   if (isPaused(session) || !session.silence || session.silenceSeen) return "";
   const state = session.silenceState;
   const moon = raw(MOON);
-  if (state === "on" || state === "already-on" || state === "shortcut") {
+  if (state === "shortcut") {
     return html`<p class="silence-pill is-on" role="status">${moon}<span>Rahatsız Etme açık</span></p>`;
   }
   if (silenceAcknowledged()) return "";
   let action = "";
-  if (state === "needs-permission") {
-    action = html`<button type="button" class="silence-pill-main" data-silence-permission>${moon}<span>Rahatsız Etme'ye bir kez izin ver ›</span></button>`;
-  } else if (state === "ios-setup") {
+  if (state === "ios-setup") {
     action = html`<a class="silence-pill-main" href="#/odak/sessiz">${moon}<span>Odak'ı otomatik aç: kestirmeyi kur ›</span></a>`;
   } else if (state === "shortcut-error") {
     action = html`<a class="silence-pill-main" href="#/odak/sessiz">${moon}<span>Kestirme çalışmadı · kontrol et ›</span></a>`;
-  } else if (state === "manual" && platform === "android") {
-    action = html`<button type="button" class="silence-pill-main" data-silence-settings>${moon}<span>Rahatsız Etme ayarlarını aç ›</span></button>`;
   } else if (state === "manual") {
     action = html`<button type="button" class="silence-pill-main" data-silence-ack>${moon}<span>Telefonumu sessize aldım ✓</span></button>`;
   }
@@ -158,9 +154,6 @@ function runningView(session) {
       };
       root.querySelector("[data-silence-ack]")?.addEventListener("click", forgetHint);
       root.querySelector("[data-silence-dismiss]")?.addEventListener("click", forgetHint);
-      root.querySelector("[data-silence-settings]")?.addEventListener("click", () => openDndSettings());
-      // Once the user returns from system settings, silence.js retries and updates the card.
-      root.querySelector("[data-silence-permission]")?.addEventListener("click", requestSilencePermission);
       const onSilence = () => app.render({ keepScroll: true });
       window.addEventListener("modagir:silence", onSilence);
 

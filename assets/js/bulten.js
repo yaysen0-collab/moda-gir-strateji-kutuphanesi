@@ -5,6 +5,6 @@ window.modaGirBulten = {
     label: "Örnek sayı",
     person: "Peter Drucker",
     message: "Yarın için bir öncelik seç. Bugünkü zaman kaydına bak ve o işe yer açmak için neyi kısaltabileceğini yaz.",
-    link: "stratejiler/zaman-yonetimi.html"
+    link: "stratejiler/gorevi-degil-zamanini-takvime-muhurle-zaman-bloklama.html"
   }
 };

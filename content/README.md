@@ -1,15 +1,13 @@
 # Uygulama içeriği · `strategies.json` (şema 1)
 
-Mobil uygulamanın tek veri kaynağı bu klasördür. Dosyayı elle düzenleyebilir ya da yerel yönetimden üretebilirsin.
+Uygulamanın ve web sitesinin tek veri kaynağı bu klasördür. Dosyalar doğrudan kod üzerinden düzenlenir.
 
 ```text
-python icerik-aktar.py            # yönetimde "Yayın paketine dahil et" işaretli yazıları strategies.json ile birleştirir
-python icerik-aktar.py --kontrol  # dosyayı değiştirmeden doğrular ve yönetimle senkron durumunu yazar
+python icerik-aktar.py --kontrol  # strategies.json + articles.json dosyalarını değiştirmeden doğrular
+python -B web-icerik-aktar.py     # web sayfalarını bu dosyalardan yeniden üretir
 ```
 
-Aktarım, yazmadan önce içeriği doğrular. Hata varsa mevcut dosya olduğu gibi kalır. Kapaklar `kapaklar/` klasörüne yazılır.
-
-**Aktarım dosyayı ezmez, birleştirir.** Yönetim yalnızca kendi kaydettiği yazıları (aynı `id`) günceller; yeni yazılar listenin başına eklenir. Elle yazılmış stratejiler ve kapakları olduğu gibi kalır. Bu stratejilerdeki `theme`, `accentColor`, `silence` / `gaze` / `ambient` aksiyonları ve özel buton metinleri yönetim ekranında yoktur. Bu kayıtlar yalnızca bu dosyada düzenlenir. Bir stratejiyi kaldırmak için kaydı bu dosyadan sil. Yeni bir yazının adresi mevcut bir stratejiyle çakışırsa aktarım durur.
+Bir stratejiyi kaldırmak için kaydı bu dosyadan sil; `slug` değerleri benzersiz olmalı.
 
 ## Strateji
 
@@ -36,7 +34,7 @@ Aktarım, yazmadan önce içeriği doğrular. Hata varsa mevcut dosya olduğu gi
 ```json
 {"type": "focus", "label": "25 dakikalık odak başlat", "minutes": 25, "silence": true, "keepAwake": true}
 ```
-Odak sayacı. `silence`: Android'de Rahatsız Etme modunu açmayı, iOS'ta Odak kestirmesini önerir. `keepAwake`: oturum boyunca ekranı açık tutar. Süre 1–180 dk.
+Odak sayacı. `silence`: iOS'ta Odak kestirmesini önerir. `keepAwake`: oturum boyunca ekranı açık tutar. Süre 1–180 dk.
 
 ```json
 {"type": "calendar", "label": "Takvime ekle", "title": "Zaman kaydını gözden geçir", "minutes": 15, "dayOffset": 1, "time": "18:00"}
@@ -46,12 +44,12 @@ Takvim hatırlatıcısı. `dayOffset` gün sonra, `time` saatinde başlayan bir 
 ```json
 {"type": "reflect", "label": "Çalışma kartını doldur", "prompts": ["Vermek istediğim karar ne?"]}
 ```
-Dene kartında "Kendine sor" soruları olarak gösterilir (1–5 soru). Her sorunun altında isteğe bağlı bir not alanı vardır; yazılanlar cihazda strateji `slug` değerine göre saklanır ve "Temizle · yeni oturum" ile silinir. Yönetimdeki "Yazdırılabilir çalışma kartı" alanından üretilir.
+Dene kartında "Kendine sor" soruları olarak gösterilir (1–5 soru). Her sorunun altında isteğe bağlı bir not alanı vardır; yazılanlar cihazda strateji `slug` değerine göre saklanır ve "Temizle · yeni oturum" ile silinir.
 
 ```json
 {"type": "silence", "label": "Rahatsız Etme Modunu Aç ve Telefonu Bırak"}
 ```
-Sayaçsız Rahatsız Etme. Sayaç başlatmaz; Android'de Rahatsız Etme'yi açar, iOS'ta "Moda Gir Odak" kestirmesini çalıştırır, ardından "Rahatsız Etme aktif" bildirimini gösterir. Unutulmasın diye 3 saat sonra kendiliğinden kapanır.
+Sayaçsız Rahatsız Etme. Sayaç başlatmaz; iOS'ta "Moda Gir Odak" kestirmesini çalıştırır, ardından "Rahatsız Etme aktif" bildirimini gösterir. Unutulmasın diye 3 saat sonra kendiliğinden kapanır.
 
 ```json
 {"type": "ambient", "label": "Yağmur Sesini Başlat", "sound": "rain"}
@@ -61,7 +59,7 @@ Süresiz arka plan sesi oynatıcısı (başlat/durdur, ses seviyesi). `sound`: `
 ```json
 {"type": "gaze", "label": "Tam Ekran Odak Noktasını Aç"}
 ```
-Tam ekran görsel odak modu. Ekranı sakin bir şafak gölü manzarası kaplar (satır içi SVG, dosya indirmez, hareketsiz). Ufkun tam ortasında küçük, sabit bir odak noktası vardır. Yazı ve sayaç yoktur. Açıkken ekran kararmaz; "× Çık", ESC veya Android geri tuşuyla kapanır.
+Tam ekran görsel odak modu. Ekranı sakin bir şafak gölü manzarası kaplar (satır içi SVG, dosya indirmez, hareketsiz). Ufkun tam ortasında küçük, sabit bir odak noktası vardır. Yazı ve sayaç yoktur. Açıkken ekran kararmaz; "× Çık" ya da ESC ile kapanır.
 
 ```json
 {"type": "move", "label": "3 Dakikalık Hareket Ritmini Başlat", "exercise": "squat", "seconds": 180}

@@ -12,10 +12,6 @@
       "insetsHandling": "css",
       "initialViewportFitValueHint": "cover",
       "style": "LIGHT"
-    },
-    "LocalNotifications": {
-      "smallIcon": "ic_stat_moda_gir",
-      "iconColor": "#4936b9"
     }
   }
 }

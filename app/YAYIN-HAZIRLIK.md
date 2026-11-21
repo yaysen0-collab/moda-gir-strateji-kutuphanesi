@@ -21,7 +21,7 @@
 | Uygulama düzeyinde gizlilik bildirimi (`PrivacyInfo.xcprivacy`) yok | 2024'ten beri "required reason API" kullanan uygulamalarda ITMS uyarısı/ret | Dosya oluşturuldu (UserDefaults CA92.1, FileTimestamp C617.1, veri toplama/izleme yok). **Xcode'da hedefe eklenmeli (aşağıda)** |
 | `package.json` sürümü 0.1.0, Xcode 1.0 | Tutarsız sürüm | 1.0.0 |
 
-**Daha önce bu sürümde ele alınanlar (tekrar kontrol edildi):** iOS `datetime-local` taşması (takvim kartı), güvenli alanlar (`--safe-*`, SystemBars `insetsHandling: css`), modal odak yönetimi (`inert`, ESC, Android geri), azaltılmış hareket desteği, 16px+ form alanları (iOS yakınlaştırma yapmaz).
+**Daha önce bu sürümde ele alınanlar (tekrar kontrol edildi):** iOS `datetime-local` taşması (takvim kartı), güvenli alanlar (`--safe-*`, SystemBars `insetsHandling: css`), modal odak yönetimi (`inert`, ESC), azaltılmış hareket desteği, 16px+ form alanları (iOS yakınlaştırma yapmaz).
 
 **Bilinen sınırlar (kod dışı):**
 - iPhone'da Rahatsız Etme'yi açan herkese açık bir API yok; çözüm Kestirmeler entegrasyonu + elle açma rehberi. Bu, App Store incelemesinde sorun değildir; özel `App-prefs:` bağlantıları bilerek kullanılmadı (ret sebebi).
@@ -111,7 +111,7 @@ Uygulama veri toplamadığı için bu metrikler **anonim ve isteğe bağlı** yo
 
 ### İnceleme kuralları açısından durum
 - 2.1 Uygulama bütünlüğü: çökme/kırık bağlantı bulunmadı ✓ · placeholder içerik yok ✓ (`npm run icerik` örnek içerik uyarısı vermiyor)
-- 4.2 Minimum işlevsellik: web sitesi kopyası değil; yerel bildirim, Rahatsız Etme (Android), Kestirme/Odak Filtresi (iOS), haptik, ekranı açık tutma gibi yerel özellikler var ✓
+- 4.2 Minimum işlevsellik: web sitesi kopyası değil; yerel bildirim, Kestirme/Odak Filtresi ile Rahatsız Etme (iOS), haptik, ekranı açık tutma gibi yerel özellikler var ✓
 - 5.1.1 Gizlilik: uygulama içinde erişilebilir gizlilik politikası ✓, hesap yok (hesap silme gereksinimi doğmaz) ✓, destek iletişimi ✓
 - 5.1.2 Veri kullanımı: izleme yok, reklam yok ✓
 - Harici bağlantılar (Google Takvim, `mailto:`): Capacitor dış adresleri sistem uygulamasına (Safari / Mail) devreder; bu ortamda iPhone'da denenemedi → **TestFlight'ta Google Takvim bağlantısını ve geri bildirim formunu bir kez dene.**

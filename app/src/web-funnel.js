@@ -1,4 +1,4 @@
-// Web showcase: in a browser (not the Capacitor iOS/Android app) the interactive "04 Dene" tools
+// Web showcase: in a browser (not the Capacitor iOS app) the interactive "04 Dene" tools
 // (timer, worksheets, calendar, sound players, full-screen focus point, Do Not Disturb) are not
 // offered. Their place is taken by a cassette-style card that sends people to the iOS app.
 // Native builds never render anything from this file (`webShowcase` is false there).

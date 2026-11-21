@@ -12,7 +12,7 @@ import { notFoundView } from "./not-found.js";
 
 /** Same wording as a strategy's focus button: whether the phone will also be silenced. */
 function focusMeta(action) {
-  const silences = action.silence && (platform === "android" || (platform === "ios" && getState().settings.iosShortcut));
+  const silences = action.silence && platform === "ios" && getState().settings.iosShortcut;
   return silences ? `${action.minutes} dk · Rahatsız Etme açılır` : `${action.minutes} dakikalık odak`;
 }
 
