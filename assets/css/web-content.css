@@ -145,8 +145,10 @@
 .footer-social a:focus-visible{outline:2px solid #e2fc83;outline-offset:3px}
 .footer-social svg{width:19px;height:19px}
 @media(prefers-reduced-motion:reduce){.footer-social a{transition:none}}
-/* Hikâye sayfaları: strateji sayfalarıyla aynı 1080 px okuma sütunu; en altta kaset çalar ("Kaseti tak"). */
+/* Hikâye sayfaları: strateji sayfalarıyla aynı 1080 px okuma sütunu; başlık ve özetin altında kaset çalar ("Kaseti tak"). */
 .story-read .page-intro h1{font-size:clamp(1.9rem,1.2rem + 2.3vw,3rem);line-height:1.08;letter-spacing:-.03em;overflow-wrap:break-word}
 .story-read .article-content{width:100%;max-width:none;margin:clamp(26px,3.5vw,44px) 0 0}
-.story-tape{margin-top:clamp(32px,4.5vw,56px)}
+.story-tape{margin-top:clamp(22px,3vw,34px)}
 .story-tape .strategy-tape{margin:0}
+/* Kaset çalar (strateji ve hikâye sayfaları): "Kaseti tak" 1080 px sütunun sağ panelinde tek satır. */
+.strategy-tape:not(.hero-tape) .tape-copy strong{font-size:clamp(1.85rem,1rem + 2.15vw,3.05rem);white-space:nowrap}
