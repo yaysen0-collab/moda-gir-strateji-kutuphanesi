@@ -31,3 +31,7 @@ npm-debug.log*
 *.tmp
 *.temp
 .cache/
+
+# Firebase Hosting (web-hazirla.py çıktısı ve CLI önbelleği)
+hosting/
+.firebase/

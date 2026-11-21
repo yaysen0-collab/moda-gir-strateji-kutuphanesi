@@ -1,0 +1,41 @@
+{
+  "hosting": {
+    "public": "hosting",
+    "predeploy": [
+      "python -B web-hazirla.py"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": [
+      "firebase.json",
+      "**/.*"
+    ],
+    "redirects": [
+      {
+        "source": "/hakkinda",
+        "destination": "/hakkimizda",
+        "type": 301
+      }
+    ],
+    "headers": [
+      {
+        "source": "/assets/**/*.@(css|js)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      },
+      {
+        "source": "/assets/**/*.@(jpg|jpeg|png|webp|svg|wav|mp3)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
+      }
+    ]
+  }
+}

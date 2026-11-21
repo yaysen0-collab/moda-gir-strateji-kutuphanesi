@@ -22,7 +22,8 @@ for (const [file, image] of pages) {
   }
 }
 const escape = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
-const canonical = path => escape(new URL(path === "index.html" ? "./" : path, base).href);
+// Firebase Hosting cleanUrls: /stratejiler/x (no .html), the address the visitor actually lands on.
+const canonical = path => escape(new URL(path === "index.html" ? "./" : path.replace(/\.html$/, ""), base).href);
 for (const [file, image] of pages) {
   const target = new URL(file, root);
   const html = readFileSync(target, "utf8").replace(/  <!-- yayın-seo -->[\s\S]*?  <!-- \/yayın-seo -->\r?\n/g, "");
