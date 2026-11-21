@@ -20,9 +20,18 @@ Yerel önizleme için `index.html` dosyasını tarayıcıda aç ya da proje klas
 - Web etkileşimli "Dene" araçları sunmaz: her stratejinin sonunda Moda Gir iOS uygulamasına yönlendiren kart vardır. Bağlantı `app/src/app-info.js` içindeki `APP_STORE_URL` / `APP_WAITLIST_URL` alanlarından gelir.
 - Google Fonts erişilemediğinde sistem yazı tipleri kullanılır.
 
-## Teknik yayın
+## Teknik yayın (Firebase Hosting · https://modagir.app)
 
-Canlı HTTPS adresi belirlendiğinde `node yayin-seo.mjs https://…` komutunu çalıştır. Komut `web-content-manifest.json` içindeki sayfaların canonical ve Open Graph adreslerini, `sitemap.xml` ve `robots.txt` dosyalarını günceller. Adres değişirse komutu yeniden çalıştırabilirsin. Ardından kökteki HTML dosyalarını, `stratejiler/`, `icerikler/`, `calisma-kartlari/` ve `assets/` klasörlerini, robots ve sitemap dosyalarını statik sunucuya yükle.
+Kökteki `package.json` komutları:
+
+```text
+npm run seo        # canonical, og:url, og:image, sitemap.xml, robots.txt → https://modagir.app
+npm run build      # içeriği doğrular, sayfaları üretir, SEO etiketlerini işler, hosting/ klasörünü hazırlar
+npm run deploy     # firebase deploy --only hosting
+npm run build:app  # iOS uygulamasının web derlemesi (app/dist)
+```
+
+Alan adı `yayin-seo.mjs` içindeki `SITE_URL` değerindedir. `firebase deploy` her seferinde önce `yayin-seo.mjs` ve `web-hazirla.py` dosyalarını çalıştırır; yayına yalnızca `hosting/` klasörü (site sayfaları, `assets/`, robots ve sitemap) gider. Proje: `modagir-69ff6` (`.firebaserc`).
 
 ## Bülten
 

@@ -1,0 +1,13 @@
+{
+  "name": "moda-gir-web",
+  "private": true,
+  "description": "Moda Gir statik web sitesi (Firebase Hosting: https://modagir.app)",
+  "scripts": {
+    "icerik": "python -B icerik-aktar.py --kontrol",
+    "web": "python -B web-icerik-aktar.py",
+    "seo": "node yayin-seo.mjs",
+    "build": "python -B icerik-aktar.py --kontrol && python -B web-icerik-aktar.py && node yayin-seo.mjs && python -B web-hazirla.py",
+    "build:app": "npm --prefix app run build",
+    "deploy": "firebase deploy --only hosting"
+  }
+}

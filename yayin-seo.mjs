@@ -1,10 +1,8 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
-const input = process.argv[2];
-if (!input) {
-  console.error("Kullanım: node yayin-seo.mjs <canlı HTTPS site adresi>");
-  process.exit(1);
-}
+// Canlı site adresi: modagir.app (Firebase Hosting). Başka bir adres için argüman olarak ver.
+const SITE_URL = "https://modagir.app/";
+const input = process.argv[2] ?? SITE_URL;
 const base = new URL(input);
 if (base.protocol !== "https:" || base.username || base.password || base.search || base.hash) {
   throw new Error("Sorgu veya kimlik bilgisi içermeyen bir HTTPS site adresi gir.");

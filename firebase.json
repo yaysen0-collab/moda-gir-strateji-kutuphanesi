@@ -2,6 +2,7 @@
   "hosting": {
     "public": "hosting",
     "predeploy": [
+      "node yayin-seo.mjs",
       "python -B web-hazirla.py"
     ],
     "cleanUrls": true,
