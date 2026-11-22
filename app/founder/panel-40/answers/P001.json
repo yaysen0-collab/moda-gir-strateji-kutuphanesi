@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": true,
+  "purchases_first_month": 4,
+  "reason_code": "trust",
+  "reason": "Hesap istemiyor, verim telefonda kalıyor, reklam yok; benim gibi veri isteyen uygulamayı hemen silen biri için bu nadir bir şey, o yüzden sınav haftasında bir deneyeceğim. Ama sayaç ve yağmur sesi zaten bedava her yerde var, sınav bitince büyük ihtimalle bırakırım.",
+  "objection": "'Bilimsel' diyorlar ama Zeigarnik, Parkinson gibi şeyler bana pop psikoloji gibi geliyor; gerçekten kaynak gösteriyorlar mı yoksa süslü bir zamanlayıcı mı bilmiyorum. Bir de uygulama engelleme yok, telefonu elime aldığımda yine Instagram'a kaçacağım.",
+  "would_change_my_mind": "Her stratejinin altında gerçek çalışmaya link olsa ve telefonu gerçekten kilitleyen bir engelleme olsa, sınav dönemi dışında da düzenli kullanırdım.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 2.5,
+  "price_too_expensive": 4
+}

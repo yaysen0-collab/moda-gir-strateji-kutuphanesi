@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": true,
+  "purchases_first_month": 4,
+  "reason_code": "habit",
+  "reason": "Ücretsiz, reklamsız ve hesap istemiyor, o yüzden indirip tez yazarken birkaç kez denerim; stratejileri okumak Forest'tan farklı geliyor. Ama kendimi biliyorum: ilk hafta 3-4 oturum açarım, sonra muhtemelen unuturum.",
+  "objection": "Forest/Pomodoro sayacıyla farkı ne? Telefonu engellemiyorsa kütüphanede yine Instagram'a kaçarım; sayaç ve yağmur sesi bende zaten var.",
+  "would_change_my_mind": "Uygulama engelleme gelse ya da her gün beni doğru anda yakalayan bir hatırlatma olsa, ilk haftadan sonra da kullanmaya devam ederdim.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1,
+  "price_expensive": 2.5,
+  "price_too_expensive": 4
+}

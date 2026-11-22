@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Benim derdim telefonu elimden bırakamamak; bunun uygulama engellemesi yok, sayaç ve yağmur sesi zaten Forest'ta ve telefonun saatinde var. Stratejileri okumak hoş ama sınav dönemimde bir uygulama daha indirip unutmak istemem.",
+  "objection": "Forest/Pomodoro sayacıyla farkı ne? Engelleme yoksa Instagram'a geçmemi hiçbir şey durdurmuyor, strateji kartları da birkaç kere okunup bırakılır gibi geliyor.",
+  "would_change_my_mind": "Uygulama engelleme gelirse ya da TikTok'ta takip ettiğim bir sınav hesabı veya arkadaşım bunu kullanıp gerçekten işe yaradığını gösterirse indirip denerim.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 0.7,
+  "price_expensive": 1.5,
+  "price_too_expensive": 3
+}

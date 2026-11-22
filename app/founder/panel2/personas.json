@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Diego",
+  "age": 30,
+  "segment": "Sınava hazırlanan öğrenci (YKS/KPSS/ALES/YDS)",
+  "income": 0,
+  "behaviour": "Bedava ne varsa",
+  "behaviour_how": "Ücretli uygulamaya para vermez, reklamsız ücretsiz bir şey bulursa kullanır.",
+  "objection": "Bilimsel dediği şeyler gerçekten işe yarıyor mu?",
+  "habit": "evden çalışıyorsun ve gün öğleden sonraya kadar dağınık geçiyor"
+ },
+ {
+  "id": "P002",
+  "name": "Seth",
+  "age": 34,
+  "segment": "Üniversite öğrencisi / yüksek lisans (tez, proje)",
+  "income": 5000,
+  "behaviour": "Kronik erteleyici",
+  "behaviour_how": "Masaya oturur ama başlayamaz; saatlerce telefonda kaybolur, sonra suçluluk hisseder.",
+  "objection": "Forest/Pomodoro sayacıyla farkı ne?",
+  "habit": "telefonunun ekran süresi raporu günde 5 saatin üstünde çıkıyor"
+ },
+ {
+  "id": "P003",
+  "name": "June",
+  "age": 21,
+  "segment": "Genç beyaz yaka / uzaktan çalışan",
+  "income": 15000,
+  "behaviour": "Sessiz ortam arayan",
+  "behaviour_how": "Lo-fi, yağmur sesi, kütüphane ortamı açmadan çalışamaz.",
+  "objection": "Uygulamayı açmak bile telefona bakmak demek, dikkatim yine dağılır",
+  "habit": "yatmadan önce bir saat Instagram'da geziniyorsun"
+ },
+ {
+  "id": "P004",
+  "name": "Nadia",
+  "age": 19,
+  "segment": "Serbest çalışan / içerik üreticisi / yazılımcı",
+  "income": 26000,
+  "behaviour": "Bedava ne varsa",
+  "behaviour_how": "Ücretli uygulamaya para vermez, reklamsız ücretsiz bir şey bulursa kullanır.",
+  "objection": "Engelleme yapmıyorsa beni durdurmaz",
+  "habit": "işe giderken toplu taşımada podcast dinliyorsun"
+ },
+ {
+  "id": "P005",
+  "name": "Callum",
+  "age": 17,
+  "segment": "Üniversite öğrencisi / yüksek lisans (tez, proje)",
+  "income": 4000,
+  "behaviour": "Kronik erteleyici",
+  "behaviour_how": "Masaya oturur ama başlayamaz; saatlerce telefonda kaybolur, sonra suçluluk hisseder.",
+  "objection": "Engelleme yapmıyorsa beni durdurmaz",
+  "habit": "kütüphanede ya da kafede ders çalışıyorsun"
+ },
+ {
+  "id": "P006",
+  "name": "Hana",
+  "age": 22,
+  "segment": "Sınava hazırlanan öğrenci (YKS/KPSS/ALES/YDS)",
+  "income": 3000,
+  "behaviour": "Sessiz ortam arayan",
+  "behaviour_how": "Lo-fi, yağmur sesi, kütüphane ortamı açmadan çalışamaz.",
+  "objection": "Forest/Pomodoro sayacıyla farkı ne?",
+  "habit": "telefonunun ekran süresi raporu günde 5 saatin üstünde çıkıyor"
+ },
+ {
+  "id": "P007",
+  "name": "Jasper",
+  "age": 19,
+  "segment": "Genç beyaz yaka / uzaktan çalışan",
+  "income": 20000,
+  "behaviour": "Kronik erteleyici",
+  "behaviour_how": "Masaya oturur ama başlayamaz; saatlerce telefonda kaybolur, sonra suçluluk hisseder.",
+  "objection": "Okumak istemiyorum, sadece başlatıp çalışmak istiyorum",
+  "habit": "sınav takvimi yaklaştıkça panikle gece geç saate kadar çalışıyorsun"
+ },
+ {
+  "id": "P008",
+  "name": "Lucia",
+  "age": 19,
+  "segment": "Üniversite öğrencisi / yüksek lisans (tez, proje)",
+  "income": 4000,
+  "behaviour": "Bilgi biriktiren",
+  "behaviour_how": "YouTube'da verimlilik videoları izler, kitap özetleri okur ama uygulamaya geçmez.",
+  "objection": "Bir hafta kullanır bırakırım",
+  "habit": "yatmadan önce bir saat Instagram'da geziniyorsun"
+ },
+ {
+  "id": "P009",
+  "name": "Yara",
+  "age": 25,
+  "segment": "Serbest çalışan / içerik üreticisi / yazılımcı",
+  "income": 9000,
+  "behaviour": "Uygulama deneyip bırakan",
+  "behaviour_how": "Forest, Pomodoro, Notion şablonları denemiş; ilk hafta heyecanlı, sonra unutmuş.",
+  "objection": "Bir hafta kullanır bırakırım",
+  "habit": "telefonunun ekran süresi raporu günde 5 saatin üstünde çıkıyor"
+ },
+ {
+  "id": "P010",
+  "name": "Idris",
+  "age": 23,
+  "segment": "Genç beyaz yaka / uzaktan çalışan",
+  "income": 14000,
+  "behaviour": "Bilgi biriktiren",
+  "behaviour_how": "YouTube'da verimlilik videoları izler, kitap özetleri okur ama uygulamaya geçmez.",
+  "objection": "Bir hafta kullanır bırakırım",
+  "habit": "kütüphanede ya da kafede ders çalışıyorsun"
+ },
+ {
+  "id": "P011",
+  "name": "Finn",
+  "age": 32,
+  "segment": "Sınava hazırlanan öğrenci (YKS/KPSS/ALES/YDS)",
+  "income": 2000,
+  "behaviour": "Gizlilik hassası",
+  "behaviour_how": "Hesap açtıran, veri isteyen uygulamaları hemen siler.",
+  "objection": "Engelleme yapmıyorsa beni durdurmaz",
+  "habit": "evden çalışıyorsun ve gün öğleden sonraya kadar dağınık geçiyor"
+ },
+ {
+  "id": "P012",
+  "name": "Elena",
+  "age": 25,
+  "segment": "Sınava hazırlanan öğrenci (YKS/KPSS/ALES/YDS)",
+  "income": 1000,
+  "behaviour": "Sosyal medyadan keşfeden",
+  "behaviour_how": "Instagram/TikTok'ta 'çalışma rutini' içeriklerinden uygulama indirir, arkadaş tavsiyesine bakar.",
+  "objection": "Forest/Pomodoro sayacıyla farkı ne?",
+  "habit": "işe giderken toplu taşımada podcast dinliyorsun"
+ },
+ {
+  "id": "P013",
+  "name": "Dana",
+  "age": 31,
+  "segment": "Üniversite öğrencisi / yüksek lisans (tez, proje)",
+  "income": 4000,
+  "behaviour": "Bedava ne varsa",
+  "behaviour_how": "Ücretli uygulamaya para vermez, reklamsız ücretsiz bir şey bulursa kullanır.",
+  "objection": "Uygulamayı açmak bile telefona bakmak demek, dikkatim yine dağılır",
+  "habit": "kütüphanede ya da kafede ders çalışıyorsun"
+ },
+ {
+  "id": "P014",
+  "name": "Selin",
+  "age": 33,
+  "segment": "Sınava hazırlanan öğrenci (YKS/KPSS/ALES/YDS)",
+  "income": 1000,
+  "behaviour": "Uygulama deneyip bırakan",
+  "behaviour_how": "Forest, Pomodoro, Notion şablonları denemiş; ilk hafta heyecanlı, sonra unutmuş.",
+  "objection": "Uygulamayı açmak bile telefona bakmak demek, dikkatim yine dağılır",
+  "habit": "işe giderken toplu taşımada podcast dinliyorsun"
+ },
+ {
+  "id": "P015",
+  "name": "Ada",
+  "age": 30,
+  "segment": "Genç beyaz yaka / uzaktan çalışan",
+  "income": 17000,
+  "behaviour": "Kronik erteleyici",
+  "behaviour_how": "Masaya oturur ama başlayamaz; saatlerce telefonda kaybolur, sonra suçluluk hisseder.",
+  "objection": "Uygulamayı açmak bile telefona bakmak demek, dikkatim yine dağılır",
+  "habit": "yatmadan önce bir saat Instagram'da geziniyorsun"
+ },
+ {
+  "id": "P016",
+  "name": "Freya",
+  "age": 22,
+  "segment": "Sınava hazırlanan öğrenci (YKS/KPSS/ALES/YDS)",
+  "income": 4000,
+  "behaviour": "Gizlilik hassası",
+  "behaviour_how": "Hesap açtıran, veri isteyen uygulamaları hemen siler.",
+  "objection": "Bir hafta kullanır bırakırım",
+  "habit": "telefonunun ekran süresi raporu günde 5 saatin üstünde çıkıyor"
+ },
+ {
+  "id": "P017",
+  "name": "Ethan",
+  "age": 33,
+  "segment": "Genç beyaz yaka / uzaktan çalışan",
+  "income": 18000,
+  "behaviour": "Uygulama deneyip bırakan",
+  "behaviour_how": "Forest, Pomodoro, Notion şablonları denemiş; ilk hafta heyecanlı, sonra unutmuş.",
+  "objection": "Engelleme yapmıyorsa beni durdurmaz",
+  "habit": "kütüphanede ya da kafede ders çalışıyorsun"
+ },
+ {
+  "id": "P018",
+  "name": "Ruby",
+  "age": 33,
+  "segment": "Genç beyaz yaka / uzaktan çalışan",
+  "income": 19000,
+  "behaviour": "Uygulama deneyip bırakan",
+  "behaviour_how": "Forest, Pomodoro, Notion şablonları denemiş; ilk hafta heyecanlı, sonra unutmuş.",
+  "objection": "Engelleme yapmıyorsa beni durdurmaz",
+  "habit": "sınav takvimi yaklaştıkça panikle gece geç saate kadar çalışıyorsun"
+ },
+ {
+  "id": "P019",
+  "name": "Olivia",
+  "age": 22,
+  "segment": "Üniversite öğrencisi / yüksek lisans (tez, proje)",
+  "income": 5000,
+  "behaviour": "Bilgi biriktiren",
+  "behaviour_how": "YouTube'da verimlilik videoları izler, kitap özetleri okur ama uygulamaya geçmez.",
+  "objection": "Uygulamayı açmak bile telefona bakmak demek, dikkatim yine dağılır",
+  "habit": "evden çalışıyorsun ve gün öğleden sonraya kadar dağınık geçiyor"
+ },
+ {
+  "id": "P020",
+  "name": "Maeve",
+  "age": 23,
+  "segment": "Sınava hazırlanan öğrenci (YKS/KPSS/ALES/YDS)",
+  "income": 2000,
+  "behaviour": "Sosyal medyadan keşfeden",
+  "behaviour_how": "Instagram/TikTok'ta 'çalışma rutini' içeriklerinden uygulama indirir, arkadaş tavsiyesine bakar.",
+  "objection": "Uygulamayı açmak bile telefona bakmak demek, dikkatim yine dağılır",
+  "habit": "yatmadan önce bir saat Instagram'da geziniyorsun"
+ }
+]
