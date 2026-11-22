@@ -1,0 +1,13 @@
+{
+  "id": "P029",
+  "buys": true,
+  "purchases_first_month": 4,
+  "reason_code": "habit",
+  "reason": "Ücretsiz, reklamsız ve hesap istemiyor, o yüzden indirip ilk hafta 3-4 kez denerim; strateji kartları Forest'tan farklı geliyor. Ama dürüst olayım, ikinci haftadan sonra muhtemelen açmayı unuturum.",
+  "objection": "Bir hafta kullanır bırakırım. Uygulama engelleme yok, yani telefonu elime aldığımda yine Instagram'a kaçmamı hiçbir şey durdurmuyor; okuyup 'Dene'ye basmak için bile önce başlamam lazım.",
+  "would_change_my_mind": "Gerçek uygulama engelleme ya da beni her gün aynı saatte nazikçe dürten, unutmamı engelleyen bir hatırlatma/seri sistemi olsa ayın sonuna kadar kullanırdım.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

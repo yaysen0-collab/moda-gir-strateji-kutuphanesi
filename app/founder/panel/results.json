@@ -1,0 +1,184 @@
+{
+ "business": "Moda Gir: Türkçe odaklanma ve başlama uygulaması (iPhone + web). 27 bilimsel kaynaklı strateji, her biri 'Keşfet → Anla → Kendine Uyarla → Dene' akışıyla; odak sayacı, kaset/ortam sesleri, Rahatsız Etme rehberi, özgün söyleşiler. Hesap yok, veri toplanmıyor.",
+ "seed": 737337,
+ "dealt": 20,
+ "answered": 20,
+ "skipped": [],
+ "buys": 18,
+ "passes": 2,
+ "buy_rate": 0.9,
+ "by_segment": [
+  [
+   "Üniversite öğrencisi / yüksek lisans (tez, proje)",
+   5,
+   1.0
+  ],
+  [
+   "Genç beyaz yaka / uzaktan çalışan",
+   6,
+   1.0
+  ],
+  [
+   "Serbest çalışan / içerik üreticisi / yazılımcı",
+   2,
+   1.0
+  ],
+  [
+   "Sınava hazırlanan öğrenci (YKS/KPSS/ALES/YDS)",
+   7,
+   0.7142857142857143
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "Gizlilik hassası",
+   2,
+   1.0
+  ],
+  [
+   "Sessiz ortam arayan",
+   2,
+   1.0
+  ],
+  [
+   "Uygulama deneyip bırakan",
+   4,
+   1.0
+  ],
+  [
+   "Bilgi biriktiren",
+   3,
+   1.0
+  ],
+  [
+   "Sosyal medyadan keşfeden",
+   2,
+   1.0
+  ],
+  [
+   "Kronik erteleyici",
+   4,
+   0.75
+  ],
+  [
+   "Bedava ne varsa",
+   3,
+   0.6666666666666666
+  ]
+ ],
+ "by_income": [
+  [
+   "under $3,000",
+   5,
+   1.0
+  ],
+  [
+   "$12,000 and up",
+   7,
+   1.0
+  ],
+  [
+   "$3,000 to $12,000",
+   8,
+   0.75
+  ]
+ ],
+ "why_not": [
+  [
+   "habit",
+   1,
+   [
+    "Telefonumda zaten bir sürü odak uygulaması var, hepsini ilk heyecanla indirip iki gün sonra unuttum. Sorunum strateji bilmemek değil, telefonu elime alınca kaybolmam; bu uygulama telefonu kilitlemiyor, yine aynı telefonda bir uygulama daha."
+   ],
+   [
+    "P008"
+   ]
+  ],
+  [
+   "quality",
+   1,
+   [
+    "Bedava ve reklamsız olması güzel ama sorun telefonu elime alıp Instagram'a girmem; sayaç ve yağmur sesi bunu durdurmuyor. Zaten ücretsiz pomodoro sayaçlarım var, bir tane daha indirip iki gün sonra unuturum."
+   ],
+   [
+    "P018"
+   ]
+  ]
+ ],
+ "why_yes": [
+  [
+   "habit",
+   8,
+   [
+    "Ücretsiz, reklamsız ve hesap istemiyor, indirmemek için bir sebep yok; kütüphanede birkaç kez yağmur sesiyle sayaç açarım. Ama Forest'ta da böyle başlamıştım, muhtemelen ilk hafta 3-4 oturumdan sonra unutup açmayı bırakırım.",
+    "Ücretsiz, reklamsız ve hesap istemiyor, o yüzden indirip ilk hafta birkaç kez denerim; Parkinson, Zeigarnik gibi şeyleri zaten podcastlerde duyuyorum, merak ederim. Ama Forest'ta da böyle başlamıştım, ikinci haftadan sonra muhtemelen unuturum."
+   ],
+   [
+    "P003",
+    "P006"
+   ]
+  ],
+  [
+   "convenience",
+   4,
+   [
+    "Bedava, hesap yok, reklam yok; yağmur sesi ve sayaç tek dokunuşla açılıyorsa sınav haftasında YouTube'da lo-fi aramak yerine bir deneme yaparım. Ama stratejileri okumam, sadece sesi ve sayacı kullanırım.",
+    "Ücretsiz, hesap yok, tek dokunuşla sayaç ve yağmur sesi açılıyorsa sınav haftası denerim; okuma kısmını muhtemelen hiç açmam. Ama alışkanlığım YouTube'da lo-fi açmak, o yüzden ilk ay birkaç oturumdan fazlasını sanmıyorum."
+   ],
+   [
+    "P002",
+    "P011"
+   ]
+  ],
+  [
+   "need",
+   2,
+   [
+    "Bedava, reklamsız, hesap da istemiyor; indirip denerim, kaybım yok. Ama sayacı zaten ücretsiz Pomodoro uygulamasında kullanıyorum, stratejileri bir iki kez okuyup muhtemelen eski alışkanlığıma dönerim.",
+    "Ücretsiz, hesap istemiyor ve Türkçe bilimsel stratejiler tam benim kaydedip okuduğum türden içerik, o yüzden indiririm. Ama dürüst olayım: muhtemelen stratejileri okurum, ilk hafta birkaç oturum başlatırım, sonra YouTube videoları gibi o da kenarda kalır."
+   ],
+   [
+    "P005",
+    "P020"
+   ]
+  ],
+  [
+   "price",
+   2,
+   [
+    "Bedava, reklamsız ve hesap istemiyor, o yüzden indirip kütüphanede birkaç kez denerim. Ama telefonumdaki diğer verimlilik uygulamaları gibi birkaç haftada unutulma ihtimali yüksek.",
+    "Ücretsiz, reklamsız ve hesap açmak yok, indirmek için kaybedecek bir şeyim yok; suçluluk krizine girdiğim bir akşam indirip birkaç kez 'Dene'ye basarım. Ama dürüst olayım, ilk hafta heyecanla açar, sonra yine telefonda kaybolup unuturum."
+   ],
+   [
+    "P013",
+    "P014"
+   ]
+  ],
+  [
+   "trust",
+   1,
+   [
+    "Hesap istemiyor, verim telefonda kalıyor, reklam yok; benim gibi veri isteyen uygulamayı hemen silen biri için bu nadir bir şey, o yüzden sınav haftasında bir deneyeceğim. Ama sayaç ve yağmur sesi zaten bedava her yerde var, sınav bitince büyük ihtimalle bırakırım."
+   ],
+   [
+    "P001"
+   ]
+  ],
+  [
+   "values",
+   1,
+   [
+    "Hesap açmak yok, veri telefonda kalıyor ve ücretsiz, o yüzden silmeden bir deneme şansı veririm; tez döneminde başlayamadığım günlerde birkaç kez açarım. Ama engelleme olmadığı için ilk haftadan sonra Instagram'a geri kayma ihtimalim yüksek."
+   ],
+   [
+    "P004"
+   ]
+  ]
+ ],
+ "flip": [
+  "Sınav çalışan bir arkadaşımın gerçekten işine yaradığını görmem ya da oturum sırasında dikkat dağıtan uygulamaları kilitleyen bir özellik gelmesi.",
+  "Odak oturumu sırasında Instagram ve TikTok'u gerçekten kilitleyen, yine ücretsiz bir uygulama engelleme özelliği."
+ ],
+ "purchases_first_month_per_buyer": 3.611111111111111,
+ "price_answers": 20
+}

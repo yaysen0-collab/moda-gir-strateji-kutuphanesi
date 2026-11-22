@@ -1,0 +1,13 @@
+{
+  "id": "P004",
+  "buys": true,
+  "purchases_first_month": 4,
+  "reason_code": "values",
+  "reason": "Hesap açmak yok, veri telefonda kalıyor ve ücretsiz, o yüzden silmeden bir deneme şansı veririm; tez döneminde başlayamadığım günlerde birkaç kez açarım. Ama engelleme olmadığı için ilk haftadan sonra Instagram'a geri kayma ihtimalim yüksek.",
+  "objection": "Bilimsel dediği şeyler gerçekten işe yarıyor mu, yoksa Zeigarnik, Parkinson gibi isimleri süs diye mi koymuşlar? Ayrıca uygulamaları engellemeyen bir sayaç benim 5 saatlik ekran süremi gerçekten düşürür mü emin değilim.",
+  "would_change_my_mind": "Her stratejinin altında gerçek çalışmaya link verilmesi ve iki hafta sonra ekran sürem gözle görülür düşmüş olması; düşmezse bırakırım.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1,
+  "price_expensive": 2.5,
+  "price_too_expensive": 4
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P036",
+  "buys": true,
+  "purchases_first_month": 4,
+  "reason_code": "habit",
+  "reason": "Hesap istemiyor, verim telefonda kalıyor ve ücretsiz, o yüzden indirmekten çekinmem. Ama dürüst olayım, ilk hafta birkaç kez açarım, sonra yine Instagram'a dönerim muhtemelen.",
+  "objection": "Uygulama engelleme yok; sorunum başlamak değil, telefonu elime alınca bırakamamak. Sayaç ve yağmur sesi beni TikTok'tan korumaz, bir hafta sonra unuturum.",
+  "would_change_my_mind": "Dikkat dağıtan uygulamaları oturum boyunca gerçekten kilitleyen bir engelleme özelliği, yine hesap açtırmadan.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1,
+  "price_expensive": 2.5,
+  "price_too_expensive": 4
+}
