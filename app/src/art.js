@@ -96,7 +96,22 @@ export function cover(theme, className = "cover-art", fit = "xMidYMid slice") {
 // so white text stays readable even on orange and gold.
 const THEME_ACCENT = { dikkat: "#2563EB", baslama: "#F97316", hazirlik: "#B91C1C", zihin: "#7C3AED", planlama: "#0D9488" };
 
-export const accentOf = item => item.accentColor ?? THEME_ACCENT[themeOf(item)];
+// Only a plain #RRGGBB colour is trusted from content; it lands in a style attribute and shade() parses it.
+const HEX_COLOUR = /^#[0-9a-f]{6}$/i;
+
+export const accentOf = item =>
+  (typeof item.accentColor === "string" && HEX_COLOUR.test(item.accentColor) ? item.accentColor : null)
+  ?? THEME_ACCENT[themeOf(item)];
+
+/** A content link, or null unless it is a plain http(s) address (never javascript:, data: …). */
+export const safeLink = value => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+  } catch {
+    return null;
+  }
+};
 
 /** `hex` darkened towards black by `amount` (0–1). */
 function shade(hex, amount) {
