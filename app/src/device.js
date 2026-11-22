@@ -16,6 +16,9 @@ export const platform = Capacitor.getPlatform(); // "ios" | "web"
 let wakeLock = null;
 let wantAwake = false;
 
+/** Whether something already asked to keep the screen on (a running focus session). */
+export const keptAwake = () => wantAwake;
+
 export async function keepAwake(on) {
   if (wantAwake === on) return;
   wantAwake = on;
@@ -110,6 +113,41 @@ export async function cancelFocusEnd() {
   if (!isNative) return;
   reminderVersion++;
   await LocalNotifications.cancel({ notifications: [{ id: FOCUS_NOTIFICATION }] }).catch(() => {});
+}
+
+// Daily focus reminder: one repeating local notification at the chosen time. Tapping it opens
+// "#/gunun-stratejisi", which resolves to that day's strategy at its Dene step (main.js).
+const DAILY_NOTIFICATION = 1002;
+export const DAILY_ROUTE = "/gunun-stratejisi";
+
+/**
+ * Schedules (or replaces) the daily reminder at "HH:MM". Resolves to
+ * "scheduled" | "denied" (notifications not allowed) | "web" (browser: not available) | "error".
+ */
+export async function scheduleDailyReminder(time) {
+  if (!isNative) return "web";
+  const [hour, minute] = time.split(":").map(Number);
+  try {
+    await LocalNotifications.cancel({ notifications: [{ id: DAILY_NOTIFICATION }] });
+    if (!(await notificationsAllowed())) return "denied";
+    await LocalNotifications.schedule({
+      notifications: [{
+        id: DAILY_NOTIFICATION,
+        title: "Moda Gir · Günlük odak",
+        body: "Bugünün stratejisi hazır. Dokun, doğrudan Dene adımı açılsın; ilk 30 saniyeyi birlikte geçelim.",
+        schedule: { on: { hour, minute }, allowWhileIdle: true },
+        extra: { route: DAILY_ROUTE },
+      }],
+    });
+    return "scheduled";
+  } catch {
+    return "error";
+  }
+}
+
+export async function cancelDailyReminder() {
+  if (!isNative) return;
+  await LocalNotifications.cancel({ notifications: [{ id: DAILY_NOTIFICATION }] }).catch(() => {});
 }
 
 // ---------------------------------------------------------------- uygulama yaşam döngüsü

@@ -8,6 +8,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 
@@ -128,12 +129,27 @@ def footer(text, prefix=""):
     return re.sub(r'<div class="weekly">[\s\S]*?</div>', lambda _: WEEKLY.format(prefix=prefix), text)
 
 
+# Kaynak bağlantısının adı (app/src/content.js sourceLinkLabel ile aynı kural): makale / DOI /
+# Google Scholar → "Araştırmayı İncele ↗"; biyografi, deneme, röportaj → "Kaynağı İncele ↗".
+RESEARCH_HOSTS = re.compile(r"(^|\.)(doi\.org|scholar\.google\.com|pubmed\.ncbi\.nlm\.nih\.gov|ncbi\.nlm\.nih\.gov|jstor\.org|nature\.com|science\.org|pnas\.org|sciencedirect\.com|springer\.com|wiley\.com|sagepub\.com|apa\.org)$")
+
+
+def source_label(url):
+    return "Araştırmayı İncele ↗" if RESEARCH_HOSTS.search(urlsplit(url).hostname or "") else "Kaynağı İncele ↗"
+
+
+def source_link(url, css="source-link"):
+    return f'<a class="{css}" href="{escape(url)}" target="_blank" rel="noopener">{source_label(url)}</a>'
+
+
 def card(item):
     title = escape(item["title"])
     category = CATEGORIES[item["category"]]
     href = f"stratejiler/{item['slug']}.html"
     search = escape(" ".join((item["title"], category, item["summary"], item["person"])))
     credit = f'<p class="credit">{escape(item["person"])}</p>' if item["person"] else ""
+    if item["source_url"]:
+        credit += f'<p class="card-source">{source_link(item["source_url"])}</p>'
     return (
         f'<article class="card" data-category="{item["category"]}" data-search="{search}" data-intents="{escape(item["intents"])}">'
         '<div class="generated-card-cover"><span class="generated-cover" aria-hidden="true"></span></div><div class="card-body">'
@@ -173,7 +189,7 @@ def article(item, related=()):
     sections.append("</div>")
     if item["source"] or item["source_url"]:
         source = paragraphs(item["source"])
-        link = f'<p><a href="{escape(item["source_url"])}">Kaynağı aç ↗</a></p>' if item["source_url"] else ""
+        link = f'<p>{source_link(item["source_url"])}</p>' if item["source_url"] else ""
         sections.append(f"<section><h2>Kaynaklar</h2>{source}{link}</section>")
     if related:
         links = "".join(f'<li><a href="{other["slug"]}.html">{escape(other["title"])}</a></li>' for other in related)
@@ -191,8 +207,31 @@ def replace_example_cards(html, articles):
     return re.sub(r'<div class="cards">[\s\S]*?</article></div>', lambda _: f'<div class="cards">{articles}</div>', html, count=1)
 
 
+# "Forest / Pomodoro'dan farkı ne?" sorusuna tek bakışta cevap (uygulamadaki ilk açılış kartıyla aynı
+# metin: app/src/app-info.js WELCOME_COMPARE). İngilizcesi web-icerik-aktar.py içinde.
+HOW_COMPARE = {
+    "tr": ("Sayaçtan farkı ne?", [
+        ("Sıradan sayaçlar (Pomodoro / Forest)", "Zaten masaya oturmuşken süre tutar; başlamakta zorlanıyorsan işe yaramaz.", False),
+        ("Moda Gir", "Çalışırken açık duran bir kronometre değil: masaya oturamadığın o ilk 30 saniyelik direnci kıran, tek tuşla Rahatsız Etme'yi açan ve 27+ bilimsel stratejiyle sana özel başlama ritüeli kuran bir odak istasyonu.", True),
+    ], "Diğer uygulamaları teknik olarak kilitlemeyiz; Rahatsız Etme modu, fiziksel uzaklaştırma ve iOS Kestirme kilidiyle telefonu masadan tamamen ayırmayı hedefleriz."),
+    "en": ("How is it different from a timer?", [
+        ("Ordinary timers (Pomodoro / Forest)", "They time you once you’re already at your desk; if starting is the hard part, they don’t help.", False),
+        ("Moda Gir", "Not a stopwatch that runs while you work: a focus station that breaks the first 30 seconds of resistance before you sit down, turns on Do Not Disturb in one tap and builds a starting ritual for you from 27+ research-backed strategies.", True),
+    ], "We don’t technically lock other apps; we aim to get the phone off your desk entirely with Do Not Disturb, physical distance and an iOS Shortcut lock."),
+}
+
+
+def how_compare(lang="tr"):
+    title, rows, note = HOW_COMPARE[lang]
+    items = "".join(
+        f'<div class="how-compare-row{" is-us" if us else ""}"><dt>{escape(name)}</dt><dd>{escape(text)}</dd></div>'
+        for name, text, us in rows)
+    return (f'<div class="how-compare"><p class="how-compare-title">{escape(title)}</p>'
+            f'<dl>{items}</dl><p class="how-compare-note">{escape(note)}</p></div>')
+
+
 def how_it_works(item):
-    intro = f'<div class="how-intro"><p class="eyebrow">Nasıl çalışır?</p><h2>Bir fikri <em>harekete geçir.</em></h2><p>{escape(item["title"])} üzerinden dört adımı gör.</p></div>'
+    intro = f'<div class="how-intro"><p class="eyebrow">Nasıl çalışır?</p><h2>Bir fikri <em>harekete geçir.</em></h2><p>{escape(item["title"])} üzerinden dört adımı gör.</p>{how_compare("tr")}</div>'
     rows = []
     for number, (key, label) in enumerate(STEPS.items(), 1):
         opened = " open" if number == 1 else ""

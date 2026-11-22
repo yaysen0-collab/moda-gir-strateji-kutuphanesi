@@ -22,6 +22,15 @@ export const TERMS_URL = "https://modagir.app/kullanim-kosullari";
 
 export const TAGLINE ="Odaklanma & Başlama İstasyonu";
 
+// First-launch card (views/station.js): how Moda Gir differs from a timer, and why it doesn't
+// lock other apps. The website's "Nasıl çalışır?" says the same (web_sablon.py, web-icerik-aktar.py).
+export const WELCOME_COMPARE = [
+  { name: "Sıradan sayaçlar (Pomodoro / Forest)", text: "Zaten masaya oturmuşken süre tutar; başlamakta zorlanıyorsan işe yaramaz." },
+  { name: "Moda Gir", us: true, text: "Çalışırken açık duran bir kronometre değil: masaya oturamadığın o ilk 30 saniyelik direnci kıran, tek tuşla Rahatsız Etme'yi açan ve 27+ bilimsel stratejiyle sana özel başlama ritüeli kuran bir odak istasyonu." },
+];
+export const WELCOME_NO_LOCK =
+  "Diğer uygulamaları teknik olarak kilitlemeyiz; Rahatsız Etme modu, fiziksel uzaklaştırma ve iOS Kestirme kilidiyle telefonu masadan tamamen ayırmayı hedefleriz.";
+
 // Short form, shown on the home screen footer.
 export const PRIVACY_SHORT =
   "Moda Gir hesap veya giriş gerektirmez. Çalışma kartlarına yazdığınız tüm notlar, odak geçmişiniz ve tercihleriniz yalnızca kendi cihazınızda saklanır; hiçbir sunucuya gönderilmez ve üçüncü taraflarla paylaşılmaz.";
@@ -30,7 +39,7 @@ export const PRIVACY_SHORT =
 export const PRIVACY_POLICY = [
   ["Özet", "Moda Gir hesap, giriş veya kayıt istemez. Kişisel veri toplamaz, reklam göstermez, analiz ya da izleme (tracking) aracı kullanmaz."],
   ["Cihazında kalanlar", "Çalışma kartı notların, odak oturumu geçmişin ve tercihlerin (ör. ses, Rahatsız Etme ayarı) yalnızca bu cihazda saklanır: uygulamada cihazın uygulama depolamasında, tarayıcıda localStorage içinde. Bu veriler hiçbir sunucuya gönderilmez ve üçüncü taraflarla paylaşılmaz. Uygulamayı silmek ya da tarayıcı verilerini temizlemek hepsini kalıcı olarak siler."],
-  ["İzinler", "Bildirim izni yalnızca odak oturumu bittiğinde haber vermek için kullanılır. Takvime ekleme, cihazının kendi takvim ekranını ya da bir takvim dosyasını açar; Moda Gir takvimini okumaz."],
+  ["İzinler", "Bildirim izni yalnızca odak oturumu bittiğinde haber vermek ve (açarsan) seçtiğin saatte günlük odak hatırlatıcısını göstermek için kullanılır; hatırlatıcı cihazında planlanır, hiçbir sunucudan gönderilmez. Takvime ekleme, cihazının kendi takvim ekranını ya da bir takvim dosyasını açar; Moda Gir takvimini okumaz."],
   ["Geri bildirim", "Geri bildirim formunu gönderdiğinde mesajın e-posta uygulamanda hazır olarak açılır; yalnızca sen Gönder'e dokunursan, yazdığın mesaj (ve istersen e-posta adresin) bize ulaşır. Bu e-postaları yalnızca yanıt vermek ve uygulamayı geliştirmek için kullanırız."],
   ["Çocuklar", "Moda Gir çocuklara yönelik değildir ve kimseden bilerek kişisel veri toplamaz."],
   ["Web sitesi ve çerez tercihleri", "Bu politika iOS uygulaması içindir; uygulamada hiçbir analiz ya da izleme aracı kullanılmaz. modagir.app web sitesinde ise yalnızca çerez bildiriminde “Kabul Et” dersen Umami Analytics ile anonim, çerezsiz ziyaret istatistiği tutulur. Ayrıntılar ve KVKK aydınlatma metni: modagir.app/gizlilik"],

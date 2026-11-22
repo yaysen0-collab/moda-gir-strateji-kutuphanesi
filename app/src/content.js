@@ -51,6 +51,21 @@ export const paragraphs = body => body.split("\n").map(line => line.trim()).filt
 
 export const reflectAction = item => item.steps.try.actions.find(action => action.type === "reflect");
 
+// Source links to a paper (DOI, PubMed, Google Scholar, a journal) read "Araştırmayı İncele";
+// biographies, essays and interviews read "Kaynağı İncele". web_sablon.py uses the same rule.
+const RESEARCH_HOSTS = /(^|\.)(doi\.org|scholar\.google\.com|pubmed\.ncbi\.nlm\.nih\.gov|ncbi\.nlm\.nih\.gov|jstor\.org|nature\.com|science\.org|pnas\.org|sciencedirect\.com|springer\.com|wiley\.com|sagepub\.com|apa\.org)$/;
+export function sourceLinkLabel(url) {
+  let host = "";
+  try { host = new URL(url).hostname; } catch { /* not a URL */ }
+  return RESEARCH_HOSTS.test(host) ? "Araştırmayı İncele ↗" : "Kaynağı İncele ↗";
+}
+
+/** Today's strategy: the same one all day, the next one tomorrow (the daily reminder opens it). */
+export function strategyOfDay(date = new Date()) {
+  const day = Math.floor((date.getTime() - date.getTimezoneOffset() * 60_000) / 86_400_000);
+  return strategies[day % strategies.length];
+}
+
 let lastRandom = null;
 
 /** A random strategy, never the same one twice in a row (when there is a choice). Home and Stratejiler share it. */

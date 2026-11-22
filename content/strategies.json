@@ -13,7 +13,7 @@
       "person": "Jules Verne",
       "source": {
         "note": "Jules Verne — Çalışma Disiplini & 20.000 Fişlik Bilimsel Arşiv Yöntemi",
-        "url": null
+        "url": "https://www.britannica.com/biography/Jules-Verne"
       },
       "intents": [
         "sekmeler arasında kaybolmak",
@@ -64,7 +64,7 @@
       "person": "Linda Stone",
       "source": {
         "note": "Farklı Düşün İyi Yaşa (İnsan ve Hayat Kitaplığı, s. 45) — Linda Stone & Londra Üniversitesi Araştırması",
-        "url": null
+        "url": "https://scholar.google.com/scholar?q=%22continuous+partial+attention%22+Linda+Stone"
       },
       "intents": [
         "bildirimler dikkatimi dağıtıyor",
@@ -84,7 +84,7 @@
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Fiziksel ve dijital sınır çiz: Çalışmaya başlamadan önce telefonunu Rahatsız Etme moduna al ve mesajlaşma sekmelerini tamamen kapat.\nOrtamını sadeleştir: Telefonunu ekranı aşağı bakacak şekilde uzağa koy."
+          "body": "Fiziksel ve dijital sınır çiz: Çalışmaya başlamadan önce telefonunu Rahatsız Etme moduna al ve mesajlaşma sekmelerini tamamen kapat.\nOrtamını sadeleştir: Telefonunu ekranı aşağı bakacak şekilde uzağa koy.\nNeden uygulama kilidi yok? Moda Gir diğer uygulamaları teknik olarak kilitlemek yerine Rahatsız Etme modu, fiziksel uzaklaştırma ve iOS Kestirme kilidiyle telefonu masadan tamamen ayırmayı hedefler."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
@@ -113,7 +113,7 @@
       "person": "Alan D. Baddeley & Richard R. Bootzin",
       "source": {
         "note": "British Journal of Psychology — Prof. Alan D. Baddeley & Prof. Richard R. Bootzin (Context-Dependent Memory & Stimulus Control)",
-        "url": null
+        "url": "https://doi.org/10.1111/j.2044-8295.1975.tb01468.x"
       },
       "intents": [
         "yatakta çalışmak",
@@ -164,7 +164,7 @@
       "person": "Till Roenneberg",
       "source": {
         "note": "Sirkadiyen Nörobiyoloji & Current Biology / Journal of Clinical Sleep Medicine — Prof. Till Roenneberg & Prof. Mariana Figueiro",
-        "url": null
+        "url": "https://doi.org/10.1177/0748730402239679"
       },
       "intents": [
         "sabah rutini",
@@ -214,7 +214,7 @@
       "person": "Nelson Cowan",
       "source": {
         "note": "Behavioral and Brain Sciences (2001) — Prof. Nelson Cowan (Çalışma Belleği Kapasitesi / The Magical Number 4)",
-        "url": null
+        "url": "https://doi.org/10.1017/S0140525X01003922"
       },
       "intents": [
         "iş gözümde büyüyor",
@@ -265,7 +265,7 @@
       "person": "Christopher D. Lynn",
       "source": {
         "note": "Evolutionary Psychology Dergisi (2014) — Prof. Christopher D. Lynn (Alabama Üniversitesi Antropoloji Bölümü — Hearth and Campfire Influences on Arterial Blood Pressure)",
-        "url": null
+        "url": "https://doi.org/10.1177/147470491401200509"
       },
       "intents": [
         "stresliyken çalışmak",
@@ -312,7 +312,7 @@
       "person": "Fatih Sultan Mehmed",
       "source": {
         "note": "Osmanlı Dâhileri (Çamlıca Yayınları, s. 74–75) — Fatih Sultan Mehmed Han'ın Sefer Disiplini",
-        "url": null
+        "url": "https://www.britannica.com/biography/Mehmed-II-Ottoman-sultan"
       },
       "intents": [
         "hazırlık yapmak",
@@ -363,7 +363,7 @@
       "person": "Emily Balcetis & Andrew Huberman",
       "source": {
         "note": "New York Üniversitesi & Stanford Nörobiyoloji Araştırmaları — Prof. Emily Balcetis & Prof. Andrew Huberman (Visual Vergence)",
-        "url": null
+        "url": "https://doi.org/10.1007/s11031-014-9432-3"
       },
       "intents": [
         "gözlerim dağılıyor",
@@ -409,7 +409,7 @@
       "person": "Sophie Leroy",
       "source": {
         "note": "Pürdikkat (Deep Work) — Prof. Sophie Leroy & Cal Newport (Attention Residue)",
-        "url": null
+        "url": "https://doi.org/10.1016/j.obhdp.2009.04.002"
       },
       "intents": [
         "toparlanamamak",
@@ -460,7 +460,7 @@
       "person": "Cyril Northcote Parkinson",
       "source": {
         "note": "Zaman ve Örgüt Psikolojisi — Cyril Northcote Parkinson (1955)",
-        "url": null
+        "url": "https://www.economist.com/news/1955/11/19/parkinsons-law"
       },
       "intents": [
         "işler uzuyor",
@@ -510,7 +510,7 @@
       "person": "Bluma Zeigarnik",
       "source": {
         "note": "Bilişsel Psikoloji Literatürü — Bluma Zeigarnik & 1927 Garson Deneyi",
-        "url": null
+        "url": "https://doi.org/10.1007/BF02409755"
       },
       "intents": [
         "aklım dağınık",
@@ -561,7 +561,7 @@
       "person": "Agatha Christie",
       "source": {
         "note": "Agatha Christie — Otobiyografi & Çalışma Alışkanlıkları",
-        "url": null
+        "url": "https://www.britannica.com/biography/Agatha-Christie"
       },
       "intents": [
         "boş sayfaya bakmak",
@@ -610,7 +610,7 @@
       "person": "Roy Baumeister",
       "source": {
         "note": "Sosyal Psikoloji & Nöroekonomi — Roy Baumeister & Jonathan Levav",
-        "url": null
+        "url": "https://doi.org/10.1037/0022-3514.74.5.1252"
       },
       "intents": [
         "karar yorgunluğu",
@@ -661,7 +661,7 @@
       "person": "Shawn Achor",
       "source": {
         "note": "Mutluluk Avantajı — Shawn Achor (20 Saniye Kuralı)",
-        "url": null
+        "url": "https://scholar.google.com/scholar?q=%22The+Happiness+Advantage%22+Achor"
       },
       "intents": [
         "telefon bağımlılığı",
@@ -710,7 +710,7 @@
       "person": "Wendy Suzuki & Charles H. Hillman",
       "source": {
         "note": "New York Üniversitesi Sinirbilim Merkezi — Prof. Wendy Suzuki & Prof. Charles H. Hillman (Acute Exercise & Prefrontal Cortex)",
-        "url": null
+        "url": "https://doi.org/10.3233/BPL-160040"
       },
       "intents": [
         "beyin sisi",
@@ -759,7 +759,7 @@
       "person": "Evans & Johnson",
       "source": {
         "note": "Ergonomics & Journal of Environmental Psychology — Evans & Johnson / Alakasız Konuşma Etkisi (Irrelevant Speech Effect)",
-        "url": null
+        "url": "https://doi.org/10.1037/0021-9010.85.5.779"
       },
       "intents": [
         "gürültülü ortam",
@@ -806,7 +806,7 @@
       "person": "Andrew Huberman & David Spiegel",
       "source": {
         "note": "Cell Reports Medicine (2023) — Stanford Üniversitesi Tıp Fakültesi Nörobiyoloji Laboratuvarı (Prof. Andrew Huberman & Prof. David Spiegel)",
-        "url": null
+        "url": "https://doi.org/10.1016/j.xcrm.2022.100895"
       },
       "intents": [
         "nefes egzersizi",
@@ -857,7 +857,7 @@
       "person": "Peter Gollwitzer",
       "source": {
         "note": "Bilişsel Planlama Araştırmaları — Prof. Peter Gollwitzer (Implementation Intentions)",
-        "url": null
+        "url": "https://doi.org/10.1037/0003-066X.54.7.493"
       },
       "intents": [
         "erteleme",
@@ -907,7 +907,7 @@
       "person": "Michelene T. H. Chi",
       "source": {
         "note": "Cognitive Science Dergisi (1994) — Prof. Michelene T. H. Chi (Self-Explanation Effect)",
-        "url": null
+        "url": "https://doi.org/10.1207/s15516709cog1803_3"
       },
       "intents": [
         "aynı düşüncede dönmek",
@@ -959,7 +959,7 @@
       "person": "Adrian F. Ward",
       "source": {
         "note": "Journal of the Association for Consumer Research (2017) — Prof. Adrian F. Ward & Teksas Üniversitesi Deneyi",
-        "url": null
+        "url": "https://doi.org/10.1086/691462"
       },
       "intents": [
         "telefon masada",
@@ -979,7 +979,7 @@
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Telefonu odadan çıkar: Derin odak gerektiren işlerde telefonunu sessize veya uçak moduna alıp görüş alanının tamamen dışına (yan odaya veya kapalı bir çantaya) bırak.\nAcil durum filtresi kur: Sadece çok kritik 1–2 kişinin aramasına izin veren Rahatsız Etme ayarını aç ki 'ya acil bir şey olursa?' endişesiyle geri dönme."
+          "body": "Telefonu odadan çıkar: Derin odak gerektiren işlerde telefonunu sessize veya uçak moduna alıp görüş alanının tamamen dışına (yan odaya veya kapalı bir çantaya) bırak.\nAcil durum filtresi kur: Sadece çok kritik 1–2 kişinin aramasına izin veren Rahatsız Etme ayarını aç ki 'ya acil bir şey olursa?' endişesiyle geri dönme.\nNeden uygulama kilidi yok? Kilitli bir telefon bile masada durduğu sürece dikkatini çeker; bu yüzden Moda Gir uygulamaları kilitlemek yerine Rahatsız Etme modu, fiziksel uzaklaştırma ve iOS Kestirme kilidiyle telefonu masadan tamamen ayırmayı hedefler."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
@@ -1004,8 +1004,8 @@
       "minutes": 1,
       "person": "Dan Ariely",
       "source": {
-        "note": "Psychological Science (2002) — Prof. Dan Ariely & Klaus Wertenbroch (Ön Taahhüt Deneyi)",
-        "url": null
+        "note": "Annual Review of Economics (2010) — Gharad Bryan, Dean Karlan & Scott Nelson (Commitment Devices / Ön Taahhüt Araçları Derlemesi)",
+        "url": "https://doi.org/10.1146/annurev.economics.102308.124324"
       },
       "intents": [
         "erteleme",
@@ -1056,7 +1056,7 @@
       "person": "Nathaniel Kleitman",
       "source": {
         "note": "Uyku ve Biyolojik Ritim Araştırmaları — Nathaniel Kleitman (Ultradian Ritimler)",
-        "url": null
+        "url": "https://doi.org/10.1093/sleep/5.4.311"
       },
       "intents": [
         "mola vermek",
@@ -1114,7 +1114,7 @@
       "person": "Pam A. Mueller & Daniel M. Oppenheimer",
       "source": {
         "note": "Psychological Science (2014) — Prof. Pam A. Mueller & Prof. Daniel M. Oppenheimer",
-        "url": null
+        "url": "https://doi.org/10.1177/0956797614524581"
       },
       "intents": [
         "konu netleşmiyor",
@@ -1166,7 +1166,7 @@
       "person": "Ernest Hemingway",
       "source": {
         "note": "Atomik Alışkanlıklar (James Clear, s. 180) — Ernest Hemingway & Greg McKeown",
-        "url": null
+        "url": "https://www.theparisreview.org/interviews/4825/the-art-of-fiction-no-21-ernest-hemingway"
       },
       "intents": [
         "başlamakta zorlanmak",
@@ -1215,7 +1215,7 @@
       "person": "Dr. Jeffrey Anshel",
       "source": {
         "note": "Optometry and Vision Science & Amerikan Oftalmoloji Akademisi — Dr. Jeffrey Anshel (20-20-20 Kuralı)",
-        "url": null
+        "url": "https://doi.org/10.1016/j.clae.2022.101744"
       },
       "intents": [
         "göz yorgunluğu",
@@ -1267,7 +1267,7 @@
       "person": "Daniel Kahneman & Cal Newport",
       "source": {
         "note": "Üretkenlik Psikolojisi & Karar Bilimi — Prof. Daniel Kahneman (Planlama Yanılgısı) & Cal Newport (Timeboxing)",
-        "url": null
+        "url": "https://doi.org/10.1037/0022-3514.67.3.366"
       },
       "intents": [
         "yapılacaklar listesi",
@@ -1318,7 +1318,7 @@
       "person": "Walter Mischel & Judson Brewer",
       "source": {
         "note": "Nörobilim & Özdenetim Araştırmaları — Prof. Walter Mischel & Dr. Judson Brewer (Dürtü Sörfü)",
-        "url": null
+        "url": "https://doi.org/10.1037/a0017127"
       },
       "intents": [
         "dürtü",

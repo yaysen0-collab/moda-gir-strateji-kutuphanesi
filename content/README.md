@@ -21,7 +21,7 @@ Bir stratejiyi kaldırmak için kaydı bu dosyadan sil; `slug` değerleri benzer
 | `accentColor` | metin, isteğe bağlı | Kapağın imza rengi, `#RRGGBB`. Yoksa temadan türetilir. |
 | `minutes` | tam sayı | Tahmini okuma süresi |
 | `person` | metin | Boş olabilir |
-| `source` | `{note, url}` veya `null` | `url` yalnızca `https://` ya da `null` |
+| `source` | `{note, url}` veya `null` | `url` yalnızca `https://` ya da `null`. Araştırmanın DOI (`https://doi.org/…`), PubMed ya da Google Scholar bağlantısı. Uygulamada ve web'de bağlantı adresine göre “Araştırmayı İncele ↗” (DOI, Scholar, dergi) ya da “Kaynağı İncele ↗” (biyografi, deneme, röportaj) olarak görünür. |
 | `intents` | metin listesi | Arama ifadeleri |
 | `cover` | `{src, alt}` veya `null` | `src` → `kapaklar/…` |
 | `sample` | true/false | Örnek içerik işareti |
@@ -54,7 +54,7 @@ Sayaçsız Rahatsız Etme. Sayaç başlatmaz; iOS'ta "Moda Gir Odak" kestirmesin
 ```json
 {"type": "ambient", "label": "Yağmur Sesini Başlat", "sound": "rain"}
 ```
-Süresiz arka plan sesi oynatıcısı (başlat/durdur, ses seviyesi). `sound`: `rain` (yağmur) veya `fire` (ateş çıtırtısı). `app/public/audio/` içindeki kayıt kesintisiz döngüde çalar: önce `<ad>.wav`, yoksa `<ad>.mp3` (`yagmur`, `ates`). Kayıtlar kamu malı (Wikimedia Commons; kaynaklar `app/src/ambient.js` başında). Dosya yoksa 180 Hz altı derin bir uğultu çalar. İnternet gerekmez; stratejiden çıkınca durur.
+Süresiz arka plan sesi oynatıcısı (başlat/durdur, ses seviyesi, dört ses arasında seçim, Kaset Kilit Modu). `sound` stratejinin varsayılan sesidir: `rain` (yağmur), `fire` (ateş çıtırtısı), `library` (kütüphane ortamı: uzak oda dinginliği, ara sıra sayfa çevirme) veya `lofi` (derin lo-fi: kahverengi gürültü üstünde sözsüz, düşük ritim). Kullanıcı oynatıcıdaki çiplerle diğer üç sese geçebilir. `rain` / `fire`: `app/public/audio/` içindeki kayıt kesintisiz döngüde çalar: önce `<ad>.wav`, yoksa `<ad>.mp3` (`yagmur`, `ates`). Kayıtlar kamu malı (Wikimedia Commons; kaynaklar `app/src/ambient.js` başında). Dosya yoksa 180 Hz altı derin bir uğultu çalar. `library` / `lofi` dosya kullanmaz: `app/src/synth-sounds.js` cihazda kısa, kesintisiz bir döngü üretir. İnternet gerekmez; stratejiden çıkınca durur. Kullanıcı ses açıkken uygulamadan çıkarsa ses duraklar; döndüğünde “Kaset duraklatıldı” kartı devam etmeyi sorar.
 
 ```json
 {"type": "gaze", "label": "Tam Ekran Odak Noktasını Aç"}

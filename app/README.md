@@ -26,14 +26,16 @@ Tarayıcıda telefon görünümüyle denemek için geliştirici araçlarında ci
 
 | Dosya | Görev |
 |---|---|
-| `src/main.js` | Hash tabanlı yönlendirme ve üç sekmeli alt çubuk (**Ana Sayfa**, **Stratejiler**, **Özgün İçerikler**). Ekranlar: `#/`, `#/stratejiler[?kategori=…]`, `#/strateji/<slug>`, `#/icerikler`, `#/icerik/<slug>`, `#/odak` (yalnızca 04 Dene'den), `#/odak/sessiz` |
+| `src/main.js` | Hash tabanlı yönlendirme ve üç sekmeli alt çubuk (**Ana Sayfa**, **Stratejiler**, **Özgün İçerikler**). Ekranlar: `#/`, `#/stratejiler[?kategori=…]`, `#/strateji/<slug>`, `#/icerikler`, `#/icerik/<slug>`, `#/odak` (yalnızca 04 Dene'den), `#/odak/sessiz`, `#/hatirlatici` (günlük hatırlatıcı + Siri / kilit ekranı kestirmesi), `#/gunun-stratejisi` (günün stratejisinin Dene adımına yönlendirir; hatırlatıcı bildirimi ve `modagir://basla` buraya açılır) |
 | `src/content.js` | Strateji ve özgün içerik verisi, kategoriler, 4 adım, arama |
 | `src/store.js` | Cihazdaki kullanıcı verisi: okuma ilerlemesi, odak oturumu ve geçmişi, ayarlar. Uygulamada Preferences, tarayıcıda localStorage kullanır |
 | `src/timer.js` | Odak oturumu. Bitiş zamanını saklar, uygulama arka plana alınsa da doğru süreyi hesaplar |
 | `src/device.js` | Cihaz özellikleri. Uygulamada Capacitor eklentilerini, tarayıcıda web API'lerini kullanır |
+| `src/focus-shield.js` | **Kaset Kilit Modu** (tam ekran, neredeyse siyah odak kalkanı; 1 sn basılı tutarak açılır) ve uygulamadan çıkıp dönünce gösterilen yumuşak uyarı kartı. Diğer uygulamaları kilitlemez (iOS izin vermez); ekran kilidi ile uygulama değiştirme WebView'da ayırt edilemediği için odak sayacını hiç durdurmaz, yalnızca arka plan sesini duraklatır |
+| `src/synth-sounds.js` | Dosyasız iki odak sesi: kütüphane ortamı ve derin lo-fi / kahverengi gürültü. Her başlatmada 24 kHz mono kısa bir döngü üretilir (~70 ms), `ambient.js` kayıtlar gibi kesintisiz çalar |
 | `src/cassette.js` | Odak ekranındaki kaset çalar ve kaset modu sesi. Açılıştaki 1,5 saniyelik geçiş `index.html` içinde |
 | `src/cards.js`, `src/art.js` | Görsel kartlar (strateji, özgün içerik, konu) ile satır içi SVG ikonlar ve analog desenler (makara, dalga, halka, çizgi, nokta) |
-| `src/views/` | `station` (Ana Sayfa · Karşılama İstasyonu), `strategies` (Stratejiler sekmesi), `strategy` (akan okuma + 04 Dene), `articles` / `article` (özgün içerikler), `focus` (sayaç), `silence-setup` |
+| `src/views/` | `station` (Ana Sayfa · Karşılama İstasyonu), `reminders` (Hatırlatıcı & Kestirmeler), `strategies` (Stratejiler sekmesi), `strategy` (akan okuma + 04 Dene), `articles` / `article` (özgün içerikler), `focus` (sayaç), `silence-setup` |
 | `scripts/kaset-gorselleri.mjs` | Web'deki kaset görsellerinden mobil WebP sürümlerini üretir: `node scripts/kaset-gorselleri.mjs` |
 | `src/html.js` | Ekrana yazılan her değeri HTML'e karşı güvenli hâle getiren şablon yardımcısı |
 

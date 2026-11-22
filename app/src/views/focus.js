@@ -7,6 +7,9 @@ import {
 import { haptic, keepAwake } from "../device.js";
 import { acknowledgeSilenceForGood, silenceAcknowledged } from "../silence.js";
 import { deck, playTapeSound } from "../cassette.js";
+import {
+  AWAY_MS, GRACE_MS, closeAwayCard, holdShield, openShield, releaseShield, showAwayCard, watchAway,
+} from "../focus-shield.js";
 
 // silenceState (set by silence.js) → one small line under the header, never a big box.
 // Status ("shortcut") is shown quietly; a request is a single tap, and once the user has confirmed
@@ -94,7 +97,11 @@ function runningView(session) {
             : "Kasedi taktın, bildirimleri susturdun. Şimdi telefonu masanın kenarına bırak ve sadece önündeki işe geç."}</p>
         </div>
 
-        <div class="focus-controls single">
+        <div class="focus-controls ${paused ? "single" : ""}">
+          ${paused ? "" : html`
+            <button type="button" class="button ghost big focus-lock" data-lock aria-label="Kaset Kilit Modu: tam ekran odak kalkanı">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Kilit
+            </button>`}
           <button type="button" class="button primary big" data-toggle>${paused ? "Devam Et" : "Duraklat"}</button>
         </div>
       </div>`,
@@ -157,7 +164,39 @@ function runningView(session) {
       const onSilence = () => app.render({ keepScroll: true });
       window.addEventListener("modagir:silence", onSilence);
 
+      // Kaset Kilit Modu: the full-screen shield, showing only the time left.
+      holdShield();
+      const running = () => {
+        const live = currentSession();
+        return live && !isPaused(live) && remainingMs(live) > 0 ? live : null;
+      };
+      const openLock = () => openShield({
+        title: origin ? origin.title : "Serbest ritüel",
+        line: () => (running() ? `${formatClock(remainingMs(running()))} kaldı` : null),
+      });
+      root.querySelector("[data-lock]")?.addEventListener("click", openLock);
+
+      // Left the app mid-session: on return, a calm card instead of a lock (see focus-shield.js).
+      const stopAway = watchAway({
+        isActive: () => {
+          const live = running();
+          return Boolean(live) && Date.now() - (live.activeSince ?? live.startedAt) > GRACE_MS;
+        },
+        onReturn: away => {
+          if (away < AWAY_MS || !running()) return;
+          showAwayCard({
+            title: "Kaset seni bekliyor",
+            text: "Zihnini bölen uygulamayı kapatıp kaldığın yerden devam et. Sayaç durmadı; telefonu bırakmak hâlâ en doğru hamle.",
+            ok: "Kaldığım yerden devam et",
+            lock: openLock,
+          });
+        },
+      });
+
       return () => {
+        stopAway();
+        releaseShield();
+        setTimeout(() => { if (!running()) closeAwayCard(); }, 0);
         clearInterval(interval);
         document.removeEventListener("visibilitychange", onVisible);
         window.removeEventListener("modagir:silence", onSilence);

@@ -45,7 +45,7 @@ Kendine sor:
 - Çalışma sırasında beni internet aramasına itebilecek eksik bir bilgi kaldı mı?
 - Şu an sadece elimdeki malzemeyle üretmeye mi hazırım, yoksa hâlâ hazırlık aşamasında mıyım?
 
-**Kaynak:** Jules Verne — Çalışma Disiplini & 20.000 Fişlik Bilimsel Arşiv Yöntemi
+**Kaynak:** Jules Verne — Çalışma Disiplini & 20.000 Fişlik Bilimsel Arşiv Yöntemi (https://www.britannica.com/biography/Jules-Verne)
 
 ## Sürekli Yarı Dikkat Tuzağı
 
@@ -70,12 +70,13 @@ Ulaşılabilirlik dürtüsünü kapat: İletişim kanallarını aynı anda takip
 
 Fiziksel ve dijital sınır çiz: Çalışmaya başlamadan önce telefonunu Rahatsız Etme moduna al ve mesajlaşma sekmelerini tamamen kapat.
 Ortamını sadeleştir: Telefonunu ekranı aşağı bakacak şekilde uzağa koy.
+Neden uygulama kilidi yok? Moda Gir diğer uygulamaları teknik olarak kilitlemek yerine Rahatsız Etme modu, fiziksel uzaklaştırma ve iOS Kestirme kilidiyle telefonu masadan tamamen ayırmayı hedefler.
 
 ### Dene: Bugün ne yapabilirsin?
 
 Telefonunu şimdi Rahatsız Etme moduna al ve 45 dakikalık kesintisiz odaklanma oturumunu başlat.
 
-**Kaynak:** Farklı Düşün İyi Yaşa (İnsan ve Hayat Kitaplığı, s. 45) — Linda Stone & Londra Üniversitesi Araştırması
+**Kaynak:** Farklı Düşün İyi Yaşa (İnsan ve Hayat Kitaplığı, s. 45) — Linda Stone & Londra Üniversitesi Araştırması (https://scholar.google.com/scholar?q=%22continuous+partial+attention%22+Linda+Stone)
 
 ## Odağını Tek Bir Mekâna Mühürle
 
@@ -111,7 +112,7 @@ Kendine sor:
 - Bu çalışma noktasında yapmayı kesinlikle yasaklayacağım (telefon kaydırma, video izleme vb.) alışkanlık hangisi?
 - Bu noktaya oturduğumda beynime 'şimdi moda giriyoruz' sinyali verecek küçük fiziksel işaret (lamba, kulaklık, tek defter) ne olacak?
 
-**Kaynak:** British Journal of Psychology — Prof. Alan D. Baddeley & Prof. Richard R. Bootzin (Context-Dependent Memory & Stimulus Control)
+**Kaynak:** British Journal of Psychology — Prof. Alan D. Baddeley & Prof. Richard R. Bootzin (Context-Dependent Memory & Stimulus Control) (https://doi.org/10.1111/j.2044-8295.1975.tb01468.x)
 
 ## Günün İlk Işığıyla Biyolojik Odak Saatini Kur
 
@@ -141,7 +142,7 @@ Sabah ışık bloğunu takvimine sabitle: Günün ilk iş bloğundan hemen önce
 
 Yarın sabah uyandıktan sonraki ilk saat için takvimine 15 dakikalık 'Gün Işığı ve Zihin Açma' bloğu ekle.
 
-**Kaynak:** Sirkadiyen Nörobiyoloji & Current Biology / Journal of Clinical Sleep Medicine — Prof. Till Roenneberg & Prof. Mariana Figueiro
+**Kaynak:** Sirkadiyen Nörobiyoloji & Current Biology / Journal of Clinical Sleep Medicine — Prof. Till Roenneberg & Prof. Mariana Figueiro (https://doi.org/10.1177/0748730402239679)
 
 ## Zihnini Aşırı Yükleme, 3 Parçaya Böl
 
@@ -177,7 +178,7 @@ Kendine sor:
 - Bu işi sadece 3 küçük parçaya bölsem 1., 2. ve 3. adımlar neler olur?
 - Diğer ikisini unutup şu an sadece hangi 1. parçayı tamamlayacağım?
 
-**Kaynak:** Behavioral and Brain Sciences (2001) — Prof. Nelson Cowan (Çalışma Belleği Kapasitesi / The Magical Number 4)
+**Kaynak:** Behavioral and Brain Sciences (2001) — Prof. Nelson Cowan (Çalışma Belleği Kapasitesi / The Magical Number 4) (https://doi.org/10.1017/S0140525X01003922)
 
 ## Ateş Çıtırtısıyla Sinir Sistemini Sakinleştir
 
@@ -207,7 +208,7 @@ Süre baskısı olmadan ateş başı odağı kur: Kronometreye bakmadan ateş se
 
 Kulaklığını tak, aşağıdan ateş çıtırtısını başlat ve sinir sistemin sakinleşirken işine odaklan.
 
-**Kaynak:** Evolutionary Psychology Dergisi (2014) — Prof. Christopher D. Lynn (Alabama Üniversitesi Antropoloji Bölümü — Hearth and Campfire Influences on Arterial Blood Pressure)
+**Kaynak:** Evolutionary Psychology Dergisi (2014) — Prof. Christopher D. Lynn (Alabama Üniversitesi Antropoloji Bölümü — Hearth and Campfire Influences on Arterial Blood Pressure) (https://doi.org/10.1177/147470491401200509)
 
 ## En Kuvvetli Anında Hamle Yap (Tetkik Kuralı)
 
@@ -243,7 +244,7 @@ Kendine sor:
 - Şu an zihnen gerçekten kuvvetli bir zamanımda mıyım, yoksa dağınık ve yorgun bir anımda mıyım?
 - Beni bu oturumda en çok ne bölebilir ve onu şu an nasıl ortadan kaldırabilirim?
 
-**Kaynak:** Osmanlı Dâhileri (Çamlıca Yayınları, s. 74–75) — Fatih Sultan Mehmed Han'ın Sefer Disiplini
+**Kaynak:** Osmanlı Dâhileri (Çamlıca Yayınları, s. 74–75) — Fatih Sultan Mehmed Han'ın Sefer Disiplini (https://www.britannica.com/biography/Mehmed-II-Ottoman-sultan)
 
 ## Bakışını Tek Bir Noktaya Kilitle
 
@@ -273,7 +274,7 @@ Tam ekran sabit nokta ritüeli yap: Başlamadan önce aşağıdaki tam ekran gö
 
 Aşağıdaki 'Tam Ekran Odak Noktasını Aç' butonuna bas; ekranı sakin bir göl manzarası kaplasın ve ufkun ortasındaki tek noktaya bakarak zihnini sabitle.
 
-**Kaynak:** New York Üniversitesi & Stanford Nörobiyoloji Araştırmaları — Prof. Emily Balcetis & Prof. Andrew Huberman (Visual Vergence)
+**Kaynak:** New York Üniversitesi & Stanford Nörobiyoloji Araştırmaları — Prof. Emily Balcetis & Prof. Andrew Huberman (Visual Vergence) (https://doi.org/10.1007/s11031-014-9432-3)
 
 ## Dikkat Kalıntısını Temizle ve Geri Dön (Bağlam Değiştirme Kuralı)
 
@@ -309,7 +310,7 @@ Kendine sor:
 - O konuyu şimdi tek cümleyle kapatıp oturum sonrasına bırakabilir miyim?
 - Şu an önümdeki işe geri dönmek için atacağım ilk somut adım ne?
 
-**Kaynak:** Pürdikkat (Deep Work) — Prof. Sophie Leroy & Cal Newport (Attention Residue)
+**Kaynak:** Pürdikkat (Deep Work) — Prof. Sophie Leroy & Cal Newport (Attention Residue) (https://doi.org/10.1016/j.obhdp.2009.04.002)
 
 ## Süreyi Sıkıştır, Odağı Keskinleştir (Parkinson Yasası)
 
@@ -339,7 +340,7 @@ Bitiş çizgisini kilitle: Takvim bloğunun bitiş saatine başka bir aktivite v
 
 Bugün tamamlayacağın bir işi normalde ayıracağın sürenin yarısıyla takvimine blokla ve bitiş çizgisini kesinleştir.
 
-**Kaynak:** Zaman ve Örgüt Psikolojisi — Cyril Northcote Parkinson (1955)
+**Kaynak:** Zaman ve Örgüt Psikolojisi — Cyril Northcote Parkinson (1955) (https://www.economist.com/news/1955/11/19/parkinsons-law)
 
 ## Açık Döngüleri Kapat (Zeigarnik Etkisi)
 
@@ -375,7 +376,7 @@ Kendine sor:
 - Bunları bir yere not edip oturum sonrasına ertelediğimde şu anki işime tam olarak odaklanabilir miyim?
 - Önümüzdeki çalışma bloğunda kapatacağım tek bir ana görev hangisi?
 
-**Kaynak:** Bilişsel Psikoloji Literatürü — Bluma Zeigarnik & 1927 Garson Deneyi
+**Kaynak:** Bilişsel Psikoloji Literatürü — Bluma Zeigarnik & 1927 Garson Deneyi (https://doi.org/10.1007/BF02409755)
 
 ## Düşünme ve Uygulamayı Ayırma (Kurgu Kuralı)
 
@@ -405,7 +406,7 @@ Hazır olduğunda masaya geç: Kafandaki plan netleştiği an masaya otur ve sad
 
 Şimdi 10 dakikalık ekransız Zihinsel Kurgu oturumu başlat; ekrandan uzaklaş ve yapacağın işi zihninde netleştir.
 
-**Kaynak:** Agatha Christie — Otobiyografi & Çalışma Alışkanlıkları
+**Kaynak:** Agatha Christie — Otobiyografi & Çalışma Alışkanlıkları (https://www.britannica.com/biography/Agatha-Christie)
 
 ## İrade Enerjini Sabaha Sakla (Karar Yorgunluğu)
 
@@ -441,7 +442,7 @@ Kendine sor:
 - Yarın sabah masaya oturduğum ilk saniyede hiç düşünmeden başlayacağım tek görev belli mi?
 - Çalışma öncesi hazırlıklarımı (dosya, masa, sessiz mod) bir gece önceden sabitleyebilir miyim?
 
-**Kaynak:** Sosyal Psikoloji & Nöroekonomi — Roy Baumeister & Jonathan Levav
+**Kaynak:** Sosyal Psikoloji & Nöroekonomi — Roy Baumeister & Jonathan Levav (https://doi.org/10.1037/0022-3514.74.5.1252)
 
 ## Dikkat Dağıtıcıya 20 Saniye Engel Koy (Sürtünme Tasarımı)
 
@@ -471,7 +472,7 @@ Telefonu fiziksel olarak uzaklaştır: Çalışma oturumu boyunca telefonunu yan
 
 Telefonunu şimdi Rahatsız Etme moduna al, ulaşman en az 20 saniye sürecek bir yere koy ve 30 dakikalık kesintisiz odak oturumunu başlat.
 
-**Kaynak:** Mutluluk Avantajı — Shawn Achor (20 Saniye Kuralı)
+**Kaynak:** Mutluluk Avantajı — Shawn Achor (20 Saniye Kuralı) (https://scholar.google.com/scholar?q=%22The+Happiness+Advantage%22+Achor)
 
 ## 3 Dakikalık Tempolu Hareketle Beynine Odak Yakıtı Pompala
 
@@ -501,7 +502,7 @@ Masaya oturmadan önce 3 dakika hareket et: Tempolu squat, yerinde hızlı yür�
 
 Butona bas; kaset tam ekranda açılsın. Figürün sakin ritmini takip ederek 3 dakika boyunca tempolu squat veya yerinde hareket yap, ardından doğrudan masana dön.
 
-**Kaynak:** New York Üniversitesi Sinirbilim Merkezi — Prof. Wendy Suzuki & Prof. Charles H. Hillman (Acute Exercise & Prefrontal Cortex)
+**Kaynak:** New York Üniversitesi Sinirbilim Merkezi — Prof. Wendy Suzuki & Prof. Charles H. Hillman (Acute Exercise & Prefrontal Cortex) (https://doi.org/10.3233/BPL-160040)
 
 ## Zihnini Yoran Sesi Bırak, Odak Frekansına Geç
 
@@ -531,7 +532,7 @@ Süre baskısı olmadan akışta kal: Kronometre kurmadan yağmur sesini aç ve 
 
 Kulaklığını tak, aşağıdan yağmur sesini başlat ve dış gürültüyü kapatıp işine odaklan.
 
-**Kaynak:** Ergonomics & Journal of Environmental Psychology — Evans & Johnson / Alakasız Konuşma Etkisi (Irrelevant Speech Effect)
+**Kaynak:** Ergonomics & Journal of Environmental Psychology — Evans & Johnson / Alakasız Konuşma Etkisi (Irrelevant Speech Effect) (https://doi.org/10.1037/0021-9010.85.5.779)
 
 ## Nefesle Zihinsel Dağınıklığı 60 Saniyede Sıfırla
 
@@ -567,7 +568,7 @@ Kendine sor:
 - 3 kez çift nefes alıp uzun verdikten sonra zihnimdeki gürültü ne kadar azaldı?
 - Sakinleşen bu zihinle şimdi sadece hangi tek adımı atacağım?
 
-**Kaynak:** Cell Reports Medicine (2023) — Stanford Üniversitesi Tıp Fakültesi Nörobiyoloji Laboratuvarı (Prof. Andrew Huberman & Prof. David Spiegel)
+**Kaynak:** Cell Reports Medicine (2023) — Stanford Üniversitesi Tıp Fakültesi Nörobiyoloji Laboratuvarı (Prof. Andrew Huberman & Prof. David Spiegel) (https://doi.org/10.1016/j.xcrm.2022.100895)
 
 ## "Eğer-O Zaman" Tetikleyicisi Kur (Uygulama Niyeti)
 
@@ -597,7 +598,7 @@ Fiziksel tetikleyici ekle: Takvim bloğunun içine başlamak için ilk fiziksel 
 
 Yapacağın kritik işi bugün veya yarın için takviminde net bir saate blokla ve o saat geldiğinde başlatacağın tetikleyiciyi kilitle.
 
-**Kaynak:** Bilişsel Planlama Araştırmaları — Prof. Peter Gollwitzer (Implementation Intentions)
+**Kaynak:** Bilişsel Planlama Araştırmaları — Prof. Peter Gollwitzer (Implementation Intentions) (https://doi.org/10.1037/0003-066X.54.7.493)
 
 ## Sesli Düşünerek Zihnindeki Sisi Dağıt
 
@@ -633,7 +634,7 @@ Kendine sor:
 - Bu işi sesli anlatırken fark ettiğim en gereksiz detay veya belirsizlik neydi?
 - Bu oturum bittiğinde elimde hangi somut çıktı olacak?
 
-**Kaynak:** Cognitive Science Dergisi (1994) — Prof. Michelene T. H. Chi (Self-Explanation Effect)
+**Kaynak:** Cognitive Science Dergisi (1994) — Prof. Michelene T. H. Chi (Self-Explanation Effect) (https://doi.org/10.1207/s15516709cog1803_3)
 
 ## Telefonun Sessiz Varlığı Bile Odağını Böler
 
@@ -658,12 +659,13 @@ Görüş alanından çıkan zihinden de çıkar: Telefon masadayken beynin bir k
 
 Telefonu odadan çıkar: Derin odak gerektiren işlerde telefonunu sessize veya uçak moduna alıp görüş alanının tamamen dışına (yan odaya veya kapalı bir çantaya) bırak.
 Acil durum filtresi kur: Sadece çok kritik 1–2 kişinin aramasına izin veren Rahatsız Etme ayarını aç ki 'ya acil bir şey olursa?' endişesiyle geri dönme.
+Neden uygulama kilidi yok? Kilitli bir telefon bile masada durduğu sürece dikkatini çeker; bu yüzden Moda Gir uygulamaları kilitlemek yerine Rahatsız Etme modu, fiziksel uzaklaştırma ve iOS Kestirme kilidiyle telefonu masadan tamamen ayırmayı hedefler.
 
 ### Dene: Bugün ne yapabilirsin?
 
 Şimdi tek dokunuşla Rahatsız Etme modunu aktif et (veya uçak moduna al), telefonunu görüş alanından çıkarıp yan odaya bırak ve masana dön.
 
-**Kaynak:** Journal of the Association for Consumer Research (2017) — Prof. Adrian F. Ward & Teksas Üniversitesi Deneyi
+**Kaynak:** Journal of the Association for Consumer Research (2017) — Prof. Adrian F. Ward & Teksas Üniversitesi Deneyi (https://doi.org/10.1086/691462)
 
 ## Gelecekteki Kendini Şimdiden Bağla (Ön Taahhüt)
 
@@ -699,7 +701,7 @@ Kendine sor:
 - Çalışma saati gelmeden önce bu dikkat dağıtıcıyı şimdiden hangi adımla kilitleyebilirim?
 - Bugün kendime verdiğim en kesin odak sözü ve başlangıç koşulu nedir?
 
-**Kaynak:** Psychological Science (2002) — Prof. Dan Ariely & Klaus Wertenbroch (Ön Taahhüt Deneyi)
+**Kaynak:** Annual Review of Economics (2010) — Gharad Bryan, Dean Karlan & Scott Nelson (Commitment Devices / Ön Taahhüt Araçları Derlemesi) (https://doi.org/10.1146/annurev.economics.102308.124324)
 
 ## 90 Dakika Çalış, 20 Dakika Zihnini Dinlendir (Ultradian Ritim)
 
@@ -729,7 +731,7 @@ Ekransız gerçek mola koy: Her 90 dakikalık bloğun hemen arkasına takviminde
 
 Takviminde bugünün en verimli saatine 90 dakikalık derin odak bloğu ve hemen arkasına 20 dakikalık ekransız yenilenme molası ekle.
 
-**Kaynak:** Uyku ve Biyolojik Ritim Araştırmaları — Nathaniel Kleitman (Ultradian Ritimler)
+**Kaynak:** Uyku ve Biyolojik Ritim Araştırmaları — Nathaniel Kleitman (Ultradian Ritimler) (https://doi.org/10.1093/sleep/5.4.311)
 
 ## Zihnini Kağıda Aktararak Görsel Hafızanı Devreye Sok
 
@@ -765,7 +767,7 @@ Kendine sor:
 - Kağıda çizdiğim 2. ve 3. kutularda hangi adımlar var?
 - Şimdi kağıttaki hangi tek kutuyu uygulamaya başlıyorum?
 
-**Kaynak:** Psychological Science (2014) — Prof. Pam A. Mueller & Prof. Daniel M. Oppenheimer
+**Kaynak:** Psychological Science (2014) — Prof. Pam A. Mueller & Prof. Daniel M. Oppenheimer (https://doi.org/10.1177/0956797614524581)
 
 ## İyi Giderken Durma Tekniği (İki Dakika Kuralı)
 
@@ -795,7 +797,7 @@ Zirvede bırak: Süre dolduğunda ve iş hâlâ keyifli giderken masadan kalk; e
 
 Şimdi 5 dakikalık kısa bir 'İyi Giderken Dur' odak oturumu başlat; süre bittiğinde iş keyifli giderken dur.
 
-**Kaynak:** Atomik Alışkanlıklar (James Clear, s. 180) — Ernest Hemingway & Greg McKeown
+**Kaynak:** Atomik Alışkanlıklar (James Clear, s. 180) — Ernest Hemingway & Greg McKeown (https://www.theparisreview.org/interviews/4825/the-art-of-fiction-no-21-ernest-hemingway)
 
 ## Gözünü Uzağa Çevirerek Zihinsel Yorgunluğu Sıfırla
 
@@ -831,7 +833,7 @@ Kendine sor:
 - 20 saniye boyunca uzağa ve geniş açıyla baktıktan sonra gözlerimdeki ve alnımdaki gerginlik nasıl değişti?
 - Yenilenen zihnimle şimdi ekrana dönüp hangi tek adımı tamamlayacağım?
 
-**Kaynak:** Optometry and Vision Science & Amerikan Oftalmoloji Akademisi — Dr. Jeffrey Anshel (20-20-20 Kuralı)
+**Kaynak:** Optometry and Vision Science & Amerikan Oftalmoloji Akademisi — Dr. Jeffrey Anshel (20-20-20 Kuralı) (https://doi.org/10.1016/j.clae.2022.101744)
 
 ## Görevi Değil, Zamanını Takvime Mühürle
 
@@ -861,7 +863,7 @@ Sadece o bloktaki tek işe bak: Blok başladığında listendeki diğer tüm mad
 
 Bugün veya yarınki en kritik işin için takvimine hemen 60 dakikalık sabit bir 'Derin Odak Bloğu' ekle.
 
-**Kaynak:** Üretkenlik Psikolojisi & Karar Bilimi — Prof. Daniel Kahneman (Planlama Yanılgısı) & Cal Newport (Timeboxing)
+**Kaynak:** Üretkenlik Psikolojisi & Karar Bilimi — Prof. Daniel Kahneman (Planlama Yanılgısı) & Cal Newport (Timeboxing) (https://doi.org/10.1037/0022-3514.67.3.366)
 
 ## Yeni Bir Uyaran Geldiğinde 5 Dakika Bekle
 
@@ -897,7 +899,7 @@ Kendine sor:
 - Bu dürtü geldiğinde hemen açmak yerine not alacağım 'Sonra Bak' kağıdım veya alanım neresi?
 - Dürtüyü 5 dakika erteledikten sonra bile hâlâ gerçekten bakmam gereken bir şey var mı?
 
-**Kaynak:** Nörobilim & Özdenetim Araştırmaları — Prof. Walter Mischel & Dr. Judson Brewer (Dürtü Sörfü)
+**Kaynak:** Nörobilim & Özdenetim Araştırmaları — Prof. Walter Mischel & Dr. Judson Brewer (Dürtü Sörfü) (https://doi.org/10.1037/a0017127)
 
 # Özgün içerikler (konuk röportajları)
 

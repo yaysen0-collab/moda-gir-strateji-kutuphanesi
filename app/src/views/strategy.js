@@ -1,5 +1,5 @@
 import { html } from "../html.js";
-import { CATEGORIES, STEPS, bySlug, paragraphs, strategies } from "../content.js";
+import { CATEGORIES, STEPS, bySlug, paragraphs, sourceLinkLabel, strategies } from "../content.js";
 import { accentStyle, cover, icon, safeLink, themeOf } from "../art.js";
 import { clearAnswers, getState, markDone, setAnswer, visit } from "../store.js";
 import { currentSession, finishSession, startSession } from "../timer.js";
@@ -8,7 +8,11 @@ import { deck, isAmbience, toggleAmbience } from "../cassette.js";
 import { quickSilence, quickSilenceState } from "../silence.js";
 import { closeGaze, openGaze } from "../gaze.js";
 import { SQUAT_FIGURE, moveMeta } from "../move.js";
-import { ambientVolume, holdAmbient, isPlaying, onAmbientChange, releaseAmbient, setAmbientVolume, startAmbient, stopAmbient } from "../ambient.js";
+import {
+  AMBIENT_SOUNDS, ambientVolume, holdAmbient, isAmbientPaused, isPlaying, onAmbientChange, pauseAmbient,
+  releaseAmbient, resumeAmbient, setAmbientVolume, startAmbient, stopAmbient,
+} from "../ambient.js";
+import { AWAY_MS, closeAwayCard, closeShield, openShield, showAwayCard, watchAway } from "../focus-shield.js";
 import { appCtaBar, appTryCard, webShowcase } from "../web-funnel.js";
 import { notFoundView } from "./not-found.js";
 
@@ -31,16 +35,30 @@ function silenceStatus(state) {
   }
 }
 
-// The "ambient" action's sound player: button labels per sound.
+// The "ambient" action's sound player: the strategy's own sound first, the other three one tap away.
 const SOUND_TEXT = {
-  rain: { start: "Yağmur sesini başlat", stop: "Yağmur sesini durdur", volume: "Yağmur sesi seviyesi" },
-  fire: { start: "Ateş sesini başlat", stop: "Ateş sesini durdur", volume: "Ateş sesi seviyesi" },
+  rain: { name: "Yağmur", start: "Yağmur sesini başlat", stop: "Yağmur sesini durdur", volume: "Yağmur sesi seviyesi" },
+  fire: { name: "Ateş", start: "Ateş sesini başlat", stop: "Ateş sesini durdur", volume: "Ateş sesi seviyesi" },
+  library: { name: "Kütüphane", start: "Kütüphane ortamını başlat", stop: "Kütüphane ortamını durdur", volume: "Kütüphane ortamı seviyesi" },
+  lofi: { name: "Derin Lo-Fi", start: "Derin lo-fi sesini başlat", stop: "Derin lo-fi sesini durdur", volume: "Derin lo-fi seviyesi" },
 };
-// "Ateş Sesini Başlat" → "Ateş Sesini Durdur" (same style as the content's label).
-const ambientLabel = (action, playing) => {
+const SOUND_HINT = {
+  rain: "Sözsüz yağmur · dış sesleri maskeler",
+  fire: "Şömine çıtırtısı · sinir sistemini yatıştırır",
+  library: "Uzak ortam dinginliği · ara sıra sayfa çevirme",
+  lofi: "Kahverengi gürültü · sözsüz, düşük ritim",
+};
+// The sound picked per strategy, kept while the app is open (default: the strategy's own).
+const pickedSound = new Map();
+const soundOf = (item, action) => pickedSound.get(item.slug) ?? action.sound;
+// "Ateş Sesini Başlat" → "Ateş Sesini Durdur" (same style as the content's label) for the strategy's own sound.
+const ambientLabel = (action, playing, sound = action.sound) => {
+  if (sound !== action.sound) return playing ? SOUND_TEXT[sound].stop : SOUND_TEXT[sound].start;
   if (!playing) return action.label;
   return /Başlat$/.test(action.label) ? action.label.replace(/Başlat$/, "Durdur") : SOUND_TEXT[action.sound].stop;
 };
+// When the sound started, for the lock screen's quiet "12 dk" line.
+let soundStartedAt = 0;
 
 function defaultStart(action) {
   const date = new Date();
@@ -91,7 +109,7 @@ function primaryAction(item, state) {
   const ambient = actions.find(a => a.type === "ambient");
   if (ambient) {
     const playing = isPlaying(item.slug);
-    const text = SOUND_TEXT[ambient.sound];
+    const text = SOUND_TEXT[soundOf(item, ambient)];
     return { kind: "ambient", action: ambient, label: playing ? text.stop : text.start, meta: "Süre sınırı yok · internet gerekmez" };
   }
   if (actions.some(a => a.type === "calendar")) return { kind: "calendar", label: "Takvime ekle", meta: "Hatırlatıcı planla" };
@@ -138,18 +156,27 @@ function secondaryActions(item, state, primaryKind) {
         <p class="try-status" role="status" data-silence-status>${silenceStatus(quickSilenceState(item.slug))}</p>`;
     }
     if (action.type === "ambient") {
-      // Endless rain / fire recording, looped on the device (ambient.js); stops when the screen is left.
+      // Endless sound looped on the device (ambient.js); stops when the screen is left.
       const playing = isPlaying(item.slug);
+      const sound = soundOf(item, action);
+      const order = [action.sound, ...AMBIENT_SOUNDS.filter(s => s !== action.sound)];
       return html`
-        <div class="try-option try-ambient" data-ambient data-sound="${action.sound}" data-playing="${String(playing)}">
+        <div class="try-option try-ambient" data-ambient data-sound="${sound}" data-playing="${String(playing)}">
           <button type="button" class="try-ambient-toggle" data-ambient-toggle aria-pressed="${String(playing)}">
             <span class="try-focus-play" aria-hidden="true" data-ambient-icon>${playing ? "❚❚" : "▶"}</span>
-            <span class="try-ambient-text"><strong data-ambient-label>${ambientLabel(action, playing)}</strong><small>Süre sınırı yok · internet gerekmez</small></span>
+            <span class="try-ambient-text"><strong data-ambient-label>${ambientLabel(action, playing, sound)}</strong><small data-ambient-hint>${SOUND_HINT[sound]}</small></span>
             <span class="ambient-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           </button>
+          <div class="sound-picker" role="radiogroup" aria-label="Odak sesi">${order.map(s => html`
+            <button type="button" class="sound-chip" role="radio" data-sound-pick="${s}" aria-checked="${String(s === sound)}">${SOUND_TEXT[s].name}</button>`)}
+          </div>
           <label class="ambient-volume"><span>Ses</span>
-            <input type="range" min="0" max="100" step="1" value="${Math.round(ambientVolume() * 100)}" data-ambient-volume aria-label="${SOUND_TEXT[action.sound].volume}">
+            <input type="range" min="0" max="100" step="1" value="${Math.round(ambientVolume() * 100)}" data-ambient-volume aria-label="${SOUND_TEXT[sound].volume}">
           </label>
+          <button type="button" class="ambient-lock" data-ambient-lock>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+            Kaset Kilit Modu · tam ekran
+          </button>
         </div>`;
     }
     if (action.type === "calendar") {
@@ -255,7 +282,7 @@ export function strategyView(slug, startStep = 1) {
             <aside class="source">
               <p class="label">Kaynak</p>
               ${item.source.note ? html`<p>${item.source.note}</p>` : ""}
-              ${safeLink(item.source.url) ? html`<a href="${safeLink(item.source.url)}" target="_blank" rel="noopener">Kaynağı aç ↗</a>` : ""}
+              ${safeLink(item.source.url) ? html`<a class="source-link" href="${safeLink(item.source.url)}" target="_blank" rel="noopener">${sourceLinkLabel(item.source.url)}</a>` : ""}
             </aside>` : ""}
           ${next !== item ? html`
             <a class="next-card" href="#/strateji/${next.slug}" style="${accentStyle(next)}">
@@ -353,22 +380,70 @@ export function strategyView(slug, startStep = 1) {
       const ambientAction = actions.find(a => a.type === "ambient");
       const showAmbient = playing => {
         if (!ambientBox) return;
+        const sound = soundOf(item, ambientAction);
         ambientBox.dataset.playing = String(playing);
+        ambientBox.dataset.sound = sound;
         ambientBox.querySelector("[data-ambient-toggle]").setAttribute("aria-pressed", String(playing));
         ambientBox.querySelector("[data-ambient-icon]").textContent = playing ? "❚❚" : "▶";
-        ambientBox.querySelector("[data-ambient-label]").textContent = ambientLabel(ambientAction, playing);
+        ambientBox.querySelector("[data-ambient-label]").textContent = ambientLabel(ambientAction, playing, sound);
+        ambientBox.querySelector("[data-ambient-hint]").textContent = SOUND_HINT[sound];
+        ambientBox.querySelector("[data-ambient-volume]").setAttribute("aria-label", SOUND_TEXT[sound].volume);
+        ambientBox.querySelectorAll("[data-sound-pick]").forEach(chip => chip.setAttribute("aria-checked", String(chip.dataset.soundPick === sound)));
         const ctaLabel = root.querySelector("[data-cta-label]");
-        const text = SOUND_TEXT[ambientAction.sound];
+        const text = SOUND_TEXT[sound];
         if (primary.kind === "ambient" && ctaLabel) ctaLabel.textContent = playing ? text.stop : text.start;
       };
       const unsubscribeAmbient = onAmbientChange(playing => showAmbient(playing && isPlaying(item.slug)));
+      const playSound = () => {
+        if (startAmbient(item.slug, soundOf(item, ambientAction))) soundStartedAt = Date.now();
+        else ambientBox?.querySelector("[data-ambient-hint]")?.replaceChildren("Bu cihaz sesi oynatamıyor.");
+      };
       const toggleAmbientSound = () => {
         if (isPlaying(item.slug)) stopAmbient();
-        else if (!startAmbient(item.slug, ambientAction.sound)) ambientBox?.querySelector("small")?.replaceChildren("Bu cihaz sesi oynatamıyor.");
+        else playSound();
         haptic();
       };
       ambientBox?.querySelector("[data-ambient-toggle]").addEventListener("click", toggleAmbientSound);
       ambientBox?.querySelector("[data-ambient-volume]").addEventListener("input", event => setAmbientVolume(event.target.value / 100));
+      // Picking another sound: switches at once if one is playing, otherwise starts it (one tap = sound).
+      ambientBox?.querySelectorAll("[data-sound-pick]").forEach(chip => chip.addEventListener("click", () => {
+        const sound = chip.dataset.soundPick;
+        if (sound === soundOf(item, ambientAction) && isPlaying(item.slug)) return;
+        pickedSound.set(item.slug, sound);
+        playSound();
+        showAmbient(isPlaying(item.slug));
+        haptic();
+      }));
+
+      // Kaset Kilit Modu for a sound: full screen, only the sound's name and how long it has played.
+      const openSoundLock = () => {
+        if (!isPlaying(item.slug)) playSound();
+        openShield({
+          title: `${SOUND_TEXT[soundOf(item, ambientAction)].name} kaseti`,
+          line: () => {
+            if (!isPlaying(item.slug)) return null;
+            const minutes = Math.floor((Date.now() - soundStartedAt) / 60_000);
+            return minutes < 1 ? "Süre sınırı yok · yeni başladı" : `Süre sınırı yok · ${minutes} dk`;
+          },
+        });
+      };
+      ambientBox?.querySelector("[data-ambient-lock]").addEventListener("click", openSoundLock);
+      // Left the app with the sound on: it pauses; coming back after a while asks before continuing.
+      const stopAway = ambientBox ? watchAway({
+        isActive: () => isPlaying(item.slug) && !isAmbientPaused(),
+        onLeave: pauseAmbient,
+        onReturn: away => {
+          if (!isPlaying(item.slug)) return;
+          if (away < AWAY_MS) { resumeAmbient(); return; }
+          showAwayCard({
+            title: "Kaset duraklatıldı",
+            text: "Zihnini bölen uygulamayı kapatıp kaldığın yerden devam et.",
+            ok: "Kaldığın yerden devam et",
+            onOk: resumeAmbient,
+            lock: openSoundLock,
+          });
+        },
+      }) : () => {};
 
       // Movement tape ("move"): its own full-screen cassette scene with the countdown.
       const openMove = () => { haptic(); app.navigate(`/hareket/${item.slug}`); };
@@ -538,9 +613,13 @@ export function strategyView(slug, startStep = 1) {
 
       return () => {
         observer.disconnect();
+        stopAway();
         unsubscribeAmbient();
         releaseAmbient(item.slug); // leaving the screen stops the sound and closes its AudioContext
         closeGaze();
+        // Leaving the screen stops the sound (queued just above), so its lock screen and away card
+        // go too. An in-place re-render keeps the sound playing, and with it the shield.
+        setTimeout(() => { if (!isPlaying()) { closeShield(); closeAwayCard(); } }, 0);
       };
     },
   };

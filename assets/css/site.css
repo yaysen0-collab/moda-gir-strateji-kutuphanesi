@@ -78,7 +78,7 @@ nav a[aria-current]{border-color:var(--accent)}
 .card .action{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
 .card .credit + .action{margin-top:clamp(24px,4vw,58px)}
 .how-layout{display:grid;grid-template-columns:1fr 280px;gap:90px 32px}
-.how-intro>p:last-child{max-width:455px;margin-top:25px;font-size:.94rem}
+.how-intro>p:not(.eyebrow){max-width:455px;margin-top:25px;font-size:.94rem}
 .selected-method{align-self:start;margin-top:34px;border-block:1px solid var(--line);padding:28px 26px;position:relative}
 .selected-method::before{content:'';width:13px;height:13px;border:1px solid var(--accent);border-radius:50%;position:absolute;top:-8px;left:-8px}
 .selected-method p:last-child{font:1.2rem/1.3 var(--serif);margin-top:12px}

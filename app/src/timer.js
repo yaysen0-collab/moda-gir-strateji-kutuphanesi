@@ -25,6 +25,7 @@ export function startSession({ minutes, strategyId = null, articleSlug = null, s
     s.session = {
       strategyId, articleSlug, minutes, silence, keepAwake,
       startedAt: now, endAt: now + minutes * 60_000, pausedRemaining: null,
+      activeSince: now, // last start or resume: the away card ignores the Shortcuts round-trip after it
       silenceState: null, silenceSeen: false,
     };
   });
@@ -45,6 +46,7 @@ export function resumeSession() {
     if (!isPaused(s.session)) return;
     s.session.endAt = Date.now() + s.session.pausedRemaining;
     s.session.pausedRemaining = null;
+    s.session.activeSince = Date.now();
   });
   if (!currentSession()) return;
   remind(currentSession());

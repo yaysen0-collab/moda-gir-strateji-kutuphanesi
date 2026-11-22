@@ -182,6 +182,12 @@ export async function connectSilence(app) {
   // Coming back from Shortcuts: modagir://odak[/sessiz][?errorMessage=…]
   App.addListener("appUrlOpen", ({ url }) => {
     const parsed = new URL(url);
+    // The "Moda Gir" Siri / lock screen shortcut (views/reminders.js): modagir://basla
+    // → today's strategy at its Dene step. The shortcut has already set Do Not Disturb itself.
+    if (parsed.host === "basla") {
+      app.navigate("/gunun-stratejisi");
+      return;
+    }
     // Back from the home screen toggle: modagir://ana
     if (parsed.host === "ana") {
       if (location.hash === "#/" || !location.hash) app.render({ keepScroll: true });

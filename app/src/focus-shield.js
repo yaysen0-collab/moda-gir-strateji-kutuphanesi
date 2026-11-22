@@ -1,0 +1,179 @@
+// Kaset Kilit Modu and the "you left" card, for the moments a cassette is running
+// (a focus session, or a sound from the Dene step).
+//
+// Shield: a full-screen, nearly black layer with the slowly turning reels, one dim line of time and
+// nothing else to tap. It keeps the screen awake, makes the rest of the app inert and opens only
+// with a 1-second press ("Kilidi aç"), so a stray tap doesn't drop you back into the app. It does
+// not block other apps (iOS doesn't allow that): its job is to make the phone dull to look at.
+//
+// Away card: iOS can't stop anyone from switching apps, so instead of locking we notice. When the
+// app comes back after the user left with a cassette running, a calm bottom card names it without
+// judging and offers the way back. Short trips (under AWAY_MS) and the Shortcuts round-trip right
+// after a start (GRACE_MS) don't count. Screen lock looks the same as leaving to the WebView, so
+// the focus timer is never paused by this: putting the phone face down must stay the right move.
+import { html, raw } from "./html.js";
+import { haptic, keepAwake, keptAwake } from "./device.js";
+
+const HOLD_MS = 1000;
+export const AWAY_MS = 8000;
+export const GRACE_MS = 20_000;
+
+const REELS = raw(`
+<svg class="shield-reels" viewBox="0 0 120 56" aria-hidden="true" focusable="false">
+  <g class="shield-reel"><circle cx="30" cy="28" r="22"/><circle cx="30" cy="28" r="7"/><path d="M30 6v8M30 42v8M8 28h8M44 28h8"/></g>
+  <g class="shield-reel" style="--reel-x:90px"><circle cx="90" cy="28" r="22"/><circle cx="90" cy="28" r="7"/><path d="M90 6v8M90 42v8M68 28h8M104 28h8"/></g>
+  <path d="M30 50h60" opacity=".5"/>
+</svg>`);
+
+let shield = null; // { layer, timer, onKey, release, awakeBefore }
+
+/**
+ * Opens the lock screen.
+ * @param {{ title: string, line: () => string | null, onClose?: () => void }} options
+ *   `line` is read every second (remaining time, or the sound's name); returning null closes it.
+ */
+export function openShield({ title, line, onClose }) {
+  if (shield) return;
+  const layer = document.createElement("div");
+  layer.className = "shield";
+  layer.setAttribute("role", "dialog");
+  layer.setAttribute("aria-modal", "true");
+  layer.setAttribute("aria-label", "Kaset Kilit Modu");
+  layer.innerHTML = String(html`
+    <div class="shield-body">
+      ${REELS}
+      <p class="shield-kicker">Kaset Kilit Modu</p>
+      <p class="shield-title">${title}</p>
+      <p class="shield-line" data-shield-line aria-live="off">${line() ?? ""}</p>
+      <p class="shield-hint">Telefonu ekranı aşağı bakacak şekilde bırak. Bildirimler susuk, iş masada seni bekliyor.</p>
+    </div>
+    <button type="button" class="shield-unlock" data-shield-unlock>
+      <span class="shield-unlock-fill" aria-hidden="true"></span>
+      <span class="shield-unlock-text">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0"/></svg>')}Kilidi açmak için basılı tut</span>
+    </button>`);
+
+  const lineEl = layer.querySelector("[data-shield-line]");
+  const unlock = layer.querySelector("[data-shield-unlock]");
+  const close = () => { closeShield(); onClose?.(); };
+
+  const timer = setInterval(() => {
+    const text = line();
+    if (text == null) close();
+    else lineEl.textContent = text;
+  }, 1000);
+
+  // Press and hold to open: the fill grows for HOLD_MS (CSS transition), letting go cancels.
+  let hold = null;
+  const cancelHold = () => { clearTimeout(hold); hold = null; unlock.classList.remove("is-holding"); };
+  unlock.addEventListener("pointerdown", event => {
+    if (!event.isPrimary) return;
+    unlock.setPointerCapture?.(event.pointerId);
+    unlock.classList.add("is-holding");
+    hold = setTimeout(() => { haptic("success"); close(); }, HOLD_MS);
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(type => unlock.addEventListener(type, cancelHold));
+  // Keyboard and screen readers (a click with no pointer): opens at once.
+  unlock.addEventListener("click", event => { if (event.detail === 0) close(); });
+  unlock.addEventListener("contextmenu", event => event.preventDefault());
+
+  const onKey = event => { if (event.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  document.body.append(layer);
+  document.querySelector(".app")?.setAttribute("inert", "");
+  const awakeBefore = keptAwake();
+  keepAwake(true);
+  haptic();
+  shield = { layer, timer, onKey, release: null, awakeBefore };
+  requestAnimationFrame(() => unlock.focus({ preventScroll: true }));
+}
+
+export const shieldOpen = () => Boolean(shield);
+
+export function closeShield() {
+  if (!shield) return;
+  const { layer, timer, onKey, release, awakeBefore } = shield;
+  shield = null;
+  clearTimeout(release);
+  clearInterval(timer);
+  document.removeEventListener("keydown", onKey);
+  layer.remove();
+  document.querySelector(".app")?.removeAttribute("inert");
+  if (!awakeBefore) keepAwake(false); // a running focus session keeps its own wake lock
+}
+
+/** The view that opened the shield re-rendered in place: keep it (see releaseShield). */
+export function holdShield() {
+  if (shield) clearTimeout(shield.release);
+}
+
+/** The view unmounted: close the shield unless the same view mounts again in this tick. */
+export function releaseShield() {
+  if (!shield) return;
+  clearTimeout(shield.release);
+  shield.release = setTimeout(closeShield, 0);
+}
+
+// ---------------------------------------------------------------- "uygulamadan çıktın" kartı
+
+let card = null; // { layer, onKey }
+
+/**
+ * Shows the calm bottom card after a trip away.
+ * @param {{ title: string, text: string, ok: string, onOk?: () => void, lock?: () => void }} options
+ */
+export function showAwayCard({ title, text, ok, onOk, lock }) {
+  closeAwayCard();
+  if (shield) return; // the lock screen is already the answer
+  const layer = document.createElement("div");
+  layer.className = "guide away";
+  layer.innerHTML = String(html`
+    <div class="guide-backdrop" data-away-close></div>
+    <section class="guide-card away-card" role="dialog" aria-modal="true" aria-labelledby="away-title">
+      <button type="button" class="guide-x" data-away-close aria-label="Kapat">×</button>
+      <span class="away-icon" aria-hidden="true">${raw('<svg viewBox="0 0 24 24"><path d="M9 6.5v11M15 6.5v11"/></svg>')}</span>
+      <h2 id="away-title" tabindex="-1">${title}</h2>
+      <p class="away-text">${text}</p>
+      <button type="button" class="button big guide-ok" data-away-ok>${ok}</button>
+      ${lock ? html`<button type="button" class="guide-more away-lock" data-away-lock>Kaset Kilit Modu'na geç ›</button>` : ""}
+    </section>`);
+  const close = () => closeAwayCard();
+  const onKey = event => { if (event.key === "Escape") { close(); onOk?.(); } };
+  layer.querySelectorAll("[data-away-close]").forEach(el => el.addEventListener("click", () => { close(); onOk?.(); }));
+  layer.querySelector("[data-away-ok]").addEventListener("click", () => { haptic(); close(); onOk?.(); });
+  layer.querySelector("[data-away-lock]")?.addEventListener("click", () => { close(); onOk?.(); lock(); });
+  document.addEventListener("keydown", onKey);
+  document.body.append(layer);
+  document.querySelector(".app")?.setAttribute("inert", "");
+  card = { layer, onKey };
+  layer.querySelector("#away-title").focus({ preventScroll: true });
+}
+
+export function closeAwayCard() {
+  if (!card) return;
+  const { layer, onKey } = card;
+  card = null;
+  document.removeEventListener("keydown", onKey);
+  layer.remove();
+  if (!shield) document.querySelector(".app")?.removeAttribute("inert");
+}
+
+/**
+ * Watches for the app being left while `isActive()` is true, and calls `onLeave()` when it goes
+ * and `onReturn(awayMs)` when it comes back after at least AWAY_MS. Returns a stop function.
+ */
+export function watchAway({ isActive, onLeave, onReturn }) {
+  let leftAt = 0;
+  const onVisibility = () => {
+    if (document.visibilityState === "hidden") {
+      if (!isActive()) return;
+      leftAt = Date.now();
+      onLeave?.();
+    } else if (leftAt) {
+      const away = Date.now() - leftAt;
+      leftAt = 0;
+      onReturn(away);
+    }
+  };
+  document.addEventListener("visibilitychange", onVisibility);
+  return () => document.removeEventListener("visibilitychange", onVisibility);
+}

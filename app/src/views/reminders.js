@@ -1,0 +1,113 @@
+// "Hatırlatıcı & Kestirmeler" (#/hatirlatici), for people who can't start without picking up the
+// phone first: the phone comes to them at a set time, or one tap / one sentence to Siri starts it.
+//   1. Günlük Odak Hatırlatıcısı — a local notification at the chosen time; tapping it opens
+//      today's strategy at its Dene step (#/gunun-stratejisi). Nothing leaves the device.
+//   2. Kilit Ekranından / Siri ile Başlat — a two-step guide for a "Moda Gir" shortcut that sets
+//      Do Not Disturb and opens modagir://basla (handled in silence.js).
+// Reached from the home screen row and from the Do Not Disturb setup screen. iPhone only.
+import { html } from "../html.js";
+import { getState, setSetting } from "../store.js";
+import { cancelDailyReminder, haptic, scheduleDailyReminder } from "../device.js";
+
+export const SIRI_URL = "modagir://basla";
+
+const STATUS = {
+  scheduled: time => `✓ Hatırlatıcı açık · her gün saat ${time}`,
+  denied: () => "Bildirim izni kapalı. Ayarlar › Moda Gir › Bildirimler'den açabilirsin.",
+  error: () => "Hatırlatıcı kurulamadı. Birazdan yeniden dene.",
+  web: () => "Hatırlatıcı Moda Gir'in iPhone uygulamasında çalışır.",
+  off: () => "Kapalı. Açınca seçtiğin saatte tek bir bildirim gelir.",
+};
+
+export function remindersView() {
+  const { reminder } = getState().settings;
+  return {
+    tab: "ana",
+    html: html`
+      <header class="topbar">
+        <a class="icon-button" href="#/" data-back aria-label="Geri dön">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </a>
+        <p class="topbar-title">Hatırlatıcı & Kestirmeler</p>
+        <span class="icon-button" aria-hidden="true"></span>
+      </header>
+      <div class="screen setup" data-scroll>
+        <h1 tabindex="-1" data-autofocus>Başlamak için telefonu eline alman gerekmesin.</h1>
+
+        <section class="group">
+          <h2>Günlük Odak Hatırlatıcısı</h2>
+          <p>Seçtiğin saatte tek bir bildirim gelir. Dokununca günün stratejisi doğrudan <strong>Dene</strong> adımında açılır;
+            uygulamada gezinmeden masaya dönersin.</p>
+          <label class="check">
+            <input type="checkbox" data-reminder-on ${reminder.on ? html`checked` : ""}>
+            <span>Her gün hatırlat</span>
+          </label>
+          <label class="field reminder-time">Saat
+            <input type="time" value="${reminder.time}" data-reminder-time required>
+          </label>
+          <p class="save-status" role="status" data-reminder-status>${reminder.on ? STATUS.scheduled(reminder.time) : STATUS.off()}</p>
+        </section>
+
+        <section class="group siri-card">
+          <h2>Kilit Ekranından / Siri ile Başlat</h2>
+          <p>Uygulamayı aramadan başla: tek dokunuş ya da tek cümle; telefon susar, günün stratejisi açılır.</p>
+          <ol class="setup-steps">
+            <li><strong>Kestirmeler</strong>'de yeni bir kestirme oluştur, adını <strong>“Moda Gir”</strong> koy ve iki eylem ekle:
+              <strong>Odağı Ayarla</strong> (Rahatsız Etme › Aç) ve <strong>URL'yi Aç</strong> → <code>${SIRI_URL}</code></li>
+            <li><em>“Hey Siri, Moda Gir”</em> de. Ya da kestirmeyi kilit ekranı widget'ına, Denetim Merkezi'ne veya Eylem Düğmesi'ne ekle:
+              tek dokunuşta başlar.</li>
+          </ol>
+          <div class="row-actions">
+            <button type="button" class="button ghost" data-copy-url>Bağlantıyı kopyala</button>
+          </div>
+          <p class="save-status" role="status" data-copy-status></p>
+          <a class="setup-link" href="#/odak/sessiz">Her odak oturumunda Rahatsız Etme otomatik açılsın ›</a>
+        </section>
+      </div>`,
+
+    mount(root, app) {
+      root.querySelector("[data-back]").addEventListener("click", event => {
+        event.preventDefault();
+        if (history.length > 1) history.back();
+        else app.navigate("/");
+      });
+
+      const onBox = root.querySelector("[data-reminder-on]");
+      const timeBox = root.querySelector("[data-reminder-time]");
+      const status = root.querySelector("[data-reminder-status]");
+      let version = 0; // a slower, older request never overwrites a newer choice
+
+      const apply = async () => {
+        const time = /^\d{2}:\d{2}$/.test(timeBox.value) ? timeBox.value : getState().settings.reminder.time;
+        const mine = ++version;
+        if (!onBox.checked) {
+          setSetting("reminder", { on: false, time });
+          await cancelDailyReminder();
+          if (mine === version) status.textContent = STATUS.off();
+          return;
+        }
+        status.textContent = "Kuruluyor…";
+        const result = await scheduleDailyReminder(time);
+        if (mine !== version) return;
+        const on = result === "scheduled";
+        setSetting("reminder", { on, time });
+        onBox.checked = on;
+        status.textContent = STATUS[result](time);
+        if (on) haptic("success");
+      };
+      onBox.addEventListener("change", apply);
+      timeBox.addEventListener("change", () => { if (onBox.checked) apply(); else setSetting("reminder", { on: false, time: timeBox.value || "09:00" }); });
+
+      root.querySelector("[data-copy-url]").addEventListener("click", async () => {
+        const copyStatus = root.querySelector("[data-copy-status]");
+        try {
+          await navigator.clipboard.writeText(SIRI_URL);
+          copyStatus.textContent = `✓ ${SIRI_URL} kopyalandı. Kestirmede “URL'yi Aç” eylemine yapıştır.`;
+          haptic();
+        } catch {
+          copyStatus.textContent = `Kopyalanamadı. Elle yaz: ${SIRI_URL}`;
+        }
+      });
+    },
+  };
+}

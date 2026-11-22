@@ -20,6 +20,9 @@ __pycache__/
 # Editör ve işletim sistemi dosyaları
 .idea/
 .vscode/
+# Claude Code: yerel önizleme ayarları ve kişisel izinler
+**/.claude/launch.json
+**/.claude/settings.local.json
 *.swp
 .DS_Store
 Thumbs.db

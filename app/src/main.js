@@ -17,6 +17,8 @@ import { articleView } from "./views/article.js";
 import { focusView } from "./views/focus.js";
 import { moveView } from "./views/move.js";
 import { aboutView } from "./views/about.js";
+import { remindersView } from "./views/reminders.js";
+import { strategyOfDay } from "./content.js";
 import { feedbackView } from "./views/feedback.js";
 import { notFoundView } from "./views/not-found.js";
 import { appOnlyView, webShowcase } from "./web-funnel.js";
@@ -34,6 +36,10 @@ const ROUTES = [
   [/^\/odak$/, () => (webShowcase ? appOnlyView() : focusView())],
   [/^\/odak\/sessiz$/, () => (webShowcase ? appOnlyView() : silenceSetupView())],
   [/^\/hareket\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: "Stratejiye dön" }) : moveView(slug))],
+  // Daily reminder and Siri / lock screen shortcut (iPhone); the web shows the app card.
+  [/^\/hatirlatici$/, () => (webShowcase ? appOnlyView() : remindersView())],
+  // The daily reminder and the "Moda Gir" Siri shortcut land here: today's strategy, at its Dene step.
+  [/^\/gunun-stratejisi$/, () => ({ html: "", mount: (root, app) => app.navigate(`/strateji/${strategyOfDay().slug}/4`, { replace: true }) })],
   [/^\/hakkinda$/, () => aboutView()],
   [/^\/geri-bildirim$/, () => feedbackView()],
 ];

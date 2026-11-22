@@ -9,7 +9,7 @@ import { getState, setSetting } from "../store.js";
 import { currentSession, formatClock, isPaused, remainingMs } from "../timer.js";
 import { haptic, platform } from "../device.js";
 import { closeFocusGuide, focusReady, openFocusGuide } from "../focus-guide.js";
-import { PRIVACY_SHORT, TAGLINE } from "../app-info.js";
+import { PRIVACY_SHORT, TAGLINE, WELCOME_COMPARE, WELCOME_NO_LOCK } from "../app-info.js";
 import { dndActive, dndOff, dndOn, refreshSilenceReady } from "../silence.js";
 import { deck, isAmbience, playTapeSound, setAmbience, toggleAmbience } from "../cassette.js";
 import { articleCard } from "../cards.js";
@@ -21,6 +21,17 @@ export const ARTICLES_INTRO =
 
 const PITCH_TITLE = "Bu bir kronometre değil; masaya oturamadığın, elinin sürekli telefona gittiği o ilk anı kırma istasyonu.";
 const PITCH_TEXT = "Kafan mı dağınık? Sana uyan stratejiyi seç, 2 dakikada mantığını çöz ve tek tuşla bildirimleri susturup kasedi tak. Gerisini uygulamaya bırak.";
+
+/** Daily reminder row under Do Not Disturb: "Kur" until set, then the time (views/reminders.js). */
+function reminderRow() {
+  const { reminder } = getState().settings;
+  return html`
+    <a class="dnd-pill dnd-guide reminder-pill ${reminder.on ? "is-ready" : ""}" href="#/hatirlatici">
+      <span class="dnd-pill-icon">${icon("bell")}</span>
+      <span class="dnd-pill-text">${reminder.on ? `Günlük odak hatırlatıcısı · ${reminder.time}` : "Günlük Odak Hatırlatıcısı"}</span>
+      <span class="dnd-state">${reminder.on ? "Düzenle" : "Kur →"}</span>
+    </a>`;
+}
 
 /**
  * Do Not Disturb, one line.
@@ -53,6 +64,11 @@ function welcomeCard() {
         <span class="brand on-dark"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>MODA GİR</span>
         <h1 id="karsilama-baslik" tabindex="-1">${PITCH_TITLE}</h1>
         <p>${PITCH_TEXT}</p>
+        <dl class="compare" aria-label="Moda Gir ile sıradan sayaçların farkı">
+          ${WELCOME_COMPARE.map(row => html`
+            <div class="compare-row ${row.us ? "is-us" : ""}"><dt>${row.name}</dt><dd>${row.text}</dd></div>`)}
+        </dl>
+        <p class="welcome-note">${WELCOME_NO_LOCK}</p>
         <button type="button" class="button big welcome-ok" data-welcome-ok>Anladım, İstasyonu Aç</button>
       </div>
     </div>`;
@@ -91,7 +107,7 @@ export function stationView() {
             </span>
             <a class="icon-button home-info" href="#/hakkinda" aria-label="Hakkında, destek ve geri bildirim">${icon("info")}</a>
           </header>
-          ${webShowcase ? html`<div>${appPill()}</div>` : html`<div data-dnd>${silenceCard(cachedReady, dndActive())}</div>`}
+          ${webShowcase ? html`<div>${appPill()}</div>` : html`<div class="station-pills"><div data-dnd>${silenceCard(cachedReady, dndActive())}</div>${reminderRow()}</div>`}
           ${sessionBanner()}
 
           <h1 class="visually-hidden" tabindex="-1" data-autofocus>Moda Gir ana sayfa</h1>

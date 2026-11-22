@@ -418,7 +418,7 @@ def en_home(strategies, articles):
 <section class="section dark featured"><div class="wrap"><p class="eyebrow">Editor’s picks</p><div class="section-head"><h2>Featured strategies</h2><a class="action under" href="stratejiler.html" hreflang="tr">See all strategies<span aria-hidden="true">→</span></a></div><div class="cards">{''.join(en_card(x) for x in featured)}</div><p class="en-note">The full strategy library and the stories are in Turkish.</p></div></section>
 <section class="section paper" id="ozgun-icerikler"><div class="wrap"><div class="page-intro"><p class="eyebrow" id="stories">From the founder’s selection · Original stories</p><h2>Real names,<br>real stories.</h2><p>Real focus stories and everyday strategies that our founder gathered directly from accomplished people by email. Quotes are translated from Turkish.</p></div><div class="quote-list">{cards}</div></div></section>
 <section class="section paper how" id="how-it-works"><div class="wrap how-layout">
-<div class="how-intro"><p class="eyebrow">How it works</p><h2>Put an idea <em>into action.</em></h2><p>See the four steps through {e(first_en["title"])}.</p></div><ol class="steps">{steps}</ol>
+<div class="how-intro"><p class="eyebrow">How it works</p><h2>Put an idea <em>into action.</em></h2><p>See the four steps through {e(first_en["title"])}.</p>{web.how_compare("en")}</div><ol class="steps">{steps}</ol>
 </div></section>
 <section class="manifesto" id="manifesto" aria-label="Manifesto"><div class="wrap manifesto-inner"><p class="eyebrow">Manifesto</p><blockquote>“You can’t live the lives of successful people. But you can try <em>one method</em> from their experience in your own life.”</blockquote>
 </div></section>

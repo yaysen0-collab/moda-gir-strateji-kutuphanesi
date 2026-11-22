@@ -29,7 +29,7 @@ COVER_NAME = re.compile(r"kapak-[a-z0-9-]+-[a-f0-9]{12}\.(?:jpg|png|webp)")
 TIME = re.compile(r"(?:[01]\d|2[0-3]):[0-5]\d")
 HEX_COLOR = re.compile(r"#[0-9A-Fa-f]{6}")
 
-AMBIENT_SOUNDS = {"rain", "fire"}
+AMBIENT_SOUNDS = {"rain", "fire", "library", "lofi"}  # library / lofi: cihazda sentezlenir
 MOVE_EXERCISES = {"squat"}
 
 

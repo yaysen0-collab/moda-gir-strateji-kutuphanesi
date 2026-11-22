@@ -43,6 +43,7 @@ function iosSections(status) {
           <li><strong>Oturumu otomatik başlat</strong>'ı aç ve süreyi seç.</li>
         </ol>
         <p class="hint">Odak açıldıktan sonraki 15 dakika içinde Moda Gir'i açarsan oturum kendiliğinden başlar.</p>
+        <a class="setup-link" href="#/hatirlatici">Kilit ekranından ya da “Hey Siri, Moda Gir” ile başlat ›</a>
         <p class="status-line ${filter?.autoStart ? "ok" : ""}">${filter?.changedAt
           ? `Son Odak değişikliği: ${dateFormat.format(filter.changedAt)} · ${filter.autoStart ? `${filter.minutes} dk oturum` : "otomatik başlatma kapalı"}`
           : "Odak Filtresi henüz kullanılmadı."}</p>` : html`
