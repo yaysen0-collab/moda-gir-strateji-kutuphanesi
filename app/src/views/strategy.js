@@ -3,7 +3,7 @@ import { CATEGORIES, STEPS, bySlug, paragraphs, sourceLinkLabel, strategies } fr
 import { accentStyle, cover, icon, safeLink, themeOf } from "../art.js";
 import { clearAnswers, getState, markDone, setAnswer, visit } from "../store.js";
 import { currentSession, finishSession, startSession } from "../timer.js";
-import { googleCalendarUrl, haptic, platform, saveCalendarEvent } from "../device.js";
+import { CalendarCancelled, googleCalendarUrl, haptic, isNative, platform, saveCalendarEvent } from "../device.js";
 import { deck, isAmbience, toggleAmbience } from "../cassette.js";
 import { quickSilence, quickSilenceState } from "../silence.js";
 import { closeGaze, openGaze } from "../gaze.js";
@@ -69,8 +69,14 @@ function defaultStart(action) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(hours)}:${pad(minutes)}`;
 }
 
-/** The event a calendar action creates, starting at `start`. */
-const calendarEvent = (item, action, start) => ({ title: action.title, description: `Moda Gir · ${item.title}`, start, minutes: action.minutes });
+/** The event a calendar action creates, starting at `start`. Its notes carry the strategy's
+ *  "what to do" line (e.g. the If-Then trigger), so the plan is in the calendar, not only in the app. */
+const calendarEvent = (item, action, start) => ({
+  title: action.title,
+  description: [item.steps.try.body, `Moda Gir · ${item.title}`].filter(Boolean).join("\n\n"),
+  start,
+  minutes: action.minutes,
+});
 
 /** "Cmt 21 Kas · 09:00–10:00": the block as the in-app confirmation shows it. */
 function blockText(start, minutes) {
@@ -82,7 +88,7 @@ function blockText(start, minutes) {
 
 // What the user still has to do in each hand-over (see saveCalendarEvent).
 const CALENDAR_NEXT = {
-  native: "Açılan takvim ekranında Kaydet'e dokun.",
+  native: "iPhone Takvim'ine kaydedildi; 10 dk önce hatırlatılır.",
   shared: "Paylaşım menüsünden Takvim'i seç ve etkinliği ekle.",
   download: "İnen takvim dosyasını aç; etkinlik takvimine eklenir.",
 };
@@ -189,9 +195,9 @@ function secondaryActions(item, state, primaryKind) {
             <input type="datetime-local" name="start" value="${defaultStart(action)}" required>
           </label>
           <div class="calendar-actions">
-            <button class="button dark" type="submit">Takvime Ekle</button>
+            <button class="button dark" type="submit">${isNative ? "Takvime Ekle" : "Apple / Outlook (.ics) İndir"}</button>
             <a class="calendar-alt" data-google-calendar target="_blank" rel="noopener"
-              href="${googleCalendarUrl(calendarEvent(item, action, new Date(defaultStart(action))))}">Google Takvim ↗</a>
+              href="${googleCalendarUrl(calendarEvent(item, action, new Date(defaultStart(action))))}">${isNative ? "Google Takvim ↗" : "Google Takvim'de Aç ↗"}</a>
           </div>
           <p class="try-status calendar-status" role="status" data-calendar-status></p>
         </form>`;
@@ -506,7 +512,11 @@ export function strategyView(slug, startStep = 1) {
             haptic("success");
             status.innerHTML = String(html`<strong>✓ ${action.title} bloklandı · ${block}</strong><small>${CALENDAR_NEXT[mode]}</small>`);
           })
-          .catch(() => { status.textContent = "Takvime eklenmedi. İstersen yeniden dene ya da Google Takvim'i kullan."; });
+          .catch(error => {
+            status.textContent = error instanceof CalendarCancelled
+              ? "Takvime eklenmedi; etkinlik ekranını kapattın. İstediğin zaman yeniden dene."
+              : "Takvime eklenmedi. İstersen yeniden dene ya da Google Takvim'i kullan.";
+          });
       }));
 
       // Worksheet notes: saved as the user types, grown to fit, cleared in one tap.

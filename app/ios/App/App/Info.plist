@@ -59,6 +59,12 @@
 	<array>
 		<string>arm64</string>
 	</array>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Odaklanma bloklarınızı ve çalışma planlarınızı takviminize ekleyebilmek için takvim erişimi gereklidir.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Odaklanma bloklarınızı takviminize doğrudan kaydedebilmek için takvim erişimi gereklidir.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>Odaklanma bloklarınızı takviminize ekleyebilmek için takvime yazma izni gereklidir. Moda Gir takviminizdeki etkinlikleri okumaz.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>CFBundleURLTypes</key>

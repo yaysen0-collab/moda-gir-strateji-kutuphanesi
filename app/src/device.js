@@ -7,6 +7,7 @@ import { KeepAwake } from "@capacitor-community/keep-awake";
 import { LocalNotifications } from "@capacitor/local-notifications";
 import { Filesystem, Directory, Encoding } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
+import { CapacitorCalendar } from "@ebarooni/capacitor-calendar";
 
 export const isNative = Capacitor.isNativePlatform();
 export const platform = Capacitor.getPlatform(); // "ios" | "web"
@@ -196,24 +197,60 @@ export function googleCalendarUrl({ title, description, start, minutes }) {
   return `https://calendar.google.com/calendar/render?${params}`;
 }
 
+/** Thrown when the user closed the iOS calendar editor without saving. */
+export class CalendarCancelled extends Error {}
+
+/**
+ * iOS: opens the built-in Calendar "New Event" editor (EventKitUI), filled in.
+ * Works without Google Calendar. Asks for write access once; resolves "native" when saved,
+ * throws CalendarCancelled when the user taps Cancel, any other error when it can't open.
+ */
+async function nativeCalendarEditor({ title, description, start, minutes }) {
+  const { result } = await CapacitorCalendar.checkPermission({ scope: "writeCalendar" });
+  let state = result;
+  if (state !== "granted") ({ result: state } = await CapacitorCalendar.requestWriteOnlyCalendarAccess());
+  if (state !== "granted") throw new Error("calendar-permission-denied");
+  const { id } = await CapacitorCalendar.createEventWithPrompt({
+    title, description,
+    startDate: start.getTime(),
+    endDate: start.getTime() + minutes * 60_000,
+    alerts: [-10],
+  });
+  if (!id) throw new CalendarCancelled();
+  return "native";
+}
+
+/** iOS fallback: the .ics file goes to the share sheet ("Takvim'e Ekle" / Calendar). */
+async function shareCalendarFile(event, body) {
+  const { uri } = await Filesystem.writeFile({
+    path: "moda-gir.ics", data: body, directory: Directory.Cache, encoding: Encoding.UTF8,
+  });
+  await Share.share({ title: event.title, files: [uri], dialogTitle: "Takvime ekle" });
+  return "shared";
+}
+
 /**
  * Starts a real calendar entry and resolves to how it was handed over:
- *   "shared"   iOS: the .ics file went to the share sheet
+ *   "native"   iOS: saved from the built-in Calendar editor
+ *   "shared"   iOS: permission denied or editor failed; the .ics file went to the share sheet
  *   "download" web: the .ics file was downloaded; opening it adds the event
- * Rejects if the user dismissed the share sheet.
+ * Rejects (CalendarCancelled) if the user cancelled the editor, or if the share sheet was dismissed.
  */
 export async function saveCalendarEvent(event) {
   const body = calendarFile(event);
   if (isNative) {
-    const { uri } = await Filesystem.writeFile({
-      path: "moda-gir.ics", data: body, directory: Directory.Cache, encoding: Encoding.UTF8,
-    });
-    await Share.share({ title: event.title, files: [uri], dialogTitle: "Takvime ekle" });
-    return "shared";
+    try {
+      return await nativeCalendarEditor(event);
+    } catch (error) {
+      if (error instanceof CalendarCancelled) throw error;
+      return shareCalendarFile(event, body);
+    }
   }
   const url = URL.createObjectURL(new Blob([body], { type: "text/calendar;charset=utf-8" }));
   const link = Object.assign(document.createElement("a"), { href: url, download: "moda-gir.ics" });
+  document.body.append(link);
   link.click();
+  link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   return "download";
 }
