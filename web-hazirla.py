@@ -10,6 +10,7 @@ sitemap.xml ve assets/. Uygulama kaynağı, içerik JSON'ları, betikler ve belg
 import hashlib
 import json
 from pathlib import Path
+import posixpath
 import re
 import shutil
 
@@ -35,8 +36,87 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / path, target)
     shutil.copytree(ROOT / "assets", OUT / "assets")
-    stamp_assets([OUT / p for p in files if p.endswith(".html")])
-    print(f"hosting/ hazır: {len(files)} dosya + assets/.")
+    html_pages = [p for p in files if p.endswith(".html")]
+    stamp_assets([OUT / p for p in html_pages])
+    changed = clean_links(html_pages)
+    left = leftover_html_links(html_pages)
+    if left:
+        raise SystemExit("Temizlenmemiş .html bağlantısı kaldı: " + ", ".join(sorted(left)[:10]))
+    print(f"hosting/ hazır: {len(files)} dosya + assets/ ({changed} iç bağlantı temiz URL'ye çevrildi).")
+
+
+# Firebase'de cleanUrls açık ve trailingSlash kapalı: /stratejiler/x.html ve /stratejiler/x/
+# adresleri 301 ile /stratejiler/x'e yönlenir. Kaynak sayfalar yerel önizleme (file://) için
+# .html bağlantıları kullanır; yayına giden kopyada her iç bağlantı, sitemap.xml ve canonical ile
+# birebir aynı olan ve doğrudan 200 dönen temiz URL'ye çevrilir. Böylece Google hiçbir iç
+# bağlantıda yönlendirmeye ("Yönlendirme sayfası") düşmez.
+REDIRECTED = {"hakkinda": "hakkimizda"}  # firebase.json'daki 301 yönlendirmeleri
+LINK_ATTR = re.compile(r'(\b(?:href|action)=")([^"]*?\.html)([?#][^"]*)?"')
+SITE = "https://modagir.app/"
+
+
+def clean_path(page, target):
+    """Bir sayfadaki .html bağlantısını kökten başlayan temiz URL'ye çevirir; dış bağlantıda None."""
+    if target.startswith(SITE):
+        rel = target[len(SITE):]
+    elif re.match(r"^[a-z][a-z\d+.-]*:|^//", target, re.I):
+        return None
+    elif target.startswith("/"):
+        rel = target.lstrip("/")
+    else:
+        rel = posixpath.normpath(posixpath.join(posixpath.dirname(page), target))
+    if rel.startswith(".."):
+        return None
+    rel = rel[: -len(".html")]
+    if rel == "index" or rel.endswith("/index"):
+        rel = rel[: -len("index")]
+    rel = REDIRECTED.get(rel, rel)
+    return "/" + rel
+
+
+def clean_links(pages):
+    count = 0
+    for page in pages:
+        path = OUT / page
+        html = path.read_text(encoding="utf-8")
+
+        def repl(m):
+            nonlocal count
+            clean = clean_path(page, m.group(2))
+            if clean is None:
+                return m.group(0)
+            count += 1
+            return f'{m.group(1)}{clean}{m.group(3) or ""}"'
+
+        new = LINK_ATTR.sub(repl, html)
+        if new != html:
+            path.write_text(new, encoding="utf-8")
+    # JS içindeki iki sabit bağlantı (bülten kartı ve çerez bildirimindeki gizlilik bağlantısı).
+    for js, fix in (
+        ("assets/js/bulten.js", lambda s: re.sub(r'(link:\s*")([\w/-]+)\.html"', r'\1/\2"', s)),
+        ("assets/js/site.js", lambda s: re.sub(r'(page:\s*")([\w/-]+)\.html(#[\w-]*)?"', r'\1\2\3"', s)),
+    ):
+        path = OUT / js
+        if path.is_file():
+            text = path.read_text(encoding="utf-8")
+            new = fix(text)
+            if new != text:
+                count += 1
+                path.write_text(new, encoding="utf-8")
+    return count
+
+
+def leftover_html_links(pages):
+    left = set()
+    for page in pages:
+        for m in LINK_ATTR.finditer((OUT / page).read_text(encoding="utf-8")):
+            if clean_path(page, m.group(2)) is not None:
+                left.add(f"{page} → {m.group(2)}")
+    for js in ("assets/js/bulten.js", "assets/js/site.js"):
+        path = OUT / js
+        if path.is_file() and re.search(r'(?:link|page):\s*"[\w/-]+\.html', path.read_text(encoding="utf-8")):
+            left.add(js)
+    return left
 
 
 def stamp_assets(pages):
