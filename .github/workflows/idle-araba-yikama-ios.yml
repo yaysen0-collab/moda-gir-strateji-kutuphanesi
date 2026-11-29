@@ -1,0 +1,51 @@
+# Idle Araba Yıkama (Godot oyunu) · iOS → TestFlight, Moda Gir'in dağıtım sertifikasıyla
+#
+# Moda Gir'in kendi iş akışına (ios-build.yml) dokunmaz; ayrı bir dosyadır.
+# Oyunun kaynağı ve derleme adımları ayrı, özel depodadır: yaysen0-collab/kopuk-mahallesi
+# (.github/workflows/ios-testflight.yml). Bu dosya yalnızca o iş akışını çağırır ve bu depodaki
+# imzalama secret'larını ona geçirir. Secret değerleri okunmaz, yazdırılmaz, başka depoya kaydedilmez.
+#
+# Bu depoda kullanılan secret'lar:
+#   IOS_DIST_CERT_P12_BASE64, IOS_DIST_CERT_PASSWORD     mevcut (Moda Gir ile aynı Apple Distribution sertifikası)
+#   APPSTORE_API_KEY_P8_BASE64, APPSTORE_API_KEY_ID,
+#   APPSTORE_API_ISSUER_ID                              mevcut (aynı ekip, aynı API anahtarı)
+#   IDLE_PROVISION_PROFILE_BASE64                       YENİ: com.idlearabayikama.app App Store profili, base64
+#                                                       (yukarıdaki sertifika seçilerek oluşturulmalı)
+#   KOPUK_REPO_SSH_KEY                                  YENİ: kopuk-mahallesi deposunun salt okunur deploy key'i
+# Moda Gir'in kendi profili (IOS_PROVISION_PROFILE_BASE64) burada kullanılmaz.
+#
+# Güncelleme: oyun deposunda yeni bir commit incelendikten sonra aşağıdaki iki SHA birlikte değiştirilir.
+#
+# Elle çalışır: Actions › "Idle Araba Yıkama · iOS → TestFlight" › Run workflow.
+
+name: Idle Araba Yıkama · iOS → TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "imzasiz-deneme: hesapsız doğrulama · ipa: imzalı .ipa · testflight: App Store Connect'e yükle"
+        type: choice
+        options: [testflight, ipa, imzasiz-deneme]
+        default: testflight
+
+permissions:
+  contents: read
+
+jobs:
+  idle-araba-yikama:
+    # pinned to the reviewed commit; game_ref must be the same SHA (the game code that is built)
+    uses: yaysen0-collab/kopuk-mahallesi/.github/workflows/ios-testflight.yml@86adeaa6758ccd651910cf1c096ca0808b211511
+    with:
+      mod: ${{ inputs.mod }}
+      bundle_id: com.idlearabayikama.app
+      display_name: Idle Araba Yıkama
+      game_ref: 86adeaa6758ccd651910cf1c096ca0808b211511
+    secrets:
+      IOS_DIST_CERT_P12_BASE64: ${{ secrets.IOS_DIST_CERT_P12_BASE64 }}
+      IOS_DIST_CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
+      IOS_PROVISION_PROFILE_BASE64: ${{ secrets.IDLE_PROVISION_PROFILE_BASE64 }}
+      APPSTORE_API_KEY_P8_BASE64: ${{ secrets.APPSTORE_API_KEY_P8_BASE64 }}
+      APPSTORE_API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+      APPSTORE_API_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+      KOPUK_REPO_SSH_KEY: ${{ secrets.KOPUK_REPO_SSH_KEY }}
