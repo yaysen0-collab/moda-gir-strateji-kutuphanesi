@@ -24,9 +24,9 @@ on:
   workflow_dispatch:
     inputs:
       mod:
-        description: "imzasiz-deneme: hesapsız doğrulama · ipa: imzalı .ipa · testflight: App Store Connect'e yükle · boyut-raporu: yüklenmiş derlemenin boyutu"
+        description: "imzasiz-deneme: hesapsız doğrulama · ipa: imzalı .ipa · testflight: App Store Connect'e yükle · boyut-raporu: yüklenmiş derlemenin boyutu · iap-durum: uygulama içi ürün kayıtları (yalnızca okur)"
         type: choice
-        options: [testflight, ipa, imzasiz-deneme, boyut-raporu]
+        options: [testflight, ipa, imzasiz-deneme, boyut-raporu, iap-durum]
         default: testflight
       build_number:
         description: "boyut-raporu için derleme numarası (CFBundleVersion)"
@@ -39,13 +39,13 @@ permissions:
 jobs:
   idle-araba-yikama:
     # pinned to the reviewed commit; game_ref must be the same SHA (the game code that is built)
-    uses: yaysen0-collab/kopuk-mahallesi/.github/workflows/ios-testflight.yml@12ef4e5c03bf71d085e8f9dc4120335bb002a7c6
+    uses: yaysen0-collab/kopuk-mahallesi/.github/workflows/ios-testflight.yml@08a2eec29d6a640a7696d0b4a4e8fc49adf17587
     with:
       mod: ${{ inputs.mod }}
       build_number: ${{ inputs.build_number }}
       bundle_id: com.idlearabayikama.app
       display_name: Idle Araba Yıkama
-      game_ref: 12ef4e5c03bf71d085e8f9dc4120335bb002a7c6
+      game_ref: 08a2eec29d6a640a7696d0b4a4e8fc49adf17587
     secrets:
       IOS_DIST_CERT_P12_BASE64: ${{ secrets.IOS_DIST_CERT_P12_BASE64 }}
       IOS_DIST_CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
