@@ -39,13 +39,13 @@ permissions:
 jobs:
   idle-araba-yikama:
     # pinned to the reviewed commit; game_ref must be the same SHA (the game code that is built)
-    uses: yaysen0-collab/kopuk-mahallesi/.github/workflows/ios-testflight.yml@08a2eec29d6a640a7696d0b4a4e8fc49adf17587
+    uses: yaysen0-collab/kopuk-mahallesi/.github/workflows/ios-testflight.yml@d9aba3e2a59b0d6d4a39efcadfad11eedbfd9478
     with:
       mod: ${{ inputs.mod }}
       build_number: ${{ inputs.build_number }}
       bundle_id: com.idlearabayikama.app
       display_name: Idle Araba Yıkama
-      game_ref: 08a2eec29d6a640a7696d0b4a4e8fc49adf17587
+      game_ref: d9aba3e2a59b0d6d4a39efcadfad11eedbfd9478
     secrets:
       IOS_DIST_CERT_P12_BASE64: ${{ secrets.IOS_DIST_CERT_P12_BASE64 }}
       IOS_DIST_CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
