@@ -46,7 +46,9 @@ env:
 jobs:
   ios:
     name: Archive, export and upload
-    runs-on: macos-latest
+    # Intel macOS 15 (same Xcode 16 as the arm64 image): the arm64 runners (macos-latest) kept
+    # failing with "job was not acquired by Runner of type hosted" during capacity shortages.
+    runs-on: macos-15-intel
     timeout-minutes: 60
 
     steps:
