@@ -7,8 +7,9 @@
   <meta name="color-scheme" content="light">
   <meta name="format-detection" content="telephone=no">
   <!-- Only the app's own files run or load. Inline style attributes stay allowed (cover accents).
+       connect-src: https://modagir.app serves the remote content (src/remote-content.js).
        If FEEDBACK_ENDPOINT (src/app-info.js) is set, add its origin to connect-src. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' https://modagir.app; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Moda Gir</title>
   <link rel="icon" href="./icon.png" type="image/png">
 </head>

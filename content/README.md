@@ -98,3 +98,23 @@ aksiyon türü ve ayarları her zaman Türkçe dosyadan gelir; listeler (aksiyon
 Türkçe bir metni değiştirdiğinde ya da yeni strateji eklediğinde İngilizcesini de ekle: eksik kayıt İngilizce
 uygulamada Türkçe görünür (geliştirme modunda konsolda `[i18n]` uyarısı çıkar). Arayüz metinleri `app/src/locales/en.js`'te.
 Dili denemek için adrese `?lang=en` ya da `?lang=tr` ekle; uygulamada Hakkında › Dil'den değiştirilir.
+
+## Uygulamaya App Store güncellemesi olmadan içerik gönderme
+
+`firebase deploy --only hosting` bu klasördeki içeriği uygulamanın okuduğu adreslere de yayınlar
+(`web-hazirla.py` → `hosting/content/`):
+
+```text
+https://modagir.app/content/tr/strategies.json   ← content/strategies.json
+https://modagir.app/content/tr/articles.json     ← content/articles.json
+https://modagir.app/content/en/strategies.json   ← content/en/strategies.json
+https://modagir.app/content/en/articles.json     ← content/en/articles.json
+```
+
+Uygulama (`app/src/content.js`, `app/src/remote-content.js`) açılışta önce paketteki ya da son indirdiği
+içeriği gösterir, ardından bu adresleri arka planda kontrol eder (en sık 30 dakikada bir) ve yeni içeriği
+cihazda saklar. Ağ hatası, zaman aşımı ya da bozuk dosyada sessizce elindekini kullanmaya devam eder.
+Uygulamanın tanımadığı bir aksiyon türü (ör. eski sürümlerde olmayan yeni bir `type`) içeren strateji o
+sürümde gösterilmez; diğerleri etkilenmez. Şema değişikliği (`schemaVersion`) eski sürümleri kırar: yeni alan
+eklemek serbest, var olan alanın anlamını değiştirmek değil. `"hidden": true` içerik yayına girmez.
+`npm run dev` sırasında uzak içerik kapalıdır (yerel düzenlemeleri görürsün); denemek için adrese `?remote=1` ekle.

@@ -1,9 +1,14 @@
-// Read-only access to the bundled strategy library (content/strategies.json).
+// The strategy library and the original articles (content/*.json), read-only.
 // In English, the text fields come from content/en/*.json (matched by id) over the Turkish file.
+// The bundled files are the starting point; a newer copy from the site replaces them without an
+// App Store update (remote-content.js, refreshContent below). Every document from the cache or
+// the network is checked first, item by item, so bad data can never break a screen.
 import trData from "@content/strategies.json";
+import articleData from "@content/articles.json";
 import enStrategies from "@content/en/strategies.json";
 import enArticles from "@content/en/articles.json";
 import { LOCALE, isEnglish, t } from "./i18n.js";
+import { fetchContent, fingerprint, readCache, remoteEnabled, writeCache } from "./remote-content.js";
 
 const isObject = value => value && typeof value === "object" && !Array.isArray(value);
 
@@ -21,16 +26,18 @@ function overlay(base, over) {
   return over;
 }
 
-/** Items in the app language. A missing English entry keeps the Turkish one (and says so in dev). */
-function localize(items, texts) {
+/**
+ * Items in the app language. A missing English entry keeps the Turkish one (and says so in dev);
+ * an English entry that would make the item invalid is ignored.
+ */
+function localize(items, texts, valid) {
   if (!isEnglish) return items;
   return items.map(item => {
-    if (!texts[item.id] && import.meta.env.DEV) console.warn(`[i18n] no English content for ${item.id}`);
-    return overlay(item, texts[item.id]);
+    if (!texts?.[item.id] && import.meta.env.DEV) console.warn(`[i18n] no English content for ${item.id}`);
+    const merged = overlay(item, texts?.[item.id]);
+    return valid(merged) ? merged : item;
   });
 }
-
-const data = { ...trData, strategies: localize(trData.strategies, enStrategies.strategies) };
 
 const coverFiles = import.meta.glob("@content/kapaklar/*.{jpg,png,webp}", {
   eager: true, query: "?url", import: "default",
@@ -60,16 +67,145 @@ export function normalize(value) {
   return value.toLocaleLowerCase(LOCALE).normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ı", "i");
 }
 
-export const strategies = data.strategies.map(item => ({
-  ...item,
-  coverUrl: item.cover ? coverUrls[item.cover.src.split("/").pop()] ?? null : null,
-  searchText: normalize([
-    item.title, item.summary, item.person, CATEGORIES[item.category], ...item.intents,
-  ].join(" ")),
-}));
+export const ARTICLE_KINDS = { hikaye: t("Hikâye"), kitap: t("Kitap notu"), makale: t("Makale") };
 
-export const bySlug = new Map(strategies.map(item => [item.slug, item]));
-export const byId = new Map(strategies.map(item => [item.id, item]));
+// ---------------------------------------------------------------- checks (bundle, cache and network alike)
+// The same rules as icerik-aktar.py, kept to what the screens rely on. A strategy or article that
+// fails is left out (e.g. an action type this app version does not know); a document with none left is refused.
+const str = value => typeof value === "string" && value.trim() !== "";
+const text = value => typeof value === "string";
+const optText = value => value == null || typeof value === "string";
+const num = value => typeof value === "number" && Number.isFinite(value);
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const COLOR = /^#[0-9a-f]{6}$/i;
+const optColor = value => value == null || (typeof value === "string" && COLOR.test(value));
+const source = value => value == null || (isObject(value) && optText(value.note) && optText(value.url));
+const STEP_KEYS = ["discover", "understand", "adapt", "try"];
+const ACTIONS = {
+  focus: a => num(a.minutes) && a.minutes >= 1 && a.minutes <= 180,
+  calendar: a => str(a.title) && num(a.minutes) && a.minutes > 0 && num(a.dayOffset) && /^\d{2}:\d{2}$/.test(a.time),
+  reflect: a => Array.isArray(a.prompts) && a.prompts.length > 0 && a.prompts.every(str),
+  silence: () => true,
+  gaze: () => true,
+  ambient: a => ["rain", "fire", "library", "lofi"].includes(a.sound),
+  move: a => num(a.seconds) && a.seconds > 0,
+};
+const action = a => isObject(a) && str(a.label) && Object.hasOwn(ACTIONS, a.type) && ACTIONS[a.type](a);
+
+function validStrategy(s) {
+  return isObject(s) && str(s.id) && SLUG.test(s.slug) && str(s.title) && text(s.summary)
+    && Object.hasOwn(CATEGORIES, s.category) && num(s.minutes) && optText(s.person) && optColor(s.accentColor)
+    && Array.isArray(s.intents) && s.intents.every(text) && source(s.source)
+    && (s.cover == null || (isObject(s.cover) && str(s.cover.src)))
+    && isObject(s.steps) && STEP_KEYS.every(key => isObject(s.steps[key]) && str(s.steps[key].title) && text(s.steps[key].body))
+    && Array.isArray(s.steps.try.actions) && s.steps.try.actions.length <= 3 && s.steps.try.actions.every(action);
+}
+
+function validArticle(a) {
+  return isObject(a) && str(a.id) && SLUG.test(a.slug) && Object.hasOwn(ARTICLE_KINDS, a.kind) && str(a.title)
+    && text(a.summary) && num(a.minutes) && optText(a.person) && optText(a.role) && optColor(a.accentColor) && source(a.source)
+    && optText(a.relatedStrategy) && Array.isArray(a.sections) && a.sections.every(x => isObject(x) && text(x.heading) && text(x.body))
+    && (a.try == null || (isObject(a.try) && str(a.try.title) && text(a.try.body) && Array.isArray(a.try.actions) && a.try.actions.every(action)));
+}
+
+const listDoc = key => doc => isObject(doc) && doc.schemaVersion === 1 && Array.isArray(doc[key]);
+const textsDoc = key => doc => isObject(doc) && doc.schemaVersion === 1 && isObject(doc[key]);
+const CHECKS = {
+  "tr/strategies": doc => listDoc("strategies")(doc) && doc.strategies.some(validStrategy),
+  "tr/articles": listDoc("articles"),
+  "en/strategies": textsDoc("strategies"),
+  "en/articles": textsDoc("articles"),
+};
+const BUNDLED = { "tr/strategies": trData, "tr/articles": articleData, "en/strategies": enStrategies, "en/articles": enArticles };
+
+/** Valid items only, the first of any repeated id or slug kept. */
+function usable(items, valid) {
+  const seen = new Set();
+  return items.filter(item => {
+    if (!valid(item)) {
+      if (import.meta.env.DEV) console.warn(`[content] skipped invalid item ${item?.id ?? "?"}`);
+      return false;
+    }
+    if (seen.has(item.id) || seen.has(item.slug)) return false;
+    seen.add(item.id).add(item.slug);
+    return true;
+  });
+}
+
+// ---------------------------------------------------------------- the library in use
+// `let` exports are live: when newer content arrives, every module sees it on its next render.
+export let strategies = [];
+export let bySlug = new Map();
+export let byId = new Map();
+export let articles = [];
+export let articleBySlug = new Map();
+
+function build(files) {
+  const nextStrategies = localize(usable(files["tr/strategies"].strategies, validStrategy), files["en/strategies"].strategies, validStrategy)
+    .map(item => ({
+      ...item,
+      coverUrl: item.cover ? coverUrls[item.cover.src.split("/").pop()] ?? null : null,
+      searchText: normalize([
+        item.title, item.summary, item.person, CATEGORIES[item.category], ...item.intents,
+      ].join(" ")),
+    }));
+  if (!nextStrategies.length) throw new Error("no strategies");
+  // "hidden": true olan içerik gösterilmez (content/articles.json).
+  const nextArticles = localize(usable(files["tr/articles"].articles.filter(item => !item?.hidden), validArticle), files["en/articles"].articles, validArticle);
+  strategies = nextStrategies;
+  bySlug = new Map(strategies.map(item => [item.slug, item]));
+  byId = new Map(strategies.map(item => [item.id, item]));
+  articles = nextArticles;
+  articleBySlug = new Map(articles.map(item => [item.slug, item]));
+}
+
+// Start: the last good download saved over this bundle, otherwise the bundle itself.
+const current = {};
+for (const name of Object.keys(BUNDLED)) current[name] = readCache(name, BUNDLED[name], CHECKS[name]) ?? BUNDLED[name];
+try {
+  build(current);
+} catch {
+  Object.assign(current, BUNDLED);
+  build(current);
+}
+
+const RECHECK_MS = 30 * 60_000;
+let checking = null;
+let checkedAt = 0;
+
+/**
+ * Looks for newer content on the site (in the background; at most every 30 minutes unless `force`).
+ * Resolves to true when the library changed, false otherwise. Never rejects.
+ */
+export function refreshContent({ force = false } = {}) {
+  if (!remoteEnabled) return Promise.resolve(false);
+  if (checking) return checking;
+  if (!force && Date.now() - checkedAt < RECHECK_MS) return Promise.resolve(false);
+  checkedAt = Date.now();
+  const names = isEnglish ? Object.keys(BUNDLED) : ["tr/strategies", "tr/articles"];
+  checking = Promise.all(names.map(async name => {
+    const data = await fetchContent(name, CHECKS[name]);
+    if (!data || fingerprint(data) === fingerprint(current[name])) return null;
+    return [name, data];
+  }))
+    .then(results => {
+      const fresh = results.filter(Boolean);
+      if (!fresh.length) return false;
+      const previous = { ...current };
+      Object.assign(current, Object.fromEntries(fresh));
+      try {
+        build(current);
+      } catch {
+        Object.assign(current, previous); // the new files don't make a usable library: keep the old one
+        return false;
+      }
+      for (const [name, data] of fresh) writeCache(name, BUNDLED[name], data);
+      return true;
+    })
+    .catch(() => false)
+    .finally(() => { checking = null; });
+  return checking;
+}
 
 const FILLER = new Set(isEnglish
   ? ["a", "an", "the", "to", "for", "how", "what", "i", "want", "me", "my", "do", "can", "more", "and", "but", "is"]
@@ -110,14 +246,7 @@ export function randomStrategy() {
   return pick;
 }
 
-// ---------------------------------------------------------------- özgün içerikler (content/articles.json)
-import articleData from "@content/articles.json";
-
-export const ARTICLE_KINDS = { hikaye: t("Hikâye"), kitap: t("Kitap notu"), makale: t("Makale") };
-
-// "hidden": true olan içerik geçici olarak gösterilmez (content/articles.json).
-export const articles = localize(articleData.articles.filter(item => !item.hidden), enArticles.articles);
-export const articleBySlug = new Map(articles.map(item => [item.slug, item]));
+// ---------------------------------------------------------------- özgün içerikler
 
 /**
  * Where a focus session (or its history entry) came from: a strategy's "04 Dene" or an

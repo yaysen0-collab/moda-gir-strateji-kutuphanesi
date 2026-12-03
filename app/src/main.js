@@ -19,7 +19,7 @@ import { focusView } from "./views/focus.js";
 import { moveView } from "./views/move.js";
 import { aboutView } from "./views/about.js";
 import { remindersView } from "./views/reminders.js";
-import { strategyOfDay } from "./content.js";
+import { refreshContent, strategyOfDay } from "./content.js";
 import { feedbackView } from "./views/feedback.js";
 import { notFoundView } from "./views/not-found.js";
 import { appOnlyView, webShowcase } from "./web-funnel.js";
@@ -173,6 +173,17 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 setTimeout(() => splash?.remove(), reduceMotion ? 250 : 1500);
 // Decode the cassette sound in the background so the first tap plays it instantly.
 setTimeout(preloadTapeSound, 800);
+
+// Newer strategies / articles from the site, without an App Store update (content.js).
+// Checked after the first screen is up, and again when the app comes back to the front.
+// Browsing screens redraw at once; a strategy being read, a focus session or a form keeps
+// its screen and shows the new content on the next visit.
+const LIVE_UPDATE = /^\/(?:stratejiler|icerikler)?(?:\?.*)?$/;
+const checkContent = () => refreshContent().then(changed => {
+  if (changed && LIVE_UPDATE.test(currentPath())) render({ keepScroll: true });
+});
+setTimeout(checkContent, 1500);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkContent(); });
 
 connectSilence({
   navigate,

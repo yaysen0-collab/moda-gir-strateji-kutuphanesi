@@ -1,31 +1,31 @@
 {
   "en.html": {
-    "hash": "2a2c99d17f9e4b13",
-    "date": "2026-11-22"
+    "hash": "fc5e020c29ccac7d",
+    "date": "2026-12-03"
   },
   "en/contact.html": {
     "hash": "97bc59257505321b",
     "date": "2026-11-21"
   },
   "en/privacy.html": {
-    "hash": "1ca3f2d874f053ef",
-    "date": "2026-11-21"
+    "hash": "8c8adbb9a534cf37",
+    "date": "2026-12-03"
   },
   "en/terms.html": {
     "hash": "91f79f36ebd041a6",
-    "date": "2026-11-21"
+    "date": "2026-12-03"
   },
   "gizlilik.html": {
-    "hash": "ccb8baee89b975ce",
-    "date": "2026-11-22"
+    "hash": "9e741bc5c27c4b6a",
+    "date": "2026-12-03"
   },
   "hakkimizda.html": {
     "hash": "522cbc60365d0b54",
     "date": "2026-11-21"
   },
   "icerikler.html": {
-    "hash": "da1ead89f8fdf1b5",
-    "date": "2026-11-21"
+    "hash": "ba964020d7a04801",
+    "date": "2026-12-03"
   },
   "icerikler/10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis.html": {
     "hash": "2b071574f4caa8d0",
@@ -38,6 +38,10 @@
   "icerikler/cok-yogunum-dusuncesi-zihnin-bir-uretimi.html": {
     "hash": "baa23ee253782edd",
     "date": "2026-11-21"
+  },
+  "icerikler/ebru-ataca-istikrar-tekrar-ve-hayal-gucu.html": {
+    "hash": "baad4a341ddeb46e",
+    "date": "2026-12-03"
   },
   "icerikler/murat-gulsoy-defter-tutmak.html": {
     "hash": "ba0676c3756b87bf",
@@ -52,8 +56,8 @@
     "date": "2026-11-21"
   },
   "index.html": {
-    "hash": "868d3cd1e23fba3e",
-    "date": "2026-11-22"
+    "hash": "1f4364e924420781",
+    "date": "2026-12-03"
   },
   "kategoriler.html": {
     "hash": "1512b77b03787212",
@@ -61,7 +65,7 @@
   },
   "kullanim-kosullari.html": {
     "hash": "475c650dff2568c4",
-    "date": "2026-11-21"
+    "date": "2026-12-03"
   },
   "stratejiler.html": {
     "hash": "602482aa53616fdb",

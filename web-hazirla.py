@@ -4,7 +4,8 @@
 
 firebase.json bunu her `firebase deploy` öncesinde kendiliğinden çalıştırır. Yalnızca sitenin
 dosyaları kopyalanır (izin listesi): web-content-manifest.json içindeki sayfalar, robots.txt,
-sitemap.xml ve assets/. Uygulama kaynağı, içerik JSON'ları, betikler ve belgeler yayına girmez.
+sitemap.xml ve assets/. Uygulamanın uzaktan içerik dosyaları content/ altında yayınlanır
+(publish_app_content). Uygulama kaynağı, betikler ve belgeler yayına girmez.
 İçerik değiştiyse önce `python -B web-icerik-aktar.py` ile sayfaları yeniden üret.
 """
 import hashlib
@@ -36,13 +37,47 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / path, target)
     shutil.copytree(ROOT / "assets", OUT / "assets")
+    published = publish_app_content()
     html_pages = [p for p in files if p.endswith(".html")]
     stamp_assets([OUT / p for p in html_pages])
     changed = clean_links(html_pages)
     left = leftover_html_links(html_pages)
     if left:
         raise SystemExit("Temizlenmemiş .html bağlantısı kaldı: " + ", ".join(sorted(left)[:10]))
-    print(f"hosting/ hazır: {len(files)} dosya + assets/ ({changed} iç bağlantı temiz URL'ye çevrildi).")
+    print(f"hosting/ hazır: {len(files)} dosya + assets/ + {published} içerik JSON ({changed} iç bağlantı temiz URL'ye çevrildi).")
+
+
+# Uygulamanın App Store güncellemesi olmadan çektiği içerik (app/src/remote-content.js):
+#   https://modagir.app/content/tr/strategies.json   content/strategies.json
+#   https://modagir.app/content/tr/articles.json     content/articles.json
+#   https://modagir.app/content/en/strategies.json   content/en/strategies.json
+#   https://modagir.app/content/en/articles.json     content/en/articles.json
+# Şema uygulamadakiyle aynı (schemaVersion 1). "hidden": true olan içerik ve İngilizce karşılığı
+# yayına girmez. CORS ve önbellek başlıkları firebase.json'da (/content/**).
+APP_CONTENT = {
+    "tr/strategies.json": ("content/strategies.json", "strategies"),
+    "tr/articles.json": ("content/articles.json", "articles"),
+    "en/strategies.json": ("content/en/strategies.json", "strategies"),
+    "en/articles.json": ("content/en/articles.json", "articles"),
+}
+
+
+def publish_app_content():
+    hidden = {a["id"] for a in json.loads((ROOT / "content/articles.json").read_text(encoding="utf-8"))["articles"] if a.get("hidden")}
+    for target, (source, key) in APP_CONTENT.items():
+        doc = json.loads((ROOT / source).read_text(encoding="utf-8"))
+        if doc.get("schemaVersion") != 1:
+            raise SystemExit(f"{source}: schemaVersion 1 bekleniyor")
+        items = doc[key]
+        if isinstance(items, list):
+            doc[key] = [x for x in items if x.get("id") not in hidden]
+        else:
+            doc[key] = {k: v for k, v in items.items() if k not in hidden}
+        doc.pop("note", None)
+        path = OUT / "content" / target
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return len(APP_CONTENT)
 
 
 # Firebase'de cleanUrls açık ve trailingSlash kapalı: /stratejiler/x.html ve /stratejiler/x/

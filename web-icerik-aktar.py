@@ -532,7 +532,8 @@ def contact_page(lang):
 # ---------------------------------------------------------------- gizlilik ve çerez politikası (gizlilik.html, en/privacy.html)
 # Uygulama bölümü uygulamanın kendi politikasından (app/src/app-info.js PRIVACY_POLICY) okunur, böylece
 # iki metin ayrışmaz. "Web Sitesi ve Çerez Tercihleri" bölümü yalnızca modagir.app için geçerlidir.
-PRIVACY_UPDATED = {'tr': '21 Kasım 2026', 'en': '21 November 2026'}
+PRIVACY_UPDATED = {'tr': '3 Aralık 2026', 'en': '3 December 2026'}
+TERMS_UPDATED = {'tr': '21 Kasım 2026', 'en': '21 November 2026'}  # kullanım koşulları ayrı güncellenir
 CONTROLLER = {'name': 'Ayşen Yeşil', 'place_tr': 'Adapazarı / Sakarya, Türkiye', 'place_en': 'Adapazarı, Sakarya, Türkiye'}
 
 PRIVACY = {
@@ -644,6 +645,7 @@ PRIVACY_EN_APP = [
     ('Summary', 'The Moda Gir iOS app does not ask for an account, login or sign-up. It collects no personal data, shows no ads and uses no analytics or tracking tools.'),
     ('What stays on your device', 'Your worksheet notes, focus session history and preferences (e.g. sound, Do Not Disturb setting) are stored only on your device. They are never sent to a server or shared with third parties. Deleting the app removes them permanently.'),
     ('Permissions', 'The notification permission is used only to tell you when a focus session ends. “Add to calendar” opens your device’s own calendar screen or a calendar file; Moda Gir does not read your calendar.'),
+    ('Content updates', "To get new strategies and stories without waiting for an App Store update, the app occasionally downloads content files from modagir.app. These requests carry no account, identity or notes from your device; as with any web request, the site's hosting provider (Google Firebase Hosting) keeps the IP address and request time in short-lived server logs."),
     ('Feedback', 'When you send feedback, your message opens ready in your email app; it reaches us only if you tap Send. We use these emails only to reply and to improve the app.'),
     ('Children', 'Moda Gir is not directed at children and does not knowingly collect personal data from anyone.'),
 ]
@@ -652,7 +654,11 @@ def app_privacy_items():
     text = (ROOT/'app/src/app-info.js').read_text(encoding='utf-8')
     block = text[text.index('export const PRIVACY_POLICY'):]
     block = block[:block.index('];')]
-    return [(t, b) for t, b in re.findall(r'\["([^"]+)", "([^"]+)"\]', block) if not t.startswith('Web sitesi')]
+    # Each entry is ["Başlık", "Metin"] or, since the app is bilingual, [t("Başlık"), t("Metin")].
+    pairs = re.findall(r'\[(?:t\()?"([^"]+)"\)?, (?:t\()?"([^"]+)"\)?\]', block)
+    if len(pairs) < 4:
+        raise SystemExit('app/src/app-info.js PRIVACY_POLICY okunamadı')
+    return [(t, b) for t, b in pairs if not t.startswith('Web sitesi')]
 
 def _table(head, rows, label):
     th = ''.join(f'<th scope="col">{e(h)}</th>' for h in head)
@@ -729,7 +735,7 @@ def terms_page(lang):
     body = f"""<section class="about-hero contact-hero" aria-labelledby="terms-title"><div class="wrap page-read">
 <p class="eyebrow">{t["eyebrow"]}</p><h1 id="terms-title">{t["h1"]}</h1><p>{e(t["intro"])}</p></div></section>
 <section class="section paper policy-section"><div class="wrap page-read">
-<p class="policy-updated">{t["updated"]}: {PRIVACY_UPDATED[lang]}</p>{items}
+<p class="policy-updated">{t["updated"]}: {TERMS_UPDATED[lang]}</p>{items}
 <section class="policy-card"><h2>{t["contact"]}</h2><p>{t["contact_text"]} <a href="mailto:{email}">{email}</a></p></section>
 </div></section>"""
     return web.page(lang, t['title'], t['description'], body, prefix=prefix, current=t['path'], alternate=t['other'])

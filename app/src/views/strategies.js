@@ -9,11 +9,13 @@ import { haptic } from "../device.js";
 
 let query = ""; // kept for the launch so coming back restores the search
 
-const presentCategories = Object.keys(CATEGORIES).filter(key => strategies.some(s => s.category === key));
+// Worked out per visit: downloaded content may add or remove a topic.
+const presentCategories = () => Object.keys(CATEGORIES).filter(key => strategies.some(s => s.category === key));
 
 export function strategiesView(params) {
   const state = getState();
-  let category = presentCategories.includes(params.get("kategori")) ? params.get("kategori") : "";
+  const topics = presentCategories();
+  let category = topics.includes(params.get("kategori")) ? params.get("kategori") : "";
   const chip = (value, label) => html`
     <button type="button" class="chip" data-category="${value}" aria-pressed="${value === category}">
       ${value ? icon(value, "chip-icon") : ""}${label}
@@ -39,7 +41,7 @@ export function strategiesView(params) {
             ${icon("shuffle", "chip-random-icon")}
           </button>
           ${chip("", t("Tümü"))}
-          ${presentCategories.map(key => chip(key, CATEGORIES[key]))}
+          ${topics.map(key => chip(key, CATEGORIES[key]))}
         </div>
         <p class="results" data-results role="status"></p>
         <div class="grid" data-grid></div>
