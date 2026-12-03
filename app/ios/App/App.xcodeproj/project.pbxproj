@@ -20,6 +20,8 @@
 		A1D0F0010000000000000001 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0F0010000000000000002 /* MainViewController.swift */; };
 		A1D0F0010000000000000003 /* FocusModePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0F0010000000000000004 /* FocusModePlugin.swift */; };
 		A1D0F0010000000000000005 /* ModaGirFocusFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0F0010000000000000006 /* ModaGirFocusFilter.swift */; };
+		B2C0DE010000000000000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = B2C0DE010000000000000002 /* InfoPlist.strings */; };
+		B2C0DE010000000000000005 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = B2C0DE010000000000000006 /* Localizable.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -38,6 +40,10 @@
 		A1D0F0010000000000000002 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		A1D0F0010000000000000004 /* FocusModePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusModePlugin.swift; sourceTree = "<group>"; };
 		A1D0F0010000000000000006 /* ModaGirFocusFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModaGirFocusFilter.swift; sourceTree = "<group>"; };
+		B2C0DE010000000000000003 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		B2C0DE010000000000000004 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		B2C0DE010000000000000007 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B2C0DE010000000000000008 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -82,6 +88,8 @@
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
 				504EC3131FED79650016851F /* Info.plist */,
+				B2C0DE010000000000000002 /* InfoPlist.strings */,
+				B2C0DE010000000000000006 /* Localizable.strings */,
 				5A1D0C0E2F7B4E6A9C3D8B11 /* PrivacyInfo.xcprivacy */,
 				2FAD9762203C412B000D30F8 /* config.xml */,
 				50B271D01FEDC1A000F3C39B /* public */,
@@ -134,6 +142,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				tr,
 				Base,
 			);
 			mainGroup = 504EC2FB1FED79650016851F;
@@ -161,6 +170,8 @@
 				504EC30D1FED79650016851F /* Main.storyboard in Resources */,
 				2FAD9763203C412B000D30F8 /* config.xml in Resources */,
 				5A1D0C0E2F7B4E6A9C3D8B10 /* PrivacyInfo.xcprivacy in Resources */,
+				B2C0DE010000000000000001 /* InfoPlist.strings in Resources */,
+				B2C0DE010000000000000005 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -196,6 +207,24 @@
 				504EC3111FED79650016851F /* Base */,
 			);
 			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		B2C0DE010000000000000002 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				B2C0DE010000000000000003 /* en */,
+				B2C0DE010000000000000004 /* tr */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		B2C0DE010000000000000006 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				B2C0DE010000000000000007 /* en */,
+				B2C0DE010000000000000008 /* tr */,
+			);
+			name = Localizable.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */

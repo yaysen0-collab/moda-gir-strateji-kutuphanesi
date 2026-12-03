@@ -2,15 +2,16 @@
 // session, with the squat figure in place of the deck and a countdown underneath.
 // Reached from a strategy's "Dene"; the countdown starts on arrival. Leaving ejects the tape.
 import { html } from "../html.js";
+import { t } from "../i18n.js";
 import { bySlug } from "../content.js";
 import { formatClock } from "../timer.js";
 import { haptic, keepAwake } from "../device.js";
 import { SQUAT_FIGURE, currentMove, ejectMove, moveLength, moveRemaining, pauseMove, resumeMove, startMove } from "../move.js";
 import { notFoundView } from "./not-found.js";
 
-const RUNNING_LINE = "Figürle aynı sakin tempoda çömel ve kalk. Nefesini tutma; sadece ritme eşlik et.";
-const PAUSED_LINE = "Kaset duraklatıldı. Hazır olduğunda devam et.";
-const DONE_LINE = "Kanın hızlandı, zihnin uyandı. Şimdi masana dön ve tek bir işe başla.";
+const RUNNING_LINE = t("Figürle aynı sakin tempoda çömel ve kalk. Nefesini tutma; sadece ritme eşlik et.");
+const PAUSED_LINE = t("Kaset duraklatıldı. Hazır olduğunda devam et.");
+const DONE_LINE = t("Kanın hızlandı, zihnin uyandı. Şimdi masana dön ve tek bir işe başla.");
 
 export function moveView(slug) {
   const item = bySlug.get(slug);
@@ -27,21 +28,21 @@ export function moveView(slug) {
         <header class="focus-top">
           <p class="label">${item.title}</p>
           <p class="focus-length">${moveLength(action)}</p>
-          <a class="icon-button focus-close" href="${back}" aria-label="Kasedi çıkar ve stratejiye dön">
+          <a class="icon-button focus-close" href="${back}" aria-label="${t("Kasedi çıkar ve stratejiye dön")}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </a>
         </header>
 
         <div class="move-scene">${SQUAT_FIGURE}</div>
 
-        <div class="timer" role="timer" aria-label="Hareket kasetinin kalan süresi">
+        <div class="timer" role="timer" aria-label="${t("Hareket kasetinin kalan süresi")}">
           <p class="clock" data-clock tabindex="-1" data-autofocus>${formatClock(moveRemaining(run))}</p>
           <div class="tape-progress" aria-hidden="true"><i data-bar></i></div>
           <p class="ritual-line" data-line>${RUNNING_LINE}</p>
         </div>
 
         <div class="focus-controls single">
-          <button type="button" class="button primary big" data-toggle>Duraklat</button>
+          <button type="button" class="button primary big" data-toggle>${t("Duraklat")}</button>
         </div>
       </div>`,
 
@@ -55,7 +56,7 @@ export function moveView(slug) {
 
       const show = state => {
         screen.dataset.state = state;
-        toggle.textContent = state === "running" ? "Duraklat" : state === "paused" ? "Devam Et" : "Stratejiye dön";
+        toggle.textContent = state === "running" ? t("Duraklat") : state === "paused" ? t("Devam Et") : t("Stratejiye dön");
         line.textContent = state === "running" ? RUNNING_LINE : state === "paused" ? PAUSED_LINE : DONE_LINE;
         keepAwake(state === "running");
       };

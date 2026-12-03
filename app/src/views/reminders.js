@@ -6,17 +6,18 @@
 //      Do Not Disturb and opens modagir://basla (handled in silence.js).
 // Reached from the home screen row and from the Do Not Disturb setup screen. iPhone only.
 import { html } from "../html.js";
+import { isEnglish, t } from "../i18n.js";
 import { getState, setSetting } from "../store.js";
 import { cancelDailyReminder, haptic, scheduleDailyReminder } from "../device.js";
 
 export const SIRI_URL = "modagir://basla";
 
 const STATUS = {
-  scheduled: time => `✓ Hatırlatıcı açık · her gün saat ${time}`,
-  denied: () => "Bildirim izni kapalı. Ayarlar › Moda Gir › Bildirimler'den açabilirsin.",
-  error: () => "Hatırlatıcı kurulamadı. Birazdan yeniden dene.",
-  web: () => "Hatırlatıcı Moda Gir'in iPhone uygulamasında çalışır.",
-  off: () => "Kapalı. Açınca seçtiğin saatte tek bir bildirim gelir.",
+  scheduled: time => t("✓ Hatırlatıcı açık · her gün saat {time}", { time }),
+  denied: () => t("Bildirim izni kapalı. Ayarlar › Moda Gir › Bildirimler'den açabilirsin."),
+  error: () => t("Hatırlatıcı kurulamadı. Birazdan yeniden dene."),
+  web: () => t("Hatırlatıcı Moda Gir'in iPhone uygulamasında çalışır."),
+  off: () => t("Kapalı. Açınca seçtiğin saatte tek bir bildirim gelir."),
 };
 
 export function remindersView() {
@@ -25,43 +26,49 @@ export function remindersView() {
     tab: "ana",
     html: html`
       <header class="topbar">
-        <a class="icon-button" href="#/" data-back aria-label="Geri dön">
+        <a class="icon-button" href="#/" data-back aria-label="${t("Geri dön")}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </a>
-        <p class="topbar-title">Hatırlatıcı & Kestirmeler</p>
+        <p class="topbar-title">${t("Hatırlatıcı & Kestirmeler")}</p>
         <span class="icon-button" aria-hidden="true"></span>
       </header>
       <div class="screen setup" data-scroll>
-        <h1 tabindex="-1" data-autofocus>Başlamak için telefonu eline alman gerekmesin.</h1>
+        <h1 tabindex="-1" data-autofocus>${t("Başlamak için telefonu eline alman gerekmesin.")}</h1>
 
         <section class="group">
-          <h2>Günlük Odak Hatırlatıcısı</h2>
-          <p>Seçtiğin saatte tek bir bildirim gelir. Dokununca günün stratejisi doğrudan <strong>Dene</strong> adımında açılır;
-            uygulamada gezinmeden masaya dönersin.</p>
+          <h2>${t("Günlük Odak Hatırlatıcısı")}</h2>
+          <p>${isEnglish
+            ? html`You'll get a single notification at the time you choose. Tap it and today's strategy opens straight at the <strong>Try</strong> step, so you're back at your desk without browsing the app.`
+            : html`Seçtiğin saatte tek bir bildirim gelir. Dokununca günün stratejisi doğrudan <strong>Dene</strong> adımında açılır;
+            uygulamada gezinmeden masaya dönersin.`}</p>
           <label class="check">
             <input type="checkbox" data-reminder-on ${reminder.on ? html`checked` : ""}>
-            <span>Her gün hatırlat</span>
+            <span>${t("Her gün hatırlat")}</span>
           </label>
-          <label class="field reminder-time">Saat
+          <label class="field reminder-time">${t("Saat")}
             <input type="time" value="${reminder.time}" data-reminder-time required>
           </label>
           <p class="save-status" role="status" data-reminder-status>${reminder.on ? STATUS.scheduled(reminder.time) : STATUS.off()}</p>
         </section>
 
         <section class="group siri-card">
-          <h2>Kilit Ekranından / Siri ile Başlat</h2>
-          <p>Uygulamayı aramadan başla: tek dokunuş ya da tek cümle; telefon susar, günün stratejisi açılır.</p>
-          <ol class="setup-steps">
+          <h2>${t("Kilit Ekranından / Siri ile Başlat")}</h2>
+          <p>${t("Uygulamayı aramadan başla: tek dokunuş ya da tek cümle; telefon susar, günün stratejisi açılır.")}</p>
+          <ol class="setup-steps">${isEnglish ? html`
+            <li>In <strong>Shortcuts</strong>, create a new shortcut, name it <strong>“Taped In”</strong> and add two actions:
+              <strong>Set Focus</strong> (Do Not Disturb › On) and <strong>Open URLs</strong> → <code>${SIRI_URL}</code></li>
+            <li>Say <em>“Hey Siri, Taped In”</em>. Or add the shortcut to a Lock Screen widget, Control Center or the Action button:
+              it starts with a single tap.</li>` : html`
             <li><strong>Kestirmeler</strong>'de yeni bir kestirme oluştur, adını <strong>“Moda Gir”</strong> koy ve iki eylem ekle:
               <strong>Odağı Ayarla</strong> (Rahatsız Etme › Aç) ve <strong>URL'yi Aç</strong> → <code>${SIRI_URL}</code></li>
             <li><em>“Hey Siri, Moda Gir”</em> de. Ya da kestirmeyi kilit ekranı widget'ına, Denetim Merkezi'ne veya Eylem Düğmesi'ne ekle:
-              tek dokunuşta başlar.</li>
+              tek dokunuşta başlar.</li>`}
           </ol>
           <div class="row-actions">
-            <button type="button" class="button ghost" data-copy-url>Bağlantıyı kopyala</button>
+            <button type="button" class="button ghost" data-copy-url>${t("Bağlantıyı kopyala")}</button>
           </div>
           <p class="save-status" role="status" data-copy-status></p>
-          <a class="setup-link" href="#/odak/sessiz">Her odak oturumunda Rahatsız Etme otomatik açılsın ›</a>
+          <a class="setup-link" href="#/odak/sessiz">${t("Her odak oturumunda Rahatsız Etme otomatik açılsın ›")}</a>
         </section>
       </div>`,
 
@@ -86,7 +93,7 @@ export function remindersView() {
           if (mine === version) status.textContent = STATUS.off();
           return;
         }
-        status.textContent = "Kuruluyor…";
+        status.textContent = t("Kuruluyor…");
         const result = await scheduleDailyReminder(time);
         if (mine !== version) return;
         const on = result === "scheduled";
@@ -102,10 +109,10 @@ export function remindersView() {
         const copyStatus = root.querySelector("[data-copy-status]");
         try {
           await navigator.clipboard.writeText(SIRI_URL);
-          copyStatus.textContent = `✓ ${SIRI_URL} kopyalandı. Kestirmede “URL'yi Aç” eylemine yapıştır.`;
+          copyStatus.textContent = t("✓ {url} kopyalandı. Kestirmede “URL'yi Aç” eylemine yapıştır.", { url: SIRI_URL });
           haptic();
         } catch {
-          copyStatus.textContent = `Kopyalanamadı. Elle yaz: ${SIRI_URL}`;
+          copyStatus.textContent = t("Kopyalanamadı. Elle yaz: {url}", { url: SIRI_URL });
         }
       });
     },

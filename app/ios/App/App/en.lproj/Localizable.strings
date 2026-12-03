@@ -1,0 +1,7 @@
+/* Focus filter (ModaGirFocusFilter.swift), shown in Settings › Focus › Focus Filters. Keys are the Turkish source text. */
+"Taped In odak oturumu" = "Taped In focus session";
+"Bu Odak açıldığında Taped In'i açtığında bir odak oturumu otomatik olarak başlar." = "When this Focus is on, opening Taped In starts a focus session automatically.";
+"Oturumu otomatik başlat" = "Start session automatically";
+"Süre (dakika)" = "Length (minutes)";
+"%lld dakikalık oturum" = "%lld-minute session";
+"Oturum başlatılmaz" = "No session started";

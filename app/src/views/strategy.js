@@ -1,11 +1,12 @@
 import { html } from "../html.js";
+import { BRAND, LOCALE, t } from "../i18n.js";
 import { CATEGORIES, STEPS, bySlug, paragraphs, sourceLinkLabel, strategies } from "../content.js";
 import { accentStyle, cover, icon, safeLink, themeOf } from "../art.js";
 import { clearAnswers, getState, markDone, setAnswer, visit } from "../store.js";
 import { currentSession, finishSession, startSession } from "../timer.js";
 import { CalendarCancelled, googleCalendarUrl, haptic, isNative, platform, saveCalendarEvent } from "../device.js";
 import { deck, isAmbience, toggleAmbience } from "../cassette.js";
-import { quickSilence, quickSilenceState } from "../silence.js";
+import { SHORTCUT_NAME, quickSilence, quickSilenceState } from "../silence.js";
 import { closeGaze, openGaze } from "../gaze.js";
 import { SQUAT_FIGURE, moveMeta } from "../move.js";
 import {
@@ -16,20 +17,20 @@ import { AWAY_MS, closeAwayCard, closeShield, openShield, showAwayCard, watchAwa
 import { appCtaBar, appTryCard, webShowcase } from "../web-funnel.js";
 import { notFoundView } from "./not-found.js";
 
-const BACK_TO_DESK = "şimdi telefonunu görüş alanından çıkarıp masana dön.";
+const BACK_TO_DESK = t("şimdi telefonunu görüş alanından çıkarıp masana dön.");
 
 /** The status line under the one-tap Do Not Disturb button ("silence" action); no timer is shown. */
 function silenceStatus(state) {
   switch (state) {
     case "shortcut":
-      return html`<strong>Rahatsız Etme aktif</strong> — ${BACK_TO_DESK}<small>3 saat sonra kendiliğinden kapanır.</small>`;
+      return html`<strong>${t("Rahatsız Etme aktif")}</strong> — ${BACK_TO_DESK}<small>${t("3 saat sonra kendiliğinden kapanır.")}</small>`;
     case "ios-setup":
-      return html`Tek dokunuşla açmak için bir kez “Moda Gir Odak” kestirmesini kur. <a href="#/odak/sessiz">Kur →</a>
-        <small>Şimdilik Denetim Merkezi'nden Rahatsız Etme'yi aç; sonra telefonunu bırak.</small>`;
+      return html`${t("Tek dokunuşla açmak için bir kez “{name}” kestirmesini kur.", { name: SHORTCUT_NAME })} <a href="#/odak/sessiz">${t("Kur →")}</a>
+        <small>${t("Şimdilik Denetim Merkezi'nden Rahatsız Etme'yi aç; sonra telefonunu bırak.")}</small>`;
     case "shortcut-error":
-      return html`Kestirme çalışmadı. Rahatsız Etme'yi Denetim Merkezi'nden aç; sonra telefonunu bırak. <a href="#/odak/sessiz">Kestirmeyi kontrol et →</a>`;
+      return html`${t("Kestirme çalışmadı. Rahatsız Etme'yi Denetim Merkezi'nden aç; sonra telefonunu bırak.")} <a href="#/odak/sessiz">${t("Kestirmeyi kontrol et →")}</a>`;
     case "manual":
-      return html`Rahatsız Etme'yi telefonunun ayarlarından aç; ${BACK_TO_DESK}`;
+      return html`${t("Rahatsız Etme'yi telefonunun ayarlarından aç;")} ${BACK_TO_DESK}`;
     default:
       return "";
   }
@@ -37,16 +38,16 @@ function silenceStatus(state) {
 
 // The "ambient" action's sound player: the strategy's own sound first, the other three one tap away.
 const SOUND_TEXT = {
-  rain: { name: "Yağmur", start: "Yağmur sesini başlat", stop: "Yağmur sesini durdur", volume: "Yağmur sesi seviyesi" },
-  fire: { name: "Ateş", start: "Ateş sesini başlat", stop: "Ateş sesini durdur", volume: "Ateş sesi seviyesi" },
-  library: { name: "Kütüphane", start: "Kütüphane ortamını başlat", stop: "Kütüphane ortamını durdur", volume: "Kütüphane ortamı seviyesi" },
-  lofi: { name: "Derin Lo-Fi", start: "Derin lo-fi sesini başlat", stop: "Derin lo-fi sesini durdur", volume: "Derin lo-fi seviyesi" },
+  rain: { name: t("Yağmur"), start: t("Yağmur sesini başlat"), stop: t("Yağmur sesini durdur"), volume: t("Yağmur sesi seviyesi") },
+  fire: { name: t("Ateş"), start: t("Ateş sesini başlat"), stop: t("Ateş sesini durdur"), volume: t("Ateş sesi seviyesi") },
+  library: { name: t("Kütüphane"), start: t("Kütüphane ortamını başlat"), stop: t("Kütüphane ortamını durdur"), volume: t("Kütüphane ortamı seviyesi") },
+  lofi: { name: t("Derin Lo-Fi"), start: t("Derin lo-fi sesini başlat"), stop: t("Derin lo-fi sesini durdur"), volume: t("Derin lo-fi seviyesi") },
 };
 const SOUND_HINT = {
-  rain: "Sözsüz yağmur · dış sesleri maskeler",
-  fire: "Şömine çıtırtısı · sinir sistemini yatıştırır",
-  library: "Uzak ortam dinginliği · ara sıra sayfa çevirme",
-  lofi: "Kahverengi gürültü · sözsüz, düşük ritim",
+  rain: t("Sözsüz yağmur · dış sesleri maskeler"),
+  fire: t("Şömine çıtırtısı · sinir sistemini yatıştırır"),
+  library: t("Uzak ortam dinginliği · ara sıra sayfa çevirme"),
+  lofi: t("Kahverengi gürültü · sözsüz, düşük ritim"),
 };
 // The sound picked per strategy, kept while the app is open (default: the strategy's own).
 const pickedSound = new Map();
@@ -55,7 +56,10 @@ const soundOf = (item, action) => pickedSound.get(item.slug) ?? action.sound;
 const ambientLabel = (action, playing, sound = action.sound) => {
   if (sound !== action.sound) return playing ? SOUND_TEXT[sound].stop : SOUND_TEXT[sound].start;
   if (!playing) return action.label;
-  return /Başlat$/.test(action.label) ? action.label.replace(/Başlat$/, "Durdur") : SOUND_TEXT[action.sound].stop;
+  // Same wording as the content's label: "Ateş Sesini Başlat" → "… Durdur", "Start Fire Sound" → "Stop …".
+  if (/Başlat$/.test(action.label)) return action.label.replace(/Başlat$/, "Durdur");
+  if (/^Start\b/.test(action.label)) return action.label.replace(/^Start\b/, "Stop");
+  return SOUND_TEXT[action.sound].stop;
 };
 // When the sound started, for the lock screen's quiet "12 dk" line.
 let soundStartedAt = 0;
@@ -73,7 +77,7 @@ function defaultStart(action) {
  *  "what to do" line (e.g. the If-Then trigger), so the plan is in the calendar, not only in the app. */
 const calendarEvent = (item, action, start) => ({
   title: action.title,
-  description: [item.steps.try.body, `Moda Gir · ${item.title}`].filter(Boolean).join("\n\n"),
+  description: [item.steps.try.body, `${BRAND} · ${item.title}`].filter(Boolean).join("\n\n"),
   start,
   minutes: action.minutes,
 });
@@ -81,16 +85,16 @@ const calendarEvent = (item, action, start) => ({
 /** "Cmt 21 Kas · 09:00–10:00": the block as the in-app confirmation shows it. */
 function blockText(start, minutes) {
   const end = new Date(start.getTime() + minutes * 60_000);
-  const day = start.toLocaleDateString("tr-TR", { weekday: "short", day: "numeric", month: "short" });
-  const time = date => date.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+  const day = start.toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", month: "short" });
+  const time = date => date.toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" });
   return `${day} · ${time(start)}–${time(end)}`;
 }
 
 // What the user still has to do in each hand-over (see saveCalendarEvent).
 const CALENDAR_NEXT = {
-  native: "iPhone Takvim'ine kaydedildi; 10 dk önce hatırlatılır.",
-  shared: "Paylaşım menüsünden Takvim'i seç ve etkinliği ekle.",
-  download: "İnen takvim dosyasını aç; etkinlik takvimine eklenir.",
+  native: t("iPhone Takvim'ine kaydedildi; 10 dk önce hatırlatılır."),
+  shared: t("Paylaşım menüsünden Takvim'i seç ve etkinliği ekle."),
+  download: t("İnen takvim dosyasını aç; etkinlik takvimine eklenir."),
 };
 
 /** Whether starting a session will try to silence the phone on this device. */
@@ -100,27 +104,27 @@ function silencesPhone(action) {
 }
 
 function focusMeta(action) {
-  return silencesPhone(action) ? `${action.minutes} dk · Rahatsız Etme açılır` : `${action.minutes} dakikalık odak`;
+  return silencesPhone(action) ? t("{n} dk · Rahatsız Etme açılır", { n: action.minutes }) : t("{n} dakikalık odak", { n: action.minutes });
 }
 
 /** The single primary action at the bottom of the screen ("04 Dene" in one tap). */
 function primaryAction(item, state) {
   const actions = item.steps.try.actions;
   const move = actions.find(a => a.type === "move");
-  if (move) return { kind: "move", action: move, label: "Hareket kasetini başlat", meta: moveMeta(move) };
+  if (move) return { kind: "move", action: move, label: t("Hareket kasetini başlat"), meta: moveMeta(move) };
   const focus = actions.find(a => a.type === "focus");
-  if (focus) return { kind: "focus", action: focus, label: "Odaklanmaya başla", meta: focusMeta(focus) };
-  if (actions.some(a => a.type === "silence")) return { kind: "silence", label: "Rahatsız Etme'yi aç", meta: "Sayaç yok · telefonunu bırak" };
-  if (actions.some(a => a.type === "gaze")) return { kind: "gaze", label: "Odak noktasını aç", meta: "Tam ekran · sayaç yok" };
+  if (focus) return { kind: "focus", action: focus, label: t("Odaklanmaya başla"), meta: focusMeta(focus) };
+  if (actions.some(a => a.type === "silence")) return { kind: "silence", label: t("Rahatsız Etme'yi aç"), meta: t("Sayaç yok · telefonunu bırak") };
+  if (actions.some(a => a.type === "gaze")) return { kind: "gaze", label: t("Odak noktasını aç"), meta: t("Tam ekran · sayaç yok") };
   const ambient = actions.find(a => a.type === "ambient");
   if (ambient) {
     const playing = isPlaying(item.slug);
     const text = SOUND_TEXT[soundOf(item, ambient)];
-    return { kind: "ambient", action: ambient, label: playing ? text.stop : text.start, meta: "Süre sınırı yok · internet gerekmez" };
+    return { kind: "ambient", action: ambient, label: playing ? text.stop : text.start, meta: t("Süre sınırı yok · internet gerekmez") };
   }
-  if (actions.some(a => a.type === "calendar")) return { kind: "calendar", label: "Takvime ekle", meta: "Hatırlatıcı planla" };
+  if (actions.some(a => a.type === "calendar")) return { kind: "calendar", label: t("Takvime ekle"), meta: t("Hatırlatıcı planla") };
   const done = state.progress[item.id]?.done;
-  return { kind: "done", label: done ? "Denendi ✓" : "Denedim", meta: "Bugünkü adımını işaretle" };
+  return { kind: "done", label: done ? t("Denendi ✓") : t("Denedim"), meta: t("Bugünkü adımını işaretle") };
 }
 
 function secondaryActions(item, state, primaryKind) {
@@ -149,7 +153,7 @@ function secondaryActions(item, state, primaryKind) {
       return html`
         <button type="button" class="try-option try-focus try-gaze" data-gaze-open>
           <span class="try-focus-play" aria-hidden="true">${icon("odaklanma", "try-icon")}</span>
-          <span><strong>${action.label}</strong><small>Tam ekran · yalnızca ortadaki noktaya bak</small></span>
+          <span><strong>${action.label}</strong><small>${t("Tam ekran · yalnızca ortadaki noktaya bak")}</small></span>
         </button>`;
     }
     if (action.type === "silence") {
@@ -157,7 +161,7 @@ function secondaryActions(item, state, primaryKind) {
       return html`
         <button type="button" class="try-option try-focus" data-silence-start>
           <span class="try-focus-play" aria-hidden="true">${icon("moon", "try-icon")}</span>
-          <span><strong>${action.label}</strong><small>Sayaç yok · tek dokunuş</small></span>
+          <span><strong>${action.label}</strong><small>${t("Sayaç yok · tek dokunuş")}</small></span>
         </button>
         <p class="try-status" role="status" data-silence-status>${silenceStatus(quickSilenceState(item.slug))}</p>`;
     }
@@ -173,15 +177,15 @@ function secondaryActions(item, state, primaryKind) {
             <span class="try-ambient-text"><strong data-ambient-label>${ambientLabel(action, playing, sound)}</strong><small data-ambient-hint>${SOUND_HINT[sound]}</small></span>
             <span class="ambient-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           </button>
-          <div class="sound-picker" role="radiogroup" aria-label="Odak sesi">${order.map(s => html`
+          <div class="sound-picker" role="radiogroup" aria-label="${t("Odak sesi")}">${order.map(s => html`
             <button type="button" class="sound-chip" role="radio" data-sound-pick="${s}" aria-checked="${String(s === sound)}">${SOUND_TEXT[s].name}</button>`)}
           </div>
-          <label class="ambient-volume"><span>Ses</span>
+          <label class="ambient-volume"><span>${t("Ses")}</span>
             <input type="range" min="0" max="100" step="1" value="${Math.round(ambientVolume() * 100)}" data-ambient-volume aria-label="${SOUND_TEXT[sound].volume}">
           </label>
           <button type="button" class="ambient-lock" data-ambient-lock>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
-            Kaset Kilit Modu · tam ekran
+            ${t("Kaset Kilit Modu · tam ekran")}
           </button>
         </div>`;
     }
@@ -190,14 +194,14 @@ function secondaryActions(item, state, primaryKind) {
       return html`
         <form class="try-option try-calendar" data-calendar="${index}" ${primaryKind === "calendar" && index === firstCalendar ? html`id="dene-takvim"` : ""}>
           <strong>${action.label}</strong>
-          <small>${action.minutes} dakikalık “${action.title}” etkinliği</small>
-          <label class="field">Ne zaman?
+          <small>${t("{n} dakikalık “{title}” etkinliği", { n: action.minutes, title: action.title })}</small>
+          <label class="field">${t("Ne zaman?")}
             <input type="datetime-local" name="start" value="${defaultStart(action)}" required>
           </label>
           <div class="calendar-actions">
-            <button class="button dark" type="submit">${isNative ? "Takvime Ekle" : "Apple / Outlook (.ics) İndir"}</button>
+            <button class="button dark" type="submit">${isNative ? t("Takvime Ekle") : t("Apple / Outlook (.ics) İndir")}</button>
             <a class="calendar-alt" data-google-calendar target="_blank" rel="noopener"
-              href="${googleCalendarUrl(calendarEvent(item, action, new Date(defaultStart(action))))}">${isNative ? "Google Takvim ↗" : "Google Takvim'de Aç ↗"}</a>
+              href="${googleCalendarUrl(calendarEvent(item, action, new Date(defaultStart(action))))}">${isNative ? t("Google Takvim ↗") : t("Google Takvim'de Aç ↗")}</a>
           </div>
           <p class="try-status calendar-status" role="status" data-calendar-status></p>
         </form>`;
@@ -207,20 +211,20 @@ function secondaryActions(item, state, primaryKind) {
     const total = action.prompts.length;
     return html`
       <div class="try-option try-reflect" data-worksheet style="${accentStyle(item)}">
-        <strong>Kendine sor</strong>
-        <ol class="ws-stack" data-stack aria-label="Çalışma kartları">${action.prompts.map((prompt, i) => html`
+        <strong>${t("Kendine sor")}</strong>
+        <ol class="ws-stack" data-stack aria-label="${t("Çalışma kartları")}">${action.prompts.map((prompt, i) => html`
           <li class="ws-card${i === 0 ? " is-front" : ""}" style="--offset:${i}" data-offset="${i}" ${i === 0 ? "" : html`inert aria-hidden="true"`}>
             <span class="ws-count">${i + 1} / ${total}</span>
             <label for="cevap-${index}-${i}">${prompt}</label>
             <textarea id="cevap-${index}-${i}" class="note" rows="3" data-answer="${i}"
-              placeholder="Buraya not alabilir veya kendi defterine yazabilirsin...">${answers[i] ?? ""}</textarea>
+              placeholder="${t("Buraya not alabilir veya kendi defterine yazabilirsin...")}">${answers[i] ?? ""}</textarea>
           </li>`)}</ol>
         ${total > 1 ? html`
-          <div class="ws-dots" role="group" aria-label="Kart seç">${action.prompts.map((_, i) => html`
-            <button type="button" class="ws-dot" data-card-go="${i}" aria-label="Kart ${i + 1} / ${total}" aria-current="${String(i === 0)}"><i></i></button>`)}
+          <div class="ws-dots" role="group" aria-label="${t("Kart seç")}">${action.prompts.map((_, i) => html`
+            <button type="button" class="ws-dot" data-card-go="${i}" aria-label="${t("Kart {n} / {total}", { n: i + 1, total })}" aria-current="${String(i === 0)}"><i></i></button>`)}
           </div>
-          <p class="ws-hint" aria-hidden="true"><span class="ws-hint-arrow">←</span> Sola kaydır</p>` : ""}
-        <button type="button" class="worksheet-clear" data-worksheet-clear ${answers.some(Boolean) ? "" : "disabled"}>Temizle · yeni oturum</button>
+          <p class="ws-hint" aria-hidden="true"><span class="ws-hint-arrow">←</span> ${t("Sola kaydır")}</p>` : ""}
+        <button type="button" class="worksheet-clear" data-worksheet-clear ${answers.some(Boolean) ? "" : "disabled"}>${t("Temizle · yeni oturum")}</button>
       </div>`;
   });
 }
@@ -243,7 +247,7 @@ export function strategyView(slug, startStep = 1) {
     html: html`
       <div class="reader" data-reader>
         <header class="topbar reader-bar">
-          <a class="icon-button" href="#/" data-replace aria-label="Ana sayfaya dön">
+          <a class="icon-button" href="#/" data-replace aria-label="${t("Ana sayfaya dön")}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
           </a>
           <div class="read-progress" aria-hidden="true">
@@ -255,13 +259,13 @@ export function strategyView(slug, startStep = 1) {
         <div class="reader-scroll" data-scroll>
           <header class="reader-hero strategy-hero" style="${accentStyle(item)}">
             <h1 tabindex="-1" data-autofocus>${item.title}</h1>
-            <p class="issue">${CATEGORIES[item.category]} · ${item.minutes} dk okuma</p>
+            <p class="issue">${CATEGORIES[item.category]} · ${t("{n} dk okuma", { n: item.minutes })}</p>
             <p class="summary">${item.summary}</p>
-            ${item.person ? html`<p class="person">Kaynak kişi · ${item.person}</p>` : ""}
+            ${item.person ? html`<p class="person">${t("Kaynak kişi")} · ${item.person}</p>` : ""}
             <button type="button" class="deck-button reader-deck" data-ambience-deck data-tape-toggle
-              aria-pressed="${inserted}" aria-label="Kaseti tak ya da çıkar: Moda Gir ambiyansı">
-              ${deck({ state: inserted ? "playing" : "open", label: "Kaset çalar" })}
-              <span class="deck-hint" data-ambience-label data-on="Kaseti çıkar" data-off="Kaseti tak">${inserted ? "Kaseti çıkar" : "Kaseti tak"}</span>
+              aria-pressed="${inserted}" aria-label="${t("Kaseti tak ya da çıkar: Moda Gir ambiyansı")}">
+              ${deck({ state: inserted ? "playing" : "open", label: t("Kaset çalar") })}
+              <span class="deck-hint" data-ambience-label data-on="${t("Kaseti çıkar")}" data-off="${t("Kaseti tak")}">${inserted ? t("Kaseti çıkar") : t("Kaseti tak")}</span>
             </button>
           </header>
 
@@ -273,20 +277,20 @@ export function strategyView(slug, startStep = 1) {
                 <div class="prose">${paragraphs(item.steps[step.key].body).map(p => html`<p>${p}</p>`)}</div>
               </li>`)}
             <li class="flow-card flow-try" data-step="4" id="dene">
-              <p class="flow-label">Dene</p>
+              <p class="flow-label">${t("Dene")}</p>
               <h2>${tryStep.title}</h2>
               <div class="prose">${paragraphs(tryStep.body).map(p => html`<p>${p}</p>`)}</div>
               ${webShowcase ? appTryCard() : secondaryActions(item, state, primary.kind)}
               ${webShowcase || primary.kind === "done" ? "" : html`
                 <button type="button" class="done-toggle" data-done aria-pressed="${Boolean(progress.done)}">
-                  ${progress.done ? "✓ Denendi" : "Denedim olarak işaretle"}
+                  ${progress.done ? t("✓ Denendi") : t("Denedim olarak işaretle")}
                 </button>`}
             </li>
           </ol>
 
           ${item.source ? html`
             <aside class="source">
-              <p class="label">Kaynak</p>
+              <p class="label">${t("Kaynak")}</p>
               ${item.source.note ? html`<p>${item.source.note}</p>` : ""}
               ${safeLink(item.source.url) ? html`<a class="source-link" href="${safeLink(item.source.url)}" target="_blank" rel="noopener">${sourceLinkLabel(item.source.url)}</a>` : ""}
             </aside>` : ""}
@@ -296,20 +300,20 @@ export function strategyView(slug, startStep = 1) {
                 ${cover(themeOf(next), "cover-art", "xMaxYMid slice")}
               </span>
               <span class="next-body">
-                <small>Sıradaki strateji</small>
+                <small>${t("Sıradaki strateji")}</small>
                 <strong>${next.title}</strong>
-                <span>${CATEGORIES[next.category]} · ${next.minutes} dk okuma</span>
+                <span>${CATEGORIES[next.category]} · ${t("{n} dk okuma", { n: next.minutes })}</span>
               </span>
               ${icon("arrow", "next-arrow")}
             </a>` : ""}
-          ${item.sample ? html`<p class="sample-note">Örnek içerik</p>` : ""}
+          ${item.sample ? html`<p class="sample-note">${t("Örnek içerik")}</p>` : ""}
         </div>
 
-        ${webShowcase ? appCtaBar("Bu stratejiyi Moda Gir iOS uygulamasında uygula") : html`
+        ${webShowcase ? appCtaBar(t("Bu stratejiyi Moda Gir iOS uygulamasında uygula")) : html`
           <footer class="cta-bar">
             <button type="button" class="cta" data-primary>
               <span class="tape-play" aria-hidden="true">▶</span>
-              <span class="cta-text"><strong><span class="cta-step">Dene —</span> <span data-cta-label>${primary.label}</span></strong><small>${primary.meta}</small></span>
+              <span class="cta-text"><strong><span class="cta-step">${t("Dene —")}</span> <span data-cta-label>${primary.label}</span></strong><small>${primary.meta}</small></span>
             </button>
           </footer>`}
       </div>`,
@@ -355,7 +359,7 @@ export function strategyView(slug, startStep = 1) {
 
       const startFocus = () => {
         if (currentSession()) {
-          if (!confirm("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?")) return;
+          if (!confirm(t("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?"))) return;
           finishSession(false);
         }
         const { action } = primary;
@@ -371,7 +375,7 @@ export function strategyView(slug, startStep = 1) {
       const runSilence = async () => {
         if (!silenceButton || silenceButton.disabled) return;
         silenceButton.disabled = true;
-        silenceStatusLine.textContent = "Rahatsız Etme açılıyor…";
+        silenceStatusLine.textContent = t("Rahatsız Etme açılıyor…");
         const state = await quickSilence(item.slug);
         silenceStatusLine.innerHTML = String(silenceStatus(state));
         silenceButton.disabled = false;
@@ -402,7 +406,7 @@ export function strategyView(slug, startStep = 1) {
       const unsubscribeAmbient = onAmbientChange(playing => showAmbient(playing && isPlaying(item.slug)));
       const playSound = () => {
         if (startAmbient(item.slug, soundOf(item, ambientAction))) soundStartedAt = Date.now();
-        else ambientBox?.querySelector("[data-ambient-hint]")?.replaceChildren("Bu cihaz sesi oynatamıyor.");
+        else ambientBox?.querySelector("[data-ambient-hint]")?.replaceChildren(t("Bu cihaz sesi oynatamıyor."));
       };
       const toggleAmbientSound = () => {
         if (isPlaying(item.slug)) stopAmbient();
@@ -425,11 +429,11 @@ export function strategyView(slug, startStep = 1) {
       const openSoundLock = () => {
         if (!isPlaying(item.slug)) playSound();
         openShield({
-          title: `${SOUND_TEXT[soundOf(item, ambientAction)].name} kaseti`,
+          title: t("{name} kaseti", { name: SOUND_TEXT[soundOf(item, ambientAction)].name }),
           line: () => {
             if (!isPlaying(item.slug)) return null;
             const minutes = Math.floor((Date.now() - soundStartedAt) / 60_000);
-            return minutes < 1 ? "Süre sınırı yok · yeni başladı" : `Süre sınırı yok · ${minutes} dk`;
+            return minutes < 1 ? t("Süre sınırı yok · yeni başladı") : t("Süre sınırı yok · {n} dk", { n: minutes });
           },
         });
       };
@@ -442,9 +446,9 @@ export function strategyView(slug, startStep = 1) {
           if (!isPlaying(item.slug)) return;
           if (away < AWAY_MS) { resumeAmbient(); return; }
           showAwayCard({
-            title: "Kaset duraklatıldı",
-            text: "Zihnini bölen uygulamayı kapatıp kaldığın yerden devam et.",
-            ok: "Kaldığın yerden devam et",
+            title: t("Kaset duraklatıldı"),
+            text: t("Zihnini bölen uygulamayı kapatıp kaldığın yerden devam et."),
+            ok: t("Kaldığın yerden devam et"),
             onOk: resumeAmbient,
             lock: openSoundLock,
           });
@@ -510,12 +514,12 @@ export function strategyView(slug, startStep = 1) {
         saveCalendarEvent(calendarEvent(item, action, start))
           .then(mode => {
             haptic("success");
-            status.innerHTML = String(html`<strong>✓ ${action.title} bloklandı · ${block}</strong><small>${CALENDAR_NEXT[mode]}</small>`);
+            status.innerHTML = String(html`<strong>✓ ${t("{title} bloklandı", { title: action.title })} · ${block}</strong><small>${CALENDAR_NEXT[mode]}</small>`);
           })
           .catch(error => {
             status.textContent = error instanceof CalendarCancelled
-              ? "Takvime eklenmedi; etkinlik ekranını kapattın. İstediğin zaman yeniden dene."
-              : "Takvime eklenmedi. İstersen yeniden dene ya da Google Takvim'i kullan.";
+              ? t("Takvime eklenmedi; etkinlik ekranını kapattın. İstediğin zaman yeniden dene.")
+              : t("Takvime eklenmedi. İstersen yeniden dene ya da Google Takvim'i kullan.");
           });
       }));
 

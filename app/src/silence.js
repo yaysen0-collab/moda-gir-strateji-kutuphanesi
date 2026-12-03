@@ -6,12 +6,14 @@ import { registerPlugin } from "@capacitor/core";
 import { App } from "@capacitor/app";
 import { getState, setSetting, update } from "./store.js";
 import { platform } from "./device.js";
+import { t } from "./i18n.js";
 
 const FocusMode = registerPlugin("FocusMode", {
   web: () => ({ getStatus: async () => ({ platform: "web" }) }),
 });
 
-export const SHORTCUT_NAME = "Moda Gir Odak";
+// The shortcut the user builds by hand (views/silence-setup.js); its name follows the app language.
+export const SHORTCUT_NAME = t("Moda Gir Odak");
 const RETURN_URL = "modagir://odak";
 const FILTER_WINDOW_MS = 15 * 60_000;
 

@@ -3,6 +3,7 @@
 // No image files; the motion is CSS transforms only (see .move-* in styles/app.css) and the
 // figure stands still when reduced motion is on.
 import { raw } from "./html.js";
+import { t } from "./i18n.js";
 
 // The figure is drawn standing, side view facing right. Joints are nested groups so each
 // rotation is relative to its parent: ankle → shin → knee → thigh → hip → torso → shoulder → arm.
@@ -27,10 +28,10 @@ export const SQUAT_FIGURE = raw(`
   </g>
 </svg>`);
 
-const secondsText = seconds => (seconds % 60 ? `${seconds} sn` : `${seconds / 60} dk`);
-export const moveMeta = action => `${secondsText(action.seconds)} · tam ekran kaset`;
+const secondsText = seconds => (seconds % 60 ? t("{n} sn", { n: seconds }) : t("{n} dk", { n: seconds / 60 }));
+export const moveMeta = action => `${secondsText(action.seconds)} · ${t("tam ekran kaset")}`;
 export const moveLength = ({ seconds }) =>
-  seconds % 60 ? `${seconds} saniyelik hareket kaseti` : `${seconds / 60} dakikalık hareket kaseti`;
+  seconds % 60 ? t("{n} saniyelik hareket kaseti", { n: seconds }) : t("{n} dakikalık hareket kaseti", { n: seconds / 60 });
 
 // One movement tape at a time, kept outside the view so pausing (an in-place update) and a
 // quick re-render keep it. { slug, seconds, endAt, pausedRemaining }

@@ -1,5 +1,6 @@
 // "Tüm stratejiler": search + topic filter + two-column visual grid. Scales to any count.
 import { html } from "../html.js";
+import { t } from "../i18n.js";
 import { CATEGORIES, randomStrategy, search, strategies } from "../content.js";
 import { getState } from "../store.js";
 import { strategyTile } from "../cards.js";
@@ -23,21 +24,21 @@ export function strategiesView(params) {
     html: html`
       <div class="screen list-screen" data-scroll>
         <header class="list-head">
-          <p class="label">Stratejiler</p>
-          <h1 tabindex="-1" data-autofocus>Stratejileri keşfet</h1>
-          <p class="hint">Adım adım uygulanabilir odaklanma teknikleri. Okuduktan sonra Dene ile tek dokunuşla başla.</p>
+          <p class="label">${t("Stratejiler")}</p>
+          <h1 tabindex="-1" data-autofocus>${t("Stratejileri keşfet")}</h1>
+          <p class="hint">${t("Adım adım uygulanabilir odaklanma teknikleri. Okuduktan sonra Dene ile tek dokunuşla başla.")}</p>
         </header>
         <div class="search">
-          <label class="visually-hidden" for="arama">Strateji ara</label>
+          <label class="visually-hidden" for="arama">${t("Strateji ara")}</label>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="arama" type="search" placeholder="Ne istiyorsun? Örn. odaklanmak" value="${query}"
+          <input id="arama" type="search" placeholder="${t("Ne istiyorsun? Örn. odaklanmak")}" value="${query}"
             enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false">
         </div>
-        <div class="chips" role="group" aria-label="Konuya göre süz">
-          <button type="button" class="chip chip-random" data-random aria-label="Rastgele strateji aç">
+        <div class="chips" role="group" aria-label="${t("Konuya göre süz")}">
+          <button type="button" class="chip chip-random" data-random aria-label="${t("Rastgele strateji aç")}">
             ${icon("shuffle", "chip-random-icon")}
           </button>
-          ${chip("", "Tümü")}
+          ${chip("", t("Tümü"))}
           ${presentCategories.map(key => chip(key, CATEGORIES[key]))}
         </div>
         <p class="results" data-results role="status"></p>
@@ -52,7 +53,7 @@ export function strategiesView(params) {
       const renderGrid = () => {
         const found = search(query, category);
         grid.innerHTML = found.map(item => strategyTile(item, state, "grid").toString()).join("");
-        results.textContent = found.length ? `${found.length} strateji` : "Bu aramayla eşleşen bir strateji yok.";
+        results.textContent = found.length ? t("{n} strateji", { n: found.length }) : t("Bu aramayla eşleşen bir strateji yok.");
         root.querySelectorAll(".chip[data-category]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.category === category)));
       };
 

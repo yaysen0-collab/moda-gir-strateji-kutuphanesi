@@ -1,5 +1,36 @@
 // Read-only access to the bundled strategy library (content/strategies.json).
-import data from "@content/strategies.json";
+// In English, the text fields come from content/en/*.json (matched by id) over the Turkish file.
+import trData from "@content/strategies.json";
+import enStrategies from "@content/en/strategies.json";
+import enArticles from "@content/en/articles.json";
+import { LOCALE, isEnglish, t } from "./i18n.js";
+
+const isObject = value => value && typeof value === "object" && !Array.isArray(value);
+
+/** `base` with the text in `over` laid on top: objects key by key, lists of objects by position. */
+function overlay(base, over) {
+  if (over === undefined) return base;
+  if (Array.isArray(base) && Array.isArray(over)) {
+    return base.every(isObject) ? base.map((item, i) => overlay(item, over[i])) : over;
+  }
+  if (isObject(base) && isObject(over)) {
+    const out = { ...base };
+    for (const [key, value] of Object.entries(over)) out[key] = overlay(base[key], value);
+    return out;
+  }
+  return over;
+}
+
+/** Items in the app language. A missing English entry keeps the Turkish one (and says so in dev). */
+function localize(items, texts) {
+  if (!isEnglish) return items;
+  return items.map(item => {
+    if (!texts[item.id] && import.meta.env.DEV) console.warn(`[i18n] no English content for ${item.id}`);
+    return overlay(item, texts[item.id]);
+  });
+}
+
+const data = { ...trData, strategies: localize(trData.strategies, enStrategies.strategies) };
 
 const coverFiles = import.meta.glob("@content/kapaklar/*.{jpg,png,webp}", {
   eager: true, query: "?url", import: "default",
@@ -9,23 +40,24 @@ const coverUrls = Object.fromEntries(
 );
 
 export const STEPS = [
-  { key: "discover", name: "Keşfet" },
-  { key: "understand", name: "Anla" },
-  { key: "adapt", name: "Kendine Uyarla", short: "Uyarla" },
-  { key: "try", name: "Dene" },
+  { key: "discover", name: t("Keşfet") },
+  { key: "understand", name: t("Anla") },
+  { key: "adapt", name: t("Kendine Uyarla"), short: t("Uyarla") },
+  { key: "try", name: t("Dene") },
 ];
 
+// Keys are ids in the content and the address (?kategori=…); only the names are translated.
 export const CATEGORIES = {
-  "odaklanma": "Odaklanma",
-  "karar-verme": "Karar Verme",
-  "ogrenme": "Öğrenme",
-  "zaman-yonetimi": "Zaman Yönetimi",
-  "disiplin": "Disiplin",
-  "yaraticilik": "Yaratıcılık",
+  "odaklanma": t("Odaklanma"),
+  "karar-verme": t("Karar Verme"),
+  "ogrenme": t("Öğrenme"),
+  "zaman-yonetimi": t("Zaman Yönetimi"),
+  "disiplin": t("Disiplin"),
+  "yaraticilik": t("Yaratıcılık"),
 };
 
 export function normalize(value) {
-  return value.toLocaleLowerCase("tr").normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ı", "i");
+  return value.toLocaleLowerCase(LOCALE).normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ı", "i");
 }
 
 export const strategies = data.strategies.map(item => ({
@@ -39,7 +71,9 @@ export const strategies = data.strategies.map(item => ({
 export const bySlug = new Map(strategies.map(item => [item.slug, item]));
 export const byId = new Map(strategies.map(item => [item.id, item]));
 
-const FILLER = new Set(["bir", "icin", "daha", "nasil", "ne", "istiyorum", "bana", "mi", "ama"]);
+const FILLER = new Set(isEnglish
+  ? ["a", "an", "the", "to", "for", "how", "what", "i", "want", "me", "my", "do", "can", "more", "and", "but", "is"]
+  : ["bir", "icin", "daha", "nasil", "ne", "istiyorum", "bana", "mi", "ama"]);
 
 export function search(query, category) {
   const terms = (normalize(query).match(/[\p{L}\p{N}]+/gu) || []).filter(term => !FILLER.has(term));
@@ -57,7 +91,7 @@ const RESEARCH_HOSTS = /(^|\.)(doi\.org|scholar\.google\.com|pubmed\.ncbi\.nlm\.
 export function sourceLinkLabel(url) {
   let host = "";
   try { host = new URL(url).hostname; } catch { /* not a URL */ }
-  return RESEARCH_HOSTS.test(host) ? "Araştırmayı İncele ↗" : "Kaynağı İncele ↗";
+  return RESEARCH_HOSTS.test(host) ? t("Araştırmayı İncele ↗") : t("Kaynağı İncele ↗");
 }
 
 /** Today's strategy: the same one all day, the next one tomorrow (the daily reminder opens it). */
@@ -79,10 +113,10 @@ export function randomStrategy() {
 // ---------------------------------------------------------------- özgün içerikler (content/articles.json)
 import articleData from "@content/articles.json";
 
-export const ARTICLE_KINDS = { hikaye: "Hikâye", kitap: "Kitap notu", makale: "Makale" };
+export const ARTICLE_KINDS = { hikaye: t("Hikâye"), kitap: t("Kitap notu"), makale: t("Makale") };
 
 // "hidden": true olan içerik geçici olarak gösterilmez (content/articles.json).
-export const articles = articleData.articles.filter(item => !item.hidden);
+export const articles = localize(articleData.articles.filter(item => !item.hidden), enArticles.articles);
 export const articleBySlug = new Map(articles.map(item => [item.slug, item]));
 
 /**

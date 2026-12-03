@@ -12,6 +12,7 @@
 // after a start (GRACE_MS) don't count. Screen lock looks the same as leaving to the WebView, so
 // the focus timer is never paused by this: putting the phone face down must stay the right move.
 import { html, raw } from "./html.js";
+import { t } from "./i18n.js";
 import { haptic, keepAwake, keptAwake } from "./device.js";
 
 const HOLD_MS = 1000;
@@ -38,18 +39,18 @@ export function openShield({ title, line, onClose }) {
   layer.className = "shield";
   layer.setAttribute("role", "dialog");
   layer.setAttribute("aria-modal", "true");
-  layer.setAttribute("aria-label", "Kaset Kilit Modu");
+  layer.setAttribute("aria-label", t("Kaset Kilit Modu"));
   layer.innerHTML = String(html`
     <div class="shield-body">
       ${REELS}
       <p class="shield-kicker">Kaset Kilit Modu</p>
       <p class="shield-title">${title}</p>
       <p class="shield-line" data-shield-line aria-live="off">${line() ?? ""}</p>
-      <p class="shield-hint">Telefonu ekranı aşağı bakacak şekilde bırak. Bildirimler susuk, iş masada seni bekliyor.</p>
+      <p class="shield-hint">${t("Telefonu ekranı aşağı bakacak şekilde bırak. Bildirimler susuk, iş masada seni bekliyor.")}</p>
     </div>
     <button type="button" class="shield-unlock" data-shield-unlock>
       <span class="shield-unlock-fill" aria-hidden="true"></span>
-      <span class="shield-unlock-text">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0"/></svg>')}Kilidi açmak için basılı tut</span>
+      <span class="shield-unlock-text">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0"/></svg>')}${t("Kilidi açmak için basılı tut")}</span>
     </button>`);
 
   const lineEl = layer.querySelector("[data-shield-line]");
@@ -129,12 +130,12 @@ export function showAwayCard({ title, text, ok, onOk, lock }) {
   layer.innerHTML = String(html`
     <div class="guide-backdrop" data-away-close></div>
     <section class="guide-card away-card" role="dialog" aria-modal="true" aria-labelledby="away-title">
-      <button type="button" class="guide-x" data-away-close aria-label="Kapat">×</button>
+      <button type="button" class="guide-x" data-away-close aria-label="${t("Kapat")}">×</button>
       <span class="away-icon" aria-hidden="true">${raw('<svg viewBox="0 0 24 24"><path d="M9 6.5v11M15 6.5v11"/></svg>')}</span>
       <h2 id="away-title" tabindex="-1">${title}</h2>
       <p class="away-text">${text}</p>
       <button type="button" class="button big guide-ok" data-away-ok>${ok}</button>
-      ${lock ? html`<button type="button" class="guide-more away-lock" data-away-lock>Kaset Kilit Modu'na geç ›</button>` : ""}
+      ${lock ? html`<button type="button" class="guide-more away-lock" data-away-lock>${t("Kaset Kilit Modu'na geç ›")}</button>` : ""}
     </section>`);
   const close = () => closeAwayCard();
   const onKey = event => { if (event.key === "Escape") { close(); onOk?.(); } };

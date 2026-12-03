@@ -3,6 +3,7 @@ import "@fontsource-variable/dm-sans";
 import "./styles/app.css";
 
 import { html, raw } from "./html.js";
+import { t } from "./i18n.js";
 import { currentSession, finishSession, startSession } from "./timer.js";
 import { connectSilence } from "./silence.js";
 import { silenceSetupView } from "./views/silence-setup.js";
@@ -35,7 +36,7 @@ const ROUTES = [
   // in a browser these addresses show the "Moda Gir uygulamasında dene" screen instead.
   [/^\/odak$/, () => (webShowcase ? appOnlyView() : focusView())],
   [/^\/odak\/sessiz$/, () => (webShowcase ? appOnlyView() : silenceSetupView())],
-  [/^\/hareket\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: "Stratejiye dön" }) : moveView(slug))],
+  [/^\/hareket\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: t("Stratejiye dön") }) : moveView(slug))],
   // Daily reminder and Siri / lock screen shortcut (iPhone); the web shows the app card.
   [/^\/hatirlatici$/, () => (webShowcase ? appOnlyView() : remindersView())],
   // The daily reminder and the "Moda Gir" Siri shortcut land here: today's strategy, at its Dene step.
@@ -46,16 +47,17 @@ const ROUTES = [
 
 // Home (welcome station), strategies to try, original reading. No accounts, no empty profile screens.
 const TABS = [
-  { id: "ana", href: "#/", label: "Ana Sayfa",
+  { id: "ana", href: "#/", label: t("Ana Sayfa"),
     icon: '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5M10 20v-5.5h4V20"/>' },
-  { id: "stratejiler", href: "#/stratejiler", label: "Stratejiler",
+  { id: "stratejiler", href: "#/stratejiler", label: t("Stratejiler"),
     icon: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="8.5" cy="11.5" r="2"/><circle cx="15.5" cy="11.5" r="2"/><path d="M10.5 11.5h3M7 18l1.5-3h7L17 18"/>' },
-  { id: "icerikler", href: "#/icerikler", label: "Özgün İçerikler",
+  { id: "icerikler", href: "#/icerikler", label: t("Özgün İçerikler"),
     icon: '<path d="M3 5.5c3-1.2 6-1 9 1.2 3-2.2 6-2.4 9-1.2v13c-3-1.2-6-1-9 1.2-3-2.2-6-2.4-9-1.2z"/><path d="M12 6.7v13.2"/>' },
 ];
 
 const viewRoot = document.getElementById("view");
 const tabbar = document.getElementById("tabbar");
+tabbar.setAttribute("aria-label", t("Ana sekmeler"));
 let cleanup = null;
 let lastPath = null;
 

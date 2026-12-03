@@ -1,5 +1,6 @@
 // One place for what the About screen, the feedback form and the privacy notes say.
 import { version } from "../package.json";
+import { BRAND, isEnglish, t } from "./i18n.js";
 
 export const APP_VERSION = version;
 export const SUPPORT_EMAIL = "iletisim@modagir.app";
@@ -17,31 +18,32 @@ export const APP_STORE_URL = "";
 export const APP_WAITLIST_URL = "";
 
 // Web'deki tam metinler (App Store Connect'teki gizlilik politikası URL'si de bu adres).
-export const PRIVACY_URL = "https://modagir.app/gizlilik";
-export const TERMS_URL = "https://modagir.app/kullanim-kosullari";
+// English: the site's /en pages (en/privacy.html, en/terms.html).
+export const PRIVACY_URL = isEnglish ? "https://modagir.app/en/privacy" : "https://modagir.app/gizlilik";
+export const TERMS_URL = isEnglish ? "https://modagir.app/en/terms" : "https://modagir.app/kullanim-kosullari";
 
-export const TAGLINE ="Odaklanma & Başlama İstasyonu";
+export const TAGLINE = t("Odaklanma & Başlama İstasyonu");
 
 // First-launch card (views/station.js): how Moda Gir differs from a timer, and why it doesn't
 // lock other apps. The website's "Nasıl çalışır?" says the same (web_sablon.py, web-icerik-aktar.py).
 export const WELCOME_COMPARE = [
-  { name: "Sıradan sayaçlar (Pomodoro / Forest)", text: "Zaten masaya oturmuşken süre tutar; başlamakta zorlanıyorsan işe yaramaz." },
-  { name: "Moda Gir", us: true, text: "Çalışırken açık duran bir kronometre değil: masaya oturamadığın o ilk 30 saniyelik direnci kıran, tek tuşla Rahatsız Etme'yi açan ve 27+ bilimsel stratejiyle sana özel başlama ritüeli kuran bir odak istasyonu." },
+  { name: t("Sıradan sayaçlar (Pomodoro / Forest)"), text: t("Zaten masaya oturmuşken süre tutar; başlamakta zorlanıyorsan işe yaramaz.") },
+  { name: BRAND, us: true, text: t("Çalışırken açık duran bir kronometre değil: masaya oturamadığın o ilk 30 saniyelik direnci kıran, tek tuşla Rahatsız Etme'yi açan ve 27+ bilimsel stratejiyle sana özel başlama ritüeli kuran bir odak istasyonu.") },
 ];
 export const WELCOME_NO_LOCK =
-  "Diğer uygulamaları teknik olarak kilitlemeyiz; Rahatsız Etme modu, fiziksel uzaklaştırma ve iOS Kestirme kilidiyle telefonu masadan tamamen ayırmayı hedefleriz.";
+  t("Diğer uygulamaları teknik olarak kilitlemeyiz; Rahatsız Etme modu, fiziksel uzaklaştırma ve iOS Kestirme kilidiyle telefonu masadan tamamen ayırmayı hedefleriz.");
 
 // Short form, shown on the home screen footer.
 export const PRIVACY_SHORT =
-  "Moda Gir hesap veya giriş gerektirmez. Çalışma kartlarına yazdığınız tüm notlar, odak geçmişiniz ve tercihleriniz yalnızca kendi cihazınızda saklanır; hiçbir sunucuya gönderilmez ve üçüncü taraflarla paylaşılmaz.";
+  t("Moda Gir hesap veya giriş gerektirmez. Çalışma kartlarına yazdığınız tüm notlar, odak geçmişiniz ve tercihleriniz yalnızca kendi cihazınızda saklanır; hiçbir sunucuya gönderilmez ve üçüncü taraflarla paylaşılmaz.");
 
 // Full policy, shown on the About screen (and mirrored in public/gizlilik.html for the store URL).
 export const PRIVACY_POLICY = [
-  ["Özet", "Moda Gir hesap, giriş veya kayıt istemez. Kişisel veri toplamaz, reklam göstermez, analiz ya da izleme (tracking) aracı kullanmaz."],
-  ["Cihazında kalanlar", "Çalışma kartı notların, odak oturumu geçmişin ve tercihlerin (ör. ses, Rahatsız Etme ayarı) yalnızca bu cihazda saklanır: uygulamada cihazın uygulama depolamasında, tarayıcıda localStorage içinde. Bu veriler hiçbir sunucuya gönderilmez ve üçüncü taraflarla paylaşılmaz. Uygulamayı silmek ya da tarayıcı verilerini temizlemek hepsini kalıcı olarak siler."],
-  ["İzinler", "Bildirim izni yalnızca odak oturumu bittiğinde haber vermek ve (açarsan) seçtiğin saatte günlük odak hatırlatıcısını göstermek için kullanılır; hatırlatıcı cihazında planlanır, hiçbir sunucudan gönderilmez. Takvime ekleme, cihazının kendi takvim ekranını ya da bir takvim dosyasını açar; Moda Gir takvimini okumaz."],
-  ["Geri bildirim", "Geri bildirim formunu gönderdiğinde mesajın e-posta uygulamanda hazır olarak açılır; yalnızca sen Gönder'e dokunursan, yazdığın mesaj (ve istersen e-posta adresin) bize ulaşır. Bu e-postaları yalnızca yanıt vermek ve uygulamayı geliştirmek için kullanırız."],
-  ["Çocuklar", "Moda Gir çocuklara yönelik değildir ve kimseden bilerek kişisel veri toplamaz."],
-  ["Web sitesi ve çerez tercihleri", "Bu politika iOS uygulaması içindir; uygulamada hiçbir analiz ya da izleme aracı kullanılmaz. modagir.app web sitesinde ise yalnızca çerez bildiriminde “Kabul Et” dersen Umami Analytics ile anonim, çerezsiz ziyaret istatistiği tutulur. Ayrıntılar ve KVKK aydınlatma metni: modagir.app/gizlilik"],
-  ["İletişim", `Veri sorumlusu: Ayşen Yeşil (Moda Gir), Adapazarı / Sakarya. Sorular ve silme talepleri için: ${SUPPORT_EMAIL}`],
+  [t("Özet"), t("Moda Gir hesap, giriş veya kayıt istemez. Kişisel veri toplamaz, reklam göstermez, analiz ya da izleme (tracking) aracı kullanmaz.")],
+  [t("Cihazında kalanlar"), t("Çalışma kartı notların, odak oturumu geçmişin ve tercihlerin (ör. ses, Rahatsız Etme ayarı) yalnızca bu cihazda saklanır: uygulamada cihazın uygulama depolamasında, tarayıcıda localStorage içinde. Bu veriler hiçbir sunucuya gönderilmez ve üçüncü taraflarla paylaşılmaz. Uygulamayı silmek ya da tarayıcı verilerini temizlemek hepsini kalıcı olarak siler.")],
+  [t("İzinler"), t("Bildirim izni yalnızca odak oturumu bittiğinde haber vermek ve (açarsan) seçtiğin saatte günlük odak hatırlatıcısını göstermek için kullanılır; hatırlatıcı cihazında planlanır, hiçbir sunucudan gönderilmez. Takvime ekleme, cihazının kendi takvim ekranını ya da bir takvim dosyasını açar; Moda Gir takvimini okumaz.")],
+  [t("Geri bildirim"), t("Geri bildirim formunu gönderdiğinde mesajın e-posta uygulamanda hazır olarak açılır; yalnızca sen Gönder'e dokunursan, yazdığın mesaj (ve istersen e-posta adresin) bize ulaşır. Bu e-postaları yalnızca yanıt vermek ve uygulamayı geliştirmek için kullanırız.")],
+  [t("Çocuklar"), t("Moda Gir çocuklara yönelik değildir ve kimseden bilerek kişisel veri toplamaz.")],
+  [t("Web sitesi ve çerez tercihleri"), t("Bu politika iOS uygulaması içindir; uygulamada hiçbir analiz ya da izleme aracı kullanılmaz. modagir.app web sitesinde ise yalnızca çerez bildiriminde “Kabul Et” dersen Umami Analytics ile anonim, çerezsiz ziyaret istatistiği tutulur. Ayrıntılar ve KVKK aydınlatma metni: modagir.app/gizlilik")],
+  [t("İletişim"), t("Veri sorumlusu: Ayşen Yeşil (Moda Gir), Adapazarı / Sakarya. Sorular ve silme talepleri için: {email}", { email: SUPPORT_EMAIL })],
 ];

@@ -1,4 +1,5 @@
 import { html, raw } from "../html.js";
+import { t } from "../i18n.js";
 import { sessionOrigin } from "../content.js";
 import {
   acknowledgeSilence, currentSession, finishSession, formatClock, isPaused,
@@ -15,26 +16,26 @@ import {
 // Status ("shortcut") is shown quietly; a request is a single tap, and once the user has confirmed
 // or dismissed it (settings.silenceAck, saved on the device) it is never shown again.
 const MOON = '<svg class="silence-pill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
-const DISMISS = html`<button type="button" class="silence-pill-x" data-silence-dismiss aria-label="Bir daha gösterme">×</button>`;
+const DISMISS = html`<button type="button" class="silence-pill-x" data-silence-dismiss aria-label="${t("Bir daha gösterme")}">×</button>`;
 
 function silencePill(session) {
   if (isPaused(session) || !session.silence || session.silenceSeen) return "";
   const state = session.silenceState;
   const moon = raw(MOON);
   if (state === "shortcut") {
-    return html`<p class="silence-pill is-on" role="status">${moon}<span>Rahatsız Etme açık</span></p>`;
+    return html`<p class="silence-pill is-on" role="status">${moon}<span>${t("Rahatsız Etme açık")}</span></p>`;
   }
   if (silenceAcknowledged()) return "";
   let action = "";
   if (state === "ios-setup") {
-    action = html`<a class="silence-pill-main" href="#/odak/sessiz">${moon}<span>Odak'ı otomatik aç: kestirmeyi kur ›</span></a>`;
+    action = html`<a class="silence-pill-main" href="#/odak/sessiz">${moon}<span>${t("Odak'ı otomatik aç: kestirmeyi kur ›")}</span></a>`;
   } else if (state === "shortcut-error") {
-    action = html`<a class="silence-pill-main" href="#/odak/sessiz">${moon}<span>Kestirme çalışmadı · kontrol et ›</span></a>`;
+    action = html`<a class="silence-pill-main" href="#/odak/sessiz">${moon}<span>${t("Kestirme çalışmadı · kontrol et ›")}</span></a>`;
   } else if (state === "manual") {
-    action = html`<button type="button" class="silence-pill-main" data-silence-ack>${moon}<span>Telefonumu sessize aldım ✓</span></button>`;
+    action = html`<button type="button" class="silence-pill-main" data-silence-ack>${moon}<span>${t("Telefonumu sessize aldım ✓")}</span></button>`;
   }
   if (!action) return "";
-  return html`<div class="silence-pill" role="group" aria-label="Bildirimleri sessize al">${action}${DISMISS}</div>`;
+  return html`<div class="silence-pill" role="group" aria-label="${t("Bildirimleri sessize al")}">${action}${DISMISS}</div>`;
 }
 
 // The result of the session that just ended, shown once on the finish screen.
@@ -48,17 +49,17 @@ function resultView(result) {
     dark: true,
     html: html`
       <div class="focus-screen focus-done">
-        <div class="focus-deck">${deck({ state: "loaded", label: "Kaset durdu" })}</div>
+        <div class="focus-deck">${deck({ state: "loaded", label: t("Kaset durdu") })}</div>
         <section class="timer">
-          <p class="label">${result.completed ? "Kaset sona erdi" : "Kasedi erken çıkardın"}</p>
-          <h1 class="clock" tabindex="-1" data-autofocus>${result.focusedMinutes ? `${result.focusedMinutes} dk` : "<1 dk"}</h1>
-          <p class="clock-state">${result.completed && origin ? `Eşiği geçtin: ${origin.title} için ilk adımı attın.` : result.completed ? "Eşiği geçtin: masaya oturdun ve işe başladın." : "Masaya oturdun, bu da bir başlangıç. Bir dahaki sefere kaseti sonuna kadar dinle."}</p>
+          <p class="label">${result.completed ? t("Kaset sona erdi") : t("Kasedi erken çıkardın")}</p>
+          <h1 class="clock" tabindex="-1" data-autofocus>${result.focusedMinutes ? t("{n} dk", { n: result.focusedMinutes }) : t("<1 dk")}</h1>
+          <p class="clock-state">${result.completed && origin ? t("Eşiği geçtin: {title} için ilk adımı attın.", { title: origin.title }) : result.completed ? t("Eşiği geçtin: masaya oturdun ve işe başladın.") : t("Masaya oturdun, bu da bir başlangıç. Bir dahaki sefere kaseti sonuna kadar dinle.")}</p>
         </section>
         <div class="focus-controls">
-          <a class="button ghost" href="#/">Ana sayfa</a>
+          <a class="button ghost" href="#/">${t("Ana sayfa")}</a>
           ${origin
-            ? html`<a class="button primary big" href="${origin.href}">${origin.kind === "article" ? "İçeriğe dön" : "Stratejiye dön"}</a>`
-            : html`<a class="button primary big" href="#/stratejiler">Stratejiler</a>`}
+            ? html`<a class="button primary big" href="${origin.href}">${origin.kind === "article" ? t("İçeriğe dön") : t("Stratejiye dön")}</a>`
+            : html`<a class="button primary big" href="#/stratejiler">${t("Stratejiler")}</a>`}
         </div>
       </div>`,
   };
@@ -75,34 +76,34 @@ function runningView(session) {
       <div class="focus-screen ${paused ? "is-paused" : ""}">
         <header class="focus-top">
           <a class="icon-button" href="${origin ? origin.href : "#/"}"
-            aria-label="Oturumu arka planda sürdür ve geri dön">
+            aria-label="${t("Oturumu arka planda sürdür ve geri dön")}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </a>
-          <p class="label">${origin ? origin.title : "Serbest ritüel"}</p>
-          <p class="focus-length">${session.minutes} dakikalık kaset</p>
-          <button type="button" class="icon-button focus-close" data-finish aria-label="Kasedi çıkar ve oturumu bitir">
+          <p class="label">${origin ? origin.title : t("Serbest ritüel")}</p>
+          <p class="focus-length">${t("{n} dakikalık kaset", { n: session.minutes })}</p>
+          <button type="button" class="icon-button focus-close" data-finish aria-label="${t("Kasedi çıkar ve oturumu bitir")}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </button>
         </header>
 
         ${silencePill(session)}
 
-        <div class="focus-deck">${deck({ state: paused ? "loaded" : "playing", label: paused ? "Kaset duraklatıldı" : "Kaset çalıyor" })}</div>
+        <div class="focus-deck">${deck({ state: paused ? "loaded" : "playing", label: paused ? t("Kaset duraklatıldı") : t("Kaset çalıyor") })}</div>
 
-        <div class="timer" role="timer" aria-label="Kasetin kalan süresi">
+        <div class="timer" role="timer" aria-label="${t("Kasetin kalan süresi")}">
           <p class="clock" data-clock tabindex="-1" data-autofocus>${formatClock(remainingMs(session))}</p>
           <div class="tape-progress" aria-hidden="true"><i data-bar></i></div>
           <p class="ritual-line">${paused
-            ? "Kaset duraklatıldı. Hazır olduğunda devam et; iş masada seni bekliyor."
-            : "Kasedi taktın, bildirimleri susturdun. Şimdi telefonu masanın kenarına bırak ve sadece önündeki işe geç."}</p>
+            ? t("Kaset duraklatıldı. Hazır olduğunda devam et; iş masada seni bekliyor.")
+            : t("Kasedi taktın, bildirimleri susturdun. Şimdi telefonu masanın kenarına bırak ve sadece önündeki işe geç.")}</p>
         </div>
 
         <div class="focus-controls ${paused ? "single" : ""}">
           ${paused ? "" : html`
-            <button type="button" class="button ghost big focus-lock" data-lock aria-label="Kaset Kilit Modu: tam ekran odak kalkanı">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Kilit
+            <button type="button" class="button ghost big focus-lock" data-lock aria-label="${t("Kaset Kilit Modu: tam ekran odak kalkanı")}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>${t("Kilit")}
             </button>`}
-          <button type="button" class="button primary big" data-toggle>${paused ? "Devam Et" : "Duraklat"}</button>
+          <button type="button" class="button primary big" data-toggle>${paused ? t("Devam Et") : t("Duraklat")}</button>
         </div>
       </div>`,
 
@@ -142,7 +143,7 @@ function runningView(session) {
       // (the strategy's Dene, or the article); no summary screen in between.
       let ejecting = false;
       root.querySelector("[data-finish]").addEventListener("click", () => {
-        if (ejecting || !confirm("Kasedi şimdi çıkarmak istiyor musun?")) return;
+        if (ejecting || !confirm(t("Kasedi şimdi çıkarmak istiyor musun?"))) return;
         ejecting = true;
         finishSession(false);
         clearInterval(interval);
@@ -171,8 +172,8 @@ function runningView(session) {
         return live && !isPaused(live) && remainingMs(live) > 0 ? live : null;
       };
       const openLock = () => openShield({
-        title: origin ? origin.title : "Serbest ritüel",
-        line: () => (running() ? `${formatClock(remainingMs(running()))} kaldı` : null),
+        title: origin ? origin.title : t("Serbest ritüel"),
+        line: () => (running() ? t("{time} kaldı", { time: formatClock(remainingMs(running())) }) : null),
       });
       root.querySelector("[data-lock]")?.addEventListener("click", openLock);
 
@@ -185,9 +186,9 @@ function runningView(session) {
         onReturn: away => {
           if (away < AWAY_MS || !running()) return;
           showAwayCard({
-            title: "Kaset seni bekliyor",
-            text: "Zihnini bölen uygulamayı kapatıp kaldığın yerden devam et. Sayaç durmadı; telefonu bırakmak hâlâ en doğru hamle.",
-            ok: "Kaldığım yerden devam et",
+            title: t("Kaset seni bekliyor"),
+            text: t("Zihnini bölen uygulamayı kapatıp kaldığın yerden devam et. Sayaç durmadı; telefonu bırakmak hâlâ en doğru hamle."),
+            ok: t("Kaldığım yerden devam et"),
             lock: openLock,
           });
         },

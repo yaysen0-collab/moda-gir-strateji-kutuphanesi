@@ -3,12 +3,13 @@
 // The answer is kept on the device (settings.focusReady → localStorage on the web, Preferences in
 // the app) so it is never asked again; the home badge then reads "✓ Odak modu hazır".
 import { html, raw } from "./html.js";
+import { t } from "./i18n.js";
 import { getState, setSetting } from "./store.js";
 import { haptic, platform } from "./device.js";
 import { acknowledgeSilenceForGood } from "./silence.js";
 
 // iPhone: Control Center comes down from the top-right corner.
-const STEPS = { one: "Sağ üst köşeden aşağı kaydır: <strong>Denetim Merkezi</strong>", two: "<strong>Odak › Rahatsız Etme</strong>'yi aç" };
+const STEPS = { one: t("Sağ üst köşeden aşağı kaydır: <strong>Denetim Merkezi</strong>"), two: t("<strong>Odak › Rahatsız Etme</strong>'yi aç") };
 
 // Phone outline; a lime finger trail from the top-right corner down to the Focus tile.
 const GESTURE = raw(`
@@ -20,7 +21,7 @@ const GESTURE = raw(`
   <path class="guide-head" d="M140 52 l6 8 6 -8"/>
   <rect class="guide-tile" x="74" y="72" width="72" height="36" rx="12"/>
   <path class="guide-moon" d="M96 84a8 8 0 1 0 9 10 6.5 6.5 0 0 1-9-10z"/>
-  <text class="guide-label" x="111" y="95">Odak</text>
+  <text class="guide-label" x="111" y="95">${t("Odak")}</text>
 </svg>`);
 
 let open = null; // { layer, onKey, returnFocus }
@@ -36,15 +37,15 @@ export function openFocusGuide({ onReady } = {}) {
   layer.innerHTML = String(html`
     <div class="guide-backdrop" data-guide-close></div>
     <section class="guide-card" role="dialog" aria-modal="true" aria-labelledby="guide-title">
-      <button type="button" class="guide-x" data-guide-close aria-label="Kapat">×</button>
-      <h2 id="guide-title" tabindex="-1">Rahatsız Etme'yi aç</h2>
+      <button type="button" class="guide-x" data-guide-close aria-label="${t("Kapat")}">×</button>
+      <h2 id="guide-title" tabindex="-1">${t("Rahatsız Etme'yi aç")}</h2>
       ${GESTURE}
       <ol class="guide-steps">
         <li><span>1</span><p>${raw(STEPS.one)}</p></li>
         <li><span>2</span><p>${raw(STEPS.two)}</p></li>
       </ol>
-      <button type="button" class="button big guide-ok" data-guide-ok>${ready ? "Tamam" : "Açtım, Hazırım"}</button>
-      ${platform === "ios" ? html`<a class="guide-more" href="#/odak/sessiz" data-guide-link>Her oturumda otomatik açılsın: kestirmeyi kur ›</a>` : ""}
+      <button type="button" class="button big guide-ok" data-guide-ok>${ready ? t("Tamam") : t("Açtım, Hazırım")}</button>
+      ${platform === "ios" ? html`<a class="guide-more" href="#/odak/sessiz" data-guide-link>${t("Her oturumda otomatik açılsın: kestirmeyi kur ›")}</a>` : ""}
     </section>`);
 
   const close = () => closeFocusGuide();

@@ -4,6 +4,7 @@
 // The scene is inline SVG (no image download), drawn so the horizon stays centred on any screen.
 // The screen is kept awake while it is open and allowed to sleep again when it closes.
 import { html } from "./html.js";
+import { t } from "./i18n.js";
 import { keepAwake } from "./device.js";
 
 let open = null; // { layer, returnFocus, onKey }
@@ -16,9 +17,9 @@ export function openGaze() {
   layer.className = "gaze";
   layer.setAttribute("role", "dialog");
   layer.setAttribute("aria-modal", "true");
-  layer.setAttribute("aria-label", "Odak noktası. Yalnızca ortadaki noktaya bak.");
+  layer.setAttribute("aria-label", t("Odak noktası. Yalnızca ortadaki noktaya bak."));
   layer.innerHTML = String(html`
-    <button type="button" class="gaze-exit" data-gaze-exit aria-label="Odak noktasından çık">× Çık</button>
+    <button type="button" class="gaze-exit" data-gaze-exit aria-label="${t("Odak noktasından çık")}">× ${t("Çık")}</button>
     <svg class="gaze-scene" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="gz-sky" x1="0" y1="0" x2="0" y2="1">

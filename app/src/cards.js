@@ -1,13 +1,14 @@
 // Visual cards shared by the home screen and the full lists. Text is kept to a title and
 // one short meta line; colour, a line icon and an analogue pattern carry the rest.
 import { html } from "./html.js";
+import { t } from "./i18n.js";
 import { ARTICLE_KINDS, CATEGORIES, STEPS } from "./content.js";
 import { accentStyle, cover, icon, pattern, themeOf } from "./art.js";
 
 export function progressDots(progress) {
   const reached = progress?.done ? 4 : progress?.step ?? 0;
   if (!reached) return "";
-  return html`<span class="dots" role="img" aria-label="${progress?.done ? "Denendi" : `4 adımdan ${reached}. adımda`}">
+  return html`<span class="dots" role="img" aria-label="${progress?.done ? t("Denendi") : t("4 adımdan {n}. adımda", { n: reached })}">
     ${STEPS.map((_, i) => html`<i class="${i < reached ? "on" : ""}"></i>`)}
   </span>`;
 }
@@ -26,13 +27,13 @@ export function strategyTile(item, state, variant = "grid") {
       </span>
       <span class="tile-body">
         <strong class="tile-title">${item.title}</strong>
-        <span class="tile-meta">${minutes ? html`${icon("play", "meta-icon")} ${minutes} dk odak` : `${item.minutes} dk okuma`}</span>
+        <span class="tile-meta">${minutes ? html`${icon("play", "meta-icon")} ${t("{n} dk odak", { n: minutes })}` : t("{n} dk okuma", { n: item.minutes })}</span>
         ${progressDots(state.progress[item.id])}
       </span>
     </a>`;
 }
 
-const STORY_BADGE = { hikaye: "Özgün Söyleşi" };
+const STORY_BADGE = { hikaye: t("Özgün Söyleşi") };
 
 /**
  * Original-content card: an editorial cover in the person's own colour. Layered deep gradient,
@@ -56,7 +57,7 @@ export function articleCard(item, variant = "feature") {
       </span>
       <span class="story-body">
         <strong class="tile-title">${item.title}</strong>
-        <span class="tile-meta">${row && item.person ? `${item.person} · ` : ""}${item.minutes} dk okuma</span>
+        <span class="tile-meta">${row && item.person ? `${item.person} · ` : ""}${t("{n} dk okuma", { n: item.minutes })}</span>
       </span>
     </a>`;
 }

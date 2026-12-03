@@ -1,61 +1,68 @@
 import { html } from "../html.js";
+import { LOCALE, isEnglish, t } from "../i18n.js";
 import { getState } from "../store.js";
 import { platform } from "../device.js";
 import {
   SHORTCUT_NAME, getSilenceStatus, refreshSilenceReady, setShortcutInstalled, testShortcut,
 } from "../silence.js";
 
-const dateFormat = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+const dateFormat = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 
 function iosSections(status) {
   const installed = getState().settings.iosShortcut;
   const filter = status.filter;
   return html`
     <section class="group">
-      <h2>1. Tek dokunuşla Rahatsız Etme</h2>
-      <p>iPhone, uygulamaların Odak modunu doğrudan açmasına izin vermiyor. Bunun yerine bir kez kuracağın kestirme,
-        her oturumun başında Rahatsız Etme'yi oturum süresi kadar açar ve seni Moda Gir'e geri getirir.</p>
-      <ol class="setup-steps">
+      <h2>${t("1. Tek dokunuşla Rahatsız Etme")}</h2>
+      <p>${t("iPhone, uygulamaların Odak modunu doğrudan açmasına izin vermiyor. Bunun yerine bir kez kuracağın kestirme, her oturumun başında Rahatsız Etme'yi oturum süresi kadar açar ve seni Moda Gir'e geri getirir.")}</p>
+      <ol class="setup-steps">${isEnglish ? html`
+        <li>Open the <strong>Shortcuts</strong> app and tap <strong>+</strong> to create a new shortcut.</li>
+        <li>Name it exactly <strong>“${SHORTCUT_NAME}”</strong>.</li>
+        <li>Add the <strong>Adjust Date</strong> action: add <em>Shortcut Input</em> <em>minutes</em> to the <em>Current Date</em>.</li>
+        <li>Add the <strong>Set Focus</strong> action: turn <em>Do Not Disturb</em> <em>On</em> until the <em>Adjusted Date</em> from the previous step.</li>
+        <li>Save it and check it with the <strong>Try</strong> button below. Do Not Disturb should stay on for 1 minute.</li>` : html`
         <li><strong>Kestirmeler</strong> uygulamasını aç ve <strong>+</strong> ile yeni bir kestirme oluştur.</li>
         <li>Adını tam olarak <strong>“${SHORTCUT_NAME}”</strong> yap.</li>
         <li><strong>Tarihi Ayarla</strong> (Adjust Date) eylemini ekle: <em>Geçerli Tarih</em>'e <em>Kestirme Girdisi</em> kadar <em>dakika</em> ekle.</li>
         <li><strong>Odağı Ayarla</strong> (Set Focus) eylemini ekle: <em>Rahatsız Etme</em>'yi <em>Aç</em>, kapanma zamanı olarak bir önceki adımdaki <em>Ayarlanmış Tarih</em>'i seç.</li>
-        <li>Kaydet ve aşağıdaki <strong>Dene</strong> düğmesiyle kontrol et. Rahatsız Etme 1 dakika açık kalmalı.</li>
+        <li>Kaydet ve aşağıdaki <strong>Dene</strong> düğmesiyle kontrol et. Rahatsız Etme 1 dakika açık kalmalı.</li>`}
       </ol>
-      <p class="hint">Eylem adları iOS sürümüne göre biraz farklı olabilir. Kestirme girdisi, oturumun dakika cinsinden süresidir.</p>
+      <p class="hint">${t("Eylem adları iOS sürümüne göre biraz farklı olabilir. Kestirme girdisi, oturumun dakika cinsinden süresidir.")}</p>
       <div class="row-actions">
-        <button type="button" class="button ghost" data-test>Dene (1 dk)</button>
+        <button type="button" class="button ghost" data-test>${t("Dene (1 dk)")}</button>
       </div>
       <label class="check">
         <input type="checkbox" data-installed ${installed ? html`checked` : ""}>
-        <span>Kestirmeyi kurdum. Odak oturumu başlarken çalıştır.</span>
+        <span>${t("Kestirmeyi kurdum. Odak oturumu başlarken çalıştır.")}</span>
       </label>
       <p class="save-status" data-test-status role="status"></p>
     </section>
 
     <section class="group">
-      <h2>2. Odak açılınca oturumu başlat</h2>
+      <h2>${t("2. Odak açılınca oturumu başlat")}</h2>
       ${status.focusFilter ? html`
-        <p>Rahatsız Etme'yi ya da başka bir Odak'ı kendin açtığında, Moda Gir'e geldiğinde oturum hazır başlasın.</p>
-        <ol class="setup-steps">
+        <p>${t("Rahatsız Etme'yi ya da başka bir Odak'ı kendin açtığında, Moda Gir'e geldiğinde oturum hazır başlasın.")}</p>
+        <ol class="setup-steps">${isEnglish ? html`
+          <li>In <strong>Settings › Focus</strong>, pick a Focus (e.g. Do Not Disturb or Work).</li>
+          <li>At the bottom, tap <strong>Focus Filters › Add Filter › Taped In</strong>.</li>
+          <li>Turn on <strong>Start session automatically</strong> and choose a length.</li>` : html`
           <li><strong>Ayarlar › Odak</strong> bölümünde bir Odak seç (ör. Rahatsız Etme ya da İş).</li>
           <li>En altta <strong>Odak Filtreleri › Filtre Ekle › Moda Gir</strong>'e dokun.</li>
-          <li><strong>Oturumu otomatik başlat</strong>'ı aç ve süreyi seç.</li>
+          <li><strong>Oturumu otomatik başlat</strong>'ı aç ve süreyi seç.</li>`}
         </ol>
-        <p class="hint">Odak açıldıktan sonraki 15 dakika içinde Moda Gir'i açarsan oturum kendiliğinden başlar.</p>
-        <a class="setup-link" href="#/hatirlatici">Kilit ekranından ya da “Hey Siri, Moda Gir” ile başlat ›</a>
+        <p class="hint">${t("Odak açıldıktan sonraki 15 dakika içinde Moda Gir'i açarsan oturum kendiliğinden başlar.")}</p>
+        <a class="setup-link" href="#/hatirlatici">${t("Kilit ekranından ya da “Hey Siri, Moda Gir” ile başlat ›")}</a>
         <p class="status-line ${filter?.autoStart ? "ok" : ""}">${filter?.changedAt
-          ? `Son Odak değişikliği: ${dateFormat.format(filter.changedAt)} · ${filter.autoStart ? `${filter.minutes} dk oturum` : "otomatik başlatma kapalı"}`
-          : "Odak Filtresi henüz kullanılmadı."}</p>` : html`
-        <p>Odak Filtreleri iOS 16 ve sonrasında kullanılabilir.</p>`}
+          ? `${t("Son Odak değişikliği: {date}", { date: dateFormat.format(filter.changedAt) })} · ${filter.autoStart ? t("{n} dk oturum", { n: filter.minutes }) : t("otomatik başlatma kapalı")}`
+          : t("Odak Filtresi henüz kullanılmadı.")}</p>` : html`
+        <p>${t("Odak Filtreleri iOS 16 ve sonrasında kullanılabilir.")}</p>`}
     </section>`;
 }
 
 function webSection() {
   return html`
     <section class="group">
-      <p>Rahatsız Etme'yi otomatik açma özelliği Moda Gir'in iPhone uygulamasında çalışır.
-        Tarayıcıda oturum başlarken telefonundan elle açmanı hatırlatırız.</p>
+      <p>${t("Rahatsız Etme'yi otomatik açma özelliği Moda Gir'in iPhone uygulamasında çalışır. Tarayıcıda oturum başlarken telefonundan elle açmanı hatırlatırız.")}</p>
     </section>`;
 }
 
@@ -64,15 +71,15 @@ export function silenceSetupView() {
     tab: "stratejiler",
     html: html`
       <header class="topbar">
-        <a class="icon-button" href="#/" data-back aria-label="Geri dön">
+        <a class="icon-button" href="#/" data-back aria-label="${t("Geri dön")}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </a>
-        <p class="topbar-title">Rahatsız Etme</p>
+        <p class="topbar-title">${t("Rahatsız Etme")}</p>
         <span class="icon-button" aria-hidden="true"></span>
       </header>
       <div class="screen setup" data-scroll>
-        <h1 tabindex="-1" data-autofocus>Odaklanırken sessiz kal.</h1>
-        <div data-content><p class="hint">Yükleniyor…</p></div>
+        <h1 tabindex="-1" data-autofocus>${t("Odaklanırken sessiz kal.")}</h1>
+        <div data-content><p class="hint">${t("Yükleniyor…")}</p></div>
       </div>`,
 
     mount(root, app) {
@@ -94,7 +101,7 @@ export function silenceSetupView() {
         });
         content.querySelector("[data-test]")?.addEventListener("click", () => {
           testShortcut().catch(() => {
-            content.querySelector("[data-test-status]").textContent = "Kestirmeler uygulaması açılamadı.";
+            content.querySelector("[data-test-status]").textContent = t("Kestirmeler uygulaması açılamadı.");
           });
         });
       });

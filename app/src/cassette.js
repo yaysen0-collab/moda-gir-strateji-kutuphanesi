@@ -5,10 +5,11 @@
 //   data-state="loaded"   cassette in, reels still
 //   data-state="playing"  LED on, reels turning
 import { html } from "./html.js";
+import { t } from "./i18n.js";
 import { getState, setSetting } from "./store.js";
 import { haptic } from "./device.js";
 
-export function deck({ state = "loaded", label = "Kaset çalar" } = {}) {
+export function deck({ state = "loaded", label = t("Kaset çalar") } = {}) {
   return html`
     <div class="deck" data-state="${state}" role="img" aria-label="${label}">
       <span class="deck-floor-shadow"></span>

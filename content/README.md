@@ -88,3 +88,13 @@ Uygulamadaki **Özgün İçerikler** sekmesi bu dosyadan beslenir. Dosya elle d�
 | `sample` | true/false | |
 
 **Sıralama:** Ana ekran, iki dosyada da ilk 6 kaydı "öne çıkanlar" olarak gösterir. Öne çıkarmak istediğin içeriği dosyanın başına taşı.
+
+## İngilizce (`en/`)
+
+`en/strategies.json` ve `en/articles.json`, uygulamanın İngilizce metinleridir. Kayıtlar `id` ile eşleşir ve
+yalnızca metin alanlarını içerir (`title`, `summary`, `source.note`, `intents`, `steps.*.title/body`,
+aksiyonların `label` / `title` / `prompts`'u; içeriklerde `role`, `sections`, `try`). Renk, süre, kategori,
+aksiyon türü ve ayarları her zaman Türkçe dosyadan gelir; listeler (aksiyonlar, sorular, bölümler) sıra ile eşleşir.
+Türkçe bir metni değiştirdiğinde ya da yeni strateji eklediğinde İngilizcesini de ekle: eksik kayıt İngilizce
+uygulamada Türkçe görünür (geliştirme modunda konsolda `[i18n]` uyarısı çıkar). Arayüz metinleri `app/src/locales/en.js`'te.
+Dili denemek için adrese `?lang=en` ya da `?lang=tr` ekle; uygulamada Hakkında › Dil'den değiştirilir.

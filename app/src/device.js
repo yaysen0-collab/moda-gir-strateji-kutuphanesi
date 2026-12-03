@@ -8,6 +8,7 @@ import { LocalNotifications } from "@capacitor/local-notifications";
 import { Filesystem, Directory, Encoding } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 import { CapacitorCalendar } from "@ebarooni/capacitor-calendar";
+import { BRAND, lang, t } from "./i18n.js";
 
 export const isNative = Capacitor.isNativePlatform();
 export const platform = Capacitor.getPlatform(); // "ios" | "web"
@@ -99,7 +100,7 @@ export async function scheduleFocusEnd(endAt, body) {
     await LocalNotifications.schedule({
       notifications: [{
         id: FOCUS_NOTIFICATION,
-        title: "Kaset sona erdi",
+        title: t("Kaset sona erdi"),
         body,
         schedule: { at: new Date(endAt), allowWhileIdle: true },
         extra: { route: "/odak" },
@@ -134,8 +135,8 @@ export async function scheduleDailyReminder(time) {
     await LocalNotifications.schedule({
       notifications: [{
         id: DAILY_NOTIFICATION,
-        title: "Moda Gir · Günlük odak",
-        body: "Bugünün stratejisi hazır. Dokun, doğrudan Dene adımı açılsın; ilk 30 saniyeyi birlikte geçelim.",
+        title: t("Moda Gir · Günlük odak"),
+        body: t("Bugünün stratejisi hazır. Dokun, doğrudan Dene adımı açılsın; ilk 30 saniyeyi birlikte geçelim."),
         schedule: { on: { hour, minute }, allowWhileIdle: true },
         extra: { route: DAILY_ROUTE },
       }],
@@ -176,7 +177,7 @@ const utcStamp = date => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3
 export function calendarFile({ title, description, start, minutes }) {
   const end = new Date(start.getTime() + minutes * 60_000);
   return [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Moda Gir//Uygulama//TR",
+    "BEGIN:VCALENDAR", "VERSION:2.0", `PRODID:-//${BRAND}//App//${lang.toUpperCase()}`,
     "BEGIN:VEVENT",
     `UID:${crypto.randomUUID()}@modagir.app`,
     `DTSTAMP:${utcStamp(new Date())}`,
@@ -225,7 +226,7 @@ async function shareCalendarFile(event, body) {
   const { uri } = await Filesystem.writeFile({
     path: "moda-gir.ics", data: body, directory: Directory.Cache, encoding: Encoding.UTF8,
   });
-  await Share.share({ title: event.title, files: [uri], dialogTitle: "Takvime ekle" });
+  await Share.share({ title: event.title, files: [uri], dialogTitle: t("Takvime ekle") });
   return "shared";
 }
 

@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "note": "English text for content/articles.json, matched by id. Only text fields; everything else (slug, colours, minutes, actions) comes from the Turkish file. Sections and actions are matched by position.",
+  "articles": {
+    "bager-akbay-rituelsiz-derin-odak": {
+      "title": "Deep Focus Without Rituals: Balancing Inner and Outer Motivation",
+      "role": "Designer, Artist & Educator",
+      "summary": "Instead of strict rules and mechanical rituals, a deep dive (hyperfocus) that switches on by itself, sparked by inner curiosity or the wish to make at least one person happy.",
+      "sections": [
+        {
+          "heading": "In his words",
+          "body": "“It usually happens automatically. If I look at it in slow motion, there are two different situations. If the motivation is outside, it matters to think that solving the problem will make at least one person very happy. The feeling of ‘I’m not happy, I can’t get anything done, but if I do this, at least someone will be happy’, and the sense that my community will like what I find, gets me moving. If the motivation is inside, I don’t do anything special; it just happens on its own. And one more thing: when I dive into a problem, someone has to ask ‘we’re not going to die, right?’ Because I go so deep that I can forget everything.” — Bager Akbay"
+        },
+        {
+          "heading": "Starting Without Rules or Rituals",
+          "body": "Designer, artist and educator Bager Akbay turns upside down the classic approaches that tie focus to strict routines and mechanical rules. For him, making and focusing kick in automatically from the source of his motivation in the moment, rather than from a prepared list."
+        },
+        {
+          "heading": "Balancing Inner and Outer Motivation",
+          "body": "The focus Bager Akbay describes “in slow motion” draws on two main channels.\nInner motivation: When curiosity and the urge to solve a problem come from within, hyperfocus starts on its own, with no forcing needed.\nOuter motivation: Even when you feel drained or not good enough, knowing that your solution will make at least one person happy, and wanting to add value to your community, becomes a powerful spark.\nThis deep dive has one important side effect, though: getting so absorbed in a problem that you forget everything can make you forget even your basic physical needs."
+        },
+        {
+          "heading": "Notice Your Motivation, Cover Your Bases",
+          "body": "Notice whether your motivation for your current work is inside (curiosity) or outside (helping someone); when you're stuck, ask yourself: “If I solve this, whose life gets easier?”\nAnd before you dive deep, always do a “cover my bases” check: keep water nearby, silence your phone and set a time limit."
+        }
+      ],
+      "try": {
+        "title": "What can you do today?",
+        "body": "Is your water nearby? Is Do Not Disturb on? Once your bases are covered, start a 45-minute uninterrupted deep dive with the intention: “If I solve this, one person will be happy.”",
+        "actions": [{ "label": "Start Your Deep Dive (45 min)" }]
+      },
+      "source": {
+        "note": "Bager Akbay — Designer, Artist & Educator — from the “On the Trail of Focus” series: real focus stories from accomplished people and everyday life strategies. A Taped In Exclusive Interview"
+      }
+    },
+    "murat-gulsoy-defter-tutmak": {
+      "title": "Keeping a Notebook: A Ritual for Clearing a Cluttered Mind",
+      "role": "Writer & Academic",
+      "summary": "He keeps a notebook regularly to clear his mind of clutter and protect his creative discipline.",
+      "sections": [
+        { "heading": "In his words", "body": "“Keeping a notebook.” — Murat Gülsoy" },
+        {
+          "heading": "Emptying the Mind onto Paper",
+          "body": "Writer and academic Murat Gülsoy builds his focus and writing routine on one clear habit: keeping a notebook regularly."
+        },
+        {
+          "heading": "Protecting Creative Discipline",
+          "body": "Pouring the scattered thoughts that pile up during the day into a notebook, before they ever reach a screen, both clears the mind and keeps creative discipline alive."
+        },
+        {
+          "heading": "The Taped In Takeaway",
+          "body": "Instead of trying to sort out the clutter in your head on a screen, pick up a notebook; the moment your thoughts land on paper, your mind makes room for the real work."
+        }
+      ],
+      "source": { "note": "Murat Gülsoy — Writer & Academic — A Taped In Exclusive Interview" }
+    },
+    "ebru-ataca-istikrar-tekrar-ve-hayal-gucu": {
+      "title": "Consistency to Improve, Imagination to Grow",
+      "role": "Founder of the School Support Association & Educator",
+      "summary": "She relies on consistency and repetition to go deeper in her current work, and on constant imagining and research to become more productive.",
+      "sections": [
+        {
+          "heading": "In her words",
+          "body": "“Whatever work I’m doing: consistency, repetition and disciplined effort to get better at it; and to grow that work for the sake of productivity, constantly imagining, researching and asking ‘what more could this be?’” — Ebru Ataca"
+        },
+        {
+          "heading": "Consistency and Repetition to Improve",
+          "body": "Ebru Ataca, founder of the School Support Association and an educator, grounds going deeper in her work on consistency, repetition and disciplined effort."
+        },
+        {
+          "heading": "Imagining and Researching to Grow",
+          "body": "To take productivity a step further, she makes a point of constantly imagining, researching and keeping the question “what more could this be?” alive, without getting lost in routine."
+        },
+        {
+          "heading": "The Taped In Takeaway",
+          "body": "Keep up your disciplined repetition to master today's work; but at the end of the session, always leave room for the curiosity to ask “what more could this be?”"
+        }
+      ],
+      "source": { "note": "Ebru Ataca — Founder of the School Support Association & Educator — A Taped In Exclusive Interview" }
+    },
+    "alper-tolga-akkus-dingin-odak": {
+      "title": "“I’m So Busy” Is Something the Mind Makes Up: Calm Focus, Six Years in the Making",
+      "role": "Radio Host & Storyteller",
+      "summary": "Instead of speed and the constant rush to keep up, the story of a storyteller who built his own calm harbor by letting go of what he can't change and calmly focusing only on what he can do.",
+      "sections": [
+        {
+          "heading": "In his words",
+          "body": "“I think the thought ‘I’m so busy’ is something the mind makes up, too. I try to do what I need to do, when I need to do it, calmly. That’s all!” — Alper Tolga Akkuş"
+        },
+        {
+          "heading": "A Calm Mind, Not Speed",
+          "body": "Most of us think focus means running faster and filling up our calendars. But Alper Tolga Akkuş, who creates across many fields, from the Sakat Muhabbet show on Apaçık Radyo to storytelling workshops, stage shows and book clubs, found focus not in speed but in mental calm."
+        },
+        {
+          "heading": "Letting Go of What You Can't Change",
+          "body": "For Alper, this calm wasn't a habit gained overnight; it's the fruit of a 6–7 year journey of awareness. He took this principle as his guide: “Stop worrying about the things you have no power to change; for the things you believe you can change, try as hard as you can.” When the mind drops the loads it can't control, what's left is clear attention devoted only to the work that needs doing in the moment."
+        },
+        {
+          "heading": "Creating from the Heart, Not Obligation",
+          "body": "In 2011, when he became eligible to retire because of his physical disability, he made the decision that changed the direction of his life: “From now on, work for the things you love and believe in; you don't have to work just because you have to.” Ever since, on stage, on the radio and in workshops, he has been bringing the work he believes in to life with calm determination."
+        },
+        {
+          "heading": "The Taped In Takeaway",
+          "body": "Sometimes what scatters our attention isn't how much we have to do, but the “I'm so busy” noise our mind produces. When you set aside what you can't control and calmly focus only on the one task in your hands right now, you find your real rhythm."
+        }
+      ],
+      "source": {
+        "note": "Alper Tolga Akkuş — Radio Host, Storyteller & Literature Club Facilitator. Apaçık Radyo (Sakat Muhabbet) • Sit Down Remedy Show • Storytelling Workshop, Alzheimer Association Mersin Branch • Sözyüzü Art and Literature Association Book Club — A Taped In Exclusive Interview"
+      }
+    },
+    "sertac-doganay-2-aylik-kapanis": {
+      "title": "The Secret to Creating for 10 Months Without Burning Out: A 2-Month Full Shutdown",
+      "role": "Technology & Sustainability Communicator",
+      "summary": "A creative philosophy that isn't about chaining yourself to the desk and forcing it, but about feeding on different people and journeys for 10 months of the year, then switching off all the digital noise in July and August.",
+      "sections": [
+        {
+          "heading": "In his words",
+          "body": "“My motivation for creating and sharing has never been recognition, popularity or making money. I get motivated when I’m passing on what I know to people and being useful to them.” — Dr. Sertaç Doğanay"
+        },
+        {
+          "heading": "Fed by the Flow, Not Forced at the Desk",
+          "body": "Most of us think focus means staring at a blank screen and forcing ourselves. For Sertaç, though, deciding to write something takes shape not at the desk but in the natural flow of life. Being in many places, meeting different people, reading a lot and traveling often lets the pieces gathering in his mind spark one another at some point."
+        },
+        {
+          "heading": "A 2-Month Full Shutdown Every Year (The July–August Detox)",
+          "body": "It's true that constantly collecting new experiences fills up the mind. To manage that fullness, Sertaç draws a radical but clear line: in July and August he shuts down his social media completely and pauses his routine work."
+        },
+        {
+          "heading": "Ten Months of Eagerness to Learn",
+          "body": "Fully emptying and resting his mind for two months makes it easier for him to learn new things with great enthusiasm for the other 10 months of the year, and to pass on what he learns in ways that help people."
+        },
+        {
+          "heading": "The Taped In Takeaway",
+          "body": "Staying online all the time and consuming content every moment uses up your mental capacity. Unless you open deliberate “shutdown windows” for your mind, as Sertaç does, your eagerness to create gives way to burnout."
+        }
+      ],
+      "source": { "note": "Dr. Sertaç Doğanay (Technology & Sustainability Communicator) — A Taped In Exclusive Interview" }
+    },
+    "turker-kilic-zorluk-denizlerinden-inci": {
+      "title": "Pearls from the Seas of Difficulty: Coffee, Music and Deep Focus",
+      "role": "Professor of Neurosurgery, Dean of İstinye University School of Medicine",
+      "summary": "A work ritual that starts with a cup of frothy Turkish coffee and music; a way of creating that chooses to dive into difficulty and bring up the “pearl” from the depths, rather than taking the easy road.",
+      "sections": [
+        {
+          "heading": "In his words",
+          "body": "“When I create, I see myself as closer to Beethoven’s style; to those who struggle to bring up pearls from the depths of the ‘seas of difficulty’...” — Türker Kılıç"
+        },
+        {
+          "heading": "A Personal Focus Ritual",
+          "body": "Professor of Neurosurgery Türker Kılıç ties his work routine to a clear ritual: a cup of frothy Turkish coffee and music. The soundtrack is usually Pink Floyd, sometimes Beethoven, now and then Max Bruch."
+        },
+        {
+          "heading": "Going Deep Instead of Taking It Easy",
+          "body": "Unlike those who create effortlessly (Mozart, for example), Kılıç likens his own way of creating to Beethoven's. To him, real creation comes from diving into the seas of difficulty, putting in the effort and working hard to bring that “pearl” up from the depths."
+        },
+        {
+          "heading": "The Taped In Takeaway",
+          "body": "Don't surrender your mind to ideas that come the easy way. Build your own “coffee and music” ritual; focusing means diving into the difficulty and bringing up that valuable idea (the pearl) from the depths. Design your own creative mode and start working from there."
+        }
+      ],
+      "source": {
+        "note": "Prof. Dr. Türker Kılıç — Professor of Neurosurgery; Dean of İstinye University School of Medicine; Member of the European Academy of Sciences and Arts; Member and Trustee of the World Academy of Art and Science — A Taped In Exclusive Interview"
+      }
+    }
+  }
+}
