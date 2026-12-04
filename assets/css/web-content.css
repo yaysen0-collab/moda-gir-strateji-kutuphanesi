@@ -150,8 +150,8 @@
 .story-read .article-content{width:100%;max-width:none;margin:clamp(26px,3.5vw,44px) 0 0}
 .story-tape{margin-top:clamp(22px,3vw,34px)}
 .story-tape .strategy-tape{margin:0}
-/* Kaset çalar (strateji ve hikâye sayfaları): "Kaseti tak" 1080 px sütunun sağ panelinde tek satır. */
-.strategy-tape:not(.hero-tape) .tape-copy strong{font-size:clamp(1.85rem,1rem + 2.15vw,3.05rem);white-space:nowrap}
+/* Kaset çalar (strateji ve hikâye sayfaları): başlık sağ panelde kalır. Eskiden white-space:nowrap ile tek satıra
+   zorlanıyordu; "Kaseti tak" sığıyor ama İngilizce "Insert the tape" kartın sağ kenarından kesiliyordu. */
 /* Çerez bildirimi: ekranı kapatmayan, alt kenarda ince kart (antrasit zemin, lime vurgu). */
 .cookie-banner{position:fixed;z-index:60;left:50%;bottom:clamp(12px,2vw,20px);transform:translateX(-50%);display:flex;align-items:center;gap:clamp(12px,2vw,20px);width:min(760px,calc(100% - 24px));box-sizing:border-box;padding:14px 16px 14px 20px;border-radius:18px;background:#16141d;color:#f3f0fa;border:1px solid #bef26459;box-shadow:0 16px 40px #0b081659}
 .cookie-text{margin:0;flex:1;font-size:.86rem;line-height:1.5}
@@ -210,3 +210,8 @@
 .app-try a.app-try-button:hover,.app-try a.app-try-button:focus-visible{background:#eeffb5 !important}
 .app-try a.app-try-button .app-try-play{color:#e2fc83 !important;background:#141c07 !important}
 .app-try a.app-try-button small{opacity:.85}
+
+/* Kaset çalar (strateji ve hikâye sayfaları, her genişlik): "Insert the tape" / "Kaseti tak" hiçbir zaman kartın sağ
+   kenarından taşmaz. Başlık küçük, sığmazsa alt satıra geçer; metin kutusu daralabilir ve sağdan 32 px boşluk bırakır. */
+.strategy-tape:not(.hero-tape) .tape-copy{min-width:0 !important;max-width:100%;box-sizing:border-box;padding-right:32px !important}
+.strategy-tape:not(.hero-tape) .tape-copy strong{max-width:100%;font-size:clamp(1.5rem,2.5vw,2.2rem) !important;line-height:1.04;white-space:normal !important;overflow-wrap:break-word;text-wrap:balance}
