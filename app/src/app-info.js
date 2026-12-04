@@ -14,7 +14,7 @@ export const FEEDBACK_ENDPOINT = "";
 // APP_STORE_URL set → "App Store'da Aç" opens the store page (e.g. https://apps.apple.com/app/id…).
 // Empty → APP_WAITLIST_URL (a waiting list / download page) is used with "Uygulamada Dene";
 // both empty → a "notify me when it's out" e-mail to SUPPORT_EMAIL. The native app never shows these.
-export const APP_STORE_URL = "";
+export const APP_STORE_URL = "https://apps.apple.com/app/id6837970093";
 export const APP_WAITLIST_URL = "";
 
 // Web'deki tam metinler (App Store Connect'teki gizlilik politikası URL'si de bu adres).
@@ -46,5 +46,5 @@ export const PRIVACY_POLICY = [
   [t("Geri bildirim"), t("Geri bildirim formunu gönderdiğinde mesajın e-posta uygulamanda hazır olarak açılır; yalnızca sen Gönder'e dokunursan, yazdığın mesaj (ve istersen e-posta adresin) bize ulaşır. Bu e-postaları yalnızca yanıt vermek ve uygulamayı geliştirmek için kullanırız.")],
   [t("Çocuklar"), t("Moda Gir çocuklara yönelik değildir ve kimseden bilerek kişisel veri toplamaz.")],
   [t("Web sitesi ve çerez tercihleri"), t("Bu politika iOS uygulaması içindir; uygulamada hiçbir analiz ya da izleme aracı kullanılmaz. modagir.app web sitesinde ise yalnızca çerez bildiriminde “Kabul Et” dersen Umami Analytics ile anonim, çerezsiz ziyaret istatistiği tutulur. Ayrıntılar ve KVKK aydınlatma metni: modagir.app/gizlilik")],
-  [t("İletişim"), t("Veri sorumlusu: Ayşen Yeşil (Moda Gir), Adapazarı / Sakarya. Sorular ve silme talepleri için: {email}", { email: SUPPORT_EMAIL })],
+  [t("İletişim"), t("Veri sorumlusu: Moda Gir, Adapazarı / Sakarya. Sorular ve silme talepleri için: {email}", { email: SUPPORT_EMAIL })],
 ];

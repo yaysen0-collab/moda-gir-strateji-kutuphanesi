@@ -32,7 +32,7 @@ NAV = {
            ('kategoriler.html', 'Kategoriler'), ('hakkimizda.html', 'Hakkımızda'), ('iletisim.html', 'İletişim'),
            ('index.html#bulten', 'Bülten')],
     'en': [('en.html', 'Home'), ('stratejiler.html', 'Strategies', 'tr_only'), ('en.html#stories', 'Stories'),
-           ('hakkimizda.html', 'About', 'tr_only'), ('en/contact.html', 'Contact'), ('en.html#newsletter', 'Newsletter')],
+           ('en/about.html', 'About'), ('en/contact.html', 'Contact'), ('en.html#newsletter', 'Newsletter')],
 }
 COPY = {
     'tr': {'home': 'index.html', 'home_label': 'Moda Gir ana sayfa', 'library': 'STRATEJİ KÜTÜPHANESİ', 'menu': 'Menü',
@@ -86,7 +86,7 @@ def footer_html(lang, prefix=''):
     else:
         explore = (f'<a href="{prefix}stratejiler.html" hreflang="tr">{c["all"]}</a><a href="{prefix}en.html#stories">{c["cats"]}</a>'
                    f'<a href="{prefix}en.html#how-it-works">{c["how"]}</a>')
-        about = (f'<a href="{prefix}hakkimizda.html" hreflang="tr">{c["about"]}</a><a href="{prefix}en/contact.html">{c["contact"]}</a>'
+        about = (f'<a href="{prefix}en/about.html">{c["about"]}</a><a href="{prefix}en/contact.html">{c["contact"]}</a>'
                  f'<a href="{prefix}en.html#manifesto">Manifesto</a>')
         weekly = ('<div class="weekly"><p class="label">Moda Gir newsletter</p>'
                   f'<a class="action" href="{prefix}en.html#newsletter">Get the newsletter <span aria-hidden="true">→</span></a></div>')
@@ -266,4 +266,7 @@ def public_page(path, items):
         html = re.sub(r'<article class="newsletter-issue"[\s\S]*?</article>', '', html, count=1)
     if path == "hakkimizda.html":
         html = html.replace('href="calisma-karti.html">Çalışma kartını aç', 'href="index.html#nasil-calisir">Nasıl çalışır?')
+        # The EN switch leads to the English About page (en/about.html), not the English home page.
+        html = re.sub(r'<a href="[^"]*" lang="en" hreflang="en" aria-label="English">EN</a>',
+                      '<a href="en/about.html" lang="en" hreflang="en" aria-label="English">EN</a>', html, count=1)
     return re.sub(r'  <!-- yayın-seo -->[\s\S]*?  <!-- /yayın-seo -->\s*', '', html)

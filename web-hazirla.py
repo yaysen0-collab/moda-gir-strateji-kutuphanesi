@@ -17,9 +17,8 @@ import shutil
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "hosting"
-# hakkinda.html yalnızca yerel önizleme için bir yönlendirme sayfası; Firebase'de aynı işi
-# firebase.json içindeki 301 yönlendirmesi yapar.
-SKIP = {"hakkinda.html"}
+# Eski /hakkinda adresini firebase.json'daki 301 yönlendirmesi /hakkimizda'ya taşır (sayfa dosyası yok).
+SKIP = set()
 EXTRA = ("robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt")
 
 

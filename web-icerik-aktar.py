@@ -78,12 +78,63 @@ def worksheet_page(s, item):
 <div class="article-content"><section class="ws-sheet" aria-labelledby="ws-baslik"><div class="ws-sheet-head"><h2 id="ws-baslik">Kartlardaki sorular</h2>
 <span class="ws-progress" aria-hidden="true">{steps}</span></div><ol class="ws-questions">{rows}</ol></section>{app_try_card()}</div></div></section>""", worksheet=True)
 
-def about_redirect():
-    """hakkinda.html → hakkimizda.html (Hakkında & Destek), for links that use the app's spelling."""
-    return ('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Hakkında &amp; Destek · Moda Gir</title>'
-            '<meta name="robots" content="noindex"><link rel="canonical" href="hakkimizda.html">'
-            '<meta http-equiv="refresh" content="0; url=hakkimizda.html"></head>'
-            '<body><p><a href="hakkimizda.html">Hakkında &amp; Destek sayfasına git</a></p></body></html>')
+# ---------------------------------------------------------------- English About (en/about.html)
+# Same sections, classes and order as hakkimizda.html (kept by hand), so both share one design.
+def about_page_en():
+    """The English counterpart of hakkimizda.html. In English the app is called Taped In."""
+    body = """<section class="about-hero" aria-labelledby="about-title">
+  <div class="wrap about-hero-grid">
+    <div>
+      <p class="eyebrow">About</p>
+      <h1 id="about-title">What do you do with <em>an idea you read?</em></h1>
+      <p>Moda Gir is a strategy library that turns methods we learn from books and from other people’s experience into steps you can try in everyday life. In English, the app goes by Taped In.</p>
+    </div>
+    <a class="about-founder-link" href="#founders-note">
+      <span class="eyebrow">Founder’s note</span>
+      <span class="action">Why I built Moda Gir <span aria-hidden="true">↘</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="about-story" id="founders-note" aria-labelledby="founder-title">
+  <div class="wrap about-story-grid">
+    <h2 id="founder-title">Why I built Moda Gir</h2>
+    <div class="about-letter">
+      <p>I built Moda Gir while thinking about what we can carry over from successful people’s experience into our own lives. Over time, I came to see the value of understanding what someone did when facing a particular problem. We can take the method that works and shape it around our own time, resources and priorities.</p>
+      <p>Someone who starts their day early to write is a good example. When I adapt that method to my own day, I might set aside fifteen minutes for writing at the time I’m calmest. The hour changes to fit my life; the idea of making room for writing in advance stays.</p>
+      <p>So much of our daily life happens on screens. Still, underlining a sentence in a book, writing a question in the margin and coming back to that page days later has a value of its own for me. Pen and paper slow my thoughts down and let me see them in front of me. While building Moda Gir, I wanted to make room for that experience too. You can discover a method on screen, then open your notebook and write, in your own words, how you’ll try it.</p>
+      <p>That’s why, for every strategy, I try to explain where the method comes from, when it might work and how you can try it today. If the source of an approach attributed to someone is uncertain, I mark it as an example. At the end of your experiment, you can ask yourself one question: Do I want to keep this in my life?</p>
+      <div class="about-signoff"><strong>Moda Gir</strong><span>Founder and developer of Moda Gir</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about-practice" aria-labelledby="practice-title">
+  <div class="wrap">
+    <h2 id="practice-title">How do you bring a method into your own life?</h2>
+    <div class="about-practice-grid">
+      <article class="about-practice-card">
+        <h3>Pick a question as you read.</h3>
+        <p>When a method in a book or a strategy article catches your eye, think about which part of your work it could make easier.</p>
+        <a class="action" href="../stratejiler.html" hreflang="tr">Explore the strategies <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="about-practice-card">
+        <h3>Write the first step on paper.</h3>
+        <p>Write down when and where you’ll try the method. Then note what worked and what you’d change next time.</p>
+        <a class="action" href="../en.html#how-it-works">How it works <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="manifesto" id="manifesto" aria-label="Manifesto">
+  <div class="wrap manifesto-inner">
+    <p class="eyebrow">Manifesto</p>
+    <blockquote>“You can’t live the lives of successful people. But you can try <em>one method</em> from their experience in your own life.”</blockquote>
+  </div>
+</section>"""
+    return web.page('en', 'About · Moda Gir',
+                    'Where Moda Gir (Taped In in English) comes from, and our approach to trying what we read in our own lives.',
+                    body, prefix='../', current='en/about.html', alternate='hakkimizda.html', body_class='')
 
 def decorate(html, nested=False, current=""):
     prefix = '../' if nested else ''
@@ -286,14 +337,14 @@ def quote_card(article, number, lang='tr'):
 APPLE_LOGO = ('<svg aria-hidden="true" viewBox="0 0 24 28" fill="currentColor"><path d="M17 6c1-1 2-3 2-5-2 0-4 1-5 2-1 1-2 3-2 5 2 0 4-1 5-2ZM21 16c0-3 2-5 3-5-1-2-3-3-5-3-2 0-3 1-5 1s-3-1-5-1c-3 0-6 3-6 7 0 3 1 7 3 10 1 2 2 3 4 3s3-1 5-1 3 1 5 1c2 0 3-2 4-4 1-2 2-4 2-4-3-1-5-2-5-4Z"/></svg>')
 
 def hero_app_badge(lang='tr'):
-    """Ana sayfanın en üstünde (hero) "Yakında App Store'da" rozeti; mağaza adresi girilince "Şimdi"."""
+    """Ana sayfanın en üstündeki (hero) App Store rozeti; mağaza adresi varsa doğrudan mağazaya gider."""
     store = app_config()[0]
     if store:
         href, attrs = e(store), ' target="_blank" rel="noopener"'
         small, strong = ('Şimdi indir', 'App Store’da') if lang == 'tr' else ('Download now', 'on the App Store')
     else:
         href, attrs = ('#uygulama' if lang == 'tr' else '#app'), ''
-        small, strong = ('Moda Gir iOS uygulaması', 'Yakında App Store’da') if lang == 'tr' else ('Moda Gir for iOS', 'Coming soon to the App Store')
+        small, strong = ('Moda Gir iOS uygulaması', 'App Store’da') if lang == 'tr' else ('Moda Gir for iOS', 'On the App Store')
     return (f'<a class="hero-app-soon" href="{href}"{attrs}>{APPLE_LOGO}<span><small>{small}</small>'
             f'<strong>{strong}</strong></span><i class="soon-dot" aria-hidden="true"></i></a>')
 
@@ -302,7 +353,7 @@ def add_hero_badge(html, lang):
     return re.sub(r'(<div class="hero-actions">[\s\S]*?</div>)', lambda m: m.group(1) + hero_app_badge(lang), html, count=1)
 
 def app_promo():
-    return '''<section class="section app-launch" id="uygulama" aria-labelledby="app-launch-title"><div class="wrap"><div class="app-launch-panel"><div class="app-launch-copy"><p class="eyebrow">Moda Gir · Çok yakında</p><h2 id="app-launch-title">Biraz daha az gürültü.<br><em>Biraz daha sen.</em></h2><p>Sevdiğin stratejiler ve kendi odak alanın, yakında cebinde. Moda Gir uygulaması için hazırlanıyoruz.</p><div class="app-store-soon"><svg aria-hidden="true" viewBox="0 0 24 28" fill="currentColor"><path d="M17 6c1-1 2-3 2-5-2 0-4 1-5 2-1 1-2 3-2 5 2 0 4-1 5-2ZM21 16c0-3 2-5 3-5-1-2-3-3-5-3-2 0-3 1-5 1s-3-1-5-1c-3 0-6 3-6 7 0 3 1 7 3 10 1 2 2 3 4 3s3-1 5-1 3 1 5 1c2 0 3-2 4-4 1-2 2-4 2-4-3-1-5-2-5-4Z"/></svg><span><small>Uygulamamız yakında</small><strong>App Store’da</strong></span><span class="soon-dot" aria-hidden="true"></span></div></div><div class="app-launch-visual"><span class="app-orbit app-orbit--one" aria-hidden="true"></span><span class="app-orbit app-orbit--two" aria-hidden="true"></span><span class="app-spark" aria-hidden="true">✦</span><img src="assets/images/moda-gir-app-icon-512.png" srcset="assets/images/moda-gir-app-icon-512.png 512w, assets/images/moda-gir-app-icon-1024.png 1024w" sizes="(max-width:700px) 138px, 158px" width="512" height="512" alt="Moda Gir uygulama logosu" loading="lazy" decoding="async"><span class="app-icon-caption">Kendi moduna geç.</span></div></div></div></section>'''
+    return '''<section class="section app-launch" id="uygulama" aria-labelledby="app-launch-title"><div class="wrap"><div class="app-launch-panel"><div class="app-launch-copy"><p class="eyebrow">Moda Gir · iOS</p><h2 id="app-launch-title">Biraz daha az gürültü.<br><em>Biraz daha sen.</em></h2><p>Sevdiğin stratejiler ve kendi odak alanın artık cebinde. Moda Gir uygulamasını iPhone’una indir.</p><div class="app-store-soon"><svg aria-hidden="true" viewBox="0 0 24 28" fill="currentColor"><path d="M17 6c1-1 2-3 2-5-2 0-4 1-5 2-1 1-2 3-2 5 2 0 4-1 5-2ZM21 16c0-3 2-5 3-5-1-2-3-3-5-3-2 0-3 1-5 1s-3-1-5-1c-3 0-6 3-6 7 0 3 1 7 3 10 1 2 2 3 4 3s3-1 5-1 3 1 5 1c2 0 3-2 4-4 1-2 2-4 2-4-3-1-5-2-5-4Z"/></svg><span><small>Şimdi indir</small><strong>App Store’da</strong></span><span class="soon-dot" aria-hidden="true"></span></div></div><div class="app-launch-visual"><span class="app-orbit app-orbit--one" aria-hidden="true"></span><span class="app-orbit app-orbit--two" aria-hidden="true"></span><span class="app-spark" aria-hidden="true">✦</span><img src="assets/images/moda-gir-app-icon-512.png" srcset="assets/images/moda-gir-app-icon-512.png 512w, assets/images/moda-gir-app-icon-1024.png 1024w" sizes="(max-width:700px) 138px, 158px" width="512" height="512" alt="Moda Gir uygulama logosu" loading="lazy" decoding="async"><span class="app-icon-caption">Kendi moduna geç.</span></div></div></div></section>'''
 
 
 # ---------------------------------------------------------------- İngilizce ana sayfa (en.html)
@@ -392,11 +443,11 @@ def en_home(strategies, articles):
     store = app_config()[0]
     promo = app_promo().replace('<div class="app-store-soon">', f'<a class="app-store-soon" href="{e(link["href"])}"{link_attrs(link)}>', 1)
     promo = promo.replace('<span class="soon-dot" aria-hidden="true"></span></div>', '<span class="soon-dot" aria-hidden="true"></span></a>', 1)
-    for a, b in [('Moda Gir · Çok yakında', 'Moda Gir · iOS' if store else 'Moda Gir · Coming soon'),
+    for a, b in [('Moda Gir · iOS', 'Moda Gir · iOS'),
                  ('Biraz daha az gürültü.<br><em>Biraz daha sen.</em>', 'A little less noise.<br><em>A little more you.</em>'),
-                 ('Sevdiğin stratejiler ve kendi odak alanın, yakında cebinde. Moda Gir uygulaması için hazırlanıyoruz.',
-                  'Your favourite strategies and your own focus space, soon in your pocket. We’re getting the Moda Gir app ready.'),
-                 ('<small>Uygulamamız yakında</small>', '<small>Download now</small>' if store else '<small>Coming soon</small>'),
+                 ('Sevdiğin stratejiler ve kendi odak alanın artık cebinde. Moda Gir uygulamasını iPhone’una indir.',
+                  'Your favorite strategies and your own focus space, now in your pocket. Get the app on your iPhone; in English it goes by Taped In.'),
+                 ('<small>Şimdi indir</small>', '<small>Download now</small>'),
                  ('<strong>App Store’da</strong>', '<strong>on the App Store</strong>'),
                  ('alt="Moda Gir uygulama logosu"', 'alt="Moda Gir app icon"'),
                  ('Kendi moduna geç.', 'Switch into your mode.'),
@@ -532,9 +583,9 @@ def contact_page(lang):
 # ---------------------------------------------------------------- gizlilik ve çerez politikası (gizlilik.html, en/privacy.html)
 # Uygulama bölümü uygulamanın kendi politikasından (app/src/app-info.js PRIVACY_POLICY) okunur, böylece
 # iki metin ayrışmaz. "Web Sitesi ve Çerez Tercihleri" bölümü yalnızca modagir.app için geçerlidir.
-PRIVACY_UPDATED = {'tr': '3 Aralık 2026', 'en': '3 December 2026'}
+PRIVACY_UPDATED = {'tr': '4 Aralık 2026', 'en': '4 December 2026'}
 TERMS_UPDATED = {'tr': '21 Kasım 2026', 'en': '21 November 2026'}  # kullanım koşulları ayrı güncellenir
-CONTROLLER = {'name': 'Ayşen Yeşil', 'place_tr': 'Adapazarı / Sakarya, Türkiye', 'place_en': 'Adapazarı, Sakarya, Türkiye'}
+CONTROLLER = {'place_tr': 'Adapazarı / Sakarya, Türkiye', 'place_en': 'Adapazarı, Sakarya, Türkiye'}
 
 PRIVACY = {
     'tr': {
@@ -542,7 +593,7 @@ PRIVACY = {
         'eyebrow': 'Moda Gir · Gizlilik', 'updated': 'Son güncelleme',
         'intro': 'Moda Gir iOS uygulamasının ve modagir.app web sitesinin kişisel verilere nasıl yaklaştığı; 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (KVKK) 10. maddesi kapsamındaki aydınlatma metni.',
         'controller_title': 'Veri sorumlusu',
-        'controller': 'KVKK kapsamında veri sorumlusu {name}’dir (Moda Gir). Adres: {place}. E-posta: {email}.',
+        'controller': 'KVKK kapsamında veri sorumlusu Moda Gir’dir. Adres: {place}. E-posta: {email}.',
         'summary_title': 'Kısaca',
         'summary': 'Moda Gir iOS uygulaması hiçbir kişisel veri toplamaz. modagir.app web sitesinde yalnızca aşağıdaki tabloda yazan sınırlı veriler, yazan amaçlarla işlenir. Sitede çerez kullanılmaz; reklam gösterilmez ve veriler satılmaz.',
         'web_title': 'Web Sitesi ve Çerez Tercihleri', 'web_id': 'web-ve-cerezler',
@@ -593,7 +644,7 @@ PRIVACY = {
         'eyebrow': 'Moda Gir · Privacy', 'updated': 'Last updated',
         'intro': 'How the Moda Gir iOS app and the modagir.app website handle personal data, including the information required by the Turkish Personal Data Protection Law (KVKK) and the GDPR.',
         'controller_title': 'Data controller',
-        'controller': 'The data controller is {name} (Moda Gir). Address: {place}. Email: {email}.',
+        'controller': 'The data controller is Moda Gir. Address: {place}. Email: {email}.',
         'summary_title': 'In short',
         'summary': 'The Moda Gir iOS app collects no personal data. On the modagir.app website only the limited data in the table below is processed, for the purposes stated. The site sets no cookies, shows no ads and sells no data.',
         'web_title': 'Website and Cookie Preferences', 'web_id': 'website-and-cookies',
@@ -674,7 +725,7 @@ def privacy_page(lang):
     item = lambda title, body: f'<div class="policy-block"><h3>{e(title)}</h3><p>{e(body)}</p></div>'
     card = lambda title, inner, cid='': f'<section class="policy-card"{f" id=\"{cid}\"" if cid else ""}><h2>{title}</h2>{inner}</section>'
     app_items = app_privacy_items() if lang == 'tr' else PRIVACY_EN_APP
-    controller = e(t['controller']).replace('{name}', e(CONTROLLER['name'])).replace('{place}', e(place)).replace('{email}', mail)
+    controller = e(t['controller']).replace('{place}', e(place)).replace('{email}', mail)
     apply_text = e(t['apply']).replace('{email}', mail)
     body = f"""<section class="about-hero contact-hero" aria-labelledby="privacy-title"><div class="wrap page-read">
 <p class="eyebrow">{t["eyebrow"]}</p><h1 id="privacy-title">{t["h1"]}</h1><p>{e(t["intro"])}</p></div></section>
@@ -774,7 +825,7 @@ def pages():
     root_shell=web.shell('Özgün İçerikler',intro,listing)
     root_shell=re.sub(r'(href|src)="\.\./',r'\1="',root_shell)
     output['icerikler.html']=root_shell
-    output['hakkinda.html']=about_redirect()
+    output['en/about.html']=about_page_en()
     output['iletisim.html']=contact_page('tr')
     output['en/contact.html']=contact_page('en')
     output['gizlilik.html']=privacy_page('tr')
@@ -787,7 +838,6 @@ def pages():
     link=app_link(); store=app_config()[0]
     promo=app_promo().replace('<div class="app-store-soon">', f'<a class="app-store-soon" href="{e(link["href"])}"{link_attrs(link)}>',1)
     promo=promo.replace('<span class="soon-dot" aria-hidden="true"></span></div>', '<span class="soon-dot" aria-hidden="true"></span></a>',1)
-    if store: promo=promo.replace('<small>Uygulamamız yakında</small>','<small>Şimdi indir</small>',1).replace('Moda Gir · Çok yakında','Moda Gir · iOS',1)
     additions=promo
     home=output['index.html']
     home=re.sub(r'<section class="section app-launch"[\s\S]*?</section>', '', home)

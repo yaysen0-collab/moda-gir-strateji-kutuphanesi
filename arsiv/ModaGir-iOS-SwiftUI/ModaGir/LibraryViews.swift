@@ -344,7 +344,7 @@ private struct AboutView: View {
                     Text("Moda Gir, kitaplardan ve insanların deneyimlerinden öğrendiğimiz yöntemleri günlük hayatta deneyebileceğimiz adımlara dönüştürür.")
                     Text("Bir yöntemi keşfet, neden işe yaradığını anla ve kendi koşullarına göre küçük bir deneme yap. İlk adımını bir deftere de yazabilirsin.")
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Ayşen Yeşil").font(.title2.bold())
+                        Text("Kurucunun Notu").font(.title2.bold())
                         Text("Moda Gir’in kurucusu ve geliştiricisi").font(.subheadline)
                     }
                     .padding(18)

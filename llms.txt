@@ -16,6 +16,7 @@
 - [Hakkımızda](https://modagir.app/hakkimizda): Moda Gir'in neden kurulduğu
 - [İletişim](https://modagir.app/iletisim): destek, iş birliği ve röportaj talepleri
 - [English](https://modagir.app/en): English overview of Moda Gir
+- [About](https://modagir.app/en/about): why Moda Gir (Taped In in English) was built
 - [Contact](https://modagir.app/en/contact): contact page in English
 - [Gizlilik ve çerezler](https://modagir.app/gizlilik): uygulamada analiz aracı yok; web sitesinde yalnızca onayla çerezsiz Umami istatistiği
 

@@ -39,7 +39,7 @@ const absolute = path => new URL(path, base).href;
 const canonical = path => absolute(path === "index.html" ? "./" : path.replace(/\.html$/, ""));
 const isEnglish = path => path === "en.html" || path.startsWith("en/");
 // Aynı sayfanın iki dildeki karşılığı (yalnızca çevirisi olan sayfalar).
-const PAIRS = { "index.html": "en.html", "iletisim.html": "en/contact.html", "gizlilik.html": "en/privacy.html", "kullanim-kosullari.html": "en/terms.html" };
+const PAIRS = { "index.html": "en.html", "hakkimizda.html": "en/about.html", "iletisim.html": "en/contact.html", "gizlilik.html": "en/privacy.html", "kullanim-kosullari.html": "en/terms.html" };
 const counterpart = path => PAIRS[path] || Object.keys(PAIRS).find(tr => PAIRS[tr] === path);
 
 const SEO_BLOCK = /[ \t]*<!-- yayın-seo -->[\s\S]*?<!-- \/yayın-seo -->\r?\n?/g;
@@ -212,6 +212,7 @@ writeFileSync(new URL("llms.txt", root), [
   `- [Hakkımızda](${canonical("hakkimizda.html")}): Moda Gir'in neden kurulduğu`,
   `- [İletişim](${canonical("iletisim.html")}): destek, iş birliği ve röportaj talepleri`,
   `- [English](${canonical("en.html")}): English overview of Moda Gir`,
+  `- [About](${canonical("en/about.html")}): why Moda Gir (Taped In in English) was built`,
   `- [Contact](${canonical("en/contact.html")}): contact page in English`,
   `- [Gizlilik ve çerezler](${canonical("gizlilik.html")}): uygulamada analiz aracı yok; web sitesinde yalnızca onayla çerezsiz Umami istatistiği`,
   "",

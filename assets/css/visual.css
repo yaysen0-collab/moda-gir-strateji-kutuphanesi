@@ -332,7 +332,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.how su
   display:block;padding:clamp(20px,3.5vw,40px);border-radius:20px;
   background:var(--lime);color:#2b2346;max-width:385px;justify-self:end;width:100%;
 }
-.about-founder-link .eyebrow{display:block;color:#45432d;margin:0}
+.about-founder-link .eyebrow{display:block;color:#2f2a17;margin:0;font-size:clamp(1rem,1.6vw,1.2rem);font-weight:800;letter-spacing:.08em;line-height:1.25}
 .about-founder-link strong{display:block;font:600 clamp(1.9rem,4vw,3.45rem)/1 var(--serif);letter-spacing:-.04em;margin:12px 0 20px}
 .about-founder-link .action{display:flex;border-top:1px solid #302a4350;padding-top:13px}
 .about-founder-link:hover{text-decoration:none;background:#eeffa6}
