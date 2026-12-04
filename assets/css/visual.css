@@ -602,8 +602,11 @@ html,body{max-width:100%;overflow-x:hidden}
 .card-source a,.source-link{font:600 .84rem/1.4 var(--sans);color:#47369f;text-decoration:underline;text-decoration-color:#47369f55;text-underline-offset:3px}
 .card-source a:hover,.source-link:hover{text-decoration-color:currentColor}
 
-/* Hero cassette: the title ("Insert the tape" / "Kaseti tak") never runs past the card's right edge (the card clips
-   with overflow:hidden). The text column may shrink, keeps a right inset, and the title wraps instead of clipping. */
-.hero-tape .tape-copy{min-width:0;padding-right:clamp(20px,4vw,56px);box-sizing:border-box}
-.hero-tape .tape-copy strong{max-width:100%;font-size:clamp(1.6rem,3.6vw,3.4rem);white-space:normal;overflow-wrap:break-word;text-wrap:balance}
-@media(max-width:620px){.hero-tape .tape-copy{padding:0 20px 22px}}
+/* Hero cassette title ("Insert the tape" / "Kaseti tak"): it must never run past the card's right edge (the card
+   clips with overflow:hidden). Capped at 2.4rem on desktop and 1.6rem on tablets and phones, a fixed right inset,
+   wrapping instead of clipping. !important so no earlier hero rule can enlarge it again. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* iOS Safari must not inflate text past the CSS size */
+.hero-tape.strategy-tape .tape-copy{min-width:0 !important;max-width:100%;box-sizing:border-box;padding-right:clamp(24px,4vw,56px) !important}
+.hero-tape.strategy-tape .tape-copy strong{max-width:100%;font-size:clamp(1.6rem,2.7vw,2.4rem) !important;line-height:1.02;letter-spacing:-.04em;white-space:normal !important;overflow-wrap:break-word;text-wrap:balance}
+@media(max-width:900px){.hero-tape.strategy-tape .tape-copy strong{font-size:1.6rem !important}}
+@media(max-width:620px){.hero-tape.strategy-tape .tape-copy{padding:0 20px 22px !important}}
