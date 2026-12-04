@@ -201,3 +201,12 @@
 .hero-app-soon strong{font-size:1rem;font-weight:700;letter-spacing:-.01em}
 .hero-app-soon .soon-dot{flex:none;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#e2fc83;box-shadow:0 0 0 4px #e2fc8333}
 @media(prefers-reduced-motion:reduce){.hero-app-soon{transition:none}}
+/* App Store button in the "Try … in the app" card: dark text on the lime button in every state. The cassette's
+   strategy mode colors article links lime (.strategy-mode .article-content a:not(.button)), which made the button
+   text lime on lime; no general link or dark-theme rule may recolor it. The play disc keeps lime on dark. */
+.app-try a.app-try-button,.app-try a.app-try-button:link,.app-try a.app-try-button:visited,.app-try a.app-try-button:hover,.app-try a.app-try-button:focus-visible,
+.app-try a.app-try-button span,.app-try a.app-try-button strong,.app-try a.app-try-button small{color:#141c07 !important}
+.app-try a.app-try-button{background:#e2fc83 !important}
+.app-try a.app-try-button:hover,.app-try a.app-try-button:focus-visible{background:#eeffb5 !important}
+.app-try a.app-try-button .app-try-play{color:#e2fc83 !important;background:#141c07 !important}
+.app-try a.app-try-button small{opacity:.85}
