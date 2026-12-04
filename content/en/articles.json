@@ -27,7 +27,11 @@
       "try": {
         "title": "What can you do today?",
         "body": "Is your water nearby? Is Do Not Disturb on? Once your bases are covered, start a 45-minute uninterrupted deep dive with the intention: “If I solve this, one person will be happy.”",
-        "actions": [{ "label": "Start Your Deep Dive (45 min)" }]
+        "actions": [
+          {
+            "label": "Start Your Deep Dive (45 min)"
+          }
+        ]
       },
       "source": {
         "note": "Bager Akbay — Designer, Artist & Educator — from the “On the Trail of Focus” series: real focus stories from accomplished people and everyday life strategies. A Taped In Exclusive Interview"
@@ -38,7 +42,10 @@
       "role": "Writer & Academic",
       "summary": "He keeps a notebook regularly to clear his mind of clutter and protect his creative discipline.",
       "sections": [
-        { "heading": "In his words", "body": "“Keeping a notebook.” — Murat Gülsoy" },
+        {
+          "heading": "In his words",
+          "body": "“Keeping a notebook.” — Murat Gülsoy"
+        },
         {
           "heading": "Emptying the Mind onto Paper",
           "body": "Writer and academic Murat Gülsoy builds his focus and writing routine on one clear habit: keeping a notebook regularly."
@@ -52,7 +59,9 @@
           "body": "Instead of trying to sort out the clutter in your head on a screen, pick up a notebook; the moment your thoughts land on paper, your mind makes room for the real work."
         }
       ],
-      "source": { "note": "Murat Gülsoy — Writer & Academic — A Taped In Exclusive Interview" }
+      "source": {
+        "note": "Murat Gülsoy — Writer & Academic — A Taped In Exclusive Interview"
+      }
     },
     "ebru-ataca-istikrar-tekrar-ve-hayal-gucu": {
       "title": "Consistency to Improve, Imagination to Grow",
@@ -76,7 +85,9 @@
           "body": "Keep up your disciplined repetition to master today's work; but at the end of the session, always leave room for the curiosity to ask “what more could this be?”"
         }
       ],
-      "source": { "note": "Ebru Ataca — Founder of the School Support Association & Educator — A Taped In Exclusive Interview" }
+      "source": {
+        "note": "Ebru Ataca — Founder of the School Support Association & Educator — A Taped In Exclusive Interview"
+      }
     },
     "alper-tolga-akkus-dingin-odak": {
       "title": "“I’m So Busy” Is Something the Mind Makes Up: Calm Focus, Six Years in the Making",
@@ -134,7 +145,9 @@
           "body": "Staying online all the time and consuming content every moment uses up your mental capacity. Unless you open deliberate “shutdown windows” for your mind, as Sertaç does, your eagerness to create gives way to burnout."
         }
       ],
-      "source": { "note": "Dr. Sertaç Doğanay (Technology & Sustainability Communicator) — A Taped In Exclusive Interview" }
+      "source": {
+        "note": "Dr. Sertaç Doğanay (Technology & Sustainability Communicator) — A Taped In Exclusive Interview"
+      }
     },
     "turker-kilic-zorluk-denizlerinden-inci": {
       "title": "Pearls from the Seas of Difficulty: Coffee, Music and Deep Focus",
@@ -160,6 +173,37 @@
       ],
       "source": {
         "note": "Prof. Dr. Türker Kılıç — Professor of Neurosurgery; Dean of İstinye University School of Medicine; Member of the European Academy of Sciences and Arts; Member and Trustee of the World Academy of Art and Science — A Taped In Exclusive Interview"
+      }
+    },
+    "derek-sivers-gunde-23-saat-cevrimdisi-odak": {
+      "title": "Offline 23 Hours a Day: Cut Inputs, Make Room for Your Own Thoughts",
+      "role": "Author, Musician & Entrepreneur",
+      "summary": "An approach to beating distraction: cut the stream of messages and information from the outside world, create a vacuum in your mind, and focus only on the few things you'd answer with a 'Hell yeah!'",
+      "sections": [
+        {
+          "heading": "Discover",
+          "body": "For years, author, musician and entrepreneur Derek Sivers has practiced the same core philosophy to get into deep focus and stay grounded: cut the stream coming in from the outside world and make room only for the few things he truly cares about.\n“Media silence creates a vacuum, and your own thoughts expand to fill it. Cut inputs to create a vacuum to expand your output. Say no to almost everything, do almost nothing, but finish the few things you do with complete focus.” — Derek Sivers"
+        },
+        {
+          "heading": "Understand",
+          "body": "The rule of cutting inputs (Offline 23 Hours a Day): Instead of staying tied to email, news and notifications all day, Derek Sivers switches off the internet and his phone to create a space of mental silence. In his view, a mind that constantly consumes information from outside can't produce original ideas of its own; but once outside inputs are cut, your own deep thinking fills the vacuum that's left.\nIf it's not a “Hell yeah!”, it's a no (Hell Yeah or No): Another hidden reason we can't focus is filling our minds with lukewarm yeses. By saying “no” to almost every minor offer and task, Sivers saves his energy for the very few things that truly excite him."
+        },
+        {
+          "heading": "Adapt",
+          "body": "Disconnect for at least 1–2 hours a day: Even if you can't spend the whole day offline, switch off the internet and notifications during your work block; check email and messages all at once, only in a short window you've set.\nCut the lukewarm yeses: Drop the tasks on today's list that don't bring you real excitement or value, and put all your energy into one main task."
+        }
+      ],
+      "try": {
+        "title": "Cut inputs and make room for your thoughts",
+        "body": "Turn on Do Not Disturb, shut out outside inputs and spend the next 45 minutes on your own work alone.",
+        "actions": [
+          {
+            "label": "Start Focusing (45 min)"
+          }
+        ]
+      },
+      "source": {
+        "note": "Derek Sivers — Founder of CD Baby, author of 'Anything You Want' and 'Hell Yeah or No' (sive.rs). Quotes shared with Derek Sivers's permission."
       }
     }
   }

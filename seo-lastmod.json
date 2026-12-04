@@ -1,22 +1,22 @@
 {
   "en.html": {
-    "hash": "93dd6ea8b867c219",
+    "hash": "2752ba9030c69bf7",
     "date": "2026-12-04"
   },
   "en/about.html": {
-    "hash": "51c7b2e146d804b3",
+    "hash": "3dc87f64c7378498",
     "date": "2026-12-04"
   },
   "en/contact.html": {
-    "hash": "d804a4fb71c5acf9",
+    "hash": "3d6f49a8dde80a8e",
     "date": "2026-12-04"
   },
   "en/privacy.html": {
-    "hash": "79d4548e5f8e9a55",
+    "hash": "37c5a389630249a9",
     "date": "2026-12-04"
   },
   "en/terms.html": {
-    "hash": "12acaac9e9c61584",
+    "hash": "94b7b5303616a212",
     "date": "2026-12-04"
   },
   "gizlilik.html": {
@@ -28,8 +28,8 @@
     "date": "2026-12-04"
   },
   "icerikler.html": {
-    "hash": "ba964020d7a04801",
-    "date": "2026-12-03"
+    "hash": "7684cc0808e6041c",
+    "date": "2026-12-04"
   },
   "icerikler/10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis.html": {
     "hash": "2b071574f4caa8d0",
@@ -42,6 +42,10 @@
   "icerikler/cok-yogunum-dusuncesi-zihnin-bir-uretimi.html": {
     "hash": "baa23ee253782edd",
     "date": "2026-11-21"
+  },
+  "icerikler/derek-sivers-gunde-23-saat-cevrimdisi-odak.html": {
+    "hash": "0d6162ea7046a2fa",
+    "date": "2026-12-04"
   },
   "icerikler/ebru-ataca-istikrar-tekrar-ve-hayal-gucu.html": {
     "hash": "baad4a341ddeb46e",
@@ -60,7 +64,7 @@
     "date": "2026-11-21"
   },
   "index.html": {
-    "hash": "917e77abd318a1d3",
+    "hash": "e34a06f73b6a155b",
     "date": "2026-12-04"
   },
   "kategoriler.html": {
@@ -72,8 +76,8 @@
     "date": "2026-12-03"
   },
   "stratejiler.html": {
-    "hash": "602482aa53616fdb",
-    "date": "2026-11-22"
+    "hash": "dc61aa0a9de7047f",
+    "date": "2026-12-04"
   },
   "stratejiler/90-dakika-calis-20-dakika-dinlendir.html": {
     "hash": "7269ec1b3d32911c",
@@ -113,6 +117,10 @@
   },
   "stratejiler/gelecekteki-kendini-simdiden-bagla-on-taahhut.html": {
     "hash": "7018255cb673be1c",
+    "date": "2026-12-04"
+  },
+  "stratejiler/girdileri-kes-dusuncelerine-bosluk-ac-cevrimdisi-kurali.html": {
+    "hash": "d99d9daf67a37c3d",
     "date": "2026-12-04"
   },
   "stratejiler/gorevi-degil-zamanini-takvime-muhurle-zaman-bloklama.html": {

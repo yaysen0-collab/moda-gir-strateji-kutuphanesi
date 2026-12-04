@@ -87,7 +87,7 @@ def about_page_en():
     <div>
       <p class="eyebrow">About</p>
       <h1 id="about-title">What do you do with <em>an idea you read?</em></h1>
-      <p>Moda Gir is a strategy library that turns methods we learn from books and from other people’s experience into steps you can try in everyday life. In English, the app goes by Taped In.</p>
+      <p>Taped In is a strategy library that turns methods we learn from books and from other people’s experience into steps you can try in everyday life. In Turkish, it goes by <span lang="tr">Moda Gir</span>.</p>
     </div>
     <a class="about-founder-link" href="#founders-note">
       <span class="eyebrow">Founder’s note</span>
@@ -132,8 +132,8 @@ def about_page_en():
     <blockquote>“You can’t live the lives of successful people. But you can try <em>one method</em> from their experience in your own life.”</blockquote>
   </div>
 </section>"""
-    return web.page('en', 'About · Moda Gir',
-                    'Where Moda Gir (Taped In in English) comes from, and our approach to trying what we read in our own lives.',
+    return web.page('en', 'About · Taped In',
+                    'Where Taped In comes from, and our approach to trying what we read in our own lives.',
                     body, prefix='../', current='en/about.html', alternate='hakkimizda.html', body_class='')
 
 def decorate(html, nested=False, current=""):
@@ -163,7 +163,15 @@ def decorate(html, nested=False, current=""):
     icons = footer_social('en' if '<html lang="en"' in html else 'tr')
     if icons:
         html = re.sub(r'(<div class="footer-brand">[\s\S]*?</p>)', lambda m: m.group(1) + icons, html, count=1)
+    if english:
+        html = english_brand(html)
     return html
+
+# The English site carries the app's English name. A deliberate mention of the Turkish name is
+# written as <span lang="tr">Moda Gir</span> and kept; the domain (modagir.app) is never touched.
+def english_brand(html):
+    html = re.sub(r'(?<!<span lang="tr">)Moda Gir', 'Taped In', html)
+    return html.replace('MODA GİR', 'TAPED IN')
 
 # Resmî hesaplar assets/js/ayarlar.js'ten okunur (iletişim sayfasıyla aynı kaynak); boş adres gösterilmez.
 SOCIAL_ACCOUNTS = (('instagram', 'INSTAGRAM_URL', 'Instagram'), ('youtube', 'YOUTUBE_URL', 'YouTube'), ('tiktok', 'TIKTOK_URL', 'TikTok'))
@@ -297,11 +305,15 @@ QUOTES = {
     'ebru-ataca-istikrar-tekrar-ve-hayal-gucu': '…sürekli hayal etmek, araştırmak ve ‘bundan daha fazlası ne olabilir?’i düşünmek.',
     'cok-yogunum-dusuncesi-zihnin-bir-uretimi': '‘Çok yoğunum’ düşüncesi de zihnin bir üretimi bence.',
     '10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis': 'Ben bildiklerimi insanlara aktarırken ve onlara faydalı olurken motive oluyorum.',
+    'derek-sivers-gunde-23-saat-cevrimdisi-odak': 'Medya sessizliği bir boşluk yaratır ve kendi düşüncelerin o boşluğu doldurmak için genişler.',
     'turker-kilic-zorluk-denizlerinden-inci': 'Ben kendimi üretirken Beethoven’ın stiline yakın görüyorum; uğraşarak derinlerden ‘zorluk denizlerinden’ inci çıkaranlara...',
 }
 
+KIND_TR = {'hikaye': 'Hikâye', 'makale': 'Makale', 'kitap': 'Kitap notu'}
+
 def story_quote(article):
-    quote_section = next((s for s in article['sections'] if s['heading'].strip().lower() == 'alıntı'), None)
+    quote_section = (next((s for s in article['sections'] if s['heading'].strip().lower() == 'alıntı'), None)
+                     or next((s for s in article['sections'] if '“' in s['body'] and '—' in s['body']), None))
     source = quote_section['body'] if quote_section else ''
     picked = QUOTES.get(article['slug'])
     if not picked:  # yeni içerik: Alıntı metninin ilk cümlesi
@@ -381,6 +393,11 @@ EN_STRATEGIES = {
     },
 }
 EN_ARTICLES = {
+    'derek-sivers-gunde-23-saat-cevrimdisi-odak': {
+        'role': 'Author, Musician & Entrepreneur',
+        'quote': 'Media silence creates a vacuum, and your own thoughts expand to fill it.',
+        'summary': 'An approach to beating distraction: cut the stream of messages and information from the outside world, create a vacuum in your mind, and focus only on the few things you’d answer with a “Hell yeah!”',
+    },
     'bager-akbay-rituelsiz-derin-odak': {
         'role': 'Designer, Artist & Educator',
         'quote': 'When I dive into a problem, someone needs to ask, ‘we’re not going to die, are we?’ Because I dive so deep that I can forget everything.',
@@ -446,7 +463,7 @@ def en_home(strategies, articles):
     for a, b in [('Moda Gir · iOS', 'Moda Gir · iOS'),
                  ('Biraz daha az gürültü.<br><em>Biraz daha sen.</em>', 'A little less noise.<br><em>A little more you.</em>'),
                  ('Sevdiğin stratejiler ve kendi odak alanın artık cebinde. Moda Gir uygulamasını iPhone’una indir.',
-                  'Your favorite strategies and your own focus space, now in your pocket. Get the app on your iPhone; in English it goes by Taped In.'),
+                  'Your favorite strategies and your own focus space, now in your pocket. Get the Taped In app on your iPhone.'),
                  ('<small>Şimdi indir</small>', '<small>Download now</small>'),
                  ('<strong>App Store’da</strong>', '<strong>on the App Store</strong>'),
                  ('alt="Moda Gir uygulama logosu"', 'alt="Moda Gir app icon"'),
@@ -644,7 +661,7 @@ PRIVACY = {
         'eyebrow': 'Moda Gir · Privacy', 'updated': 'Last updated',
         'intro': 'How the Moda Gir iOS app and the modagir.app website handle personal data, including the information required by the Turkish Personal Data Protection Law (KVKK) and the GDPR.',
         'controller_title': 'Data controller',
-        'controller': 'The data controller is Moda Gir. Address: {place}. Email: {email}.',
+        'controller': 'The data controller is Taped In ({tr_name}). Address: {place}. Email: {email}.',
         'summary_title': 'In short',
         'summary': 'The Moda Gir iOS app collects no personal data. On the modagir.app website only the limited data in the table below is processed, for the purposes stated. The site sets no cookies, shows no ads and sells no data.',
         'web_title': 'Website and Cookie Preferences', 'web_id': 'website-and-cookies',
@@ -725,7 +742,7 @@ def privacy_page(lang):
     item = lambda title, body: f'<div class="policy-block"><h3>{e(title)}</h3><p>{e(body)}</p></div>'
     card = lambda title, inner, cid='': f'<section class="policy-card"{f" id=\"{cid}\"" if cid else ""}><h2>{title}</h2>{inner}</section>'
     app_items = app_privacy_items() if lang == 'tr' else PRIVACY_EN_APP
-    controller = e(t['controller']).replace('{place}', e(place)).replace('{email}', mail)
+    controller = e(t['controller']).replace('{place}', e(place)).replace('{tr_name}', '<span lang="tr">Moda Gir</span>').replace('{email}', mail)
     apply_text = e(t['apply']).replace('{email}', mail)
     body = f"""<section class="about-hero contact-hero" aria-labelledby="privacy-title"><div class="wrap page-read">
 <p class="eyebrow">{t["eyebrow"]}</p><h1 id="privacy-title">{t["h1"]}</h1><p>{e(t["intro"])}</p></div></section>
@@ -818,7 +835,7 @@ def pages():
         if a.get('try'):  # an article's own "Dene" (e.g. Bager Akbay): the app card, as in the app
             tr=a['try']
             sections+=f'<section class="strategy-step"><h2>{e(tr["title"])}</h2>{web.paragraphs(tr["body"])}</section>'
-        body=f'<section class="section paper"><div class="wrap strategy-read story-read"><a href="../icerikler.html" class="action back">← Özgün içerikler</a><div class="page-intro"><p class="eyebrow">Hikâye · {a["minutes"]} dk · {e(a["person"])}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div><div class="story-tape" data-tape-story data-invitation="Hikâye moduna gir" hidden></div><div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Kaynak</h2>{web.paragraphs(a["source"]["note"])}</section>{cta}</div></div></section>'
+        body=f'<section class="section paper"><div class="wrap strategy-read story-read"><a href="../icerikler.html" class="action back">← Özgün içerikler</a><div class="page-intro"><p class="eyebrow">{KIND_TR.get(a["kind"], "Hikâye")} · {a["minutes"]} dk · {e(a["person"])}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div><div class="story-tape" data-tape-story data-invitation="Hikâye moduna gir" hidden></div><div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Kaynak</h2>{web.paragraphs(a["source"]["note"])}</section>{cta}</div></div></section>'
         output[href]=web.shell(a['title'],a['summary'],body)
     intro='Kurucunun bizzat iletişime geçerek başarılı isimlerden e-posta yoluyla aldığı gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.'
     listing=f'<section class="section paper"><div class="wrap"><div class="page-intro"><p class="eyebrow">Kurucunun seçkisinden · Özgün içerikler</p><h1>Gerçek isimler,<br>gerçek hikâyeler.</h1><p>{intro}</p></div><div class="quote-list">{"".join(cards)}</div></div></section>'

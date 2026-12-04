@@ -61,7 +61,7 @@ const firstCommit = path => {
 
 // ---------------------------------------------------------------- JSON-LD
 const publisher = {
-  "@type": "Organization", "@id": `${absolute("./")}#organization`, name: "Moda Gir", url: absolute("./"),
+  "@type": "Organization", "@id": `${absolute("./")}#organization`, name: "Moda Gir", alternateName: "Taped In", url: absolute("./"),
   logo: { "@type": "ImageObject", url: absolute(LOGO), width: 512, height: 512 },
 };
 const sameAs = ["INSTAGRAM_URL", "YOUTUBE_URL", "TIKTOK_URL"].map(setting).filter(Boolean);
@@ -104,7 +104,7 @@ function structuredData(path, title, description, dates) {
       "@graph": [
         { ...publisher, ...(sameAs.length ? { sameAs } : {}),
           ...(setting("CONTACT_EMAIL") ? { email: setting("CONTACT_EMAIL") } : {}) },
-        { "@type": "WebSite", "@id": `${absolute("./")}#website`, url: absolute("./"), name: "Moda Gir",
+        { "@type": "WebSite", "@id": `${absolute("./")}#website`, url: absolute("./"), name: "Moda Gir", alternateName: "Taped In",
           inLanguage: ["tr", "en"], publisher: { "@id": publisher["@id"] }, description: unescape(description) },
       ],
     };
@@ -211,8 +211,8 @@ writeFileSync(new URL("llms.txt", root), [
   `- [Kategoriler](${canonical("kategoriler.html")}): stratejilerin konulara göre dağılımı`,
   `- [Hakkımızda](${canonical("hakkimizda.html")}): Moda Gir'in neden kurulduğu`,
   `- [İletişim](${canonical("iletisim.html")}): destek, iş birliği ve röportaj talepleri`,
-  `- [English](${canonical("en.html")}): English overview of Moda Gir`,
-  `- [About](${canonical("en/about.html")}): why Moda Gir (Taped In in English) was built`,
+  `- [English](${canonical("en.html")}): English overview (the app is called Taped In in English)`,
+  `- [About](${canonical("en/about.html")}): why Taped In (Moda Gir) was built`,
   `- [Contact](${canonical("en/contact.html")}): contact page in English`,
   `- [Gizlilik ve çerezler](${canonical("gizlilik.html")}): uygulamada analiz aracı yok; web sitesinde yalnızca onayla çerezsiz Umami istatistiği`,
   "",

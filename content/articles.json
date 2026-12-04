@@ -231,6 +231,50 @@
       },
       "relatedStrategy": "zihnini-yoran-sesi-birak-isitsel-maskeleme",
       "sample": false
+    },
+    {
+      "id": "derek-sivers-gunde-23-saat-cevrimdisi-odak",
+      "slug": "derek-sivers-gunde-23-saat-cevrimdisi-odak",
+      "kind": "makale",
+      "title": "Günde 23 Saat Çevrimdışı: Girdileri Kes, Düşüncelerine Yer Aç",
+      "person": "Derek Sivers",
+      "role": "Yazar, Müzisyen & Girişimci",
+      "summary": "Dikkat dağınıklığını yenmek için dış dünyadan gelen mesaj ve bilgi akışını kesip zihinde bir vakum yaratarak yalnızca 'Kesinlikle Evet!' dediğin az sayıda işe odaklanma yaklaşımı.",
+      "minutes": 3,
+      "accentColor": "#0369A1",
+      "sections": [
+        {
+          "heading": "Keşfet",
+          "body": "Yazar, müzisyen ve girişimci Derek Sivers, derin odaklanmaya girmek ve ayaklarını yere sağlam basmak için yıllardır aynı temel felsefeyi uyguluyor: dış dünyadan gelen akışı kesmek ve yalnızca gerçekten önemsediği az sayıda işe yer açmak.\n“Medya sessizliği bir boşluk yaratır ve kendi düşüncelerin o boşluğu doldurmak için genişler. Dış girdileri kes ve üretimini büyütmek için kendine bir boşluk yarat. Neredeyse her şeyi reddet, neredeyse hiçbir şey yapma; ama yaptığın az sayıda şeyi sonuna kadar, tam odakla yap.” — Derek Sivers"
+        },
+        {
+          "heading": "Anla",
+          "body": "Dış Girdileri Kesme Kuralı (Offline 23 Hours a Day): Derek Sivers, gün boyu e-postalara, haberlere veya bildirimlere bağlı kalmak yerine interneti ve telefonu kapatarak zihinsel bir sessizlik alanı oluşturuyor. Ona göre zihin sürekli dışarıdan bilgi tükettiğinde kendi özgün fikirlerini üretemiyor; ancak dış girdiler kesildiğinde oluşan boşluğu insanın kendi derin düşünceleri dolduruyor.\n“Kesinlikle Evet!” Değilse Hayırdır (Hell Yeah or No): Odaklanamamanın bir diğer gizli sebebi zihni “ılık evet”lerle doldurmak. Sivers, önemsiz teklif ve işlerin neredeyse tamamına “Hayır” diyerek enerjisini yalnızca heyecan duyduğu çok az sayıda işe ayırıyor."
+        },
+        {
+          "heading": "Kendine Uyarla",
+          "body": "Günde en az 1–2 saat bağlantıyı kes: Tüm günü çevrimdışı geçiremesen bile çalışma bloğunda interneti ve bildirimleri kapat; e-posta ve mesajlara yalnızca belirlediğin kısa zaman diliminde toplu olarak bak.\n“Ilık evet”leri ele: Bugün listende duran ve sana gerçek bir heyecan veya değer katmayan işleri eleyip tüm enerjini tek bir ana işe ver."
+        }
+      ],
+      "try": {
+        "title": "Dış girdileri kes ve düşüncelerine yer aç",
+        "body": "Telefonunu Rahatsız Etme moduna al, dış girdileri kapat ve önümüzdeki 45 dakikayı yalnızca kendi üretimine ayır.",
+        "actions": [
+          {
+            "type": "focus",
+            "label": "Odaklanmaya Başla (45 dk)",
+            "minutes": 45,
+            "silence": true,
+            "keepAwake": true
+          }
+        ]
+      },
+      "source": {
+        "note": "Derek Sivers — CD Baby'nin kurucusu, 'Anything You Want' ve 'Hell Yeah or No' kitaplarının yazarı (sive.rs). Alıntılar Derek Sivers'ın izniyle paylaşılmıştır.",
+        "url": "https://sive.rs"
+      },
+      "relatedStrategy": "girdileri-kes-dusuncelerine-bosluk-ac-cevrimdisi-kurali",
+      "sample": false
     }
   ]
 }

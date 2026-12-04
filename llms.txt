@@ -3,20 +3,20 @@
 > Moda Gir, başarılı insanların odaklanma ve başlama yöntemlerini dört adımda (Keşfet • Anla • Kendine Uyarla • Dene) günlük hayatta denenebilir hâle getiren bir odaklanma istasyonudur: modagir.app'te Türkçe bir strateji kütüphanesi ve özgün konuk hikâyeleri, iOS'ta aynı içerikle çalışan bir uygulama.
 
 - Dil: Türkçe (İngilizce tanıtım: https://modagir.app/en)
-- 27 strateji, 6 özgün konuk hikâyesi. Her strateji bir kaynağa (kişi, kitap ya da araştırma) dayanır.
+- 28 strateji, 7 özgün konuk hikâyesi. Her strateji bir kaynağa (kişi, kitap ya da araştırma) dayanır.
 - Her stratejinin dört adımı: Keşfet (yöntemin özü), Anla (neden işe yarar), Kendine Uyarla (kendi hayatına taşı), Dene (bugün atılacak somut adım).
 - İletişim: iletisim@modagir.app
 
 ## Ana sayfalar
 
 - [Ana sayfa](https://modagir.app/): Moda Gir'in tanıtımı, öne çıkan stratejiler ve konuk hikâyeleri
-- [Stratejiler](https://modagir.app/stratejiler): 27 stratejinin tamamı, kategori ve arama ile
+- [Stratejiler](https://modagir.app/stratejiler): 28 stratejinin tamamı, kategori ve arama ile
 - [Özgün içerikler](https://modagir.app/icerikler): başarılı isimlerle yapılmış özgün odaklanma röportajları
 - [Kategoriler](https://modagir.app/kategoriler): stratejilerin konulara göre dağılımı
 - [Hakkımızda](https://modagir.app/hakkimizda): Moda Gir'in neden kurulduğu
 - [İletişim](https://modagir.app/iletisim): destek, iş birliği ve röportaj talepleri
-- [English](https://modagir.app/en): English overview of Moda Gir
-- [About](https://modagir.app/en/about): why Moda Gir (Taped In in English) was built
+- [English](https://modagir.app/en): English overview (the app is called Taped In in English)
+- [About](https://modagir.app/en/about): why Taped In (Moda Gir) was built
 - [Contact](https://modagir.app/en/contact): contact page in English
 - [Gizlilik ve çerezler](https://modagir.app/gizlilik): uygulamada analiz aracı yok; web sitesinde yalnızca onayla çerezsiz Umami istatistiği
 
@@ -45,6 +45,7 @@
 - [Gelecekteki Kendini Şimdiden Bağla (Ön Taahhüt)](https://modagir.app/stratejiler/gelecekteki-kendini-simdiden-bagla-on-taahhut): İrade gücüne en zayıf olduğun anda güvenmek yerine, henüz zihnin berrakken gelecekteki dikkat dağıtıcı yolları şimdiden kilitle. (Disiplin · Dan Ariely)
 - [90 Dakika Çalış, 20 Dakika Zihnini Dinlendir (Ultradian Ritim)](https://modagir.app/stratejiler/90-dakika-calis-20-dakika-dinlendir): Saatlerce aralıksız masada oturmak verimi artırmaz; beynin doğal 90 dakikalık biyolojik enerji dalgasına uyum sağlayarak tükenmeden odaklan. (Odaklanma · Nathaniel Kleitman)
 - [Zihnini Kağıda Aktararak Görsel Hafızanı Devreye Sok](https://modagir.app/stratejiler/zihnini-kagida-aktararak-gorsel-hafizani-devreye-sok): Ekranda sadece okumak veya düşünmek yerine, karmakarışık konuyu tek bir beyaz kağıda el yazısıyla 3 kutu halinde çizmek beynin görsel-mekânsal işleme merkezlerini uyandırır. (Öğrenme · Pam A. Mueller & Daniel M. Oppenheimer)
+- [Girdileri Kes, Düşüncelerine Boşluk Aç](https://modagir.app/stratejiler/girdileri-kes-dusuncelerine-bosluk-ac-cevrimdisi-kurali): Sürekli mesaj, haber ve bildirim akışı kendi özgün düşüncelerinin genişlemesini engeller; dış girdileri kesip çevrimdışı kalarak üretim için zihinsel bir boşluk yarat. (Odaklanma · Derek Sivers)
 - [İyi Giderken Durma Tekniği (İki Dakika Kuralı)](https://modagir.app/stratejiler/iyi-giderken-durma-teknigi): İşin zahmetli ve sıkıcı hale gelmesini beklemeden, tam keyifli giderken durarak zihninde ertesi gün için başlama isteği bırak. (Disiplin · Ernest Hemingway)
 - [Gözünü Uzağa Çevirerek Zihinsel Yorgunluğu Sıfırla](https://modagir.app/stratejiler/gozunu-uzaga-cevirerek-zihinsel-yorgunlugu-sifirla): Yakındaki bir ekrana kesintisiz odaklanmak göz kaslarını ve sinir sistemini kilitler; başını kaldırıp en az 6 metre uzağa 20 saniye bakmak odak yorgunluğunu anında gevşetir. (Odaklanma · Dr. Jeffrey Anshel)
 - [Görevi Değil, Zamanını Takvime Mühürle](https://modagir.app/stratejiler/gorevi-degil-zamanini-takvime-muhurle-zaman-bloklama): Ucu açık yapılacaklar listeleri zihni sürekli 'sıradaki ne?' kararsızlığına iter; kritik işine takvimde net başlangıç ve bitiş saati ayırarak karar yükünü sıfırla. (Zaman Yönetimi · Daniel Kahneman & Cal Newport)
@@ -58,6 +59,7 @@
 - [“Çok Yoğunum” Düşüncesi Zihnin Bir Üretimi: 6 Yılda Gelen Dingin Odak](https://modagir.app/icerikler/cok-yogunum-dusuncesi-zihnin-bir-uretimi): Hız ve sürekli yetişme telaşının yerine; değiştiremeyeceği şeyleri bırakıp yalnızca yapabileceğine sakinlikle odaklanarak kendi dingin limanını kuran bir anlatıcının hikâyesi. (Alper Tolga Akkuş, Radyo Programcısı & Hikâye Anlatıcısı)
 - [10 Ay Boyunca Tükenmeden Üretmenin Sırrı: 2 Aylık Tam Kapanış](https://modagir.app/icerikler/10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis): Üretimi masaya kapanıp kendini zorlamakta değil; yılın 10 ayı farklı insanlardan ve yolculuklardan beslenip, Temmuz-Ağustos aylarında tüm dijital gürültüyü kapatmakta bulan bir üretim felsefesi. (Dr. Sertaç Doğanay, Teknoloji ve Sürdürülebilirlik İletişimcisi)
 - [Zorluk Denizlerinden İnci Çıkarmak: Kahve, Müzik ve Derin Odak](https://modagir.app/icerikler/turker-kilic-zorluk-denizlerinden-inci): Bir fincan bol köpüklü Türk kahvesi ve müzikle başlayan çalışma ritüeli; kolay yoldan üretmek yerine zorluğun içine dalıp derinlerden “inciyi” çıkarmayı seçen bir üretim anlayışı. (Prof. Dr. Türker Kılıç, Nöroşirürji Profesörü, İstinye Üni. Tıp Fakültesi Dekanı)
+- [Günde 23 Saat Çevrimdışı: Girdileri Kes, Düşüncelerine Yer Aç](https://modagir.app/icerikler/derek-sivers-gunde-23-saat-cevrimdisi-odak): Dikkat dağınıklığını yenmek için dış dünyadan gelen mesaj ve bilgi akışını kesip zihinde bir vakum yaratarak yalnızca 'Kesinlikle Evet!' dediğin az sayıda işe odaklanma yaklaşımı. (Derek Sivers, Yazar, Müzisyen & Girişimci)
 
 ## Optional
 

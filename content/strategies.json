@@ -1155,6 +1155,53 @@
       }
     },
     {
+      "id": "girdileri-kes-dusuncelerine-bosluk-ac-cevrimdisi-kurali",
+      "slug": "girdileri-kes-dusuncelerine-bosluk-ac-cevrimdisi-kurali",
+      "title": "Girdileri Kes, Düşüncelerine Boşluk Aç",
+      "category": "odaklanma",
+      "theme": "zihin",
+      "accentColor": "#0F766E",
+      "summary": "Sürekli mesaj, haber ve bildirim akışı kendi özgün düşüncelerinin genişlemesini engeller; dış girdileri kesip çevrimdışı kalarak üretim için zihinsel bir boşluk yarat.",
+      "minutes": 1,
+      "person": "Derek Sivers",
+      "source": {
+        "note": "Derek Sivers — Offline 23 hours a day & Disconnect (sive.rs/off23, sive.rs/dc)",
+        "url": "https://sive.rs/off23"
+      },
+      "intents": [
+        "internetten kopmak",
+        "çevrimdışı çalışmak",
+        "bildirimler",
+        "özgün fikir üretmek"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Telefonun ve internetin gün boyu açıkken kendi özgün fikirlerini geliştirmekte neden zorlanıyorsun?\nSürekli dışarıdan gelen mesajlar, bildirimler ve içerikler zihnini doldurur; kendi düşüncelerinin derinleşmesi ve genişlemesi için hiçbir boşluk bırakmaz."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Boşluk yaratma kuralı: Yazar ve girişimci Derek Sivers'ın yıllardır uyguladığı temel odak kuralı çok net: 'Girdileri kes ve üretimini büyütmek için bir boşluk yarat.' Medya ve bildirim sessizliği zihinde bir vakum oluşturur; senin kendi fikirlerin ve çözümlerin o boşluğu doldurmak için genişler.\nParçalı değil, toplu bağlantı: Gün içinde her aklına geleni anında aratmak veya mesajlara bakmak yerine bağlantıyı kesip derin üretime geçmek zihinsel berraklığı katlar."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Çevrimdışı bloklar belirle: Günde 23 saat olmasa bile, her gün 1–2 saat interneti ve bildirimleri tamamen kapatıp dış dünyayla bağlantıyı kes.\nMerak ettiklerini not et, hemen aratma: Çalışırken aklına gelen soruları o an internette aratmak yerine bir kenara yaz; yalnızca belirlediğin kısa çevrimiçi pencerede toplu olarak bak."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Şimdi tek dokunuşla Rahatsız Etme modunu aktif et (mümkünse uçak moduna al), dış girdileri tamamen kapat ve kendi üretimine boşluk aç.",
+          "actions": [
+            {
+              "type": "silence",
+              "label": "Bağlantıyı Kes ve Rahatsız Etme Modunu Aç"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "iyi-giderken-durma-teknigi",
       "slug": "iyi-giderken-durma-teknigi",
       "title": "İyi Giderken Durma Tekniği (İki Dakika Kuralı)",
