@@ -1,22 +1,166 @@
 {
   "en.html": {
-    "hash": "2752ba9030c69bf7",
+    "hash": "3baa33e92fe59379",
     "date": "2026-12-04"
   },
   "en/about.html": {
-    "hash": "3dc87f64c7378498",
+    "hash": "07de159ca47c4cde",
     "date": "2026-12-04"
   },
   "en/contact.html": {
-    "hash": "3d6f49a8dde80a8e",
+    "hash": "e910fdf5eb90eda1",
     "date": "2026-12-04"
   },
   "en/privacy.html": {
-    "hash": "37c5a389630249a9",
+    "hash": "3c6d215aa9b4ba27",
+    "date": "2026-12-04"
+  },
+  "en/stories/10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis.html": {
+    "hash": "dc0cb487fa8c8782",
+    "date": "2026-12-04"
+  },
+  "en/stories/bager-akbay-rituelsiz-derin-odak.html": {
+    "hash": "65c950f50452672c",
+    "date": "2026-12-04"
+  },
+  "en/stories/cok-yogunum-dusuncesi-zihnin-bir-uretimi.html": {
+    "hash": "7e29a9b7bf3c22cb",
+    "date": "2026-12-04"
+  },
+  "en/stories/derek-sivers-gunde-23-saat-cevrimdisi-odak.html": {
+    "hash": "bb8a3831c47e7956",
+    "date": "2026-12-04"
+  },
+  "en/stories/ebru-ataca-istikrar-tekrar-ve-hayal-gucu.html": {
+    "hash": "522e8e39d84831ca",
+    "date": "2026-12-04"
+  },
+  "en/stories/murat-gulsoy-defter-tutmak.html": {
+    "hash": "48238dceeaaeda0f",
+    "date": "2026-12-04"
+  },
+  "en/stories/turker-kilic-zorluk-denizlerinden-inci.html": {
+    "hash": "530f321a26f642bf",
+    "date": "2026-12-04"
+  },
+  "en/strategies.html": {
+    "hash": "a5b036211fcad800",
+    "date": "2026-12-04"
+  },
+  "en/strategies/90-dakika-calis-20-dakika-dinlendir.html": {
+    "hash": "2c2e5af95f3816df",
+    "date": "2026-12-04"
+  },
+  "en/strategies/acik-donguleri-kapat-zeigarnik-etkisi.html": {
+    "hash": "059d6fe6e04387e2",
+    "date": "2026-12-04"
+  },
+  "en/strategies/ates-citirtisiyla-sinir-sistemini-sakinlestir.html": {
+    "hash": "468d91921a2ae050",
+    "date": "2026-12-04"
+  },
+  "en/strategies/bakisini-tek-bir-noktaya-kilitle-gorsel-odak.html": {
+    "hash": "bc76cc77ce859ce5",
+    "date": "2026-12-04"
+  },
+  "en/strategies/dikkat-dagiticiya-20-saniye-engel-koy.html": {
+    "hash": "1ee28ebfbeae2f48",
+    "date": "2026-12-04"
+  },
+  "en/strategies/dikkat-kalintisini-temizle-ve-geri-don.html": {
+    "hash": "90ca5d3c834fb9f1",
+    "date": "2026-12-04"
+  },
+  "en/strategies/dusunme-ve-uygulamayi-ayirma.html": {
+    "hash": "b1049872b8cb3a73",
+    "date": "2026-12-04"
+  },
+  "en/strategies/eger-o-zaman-tetikleyicisi-kur.html": {
+    "hash": "1b1f161a42e5a4b1",
+    "date": "2026-12-04"
+  },
+  "en/strategies/en-kuvvetli-aninda-hamle-yap.html": {
+    "hash": "27a538608f55a27b",
+    "date": "2026-12-04"
+  },
+  "en/strategies/gelecekteki-kendini-simdiden-bagla-on-taahhut.html": {
+    "hash": "2892940e0b842ebd",
+    "date": "2026-12-04"
+  },
+  "en/strategies/girdileri-kes-dusuncelerine-bosluk-ac-cevrimdisi-kurali.html": {
+    "hash": "6272ef838e2ee56a",
+    "date": "2026-12-04"
+  },
+  "en/strategies/gorevi-degil-zamanini-takvime-muhurle-zaman-bloklama.html": {
+    "hash": "87e24ee55f6da0db",
+    "date": "2026-12-04"
+  },
+  "en/strategies/gozunu-uzaga-cevirerek-zihinsel-yorgunlugu-sifirla.html": {
+    "hash": "6ace057eb6d50eca",
+    "date": "2026-12-04"
+  },
+  "en/strategies/gunun-ilk-isigiyla-biyolojik-odak-saatini-kur.html": {
+    "hash": "52a58c5bbfdf4f50",
+    "date": "2026-12-04"
+  },
+  "en/strategies/irade-enerjini-sabaha-sakla.html": {
+    "hash": "39a9c38f785212a5",
+    "date": "2026-12-04"
+  },
+  "en/strategies/iyi-giderken-durma-teknigi.html": {
+    "hash": "301aba162b152bb6",
+    "date": "2026-12-04"
+  },
+  "en/strategies/nefesle-zihinsel-daginikligi-sifirla-fizyolojik-ic-cekis.html": {
+    "hash": "e4c9f909d1d24569",
+    "date": "2026-12-04"
+  },
+  "en/strategies/odagini-tek-bir-mekana-muhurle-baglama-bagli-bellek.html": {
+    "hash": "38c8f3e2dc467f66",
+    "date": "2026-12-04"
+  },
+  "en/strategies/once-malzemeyi-topla-sonra-yola-cik.html": {
+    "hash": "54e728945d7f4c89",
+    "date": "2026-12-04"
+  },
+  "en/strategies/sesli-dusunerek-zihnindeki-sisi-dagit.html": {
+    "hash": "c716ceef8c3ec2fa",
+    "date": "2026-12-04"
+  },
+  "en/strategies/surekli-yari-dikkat-tuzagi.html": {
+    "hash": "8ae427fd353734aa",
+    "date": "2026-12-04"
+  },
+  "en/strategies/sureyi-sikistir-odagi-keskinlestir.html": {
+    "hash": "3bc06d1f22c7c0d5",
+    "date": "2026-12-04"
+  },
+  "en/strategies/telefonun-sessiz-varligi-beyin-gocu-etkisi.html": {
+    "hash": "f61c0c8e490dc13a",
+    "date": "2026-12-04"
+  },
+  "en/strategies/uc-dakikalik-tempolu-hareketle-odak-yakiti-pompala.html": {
+    "hash": "eaf9cd359d159cd2",
+    "date": "2026-12-04"
+  },
+  "en/strategies/yeni-bir-uyaran-geldiginde-bes-dakika-bekle.html": {
+    "hash": "8d4b657430d6be9d",
+    "date": "2026-12-04"
+  },
+  "en/strategies/zihnini-asiri-yukleme-uc-parcaya-bol.html": {
+    "hash": "6639e86486225752",
+    "date": "2026-12-04"
+  },
+  "en/strategies/zihnini-kagida-aktararak-gorsel-hafizani-devreye-sok.html": {
+    "hash": "29dc96d0c367b06a",
+    "date": "2026-12-04"
+  },
+  "en/strategies/zihnini-yoran-sesi-birak-isitsel-maskeleme.html": {
+    "hash": "6e41b6c5bf4c59a7",
     "date": "2026-12-04"
   },
   "en/terms.html": {
-    "hash": "94b7b5303616a212",
+    "hash": "e622c2725825d96b",
     "date": "2026-12-04"
   },
   "gizlilik.html": {
@@ -32,32 +176,32 @@
     "date": "2026-12-04"
   },
   "icerikler/10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis.html": {
-    "hash": "2b071574f4caa8d0",
-    "date": "2026-11-21"
+    "hash": "9350f8adfadd2d3c",
+    "date": "2026-12-04"
   },
   "icerikler/bager-akbay-rituelsiz-derin-odak.html": {
-    "hash": "831b86ce5bba2d8c",
-    "date": "2026-11-21"
+    "hash": "87ad99c624c3fd41",
+    "date": "2026-12-04"
   },
   "icerikler/cok-yogunum-dusuncesi-zihnin-bir-uretimi.html": {
-    "hash": "baa23ee253782edd",
-    "date": "2026-11-21"
+    "hash": "f7ce715a67e2ada0",
+    "date": "2026-12-04"
   },
   "icerikler/derek-sivers-gunde-23-saat-cevrimdisi-odak.html": {
-    "hash": "0d6162ea7046a2fa",
+    "hash": "02495bff230166cd",
     "date": "2026-12-04"
   },
   "icerikler/ebru-ataca-istikrar-tekrar-ve-hayal-gucu.html": {
-    "hash": "baad4a341ddeb46e",
-    "date": "2026-12-03"
+    "hash": "216818f225f86954",
+    "date": "2026-12-04"
   },
   "icerikler/murat-gulsoy-defter-tutmak.html": {
-    "hash": "ba0676c3756b87bf",
-    "date": "2026-11-21"
+    "hash": "0ed9f3982703c509",
+    "date": "2026-12-04"
   },
   "icerikler/turker-kilic-zorluk-denizlerinden-inci.html": {
-    "hash": "c7a5c3aeb7321d78",
-    "date": "2026-11-21"
+    "hash": "953a9caabc011e56",
+    "date": "2026-12-04"
   },
   "iletisim.html": {
     "hash": "d9ccd01f69f684fd",
@@ -76,119 +220,119 @@
     "date": "2026-12-03"
   },
   "stratejiler.html": {
-    "hash": "dc61aa0a9de7047f",
+    "hash": "0d171f00ca5b1358",
     "date": "2026-12-04"
   },
   "stratejiler/90-dakika-calis-20-dakika-dinlendir.html": {
-    "hash": "7269ec1b3d32911c",
+    "hash": "510b55ff5fa7a3e7",
     "date": "2026-12-04"
   },
   "stratejiler/acik-donguleri-kapat-zeigarnik-etkisi.html": {
-    "hash": "d142a3ae3662877a",
+    "hash": "cca7621853ff7e65",
     "date": "2026-12-04"
   },
   "stratejiler/ates-citirtisiyla-sinir-sistemini-sakinlestir.html": {
-    "hash": "9b5a72ac6241cac5",
+    "hash": "e32347696360ecbf",
     "date": "2026-12-04"
   },
   "stratejiler/bakisini-tek-bir-noktaya-kilitle-gorsel-odak.html": {
-    "hash": "1386699c7b68c293",
+    "hash": "5236568b313df9da",
     "date": "2026-12-04"
   },
   "stratejiler/dikkat-dagiticiya-20-saniye-engel-koy.html": {
-    "hash": "f1dfacb5ce82d16d",
+    "hash": "3084759dc0006e7e",
     "date": "2026-12-04"
   },
   "stratejiler/dikkat-kalintisini-temizle-ve-geri-don.html": {
-    "hash": "894a260bbd5981c6",
+    "hash": "111864a29e5f973b",
     "date": "2026-12-04"
   },
   "stratejiler/dusunme-ve-uygulamayi-ayirma.html": {
-    "hash": "8a95a7495bf94c03",
+    "hash": "5897b27524be97d2",
     "date": "2026-12-04"
   },
   "stratejiler/eger-o-zaman-tetikleyicisi-kur.html": {
-    "hash": "ec34ee9187721cbf",
+    "hash": "f7afd5569de49ee6",
     "date": "2026-12-04"
   },
   "stratejiler/en-kuvvetli-aninda-hamle-yap.html": {
-    "hash": "7880158ea8b78011",
+    "hash": "24ef446c768ec075",
     "date": "2026-12-04"
   },
   "stratejiler/gelecekteki-kendini-simdiden-bagla-on-taahhut.html": {
-    "hash": "7018255cb673be1c",
+    "hash": "2ed9821f981e6748",
     "date": "2026-12-04"
   },
   "stratejiler/girdileri-kes-dusuncelerine-bosluk-ac-cevrimdisi-kurali.html": {
-    "hash": "d99d9daf67a37c3d",
+    "hash": "6911856d31b0739b",
     "date": "2026-12-04"
   },
   "stratejiler/gorevi-degil-zamanini-takvime-muhurle-zaman-bloklama.html": {
-    "hash": "663afba53e356b87",
+    "hash": "43c9641088d54a5a",
     "date": "2026-12-04"
   },
   "stratejiler/gozunu-uzaga-cevirerek-zihinsel-yorgunlugu-sifirla.html": {
-    "hash": "8226d48282774b5c",
+    "hash": "fb887c82e31cc501",
     "date": "2026-12-04"
   },
   "stratejiler/gunun-ilk-isigiyla-biyolojik-odak-saatini-kur.html": {
-    "hash": "c447f884e398a8f0",
+    "hash": "b17b0a9a77bf2c55",
     "date": "2026-12-04"
   },
   "stratejiler/irade-enerjini-sabaha-sakla.html": {
-    "hash": "902efa090dee28b7",
+    "hash": "9d7f1420c6001b0c",
     "date": "2026-12-04"
   },
   "stratejiler/iyi-giderken-durma-teknigi.html": {
-    "hash": "3062817a7a8fe12a",
+    "hash": "361c6953668a4f50",
     "date": "2026-12-04"
   },
   "stratejiler/nefesle-zihinsel-daginikligi-sifirla-fizyolojik-ic-cekis.html": {
-    "hash": "1187f95530d01803",
+    "hash": "c4b65af5cabcec60",
     "date": "2026-12-04"
   },
   "stratejiler/odagini-tek-bir-mekana-muhurle-baglama-bagli-bellek.html": {
-    "hash": "231cc4aed82c66e1",
+    "hash": "cba88a88e8517cc8",
     "date": "2026-12-04"
   },
   "stratejiler/once-malzemeyi-topla-sonra-yola-cik.html": {
-    "hash": "77dd6e9439acc5e9",
+    "hash": "e08e88c6357f8920",
     "date": "2026-12-04"
   },
   "stratejiler/sesli-dusunerek-zihnindeki-sisi-dagit.html": {
-    "hash": "0d4d098897139d5c",
+    "hash": "2e31a5c57ffa114d",
     "date": "2026-12-04"
   },
   "stratejiler/surekli-yari-dikkat-tuzagi.html": {
-    "hash": "ccb9b8ad69d9016d",
+    "hash": "9a9ead90b624a10a",
     "date": "2026-12-04"
   },
   "stratejiler/sureyi-sikistir-odagi-keskinlestir.html": {
-    "hash": "52fa50a1dcd0a7ee",
+    "hash": "e8f9014aabb4c197",
     "date": "2026-12-04"
   },
   "stratejiler/telefonun-sessiz-varligi-beyin-gocu-etkisi.html": {
-    "hash": "d85d49813ef6237f",
+    "hash": "8b9c8e4221209819",
     "date": "2026-12-04"
   },
   "stratejiler/uc-dakikalik-tempolu-hareketle-odak-yakiti-pompala.html": {
-    "hash": "051dcd8ef79dda00",
+    "hash": "363a1fe375f0ab71",
     "date": "2026-12-04"
   },
   "stratejiler/yeni-bir-uyaran-geldiginde-bes-dakika-bekle.html": {
-    "hash": "43df9ba9021b6a20",
+    "hash": "e62b7df4b8ea2187",
     "date": "2026-12-04"
   },
   "stratejiler/zihnini-asiri-yukleme-uc-parcaya-bol.html": {
-    "hash": "1a6f613f755aa90a",
+    "hash": "6b0e80077bc37d06",
     "date": "2026-12-04"
   },
   "stratejiler/zihnini-kagida-aktararak-gorsel-hafizani-devreye-sok.html": {
-    "hash": "95868ffaa2a4a01d",
+    "hash": "d3392076dd5ad810",
     "date": "2026-12-04"
   },
   "stratejiler/zihnini-yoran-sesi-birak-isitsel-maskeleme.html": {
-    "hash": "f24233855dd80fe5",
+    "hash": "d7b4a56d3982dc7e",
     "date": "2026-12-04"
   }
 }

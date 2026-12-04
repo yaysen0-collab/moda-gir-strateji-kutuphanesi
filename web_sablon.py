@@ -31,7 +31,7 @@ NAV = {
     'tr': [('index.html', 'Ana Sayfa'), ('stratejiler.html', 'Stratejileri Keşfet'), ('icerikler.html', 'Özgün İçerikler'),
            ('kategoriler.html', 'Kategoriler'), ('hakkimizda.html', 'Hakkımızda'), ('iletisim.html', 'İletişim'),
            ('index.html#bulten', 'Bülten')],
-    'en': [('en.html', 'Home'), ('stratejiler.html', 'Strategies', 'tr_only'), ('en.html#stories', 'Stories'),
+    'en': [('en.html', 'Home'), ('en/strategies.html', 'Strategies'), ('en.html#stories', 'Stories'),
            ('en/about.html', 'About'), ('en/contact.html', 'Contact'), ('en.html#newsletter', 'Newsletter')],
 }
 COPY = {
@@ -69,7 +69,7 @@ def header_html(lang, prefix='', current='', alternate=''):
     else:
         switch = (f'<a href="{prefix}{alternate or "index.html"}" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a>'
                   '<span aria-current="true" aria-label="English">EN</span>')
-        library = f'{prefix}stratejiler.html" hreflang="tr'
+        library = f'{prefix}en/strategies.html'
     return (f'<header id="ust"><div class="wrap header-row">{brand(lang, prefix)}<details class="menu"><summary>{c["menu"]}</summary></details>'
             f'<nav aria-label="{c["nav_label"]}">{nav}</nav>'
             f'<a class="action header-cta" href="{library}">{c["cta"]}<span aria-hidden="true">→</span></a>'
@@ -84,7 +84,7 @@ def footer_html(lang, prefix=''):
                  f'<a href="{prefix}index.html#manifesto">Manifesto</a>')
         weekly = WEEKLY.format(prefix=prefix)
     else:
-        explore = (f'<a href="{prefix}stratejiler.html" hreflang="tr">{c["all"]}</a><a href="{prefix}en.html#stories">{c["cats"]}</a>'
+        explore = (f'<a href="{prefix}en/strategies.html">{c["all"]}</a><a href="{prefix}en.html#stories">{c["cats"]}</a>'
                    f'<a href="{prefix}en.html#how-it-works">{c["how"]}</a>')
         about = (f'<a href="{prefix}en/about.html">{c["about"]}</a><a href="{prefix}en/contact.html">{c["contact"]}</a>'
                  f'<a href="{prefix}en.html#manifesto">Manifesto</a>')

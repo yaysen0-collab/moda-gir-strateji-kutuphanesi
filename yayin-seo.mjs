@@ -40,7 +40,17 @@ const canonical = path => absolute(path === "index.html" ? "./" : path.replace(/
 const isEnglish = path => path === "en.html" || path.startsWith("en/");
 // Aynı sayfanın iki dildeki karşılığı (yalnızca çevirisi olan sayfalar).
 const PAIRS = { "index.html": "en.html", "hakkimizda.html": "en/about.html", "iletisim.html": "en/contact.html", "gizlilik.html": "en/privacy.html", "kullanim-kosullari.html": "en/terms.html" };
-const counterpart = path => PAIRS[path] || Object.keys(PAIRS).find(tr => PAIRS[tr] === path);
+// Strategy and story pages pair by slug: stratejiler/x ↔ en/strategies/x, icerikler/x ↔ en/stories/x.
+const SLUG_PAIRS = [["stratejiler/", "en/strategies/"], ["icerikler/", "en/stories/"]];
+const counterpart = path => {
+  if (path === "stratejiler.html") return "en/strategies.html";
+  if (path === "en/strategies.html") return "stratejiler.html";
+  for (const [tr, en] of SLUG_PAIRS) {
+    if (path.startsWith(tr)) return en + path.slice(tr.length);
+    if (path.startsWith(en)) return tr + path.slice(en.length);
+  }
+  return PAIRS[path] || Object.keys(PAIRS).find(tr => PAIRS[tr] === path);
+};
 
 const SEO_BLOCK = /[ \t]*<!-- yayın-seo -->[\s\S]*?<!-- \/yayın-seo -->\r?\n?/g;
 const LD_JSON = /<script type="application\/ld\+json">[\s\S]*?<\/script>/g;

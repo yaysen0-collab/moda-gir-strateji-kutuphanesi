@@ -137,7 +137,7 @@ def about_page_en():
                     body, prefix='../', current='en/about.html', alternate='hakkimizda.html', body_class='')
 
 def decorate(html, nested=False, current=""):
-    prefix = '../' if nested else ''
+    prefix = '../' * current.count('/') if current else ('../' if nested else '')
     # The browser tools script is gone (see app_try_card); drop it from pages written earlier.
     html = re.sub(r'<script defer src="(?:\.\./)?assets/js/web-content\.js"></script>', '', html)
     if 'assets/css/web-content.css' not in html:
@@ -324,6 +324,13 @@ def story_quote(article):
         raise SystemExit(f'Alıntı kesiti hikâyede yok: {article["slug"]}')
     return picked
 
+def en_text(kind, item_id):
+    """The English text of a strategy / article from content/en/*.json (the same text the app shows)."""
+    doc = json.loads((ROOT/f'content/en/{kind}.json').read_text(encoding='utf-8'))[kind]
+    if item_id not in doc:
+        raise SystemExit(f'İngilizce içerik eksik: {item_id}')
+    return doc[item_id]
+
 def quote_card(article, number, lang='tr'):
     """Editoryal alıntı kartı. lang='en': EN_ARTICLES çevirisi (Türkçe hikâyeye bağlanır)."""
     c = palette(article.get('accentColor') or '#4936B9')
@@ -332,7 +339,8 @@ def quote_card(article, number, lang='tr'):
     on_ink = '#FFFFFF' if c['light'] else c['deep']  # "Hikâyeyi Oku" düğmesindeki yazı
     if lang == 'en':
         tr = EN_ARTICLES[article['slug']]
-        quote, role_text, summary = tr['quote'], tr['role'], tr['summary']
+        en = en_text('articles', article['id'])
+        quote, role_text, summary = tr['quote'], en.get('role') or tr['role'], en.get('summary') or tr['summary']
         archive, read, extra = 'Archive Nº', 'Read the story', ' hreflang="tr"'
     else:
         quote, role_text, summary = story_quote(article), article.get('role'), article['summary']
@@ -432,7 +440,7 @@ EN_ARTICLES = {
 EN_STEP_NAMES = ['Discover', 'Understand', 'Adapt it', 'Try']
 
 def en_card(strategy):
-    tr = EN_STRATEGIES[strategy['slug']]
+    tr = en_text('strategies', strategy['id'])
     href = f'stratejiler/{strategy["slug"]}.html'
     title = e(tr['title'])
     credit = f'<p class="credit">{e(strategy["person"])}</p>' if strategy.get('person') else ''
@@ -447,7 +455,7 @@ def en_home(strategies, articles):
     for missing in [a['title'] for a in articles if a['slug'] not in EN_ARTICLES]:
         print(f'UYARI · İngilizce sayfada çevirisi olmayan hikâye atlandı: {missing}')
     first = featured[0]
-    first_en = EN_STRATEGIES[first['slug']]
+    first_en = {**EN_STRATEGIES[first['slug']], **{k: v for k, v in en_text('strategies', first['id']).items() if k in ('title', 'summary')}}
     hero = (f'<a class="hero-figure strategy-preview" href="stratejiler/{first["slug"]}.html" hreflang="tr"><div class="strategy-sheet">'
             f'<p class="eyebrow">{CATEGORY_EN[first["category"]]} · {first["minutes"]} min</p><h2>{e(first_en["title"])}</h2>'
             f'<p>{e(first_en["summary"])}</p><span class="action">Explore the strategy <span aria-hidden="true">↗</span></span></div></a>')
@@ -808,6 +816,114 @@ def terms_page(lang):
 </div></section>"""
     return web.page(lang, t['title'], t['description'], body, prefix=prefix, current=t['path'], alternate=t['other'])
 
+# ---------------------------------------------------------------- English strategy and story pages
+# /en/strategies/<slug>, /en/stories/<slug> and the list /en/strategies, from content/en/*.json laid
+# over the Turkish files (same rule as the app: text from the English file, everything else Turkish).
+def _overlay(base, over):
+    if over is None:
+        return base
+    if isinstance(base, list) and isinstance(over, list):
+        return [_overlay(b, over[i] if i < len(over) else None) for i, b in enumerate(base)] if all(isinstance(b, dict) for b in base) else over
+    if isinstance(base, dict) and isinstance(over, dict):
+        return {**base, **{k: _overlay(base.get(k), v) for k, v in over.items()}}
+    return over
+
+def load_en(strategies, articles):
+    en_s = json.loads((ROOT/'content/en/strategies.json').read_text(encoding='utf-8'))['strategies']
+    en_a = json.loads((ROOT/'content/en/articles.json').read_text(encoding='utf-8'))['articles']
+    missing = [s['id'] for s in strategies if s['id'] not in en_s] + [a['id'] for a in articles if a['id'] not in en_a]
+    if missing:
+        raise SystemExit('İngilizce içerik eksik: ' + ', '.join(missing))
+    return [_overlay(s, en_s[s['id']]) for s in strategies], [_overlay(a, en_a[a['id']]) for a in articles]
+
+KIND_EN = {'hikaye': 'Story', 'makale': 'Article', 'kitap': 'Book note'}
+EN_SOURCE = lambda url: 'View the research ↗' if web.RESEARCH_HOSTS.search(web.urlsplit(url).hostname or '') else 'View the source ↗'
+
+def app_try_card_en(title='Try This Strategy in the Taped In App'):
+    store = app_config()[0]
+    link = ({'href': store, 'label': 'Open in the App Store', 'meta': 'iPhone app', 'external': True} if store
+            else {**app_link(), 'label': 'Try it in the app', 'meta': 'iPhone app'})
+    return (f'<div class="app-try" data-app-try><div class="app-try-tag" aria-hidden="true">{CASSETTE_ICON}'
+            '<span class="app-try-tag-text">Insert the tape</span><span class="app-try-tag-dot">•</span>'
+            '<span class="app-try-tag-text">Taped In</span><span class="app-try-tag-side">A</span></div>'
+            f'<h3>{e(title)}</h3><p>Download the iOS app to turn on Do Not Disturb in one tap, use the worksheet cards and start your focus ritual.</p>'
+            '<ul class="app-try-list"><li>One-tap Do Not Disturb</li><li>Worksheet cards &amp; notes</li><li>Cassette focus ritual</li></ul>'
+            f'<a class="app-try-button" href="{e(link["href"])}"{link_attrs(link)}><span class="app-try-play" aria-hidden="true">▶</span>'
+            f'<span><strong>{e(link["label"])}</strong><small>{e(link["meta"])}</small></span></a></div>')
+
+def en_strategy_page(s, related):
+    p = '../../'
+    steps = []
+    for key in ('discover', 'understand', 'adapt', 'try'):
+        step = s['steps'][key]
+        extra = f'<p class="label">Featuring · {e(s["person"])}</p>' if key == 'discover' and s.get('person') else ''
+        body = web.paragraphs(step['body'])
+        if key == 'try':
+            for action in step.get('actions', []):
+                if action.get('type') == 'reflect':
+                    body += '<p class="label">Ask yourself</p><ul>' + ''.join(f'<li>{e(q)}</li>' for q in action['prompts']) + '</ul>'
+        steps.append(f'<section class="strategy-step"><h2>{e(step["title"])}</h2>{extra}{body}</section>')
+    content = '<div class="strategy-flow" role="group" aria-label="Strategy steps">' + ''.join(steps) + '</div>'
+    src = s.get('source') or {}
+    if src.get('note') or src.get('url'):
+        link = f'<p><a class="source-link" href="{e(src["url"])}" target="_blank" rel="noopener">{EN_SOURCE(src["url"])}</a></p>' if src.get('url') else ''
+        content += f'<section><h2>Sources</h2>{web.paragraphs(src.get("note") or "")}{link}</section>'
+    if related:
+        items = ''.join(f'<li><a href="{x["slug"]}.html">{e(x["title"])}</a></li>' for x in related)
+        content += f'<section class="related"><h2>Similar strategies</h2><ul>{items}</ul></section>'
+    body = (f'<section class="section paper"><div class="wrap strategy-read"><a class="action back" href="{p}en/strategies.html">← Back to the library</a>'
+            f'<div class="article-lead article-lead--text"><div class="page-intro"><p class="eyebrow">{CATEGORY_EN[s["category"]]} · {s["minutes"]} min</p>'
+            f'<h1>{e(s["title"])}</h1><p>{e(s["summary"])}</p></div></div>'
+            f'<div class="article-content">{content}{app_try_card_en()}</div></div></section>')
+    return web.page('en', f'{s["title"]} · Taped In', s['summary'], body, prefix=p,
+                    current='en/strategies.html', alternate=f'stratejiler/{s["slug"]}.html', body_class='')
+
+def en_story_page(a, strategies_en):
+    p = '../../'
+    sections = ''.join(f'<section class="strategy-step"><h2>{e(x["heading"])}</h2>{web.paragraphs(x["body"])}</section>' for x in a['sections'])
+    if a.get('try'):
+        sections += (f'<section class="strategy-step"><h2>{e(a["try"]["title"])}</h2>{web.paragraphs(a["try"]["body"])}</section>'
+                     + app_try_card_en('Try This Ritual in the Taped In App'))
+    related = next((x for x in strategies_en if x['slug'] == a.get('relatedStrategy')), None)
+    cta = f'<a class="action" href="{p}en/strategies/{related["slug"]}.html">Related strategy: {e(related["title"])} →</a>' if related else ''
+    src = a.get('source') or {}
+    link = f'<p><a class="source-link" href="{e(src["url"])}" target="_blank" rel="noopener">View the source ↗</a></p>' if src.get('url') else ''
+    person = f' · {e(a["person"])}' if a.get('person') else ''
+    body = (f'<section class="section paper"><div class="wrap strategy-read story-read"><a href="{p}en.html#stories" class="action back">← Original stories</a>'
+            f'<div class="page-intro"><p class="eyebrow">{KIND_EN.get(a["kind"], "Story")} · {a["minutes"]} min{person}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div>'
+            f'<div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Source</h2>{web.paragraphs(src.get("note") or "")}{link}</section>{cta}</div></div></section>')
+    return web.page('en', f'{a["title"]} · Taped In', a['summary'], body, prefix=p,
+                    current='en.html#stories', alternate=f'icerikler/{a["slug"]}.html', body_class='')
+
+def en_list_page(strategies_en):
+    p = '../'
+    groups = []
+    for key, label in CATEGORY_EN.items():
+        items = [s for s in strategies_en if s['category'] == key]
+        if not items:
+            continue
+        cards = ''.join(
+            f'<article class="card" data-category="{s["category"]}"><div class="generated-card-cover">{card_art(s, p)}</div>'
+            f'<div class="card-body"><p class="label">{label} · {s["minutes"]} min</p><h3><a href="strategies/{s["slug"]}.html">{e(s["title"])}</a></h3>'
+            f'<p>{e(s["summary"])}</p>' + (f'<p class="credit">{e(s["person"])}</p>' if s.get('person') else '')
+            + f'<a class="action" href="strategies/{s["slug"]}.html" aria-label="Explore {e(s["title"])}">Explore the strategy<span aria-hidden="true">↗</span></a></div></article>'
+            for s in items)
+        groups.append(f'<div class="section-head" id="{key}"><h2>{label}</h2></div><div class="cards">{cards}</div>')
+    intro = f'{len(strategies_en)} step-by-step focus strategies. Read one, adapt it to your life and try it today.'
+    body = (f'<section class="section paper"><div class="wrap"><div class="page-intro"><p class="eyebrow">Strategy library</p>'
+            f'<h1>Explore the strategies</h1><p>{intro}</p></div>{"".join(groups)}</div></section>')
+    return web.page('en', 'Strategies · Taped In', intro, body, prefix=p, current='en/strategies.html',
+                    alternate='stratejiler.html', body_class='')
+
+def en_links(html):
+    """Links on the English home page that still pointed to Turkish pages."""
+    html = re.sub(r'href="stratejiler/([a-z0-9-]+)\.html" hreflang="tr"', r'href="en/strategies/\1.html"', html)
+    html = re.sub(r'href="stratejiler\.html\?kategori=([a-z-]+)" hreflang="tr"', r'href="en/strategies.html#\1"', html)
+    html = html.replace('href="stratejiler.html" hreflang="tr"', 'href="en/strategies.html"')
+    html = re.sub(r'href="icerikler/([a-z0-9-]+)\.html" hreflang="tr"', r'href="en/stories/\1.html"', html)
+    return html.replace(' aria-label="Explore ', ' aria-label="Explore ').replace(' (in Turkish)"', '"')
+
+
 def pages():
     strategies, articles = load()
     items = list(map(adapt,strategies))
@@ -867,7 +983,22 @@ def pages():
         raise SystemExit('Ana sayfada "Öne çıkan stratejiler" bölümü bulunamadı.')
     home=home[:featured_end.end()]+home_listing+home[featured_end.end():]
     output['index.html']=add_hero_badge(home.replace('</main>',additions+'</main>'), 'tr')
-    output['en.html']=en_home(strategies, articles)
+    output['en.html']=en_links(en_home(strategies, articles))
+    strategies_en, articles_en = load_en(strategies, articles)
+    for s in strategies_en:
+        related = [x for x in strategies_en if x['id'] != s['id'] and x['category'] == s['category']][:3]
+        output[f'en/strategies/{s["slug"]}.html'] = en_strategy_page(s, related)
+    for a in articles_en:
+        output[f'en/stories/{a["slug"]}.html'] = en_story_page(a, strategies_en)
+    output['en/strategies.html'] = en_list_page(strategies_en)
+    for path in list(output):
+        m = re.match(r'(stratejiler|icerikler)/([a-z0-9-]+)\.html$', path)
+        if m:
+            en_path = ('en/strategies/' if m[1] == 'stratejiler' else 'en/stories/') + m[2] + '.html'
+            output[path] = re.sub(r'<a href="[^"]*" lang="en" hreflang="en" aria-label="English">EN</a>',
+                                  f'<a href="../{en_path}" lang="en" hreflang="en" aria-label="English">EN</a>', output[path], count=1)
+    output['stratejiler.html'] = re.sub(r'<a href="[^"]*" lang="en" hreflang="en" aria-label="English">EN</a>',
+                                        '<a href="en/strategies.html" lang="en" hreflang="en" aria-label="English">EN</a>', output['stratejiler.html'], count=1)
     # Web presentation titles remain independent from protected mobile content.
     short_titles = {
         'surekli-yari-dikkat-tuzagi':'Dikkatini geri kazan',
