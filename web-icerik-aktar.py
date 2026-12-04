@@ -882,8 +882,8 @@ def en_story_page(a, strategies_en):
     p = '../../'
     sections = ''.join(f'<section class="strategy-step"><h2>{e(x["heading"])}</h2>{web.paragraphs(x["body"])}</section>' for x in a['sections'])
     if a.get('try'):
-        sections += (f'<section class="strategy-step"><h2>{e(a["try"]["title"])}</h2>{web.paragraphs(a["try"]["body"])}</section>'
-                     + app_try_card_en('Try This Ritual in the Taped In App'))
+        sections += f'<section class="strategy-step"><h2>{e(a["try"]["title"])}</h2>{web.paragraphs(a["try"]["body"])}</section>'
+    sections += app_try_card_en('Try This Ritual in the Taped In App')
     related = next((x for x in strategies_en if x['slug'] == a.get('relatedStrategy')), None)
     cta = f'<a class="action" href="{p}en/strategies/{related["slug"]}.html">Related strategy: {e(related["title"])} →</a>' if related else ''
     src = a.get('source') or {}
@@ -952,6 +952,7 @@ def pages():
         if a.get('try'):  # an article's own "Dene" (e.g. Bager Akbay): the app card, as in the app
             tr=a['try']
             sections+=f'<section class="strategy-step"><h2>{e(tr["title"])}</h2>{web.paragraphs(tr["body"])}</section>'
+        sections+=app_try_card('Bu Ritüeli Moda Gir Uygulamasında Dene')
         body=f'<section class="section paper"><div class="wrap strategy-read story-read"><a href="../icerikler.html" class="action back">← Özgün içerikler</a><div class="page-intro"><p class="eyebrow">{KIND_TR.get(a["kind"], "Hikâye")} · {a["minutes"]} dk · {e(a["person"])}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div><div class="story-tape" data-tape-story data-invitation="Hikâye moduna gir" hidden></div><div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Kaynak</h2>{web.paragraphs(a["source"]["note"])}</section>{cta}</div></div></section>'
         output[href]=web.shell(a['title'],a['summary'],body)
     intro='Kurucunun bizzat iletişime geçerek başarılı isimlerden e-posta yoluyla aldığı gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.'

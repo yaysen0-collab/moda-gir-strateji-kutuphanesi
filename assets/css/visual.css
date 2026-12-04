@@ -601,3 +601,9 @@ html,body{max-width:100%;overflow-x:hidden}
 .card .card-source{margin:0}
 .card-source a,.source-link{font:600 .84rem/1.4 var(--sans);color:#47369f;text-decoration:underline;text-decoration-color:#47369f55;text-underline-offset:3px}
 .card-source a:hover,.source-link:hover{text-decoration-color:currentColor}
+
+/* Hero cassette: the title ("Insert the tape" / "Kaseti tak") never runs past the card's right edge (the card clips
+   with overflow:hidden). The text column may shrink, keeps a right inset, and the title wraps instead of clipping. */
+.hero-tape .tape-copy{min-width:0;padding-right:clamp(20px,4vw,56px);box-sizing:border-box}
+.hero-tape .tape-copy strong{max-width:100%;font-size:clamp(1.6rem,3.6vw,3.4rem);white-space:normal;overflow-wrap:break-word;text-wrap:balance}
+@media(max-width:620px){.hero-tape .tape-copy{padding:0 20px 22px}}
