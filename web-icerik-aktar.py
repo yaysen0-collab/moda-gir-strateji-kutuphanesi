@@ -871,7 +871,7 @@ def en_strategy_page(s, related):
     if related:
         items = ''.join(f'<li><a href="{x["slug"]}.html">{e(x["title"])}</a></li>' for x in related)
         content += f'<section class="related"><h2>Similar strategies</h2><ul>{items}</ul></section>'
-    body = (f'<section class="section paper"><div class="wrap strategy-read"><a class="action back" href="{p}en/strategies.html">← Back to the library</a>'
+    body = (f'<section class="section paper"><div class="wrap strategy-read"><a class="action back" data-tape-intro href="{p}en/strategies.html">← Back to the library</a>'
             f'<div class="article-lead article-lead--text"><div class="page-intro"><p class="eyebrow">{CATEGORY_EN[s["category"]]} · {s["minutes"]} min</p>'
             f'<h1>{e(s["title"])}</h1><p>{e(s["summary"])}</p></div></div>'
             f'<div class="article-content">{content}{app_try_card_en()}</div></div></section>')
@@ -891,6 +891,7 @@ def en_story_page(a, strategies_en):
     person = f' · {e(a["person"])}' if a.get('person') else ''
     body = (f'<section class="section paper"><div class="wrap strategy-read story-read"><a href="{p}en.html#stories" class="action back">← Original stories</a>'
             f'<div class="page-intro"><p class="eyebrow">{KIND_EN.get(a["kind"], "Story")} · {a["minutes"]} min{person}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div>'
+            '<div class="story-tape" data-tape-story data-invitation="Enter story mode" hidden></div>'
             f'<div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Source</h2>{web.paragraphs(src.get("note") or "")}{link}</section>{cta}</div></div></section>')
     return web.page('en', f'{a["title"]} · Taped In', a['summary'], body, prefix=p,
                     current='en.html#stories', alternate=f'icerikler/{a["slug"]}.html', body_class='')

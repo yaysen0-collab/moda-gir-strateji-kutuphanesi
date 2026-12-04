@@ -381,7 +381,7 @@ if (tapeHome || tapeIntro || tapeStory) {
       <span class="tape-indicator"></span>
     </span>
     <span class="tape-copy">
-      <span class="tape-kicker">Moda Gir</span>
+      <span class="tape-kicker">${english ? "Taped In" : "Moda Gir"}</span>
       <strong>${words.insert}</strong>
       <small>${invitation}</small>
       <span class="tape-play" aria-hidden="true">▶</span>
