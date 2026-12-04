@@ -3,7 +3,7 @@ import { LOCALE, isEnglish, t } from "../i18n.js";
 import { getState } from "../store.js";
 import { platform } from "../device.js";
 import {
-  SHORTCUT_NAME, getSilenceStatus, refreshSilenceReady, setShortcutInstalled, testShortcut,
+  SHORTCUT_NAME, getSilenceStatus, refreshSilenceReady, setShortcutInstalled, testShortcut, userShortcutName,
 } from "../silence.js";
 
 const dateFormat = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
@@ -28,6 +28,7 @@ function iosSections(status) {
         <li>Kaydet ve aşağıdaki <strong>Dene</strong> düğmesiyle kontrol et. Rahatsız Etme 1 dakika açık kalmalı.</li>`}
       </ol>
       <p class="hint">${t("Eylem adları iOS sürümüne göre biraz farklı olabilir. Kestirme girdisi, oturumun dakika cinsinden süresidir.")}</p>
+      ${installed && userShortcutName() !== SHORTCUT_NAME ? html`<p class="hint">${t("Daha önce kurduğun “{name}” kestirmesi çalışmaya devam eder; yenisini kurman gerekmez.", { name: userShortcutName() })}</p>` : ""}
       <div class="row-actions">
         <button type="button" class="button ghost" data-test>${t("Dene (1 dk)")}</button>
       </div>

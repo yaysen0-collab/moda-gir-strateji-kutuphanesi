@@ -20,6 +20,9 @@ import { moveView } from "./views/move.js";
 import { aboutView } from "./views/about.js";
 import { remindersView } from "./views/reminders.js";
 import { refreshContent, strategyOfDay } from "./content.js";
+import { lang, syncLang } from "./i18n.js";
+import { getState, setSetting } from "./store.js";
+import { scheduleDailyReminder } from "./device.js";
 import { feedbackView } from "./views/feedback.js";
 import { notFoundView } from "./views/not-found.js";
 import { appOnlyView, webShowcase } from "./web-funnel.js";
@@ -161,6 +164,15 @@ document.addEventListener("click", event => {
 window.addEventListener("hashchange", () => render());
 
 await loadState();
+// The language choice is also kept in native storage: restore it if the web view's storage was cleared.
+if (await syncLang()) await new Promise(() => {}); // restarting in the saved language
+// The daily reminder carries text: after a language change it is scheduled again in the new language.
+{
+  const { reminder, reminderLang } = getState().settings;
+  if (reminder?.on && reminderLang !== lang) {
+    scheduleDailyReminder(reminder.time).then(result => { if (result === "scheduled") setSetting("reminderLang", lang); }).catch(() => {});
+  }
+}
 applyAmbience(); // restore the cassette in/out look from last time
 connectApp({ navigate, render, currentPath });
 // Reopen a running focus session when the app is launched again.

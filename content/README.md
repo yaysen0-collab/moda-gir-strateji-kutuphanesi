@@ -9,6 +9,10 @@ python -B web-icerik-aktar.py     # web sayfalarını bu dosyalardan yeniden ür
 
 Bir stratejiyi kaldırmak için kaydı bu dosyadan sil; `slug` değerleri benzersiz olmalı.
 
+**Yayınlanmış bir strateji ya da içeriğin `id` ve `slug` değeri değiştirilmez.** Kullanıcının ilerlemesi `id`'ye,
+çalışma kartı notları `slug`'a bağlıdır ve uygulama içeriği uzaktan güncellenir: slug değişirse web adresi
+kırılır, kullanıcının notları da görünmez olur. Başlık, metin ve diğer alanlar serbestçe düzenlenebilir.
+
 ## Strateji
 
 | Alan | Tür | Not |

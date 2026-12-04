@@ -2,6 +2,8 @@
   "hosting": {
     "public": "hosting",
     "predeploy": [
+      "python -B icerik-aktar.py --kontrol",
+      "python -B web-icerik-aktar.py",
       "node yayin-seo.mjs",
       "python -B web-hazirla.py"
     ],

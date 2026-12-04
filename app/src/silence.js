@@ -12,8 +12,41 @@ const FocusMode = registerPlugin("FocusMode", {
   web: () => ({ getStatus: async () => ({ platform: "web" }) }),
 });
 
-// The shortcut the user builds by hand (views/silence-setup.js); its name follows the app language.
+// The shortcut the user builds by hand (views/silence-setup.js). The setup screen asks for the name in the
+// app language; the native plugin (FocusModePlugin.swift) accepts exactly these two names.
+export const SHORTCUT_NAMES = ["Moda Gir Odak", "Taped In Focus"];
 export const SHORTCUT_NAME = t("Moda Gir Odak");
+
+/**
+ * The name the user's own shortcut has: the one that last ran without an error, otherwise the one they
+ * set up. Before both languages existed only "Moda Gir Odak" was possible, so that is the default.
+ */
+export const userShortcutName = () => getState().settings.shortcutName || SHORTCUT_NAMES[0];
+
+// The run that sent the user to Shortcuts: if it comes back with an error, the other name is tried
+// once (a shortcut made in the other language), and whichever works is remembered.
+let pending = null; // { name, input, returnUrl, retried }
+
+function runShortcut(input, returnUrl) {
+  const name = userShortcutName();
+  pending = { name, input, returnUrl, retried: false };
+  return FocusMode.runShortcut({ name, input, returnUrl }).catch(error => { pending = null; throw error; });
+}
+
+/** Back from Shortcuts: true when the return was a failed first try that has just been retried. */
+function settleShortcut(failed) {
+  const run = pending;
+  if (!run) return false;
+  if (failed && !run.retried) {
+    const other = SHORTCUT_NAMES.find(name => name !== run.name);
+    pending = { ...run, name: other, retried: true };
+    FocusMode.runShortcut({ name: other, input: run.input, returnUrl: run.returnUrl }).catch(() => { pending = null; });
+    return true;
+  }
+  pending = null;
+  if (!failed && getState().settings.shortcutName !== run.name) setSetting("shortcutName", run.name);
+  return false;
+}
 const RETURN_URL = "modagir://odak";
 const FILTER_WINDOW_MS = 15 * 60_000;
 
@@ -42,7 +75,7 @@ export async function silenceOn(session, { resumed = false } = {}) {
     if (resumed) return; // the shortcut already set the Focus for the whole session
     if (!getState().settings.iosShortcut) return report(startedAt, "ios-setup");
     try {
-      await FocusMode.runShortcut({ name: SHORTCUT_NAME, input: String(session.minutes), returnUrl: RETURN_URL });
+      await runShortcut(String(session.minutes), RETURN_URL);
       report(startedAt, "shortcut");
     } catch {
       report(startedAt, "shortcut-error");
@@ -74,7 +107,7 @@ export async function quickSilence(slug) {
     if (!getState().settings.iosShortcut) state = "ios-setup";
     else {
       try {
-        await FocusMode.runShortcut({ name: SHORTCUT_NAME, input: String(QUICK_SILENCE_MINUTES), returnUrl: `modagir://strateji/${slug}` });
+        await runShortcut(String(QUICK_SILENCE_MINUTES), `modagir://strateji/${slug}`);
         state = "shortcut";
       } catch {
         state = "shortcut-error";
@@ -108,7 +141,7 @@ export async function dndOn() {
   if (platform === "ios") {
     if (!getState().settings.iosShortcut) return "ios-setup";
     try {
-      await FocusMode.runShortcut({ name: SHORTCUT_NAME, input: String(QUICK_SILENCE_MINUTES), returnUrl: "modagir://ana" });
+      await runShortcut(String(QUICK_SILENCE_MINUTES), "modagir://ana");
       state = "shortcut";
     } catch {
       return "shortcut-error";
@@ -122,7 +155,7 @@ export async function dndOn() {
 export async function dndOff() {
   if (platform === "ios" && getState().settings.iosShortcut) {
     // The shortcut keeps Do Not Disturb on for "input" minutes: 0 minutes ends it now.
-    await FocusMode.runShortcut({ name: SHORTCUT_NAME, input: "0", returnUrl: "modagir://ana" }).catch(() => {});
+    await runShortcut("0", "modagir://ana").catch(() => {});
   }
   markDnd(false);
 }
@@ -133,11 +166,15 @@ export const acknowledgeSilenceForGood = () => setSetting("silenceAck", true);
 
 /** Runs the shortcut once, for testing it from the setup screen. */
 export function testShortcut() {
-  return FocusMode.runShortcut({ name: SHORTCUT_NAME, input: "1", returnUrl: `${RETURN_URL}/sessiz` });
+  return runShortcut("1", `${RETURN_URL}/sessiz`);
 }
 
 export function setShortcutInstalled(installed) {
-  update(s => { s.settings.iosShortcut = installed; });
+  // A first setup remembers the name the screen asked for; an existing, working name is kept.
+  update(s => {
+    s.settings.iosShortcut = installed;
+    if (installed && !s.settings.shortcutName) s.settings.shortcutName = SHORTCUT_NAME;
+  });
   setSetting("dndReady", installed);
 }
 
@@ -184,6 +221,8 @@ export async function connectSilence(app) {
   // Coming back from Shortcuts: modagir://odak[/sessiz][?errorMessage=…]
   App.addListener("appUrlOpen", ({ url }) => {
     const parsed = new URL(url);
+    // A failed first try is retried with the other shortcut name; wait for that return instead.
+    if (parsed.host !== "basla" && settleShortcut(parsed.searchParams.has("errorMessage"))) return;
     // The "Moda Gir" Siri / lock screen shortcut (views/reminders.js): modagir://basla
     // → today's strategy at its Dene step. The shortcut has already set Do Not Disturb itself.
     if (parsed.host === "basla") {

@@ -9,6 +9,7 @@ import { html } from "../html.js";
 import { isEnglish, t } from "../i18n.js";
 import { getState, setSetting } from "../store.js";
 import { cancelDailyReminder, haptic, scheduleDailyReminder } from "../device.js";
+import { lang } from "../i18n.js";
 
 export const SIRI_URL = "modagir://basla";
 
@@ -98,6 +99,7 @@ export function remindersView() {
         if (mine !== version) return;
         const on = result === "scheduled";
         setSetting("reminder", { on, time });
+        if (on) setSetting("reminderLang", lang);
         onBox.checked = on;
         status.textContent = STATUS[result](time);
         if (on) haptic("success");

@@ -610,3 +610,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* iOS Safari must not
 .hero-tape.strategy-tape .tape-copy strong{max-width:100%;font-size:clamp(1.6rem,2.7vw,2.4rem) !important;line-height:1.02;letter-spacing:-.04em;white-space:normal !important;overflow-wrap:break-word;text-wrap:balance}
 @media(max-width:900px){.hero-tape.strategy-tape .tape-copy strong{font-size:1.6rem !important}}
 @media(max-width:620px){.hero-tape.strategy-tape .tape-copy{padding:0 20px 22px !important}}
+
+/* Kaset modu (strateji / hikâye / ana sayfa okuma modu): koyu zeminde yüksek kontrast. Atlama bağlantısı
+   klavyeyle odaklanınca koyu zemin üstünde lime (#BEF264 / #141C07, 13:1); üst menüdeki aktif öğe lime (#18122c üstünde 13:1). */
+.strategy-mode .skip,.home-strategy-mode .skip{background:#141c07;color:#bef264;outline:2px solid #bef264;outline-offset:2px}
+.strategy-mode header nav a[aria-current]{color:#bef264;border-color:#bef264} /* yalnızca koyu menülü kaset modu; ana sayfa okuma modunda menü açık zeminli kalır */

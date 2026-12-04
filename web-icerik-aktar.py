@@ -437,7 +437,7 @@ EN_ARTICLES = {
         'summary': 'A work ritual that starts with a cup of frothy Turkish coffee and music, and a way of producing that chooses to dive into difficulty and bring up the “pearl” rather than take the easy path.',
     },
 }
-EN_STEP_NAMES = ['Discover', 'Understand', 'Adapt it', 'Try']
+EN_STEP_NAMES = ['Discover', 'Understand', 'Adapt', 'Try']
 
 def en_card(strategy):
     tr = en_text('strategies', strategy['id'])
@@ -459,7 +459,9 @@ def en_home(strategies, articles):
     hero = (f'<a class="hero-figure strategy-preview" href="stratejiler/{first["slug"]}.html" hreflang="tr"><div class="strategy-sheet">'
             f'<p class="eyebrow">{CATEGORY_EN[first["category"]]} · {first["minutes"]} min</p><h2>{e(first_en["title"])}</h2>'
             f'<p>{e(first_en["summary"])}</p><span class="action">Explore the strategy <span aria-hidden="true">↗</span></span></div></a>')
-    topics = ''.join(f'<a href="stratejiler.html?kategori={key}" hreflang="tr">{label}</a>' for key, label in CATEGORY_EN.items())
+    # Only topics that have strategies (an empty one would lead nowhere).
+    present = {s['category'] for s in strategies}
+    topics = ''.join(f'<a href="stratejiler.html?kategori={key}" hreflang="tr">{label}</a>' for key, label in CATEGORY_EN.items() if key in present)
     steps = ''.join(
         f'<li class="step"><details name="how"{" open" if n == 0 else ""}><summary><span class="num" aria-hidden="true">{n + 1:02}</span>{EN_STEP_NAMES[n]}</summary>'
         f'<div class="step-copy"><p>{e(text)}</p><a href="stratejiler/{first["slug"]}.html" hreflang="tr">Open the strategy →</a></div></details></li>'
@@ -883,7 +885,7 @@ def en_story_page(a, strategies_en):
     sections = ''.join(f'<section class="strategy-step"><h2>{e(x["heading"])}</h2>{web.paragraphs(x["body"])}</section>' for x in a['sections'])
     if a.get('try'):
         sections += f'<section class="strategy-step"><h2>{e(a["try"]["title"])}</h2>{web.paragraphs(a["try"]["body"])}</section>'
-    sections += app_try_card_en('Try This Ritual in the Taped In App')
+    sections += app_try_card_en('Try This Approach in the Taped In App')
     related = next((x for x in strategies_en if x['slug'] == a.get('relatedStrategy')), None)
     cta = f'<a class="action" href="{p}en/strategies/{related["slug"]}.html">Related strategy: {e(related["title"])} →</a>' if related else ''
     src = a.get('source') or {}
@@ -952,7 +954,7 @@ def pages():
         if a.get('try'):  # an article's own "Dene" (e.g. Bager Akbay): the app card, as in the app
             tr=a['try']
             sections+=f'<section class="strategy-step"><h2>{e(tr["title"])}</h2>{web.paragraphs(tr["body"])}</section>'
-        sections+=app_try_card('Bu Ritüeli Moda Gir Uygulamasında Dene')
+        sections+=app_try_card('Bu Yaklaşımı Moda Gir Uygulamasında Dene')
         body=f'<section class="section paper"><div class="wrap strategy-read story-read"><a href="../icerikler.html" class="action back">← Özgün içerikler</a><div class="page-intro"><p class="eyebrow">{KIND_TR.get(a["kind"], "Hikâye")} · {a["minutes"]} dk · {e(a["person"])}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div><div class="story-tape" data-tape-story data-invitation="Hikâye moduna gir" hidden></div><div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Kaynak</h2>{web.paragraphs(a["source"]["note"])}</section>{cta}</div></div></section>'
         output[href]=web.shell(a['title'],a['summary'],body)
     intro='Kurucunun bizzat iletişime geçerek başarılı isimlerden e-posta yoluyla aldığı gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.'

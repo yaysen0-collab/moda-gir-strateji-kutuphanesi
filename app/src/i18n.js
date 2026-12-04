@@ -6,14 +6,19 @@
 // (gettext style), so the Turkish app is exactly what the code says. English lives in
 // locales/en.js. Placeholders: t("{n} dk okuma", { n: 3 }). An English entry may be a function
 // of the same values (plurals). Strategy and article texts come from content/en/*.json.
+import { Capacitor } from "@capacitor/core";
+import { Preferences } from "@capacitor/preferences";
 import EN from "./locales/en.js";
 
 export const LANGS = ["tr", "en"];
 const KEY = "modagir.lang";
 
+let queryLang = null; // ?lang= (testing) wins over the saved choice for this launch
+
 function detect() {
   try {
     const query = new URLSearchParams(location.search).get("lang");
+    if (LANGS.includes(query)) queryLang = query;
     if (LANGS.includes(query)) {
       localStorage.setItem(KEY, query);
       return query;
@@ -38,10 +43,35 @@ if (splashWord) splashWord.textContent = BRAND_MARK;
 export const LOCALE = isEnglish ? "en-US" : "tr-TR";
 document.documentElement.lang = lang;
 
+/**
+ * The choice is kept in localStorage (read synchronously at start) and in Capacitor Preferences in the app
+ * (native storage iOS doesn't purge with the web view's data). Call once after start: if Preferences holds a
+ * different choice (localStorage was cleared), it is restored and the app restarts in it. Resolves true then.
+ */
+export async function syncLang() {
+  if (!Capacitor.isNativePlatform()) return false;
+  try {
+    if (queryLang) { await Preferences.set({ key: KEY, value: queryLang }); return false; }
+    const { value } = await Preferences.get({ key: KEY });
+    if (LANGS.includes(value)) {
+      if (value === lang || sessionStorage.getItem(KEY + ".restored")) return false;
+      localStorage.setItem(KEY, value);
+      if (localStorage.getItem(KEY) !== value) return false; // storage blocked: no reload loop
+      sessionStorage.setItem(KEY + ".restored", "1");
+      location.reload();
+      return true;
+    }
+    const saved = localStorage.getItem(KEY);
+    if (LANGS.includes(saved)) await Preferences.set({ key: KEY, value: saved });
+  } catch { /* keep the language of this launch */ }
+  return false;
+}
+
 /** The user picked a language on the About screen: remember it and restart in it. */
-export function setLang(next) {
+export async function setLang(next) {
   if (!LANGS.includes(next) || next === lang) return;
   try { localStorage.setItem(KEY, next); } catch { /* still switch for this launch */ }
+  if (Capacitor.isNativePlatform()) await Preferences.set({ key: KEY, value: next }).catch(() => {});
   const url = new URL(location.href);
   if (url.searchParams.has("lang")) {
     url.searchParams.delete("lang"); // a test ?lang= would otherwise win again

@@ -61,7 +61,47 @@ APP_CONTENT = {
 }
 
 
+def check_english():
+    """Yayın kapısı: yayındaki her strateji ve içeriğin İngilizcesi tam olmalı, yoksa İngilizce uygulamada Türkçe görünür."""
+    load = lambda p: json.loads((ROOT / p).read_text(encoding="utf-8"))
+    problems = []
+    en_s, en_a = load("content/en/strategies.json")["strategies"], load("content/en/articles.json")["articles"]
+    for s in load("content/strategies.json")["strategies"]:
+        o = en_s.get(s["id"])
+        if not o:
+            problems.append(f"strateji {s['id']}: İngilizcesi yok"); continue
+        need = ["title", "summary"] + [f"steps.{k}.{f}" for k in ("discover", "understand", "adapt", "try") for f in ("title", "body")]
+        for path in need:
+            v = o
+            for part in path.split("."):
+                v = v.get(part) if isinstance(v, dict) else None
+            if not (isinstance(v, str) and v.strip()):
+                problems.append(f"strateji {s['id']}: {path} eksik")
+        actions = (o.get("steps", {}).get("try", {}) or {}).get("actions", [])
+        for i, a in enumerate(s["steps"]["try"]["actions"]):
+            b = actions[i] if i < len(actions) else {}
+            if not str(b.get("label", "")).strip():
+                problems.append(f"strateji {s['id']}: aksiyon {i + 1} etiketi eksik")
+            if a.get("type") == "reflect" and len(b.get("prompts", [])) != len(a.get("prompts", [])):
+                problems.append(f"strateji {s['id']}: aksiyon {i + 1} soruları eksik")
+            if a.get("type") == "calendar" and not str(b.get("title", "")).strip():
+                problems.append(f"strateji {s['id']}: takvim başlığı eksik")
+    for a in load("content/articles.json")["articles"]:
+        if a.get("hidden"):
+            continue
+        o = en_a.get(a["id"])
+        if not o:
+            problems.append(f"içerik {a['id']}: İngilizcesi yok"); continue
+        if not str(o.get("title", "")).strip() or not str(o.get("summary", "")).strip():
+            problems.append(f"içerik {a['id']}: başlık/özet eksik")
+        if len(o.get("sections", [])) != len(a["sections"]):
+            problems.append(f"içerik {a['id']}: bölüm sayısı farklı")
+    if problems:
+        raise SystemExit("İngilizce içerik eksik, yayın durdu:\n  " + "\n  ".join(problems))
+
+
 def publish_app_content():
+    check_english()
     hidden = {a["id"] for a in json.loads((ROOT / "content/articles.json").read_text(encoding="utf-8"))["articles"] if a.get("hidden")}
     for target, (source, key) in APP_CONTENT.items():
         doc = json.loads((ROOT / source).read_text(encoding="utf-8"))
