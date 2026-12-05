@@ -108,6 +108,8 @@ export function stationView() {
   const cachedReady = state.settings.dndReady;
   const inserted = isAmbience() || (Boolean(currentSession()) && !isPaused(currentSession()));
   const showWelcome = !state.settings.welcomed;
+  // The strategies door shows a strategy photo, like the Originals door below it.
+  const doorPhoto = (strategies.find(s => s.photoUrl?.includes("uzaga-bak")) ?? strategies.find(s => s.photoUrl))?.photoUrl ?? null;
 
   return {
     tab: "ana",
@@ -139,8 +141,8 @@ export function stationView() {
         <section class="station-section">
           <h2>${t("Şu an ne yapmak istiyorsun?")}</h2>
           <div class="doors">
-            <a class="door door-strategies" href="#/stratejiler">
-              ${pattern("reels")}
+            <a class="door door-strategies${doorPhoto ? " has-photo" : ""}" href="#/stratejiler">
+              ${doorPhoto ? html`<span class="cover-media"><img class="cover-photo" src="${doorPhoto}" alt="" decoding="async"></span>` : pattern("reels")}
               <span class="door-icon">${icon("cassette")}</span>
               <strong>${t("Stratejileri keşfet")}</strong>
               <small>${t("Adım adım uygulanabilir odaklanma teknikleri.")}</small>

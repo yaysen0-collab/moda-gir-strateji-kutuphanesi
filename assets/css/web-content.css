@@ -215,3 +215,14 @@
    kenarından taşmaz. Başlık küçük, sığmazsa alt satıra geçer; metin kutusu daralabilir ve sağdan 32 px boşluk bırakır. */
 .strategy-tape:not(.hero-tape) .tape-copy{min-width:0 !important;max-width:100%;box-sizing:border-box;padding-right:32px !important}
 .strategy-tape:not(.hero-tape) .tape-copy strong{max-width:100%;font-size:clamp(1.5rem,2.5vw,2.2rem) !important;line-height:1.04;white-space:normal !important;overflow-wrap:break-word;text-wrap:balance}
+
+/* Gerçek fotoğraflar (uygulamadakiyle aynı): strateji kartlarında ve hikâye alıntı kartlarında fotoğraf
+   tüm alanı kaplar; üstünde yalnızca koyu mor karartma. Kapakta numara ya da çizim yok. */
+.generated-card-cover{position:relative}
+.card .strategy-photo{aspect-ratio:2/1}
+.photo-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,#120c1f 10%,rgba(18,12,31,.45) 60%,rgba(18,12,31,.25) 100%)}
+.generated-card-cover .photo-shade{background:linear-gradient(to top,rgba(18,12,31,.55) 0%,rgba(18,12,31,.18) 60%,rgba(18,12,31,.08) 100%)}
+.quote-card.has-photo{background:#1c1539}
+.quote-card.has-photo .quote-photo{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover}
+.quote-card.has-photo .photo-shade{z-index:-2}
+.quote-card.has-photo .photo-shade{background:linear-gradient(to top,#120c1f 10%,rgba(18,12,31,.66) 55%,rgba(18,12,31,.58) 100%)}

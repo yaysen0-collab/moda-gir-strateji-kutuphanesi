@@ -6,6 +6,7 @@ from pathlib import Path
 from html import escape as e
 from urllib.parse import quote
 import re
+import shutil
 import web_sablon as web
 ROOT = Path(__file__).resolve().parent
 
@@ -291,8 +292,35 @@ def cover_path(slug, prefix=''):
         raise SystemExit(f'Kapak yok: {path}')
     return prefix + path
 
+# Gerçek fotoğraflar: uygulamadaki kapaklarla birebir aynı dosyalar (app/assets/…) sitede assets/images/…
+# altına kopyalanır. Strateji: content/strategies.json "photo", hikâye: content/articles.json "cover".
+PHOTO_DIRS = {'stratejiler': 'stratejiler', 'kapaklar': 'hikayeler'}
+
+def sync_photos():
+    for source, target in PHOTO_DIRS.items():
+        src, dst = ROOT/'app/assets'/source, ROOT/'assets/images'/target
+        dst.mkdir(parents=True, exist_ok=True)
+        for file in src.glob('*.webp'):
+            out = dst/file.name
+            if not out.exists() or out.read_bytes() != file.read_bytes():
+                shutil.copyfile(file, out)
+
+def photo_path(field, prefix=''):
+    """content'teki "stratejiler/x.webp" ya da "kapaklar/x.webp" → sitedeki yolu (yoksa None)."""
+    src = (field or {}).get('src') or ''
+    folder, _, name = src.partition('/')
+    if folder not in PHOTO_DIRS or not name:
+        return None
+    path = f'assets/images/{PHOTO_DIRS[folder]}/{name}'
+    return prefix + path if (ROOT/'app/assets'/folder/name).is_file() else None
+
 def card_art(strategy, prefix=''):
-    """Kart kapağı: stratejinin imza rengiyle kaset kapağı (yazısız)."""
+    """Kart kapağı: stratejinin gerçek fotoğrafı (üstünde yalnızca koyu karartma); fotoğraf yoksa imza
+    rengiyle kaset kapağı. Kapakta yazı ya da numara yok."""
+    photo = photo_path(strategy.get('photo'), prefix)
+    if photo:
+        return (f'<img class="strategy-cover strategy-photo" src="{photo}" width="1200" height="900" '
+                'alt="" loading="lazy" decoding="async"><span class="photo-shade" aria-hidden="true"></span>')
     return (f'<img class="strategy-cover" src="{cover_path(strategy["slug"], prefix)}" width="720" height="360" '
             'alt="" loading="lazy" decoding="async">')
 
@@ -341,15 +369,21 @@ def quote_card(article, number, lang='tr'):
         tr = EN_ARTICLES[article['slug']]
         en = en_text('articles', article['id'])
         quote, role_text, summary = tr['quote'], en.get('role') or tr['role'], en.get('summary') or tr['summary']
-        archive, read, extra = 'Archive Nº', 'Read the story', ' hreflang="tr"'
+        kind, read, extra = KIND_EN.get(article['kind'], 'Story'), 'Read the story', ' hreflang="tr"'
     else:
         quote, role_text, summary = story_quote(article), article.get('role'), article['summary']
-        archive, read, extra = 'Arşiv Nº', 'Hikâyeyi Oku', ''
+        kind, read, extra = KIND_TR.get(article['kind'], 'Hikâye'), 'Hikâyeyi Oku', ''
     size = 'is-short' if len(quote) < 40 else 'is-long' if len(quote) > 110 else ''
     role = f'<small>{e(role_text)}</small>' if role_text else ''
-    return (f'<article class="quote-card {size}" style="--q-deep:{c["deep"]};--q:{c["mid"]};--q-bright:{c["bright"]};--q-ink:{ink};--q-on-ink:{on_ink}">'
+    # Kişinin gerçek kapak fotoğrafı (uygulamadakiyle aynı), koyu karartmayla; üstünde beyaz yazı.
+    photo = photo_path(article.get('cover'))  # kartlar kök dizindeki sayfalarda (index.html, en.html, icerikler.html)
+    media, extra_class = '', ''
+    if photo:
+        media = f'<img class="quote-photo" src="{photo}" alt="" loading="lazy" decoding="async"><span class="photo-shade" aria-hidden="true"></span>'
+        extra_class, ink, on_ink = ' has-photo', '#FFFFFF', c['deep']
+    return (f'<article class="quote-card {size}{extra_class}" style="--q-deep:{c["deep"]};--q:{c["mid"]};--q-bright:{c["bright"]};--q-ink:{ink};--q-on-ink:{on_ink}">{media}'
             f'<div class="quote-head"><p class="quote-person"><strong>{e(article["person"])}</strong>{role}</p>'
-            f'<span class="quote-tape">{CASSETTE_ICON}{archive} {number:02}</span></div>'
+            f'<span class="quote-tape">{CASSETTE_ICON}{e(kind)}</span></div>'
             f'<blockquote class="quote-text"><p>“{e(quote)}”</p></blockquote>'
             f'<div class="quote-foot"><p>{e(summary)}</p>'
             f'<a class="quote-link" href="{href}"{extra}>{read} <span aria-hidden="true">→</span></a></div></article>')
@@ -1022,6 +1056,7 @@ def pages():
 
 if __name__=='__main__':
     write_covers(load()[0])
+    sync_photos()
     result=pages()
     for path,html in result.items():
         target=ROOT/path
