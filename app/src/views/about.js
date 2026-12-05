@@ -1,6 +1,7 @@
 // "Hakkında & Destek": feedback entry, support contact, the full privacy policy and the version.
 // Reached from the small icon at the top right of the home screen and from its footer.
 import { html } from "../html.js";
+import { detailBar } from "../navbar.js";
 import { BRAND, BRAND_MARK, lang, setLang, t } from "../i18n.js";
 import { APP_VERSION, PRIVACY_POLICY, PRIVACY_URL, SUPPORT_EMAIL, TAGLINE, TERMS_URL } from "../app-info.js";
 import { icon } from "../art.js";
@@ -12,13 +13,7 @@ export function aboutView() {
   return {
     tab: "ana",
     html: html`
-      <header class="topbar">
-        <a class="icon-button" href="#/" data-back aria-label="${t("Geri dön")}">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </a>
-        <p class="topbar-title">${t("Hakkında & Destek")}</p>
-        <span class="icon-button" aria-hidden="true"></span>
-      </header>
+      ${detailBar({ fallback: "/", title: t("Hakkında & Destek"), always: true })}
       <div class="screen setup about" data-scroll>
         <header class="about-head">
           <span class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>${BRAND_MARK}</span>
@@ -63,11 +58,6 @@ export function aboutView() {
 
     mount(root, app) {
       root.querySelectorAll("[data-lang]").forEach(button => button.addEventListener("click", () => setLang(button.dataset.lang)));
-      root.querySelector("[data-back]").addEventListener("click", event => {
-        event.preventDefault();
-        if (history.length > 1) history.back();
-        else app.navigate("/");
-      });
     },
   };
 }

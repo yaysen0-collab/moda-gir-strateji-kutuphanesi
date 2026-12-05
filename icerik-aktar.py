@@ -17,14 +17,17 @@ CATEGORIES = {
     "zaman-yonetimi": "Zaman Yönetimi", "disiplin": "Disiplin", "yaraticilik": "Yaratıcılık",
 }
 CONTENT = ROOT / "content"
+ARTICLE_COVERS = ROOT / "app" / "assets" / "kapaklar"  # özgün içerik kapak fotoğrafları
+STRATEGY_PHOTOS = ROOT / "app" / "assets" / "stratejiler"  # strateji kapak fotoğrafları (uygulama)
 OUTPUT = CONTENT / "strategies.json"
 ARTICLES = CONTENT / "articles.json"
-ARTICLE_KINDS = {"hikaye", "kitap", "makale"}
+ARTICLE_KINDS = {"hikaye", "makale"}
 THEMES = ("dikkat", "baslama", "hazirlik", "zihin", "planlama")  # Uygulamadaki kapak stili (isteğe bağlı)
 SCHEMA_VERSION = 1
 
 STEP_KEYS = ("discover", "understand", "adapt", "try")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+ARTICLE_COVER = re.compile(r"[a-z0-9-]+\.(?:jpg|png|webp)")
 COVER_NAME = re.compile(r"kapak-[a-z0-9-]+-[a-f0-9]{12}\.(?:jpg|png|webp)")
 TIME = re.compile(r"(?:[01]\d|2[0-3]):[0-5]\d")
 HEX_COLOR = re.compile(r"#[0-9A-Fa-f]{6}")
@@ -118,7 +121,7 @@ def validate_action(action, where):
 
 def validate_strategy(item, where, content_dir):
     keys(item, where, ("id", "slug", "title", "category", "summary", "minutes", "person",
-                       "source", "intents", "cover", "sample", "steps"), optional=("theme", "accentColor"))
+                       "source", "intents", "cover", "sample", "steps"), optional=("theme", "accentColor", "photo"))
     text(item["id"], f"{where}.id", 64)
     check(isinstance(item["slug"], str) and SLUG.fullmatch(item["slug"]), f"{where}.slug",
           "küçük harf, rakam ve tire içermeli.")
@@ -146,6 +149,15 @@ def validate_strategy(item, where, content_dir):
     check(isinstance(intents, list), f"{where}.intents", "liste olmalı.")
     for index, intent in enumerate(intents):
         text(intent, f"{where}.intents[{index}]", 120)
+
+    if "photo" in item:  # uygulamadaki kapak fotoğrafı: app/assets/stratejiler/ altında yerel bir görsel
+        photo = item["photo"]
+        keys(photo, f"{where}.photo", ("src", "alt"))
+        src = photo["src"]
+        check(isinstance(src, str) and src.startswith("stratejiler/") and ARTICLE_COVER.fullmatch(src[12:]),
+              f"{where}.photo.src", "stratejiler/<ad>.webp|jpg|png biçiminde olmalı.")
+        check((STRATEGY_PHOTOS / src[12:]).is_file(), f"{where}.photo.src", f"app/assets/{src} dosyası bulunamadı.")
+        text(photo["alt"], f"{where}.photo.alt", 300, required=False)
 
     cover = item["cover"]
     if cover is not None:
@@ -196,11 +208,11 @@ def validate_articles(document, strategy_slugs):
     for index, item in enumerate(articles):
         where = f"articles[{index}]"
         keys(item, where, ("id", "slug", "kind", "title", "person", "summary", "minutes",
-                           "sections", "source", "relatedStrategy", "sample"), optional=("accentColor", "role", "try", "hidden"))
+                           "sections", "source", "relatedStrategy", "sample"), optional=("accentColor", "role", "try", "hidden", "cover"))
         text(item["id"], f"{where}.id", 64)
         check(isinstance(item["slug"], str) and SLUG.fullmatch(item["slug"]), f"{where}.slug",
               "küçük harf, rakam ve tire içermeli.")
-        check(item["kind"] in ARTICLE_KINDS, f"{where}.kind", "hikaye, kitap veya makale olmalı.")
+        check(item["kind"] in ARTICLE_KINDS, f"{where}.kind", "hikaye veya makale olmalı.")
         text(item["title"], f"{where}.title", 180)
         text(item["person"], f"{where}.person", 120, required=False)
         if "role" in item:
@@ -211,6 +223,14 @@ def validate_articles(document, strategy_slugs):
             check(isinstance(item["accentColor"], str) and HEX_COLOR.fullmatch(item["accentColor"]),
                   f"{where}.accentColor", "#RRGGBB biçiminde bir renk olmalı (ör. #0F766E).")
         check(isinstance(item["sample"], bool), f"{where}.sample", "true veya false olmalı.")
+        if "cover" in item:  # kapak fotoğrafı: app/assets/kapaklar/ altında yerel bir görsel
+            cover = item["cover"]
+            keys(cover, f"{where}.cover", ("src", "alt"))
+            src = cover["src"]
+            check(isinstance(src, str) and src.startswith("kapaklar/") and ARTICLE_COVER.fullmatch(src[9:]),
+                  f"{where}.cover.src", "kapaklar/<ad>.webp|jpg|png biçiminde olmalı.")
+            check((ARTICLE_COVERS / src[9:]).is_file(), f"{where}.cover.src", f"app/assets/{src} dosyası bulunamadı.")
+            text(cover["alt"], f"{where}.cover.alt", 300, required=False)
         if "hidden" in item:  # geçici olarak yayından kaldırılmış içerik (site ve uygulamada gösterilmez)
             check(isinstance(item["hidden"], bool), f"{where}.hidden", "true veya false olmalı.")
         sections = item["sections"]

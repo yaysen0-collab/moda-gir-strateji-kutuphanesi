@@ -10,6 +10,10 @@
 #   IOS_DIST_CERT_P12_BASE64      Apple Distribution sertifikası (.p12), base64
 #   IOS_DIST_CERT_PASSWORD        .p12 dışa aktarılırken verilen parola
 #   IOS_PROVISION_PROFILE_BASE64  com.modagir.app için App Store dağıtım profili (.mobileprovision), base64
+#   IOS_WIDGET_PROVISION_PROFILE_BASE64  (isteğe bağlı) com.modagir.app.widget için App Store dağıtım
+#                                 profili, base64. Yoksa ana ekran widget'ı bu derlemeye alınmaz ve uygulama
+#                                 eskisi gibi derlenir. Varsa iki App ID'de de App Group (group.com.modagir.app)
+#                                 açık olmalı ve ana uygulamanın profili de bu App Group ile yeniden üretilmiş olmalı.
 #   APPSTORE_API_KEY_P8_BASE64    App Store Connect API anahtarı (AuthKey_XXXX.p8), base64
 #   APPSTORE_API_KEY_ID           API anahtarının Key ID'si (10 karakter)
 #   APPSTORE_API_ISSUER_ID        App Store Connect › Users and Access › Integrations › Issuer ID (UUID)
@@ -108,6 +112,7 @@ jobs:
           CERT_P12_BASE64: ${{ secrets.IOS_DIST_CERT_P12_BASE64 }}
           CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
           PROFILE_BASE64: ${{ secrets.IOS_PROVISION_PROFILE_BASE64 }}
+          WIDGET_PROFILE_BASE64: ${{ secrets.IOS_WIDGET_PROVISION_PROFILE_BASE64 }}
           API_KEY_P8_BASE64: ${{ secrets.APPSTORE_API_KEY_P8_BASE64 }}
           API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
         run: |
@@ -147,6 +152,23 @@ jobs:
             cp "$PROFILE_PATH" "$dir/$PROFILE_UUID.mobileprovision"
           done
 
+          # Optional: the home screen widget's profile (com.modagir.app.widget).
+          WIDGET_PROFILE_UUID=""
+          WIDGET_PROFILE_NAME=""
+          if [ -n "${WIDGET_PROFILE_BASE64:-}" ]; then
+            WIDGET_PROFILE_PATH="$SECRETS_DIR/widget.mobileprovision"
+            echo "$WIDGET_PROFILE_BASE64" | base64 --decode > "$WIDGET_PROFILE_PATH"
+            security cms -D -i "$WIDGET_PROFILE_PATH" > "$SECRETS_DIR/widget.plist"
+            WIDGET_PROFILE_UUID=$(/usr/libexec/PlistBuddy -c "Print :UUID" "$SECRETS_DIR/widget.plist")
+            WIDGET_PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print :Name" "$SECRETS_DIR/widget.plist")
+            for dir in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+              cp "$WIDGET_PROFILE_PATH" "$dir/$WIDGET_PROFILE_UUID.mobileprovision"
+            done
+            echo "Widget profili: $WIDGET_PROFILE_NAME"
+          else
+            echo "::notice::IOS_WIDGET_PROVISION_PROFILE_BASE64 yok: ana ekran widget'ı bu derlemeye alınmıyor."
+          fi
+
           # App Store Connect API key, where altool expects it.
           mkdir -p "$HOME/private_keys"
           echo "$API_KEY_P8_BASE64" | base64 --decode > "$HOME/private_keys/AuthKey_${API_KEY_ID}.p8"
@@ -158,19 +180,20 @@ jobs:
             echo "PROFILE_UUID=$PROFILE_UUID"
             echo "PROFILE_NAME=$PROFILE_NAME"
             echo "TEAM_ID=$TEAM_ID"
+            echo "WIDGET_PROFILE_UUID=$WIDGET_PROFILE_UUID"
+            echo "WIDGET_PROFILE_NAME=$WIDGET_PROFILE_NAME"
           } >> "$GITHUB_ENV"
           echo "Profil: $PROFILE_NAME · Ekip: $TEAM_ID"
 
-      # The project signs automatically on a developer's Mac. In CI only the App target switches to
-      # manual distribution signing. It is changed here, not on the xcodebuild command line, because
-      # command-line settings would also reach the Swift package targets, which can't take a profile.
-      - name: Switch App target to manual signing (CI only)
+      # The project signs automatically on a developer's Mac. In CI the App (and widget) targets switch
+      # to manual distribution signing. It is changed in the project, not on the xcodebuild command line,
+      # because command-line settings would also reach the Swift package targets, which can't take a
+      # profile. Without the widget's profile the widget is left out of this build (see the script).
+      - name: Switch to manual signing (CI only)
         working-directory: ${{ env.IOS_DIR }}
         run: |
           set -euo pipefail
-          PBXPROJ=App.xcodeproj/project.pbxproj
-          perl -0pi -e 's/CODE_SIGN_STYLE = Automatic;/CODE_SIGN_STYLE = Manual;\n\t\t\t\tDEVELOPMENT_TEAM = $ENV{TEAM_ID};\n\t\t\t\tCODE_SIGN_IDENTITY = "Apple Distribution";\n\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = "$ENV{PROFILE_NAME}";/g' "$PBXPROJ"
-          grep -c "CODE_SIGN_STYLE = Manual;" "$PBXPROJ"
+          python3 ../scripts/ci_signing.py App.xcodeproj/project.pbxproj "$TEAM_ID" "$PROFILE_NAME" "${WIDGET_PROFILE_NAME:-}"
 
       - name: Archive (Release)
         working-directory: ${{ env.IOS_DIR }}
@@ -204,6 +227,7 @@ jobs:
             <key>provisioningProfiles</key>
             <dict>
               <key>${BUNDLE_ID}</key><string>${PROFILE_NAME}</string>
+              ${WIDGET_PROFILE_NAME:+<key>${BUNDLE_ID}.widget</key><string>${WIDGET_PROFILE_NAME}</string>}
             </dict>
             <key>uploadSymbols</key><true/>
             <key>manageAppVersionAndBuildNumber</key><false/>
@@ -261,10 +285,11 @@ jobs:
             find "$SECRETS_DIR" -type f -exec rm -P {} + 2>/dev/null || true
             rm -rf "$SECRETS_DIR"
           fi
-          if [ -n "${PROFILE_UUID:-}" ]; then
-            rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/$PROFILE_UUID.mobileprovision" \
-                  "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/$PROFILE_UUID.mobileprovision"
-          fi
+          for uuid in "${PROFILE_UUID:-}" "${WIDGET_PROFILE_UUID:-}"; do
+            [ -n "$uuid" ] || continue
+            rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/$uuid.mobileprovision" \
+                  "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/$uuid.mobileprovision"
+          done
           if [ -d "$HOME/private_keys" ]; then
             find "$HOME/private_keys" -type f -exec rm -P {} + 2>/dev/null || true
             rm -rf "$HOME/private_keys"

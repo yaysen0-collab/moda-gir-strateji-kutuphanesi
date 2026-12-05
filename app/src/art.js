@@ -1,7 +1,7 @@
 // Minimal vector art for cards: one line icon per category / article kind, and a few
 // analogue patterns (cassette reels, tape waveform, rings, stripes, dot grid).
 // Everything is inline SVG: crisp at any size, no image downloads, painted once.
-import { raw } from "./html.js";
+import { html, raw } from "./html.js";
 
 const ICONS = {
   // categories
@@ -13,7 +13,6 @@ const ICONS = {
   "yaraticilik": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
   // article kinds
   "hikaye": '<path d="M4 5.5h16v10H10l-4.5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
-  "kitap": '<path d="M6 4a1.5 1.5 0 0 1 1.5-1.5H19v19H7.5A1.5 1.5 0 0 1 6 20z"/><path d="M10.5 2.5v7l2-1.6 2 1.6v-7"/>',
   "makale": '<path d="M4 6h16M4 10.5h16M4 15h10M4 19.5h7"/>',
   // ui
   "cassette": '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="8.5" cy="11.5" r="2"/><circle cx="15.5" cy="11.5" r="2"/><path d="M10.5 11.5h3M7 18l1.5-3h7L17 18"/>',
@@ -22,6 +21,9 @@ const ICONS = {
   "moon": '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
   "shuffle": '<path d="M3 7h3.5c2 0 3.2.9 4.3 2.6l2.4 3.8c1.1 1.7 2.3 2.6 4.3 2.6H21M3 17h3.5c1.3 0 2.2-.4 3-1.1M13.5 8.1c.8-.7 1.7-1.1 3-1.1H21M18 4l3 3-3 3M18 14l3 3-3 3"/>',
   "lock": '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2"/>',
+  "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  "view-list": '<rect x="4" y="5" width="16" height="5.5" rx="1.6"/><rect x="4" y="13.5" width="16" height="5.5" rx="1.6"/>',
+  "view-grid": '<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',
   "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>',
   "home": '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5M10 20v-5.5h4V20"/>',
   "bell": '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
@@ -125,3 +127,54 @@ export const accentStyle = item => {
   const accent = accentOf(item);
   return `--accent-c:${accent};--accent-deep:${shade(accent, .5)}`;
 };
+
+// ---------------------------------------------------------------- hikâye kapakları (Özgün İçerikler)
+// A cover is the article's own photo (cover.src → app/assets/kapaklar/, resolved to item.coverUrl),
+// full-bleed, with a light tint of the person's colour; the dark editorial gradient that keeps the
+// white text legible is CSS (.has-photo::after). Without a photo: the person's colour gradient
+// (CSS) and a light typographic texture — a large faint quotation mark and two tape rules. No figures.
+const hashOf = text => [...String(text)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+export function storyScene(item, variant = "hero") {
+  const h = hashOf(item.slug);
+  const right = h % 2 === 1;
+  const glowX = right ? 300 : 90;
+  return raw(`<svg class="story-scene story-scene-${variant}" viewBox="0 0 390 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <circle cx="${glowX}" cy="70" r="150" fill="#fff" opacity=".06"/>
+  <circle cx="${glowX}" cy="70" r="90" fill="#fff" opacity=".05"/>
+  <text x="${right ? 200 : 14}" y="230" font-family="Georgia, 'Times New Roman', serif" font-size="300" font-weight="800" fill="#fff" opacity=".08">“</text>
+  <path d="M0 56H390" stroke="#fff" stroke-width="1.2" opacity=".14"/><path d="M0 63H390" stroke="#fff" stroke-width="1" opacity=".08"/>
+</svg>`);
+}
+
+/** The cover layer of a story card / reading screen: the photo (with a colour tint) or the fallback texture. */
+export function coverMedia(item, variant = "hero") {
+  const eager = variant === "hero" || variant === "lead";
+  return html`<span class="cover-media">${item.coverUrl
+    ? html`<img class="cover-photo" src="${item.coverUrl}" alt="" decoding="async" ${raw(eager ? 'fetchpriority="high"' : 'loading="lazy"')}><span class="cover-tint"></span>`
+    : storyScene(item, variant)}</span>`;
+}
+
+// A cover photo that fails to load (e.g. remote content naming a file this app version lacks)
+// is removed, leaving the colour gradient behind it.
+document.addEventListener("error", event => {
+  const img = event.target;
+  if (img instanceof HTMLImageElement && img.classList.contains("cover-photo")) {
+    img.closest(".has-photo")?.classList.remove("has-photo");
+    img.nextElementSibling?.remove();
+    img.remove();
+  }
+}, true);
+
+// ---------------------------------------------------------------- strateji kategorileri ve numaraları
+/** Each topic's own small colour (filter chips, category badges): soft tones that sit on violet and paper. */
+export const CATEGORY_COLORS = {
+  "odaklanma": "#bef264",
+  "karar-verme": "#fbbf24",
+  "ogrenme": "#7dd3fc",
+  "zaman-yonetimi": "#fb923c",
+  "disiplin": "#c4b5fd",
+  "yaraticilik": "#f9a8d4",
+};
+export const categoryColor = key => CATEGORY_COLORS[key] ?? "#c4b5fd";
+

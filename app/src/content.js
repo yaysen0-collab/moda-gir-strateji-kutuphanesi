@@ -45,6 +45,34 @@ const coverFiles = import.meta.glob("@content/kapaklar/*.{jpg,png,webp}", {
 const coverUrls = Object.fromEntries(
   Object.entries(coverFiles).map(([path, url]) => [path.split("/").pop(), url]),
 );
+// Original-content cover photos (app/assets/kapaklar/), bundled with the app: an article's
+// "cover.src" names one by file name. A cover the bundle lacks (e.g. newer remote content) is skipped.
+const photoFiles = import.meta.glob("../assets/kapaklar/*.{jpg,png,webp}", {
+  eager: true, query: "?url", import: "default",
+});
+const photoUrls = Object.fromEntries(
+  Object.entries(photoFiles).map(([path, url]) => [path.split("/").pop(), url]),
+);
+// Strategy cover photos (app/assets/stratejiler/): "photo.src" names one by file name; like the
+// articles, downloaded content without the field keeps the photo this app ships for that strategy.
+const strategyPhotoFiles = import.meta.glob("../assets/stratejiler/*.{jpg,png,webp}", {
+  eager: true, query: "?url", import: "default",
+});
+const strategyPhotoUrls = Object.fromEntries(
+  Object.entries(strategyPhotoFiles).map(([path, url]) => [path.split("/").pop(), url]),
+);
+const bundledStrategyPhotos = new Map(trData.strategies.filter(s => s?.photo?.src).map(s => [s.id, s.photo.src]));
+const strategyPhotoOf = item => {
+  const src = typeof item.photo?.src === "string" ? item.photo.src : bundledStrategyPhotos.get(item.id);
+  return src ? strategyPhotoUrls[src.split("/").pop()] ?? null : null;
+};
+
+// Downloaded content made before an article had a photo keeps the photo this app ships for it.
+const bundledCovers = new Map(articleData.articles.filter(a => a?.cover?.src).map(a => [a.id, a.cover.src]));
+const photoUrlOf = item => {
+  const src = typeof item.cover?.src === "string" ? item.cover.src : bundledCovers.get(item.id);
+  return src ? photoUrls[src.split("/").pop()] ?? null : null;
+};
 
 export const STEPS = [
   { key: "discover", name: t("Keşfet") },
@@ -67,7 +95,9 @@ export function normalize(value) {
   return value.toLocaleLowerCase(LOCALE).normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ı", "i");
 }
 
-export const ARTICLE_KINDS = { hikaye: t("Hikâye"), kitap: t("Kitap notu"), makale: t("Makale") };
+// Editorial kinds. An older "kitap" (book note) entry in downloaded content is shown as an article.
+export const ARTICLE_KINDS = { hikaye: t("Hikâye"), makale: t("Makale") };
+const LEGACY_KINDS = { kitap: "makale" };
 
 // ---------------------------------------------------------------- checks (bundle, cache and network alike)
 // The same rules as icerik-aktar.py, kept to what the screens rely on. A strategy or article that
@@ -102,7 +132,7 @@ function validStrategy(s) {
 }
 
 function validArticle(a) {
-  return isObject(a) && str(a.id) && SLUG.test(a.slug) && Object.hasOwn(ARTICLE_KINDS, a.kind) && str(a.title)
+  return isObject(a) && str(a.id) && SLUG.test(a.slug) && (Object.hasOwn(ARTICLE_KINDS, a.kind) || Object.hasOwn(LEGACY_KINDS, a.kind)) && str(a.title)
     && text(a.summary) && num(a.minutes) && optText(a.person) && optText(a.role) && optColor(a.accentColor) && source(a.source)
     && optText(a.relatedStrategy) && Array.isArray(a.sections) && a.sections.every(x => isObject(x) && text(x.heading) && text(x.body))
     && (a.try == null || (isObject(a.try) && str(a.try.title) && text(a.try.body) && Array.isArray(a.try.actions) && a.try.actions.every(action)));
@@ -145,13 +175,15 @@ function build(files) {
     .map(item => ({
       ...item,
       coverUrl: item.cover ? coverUrls[item.cover.src.split("/").pop()] ?? null : null,
+      photoUrl: strategyPhotoOf(item),
       searchText: normalize([
         item.title, item.summary, item.person, CATEGORIES[item.category], ...item.intents,
       ].join(" ")),
     }));
   if (!nextStrategies.length) throw new Error("no strategies");
   // "hidden": true olan içerik gösterilmez (content/articles.json).
-  const nextArticles = localize(usable(files["tr/articles"].articles.filter(item => !item?.hidden), validArticle), files["en/articles"].articles, validArticle);
+  const nextArticles = localize(usable(files["tr/articles"].articles.filter(item => !item?.hidden), validArticle), files["en/articles"].articles, validArticle)
+    .map(item => ({ ...item, kind: LEGACY_KINDS[item.kind] ?? item.kind, coverUrl: photoUrlOf(item) }));
   strategies = nextStrategies;
   bySlug = new Map(strategies.map(item => [item.slug, item]));
   byId = new Map(strategies.map(item => [item.id, item]));

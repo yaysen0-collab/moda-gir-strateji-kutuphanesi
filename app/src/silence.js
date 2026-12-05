@@ -7,6 +7,7 @@ import { App } from "@capacitor/app";
 import { getState, setSetting, update } from "./store.js";
 import { platform } from "./device.js";
 import { t } from "./i18n.js";
+import { randomStrategy } from "./content.js";
 
 const FocusMode = registerPlugin("FocusMode", {
   web: () => ({ getStatus: async () => ({ platform: "web" }) }),
@@ -221,6 +222,18 @@ export async function connectSilence(app) {
   // Coming back from Shortcuts: modagir://odak[/sessiz][?errorMessage=…]
   App.addListener("appUrlOpen", ({ url }) => {
     const parsed = new URL(url);
+    // The home screen widget (ios/App/ModaGirWidget):
+    //   modagir://focus  → the running cassette, or today's strategy at its Dene step (the cassette);
+    //   modagir://random → a random strategy, like the home screen's "rastgele bir moda sok".
+    if (parsed.host === "focus") {
+      app.navigate(getState().session ? "/odak" : "/gunun-stratejisi");
+      return;
+    }
+    if (parsed.host === "random") {
+      const pick = randomStrategy();
+      app.navigate(pick ? `/strateji/${pick.slug}` : "/stratejiler");
+      return;
+    }
     // A failed first try is retried with the other shortcut name; wait for that return instead.
     if (parsed.host !== "basla" && settleShortcut(parsed.searchParams.has("errorMessage"))) return;
     // The "Moda Gir" Siri / lock screen shortcut (views/reminders.js): modagir://basla

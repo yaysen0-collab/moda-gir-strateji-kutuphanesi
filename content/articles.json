@@ -11,6 +11,7 @@
       "summary": "Katı kurallar ve mekanik ritüeller yerine; içten gelen merak ya da en az bir kişiyi mutlu etme arzusuyla kendiliğinden tetiklenen derin dalış (hiper-odak) yaklaşımı.",
       "minutes": 3,
       "accentColor": "#0D9488",
+      "cover": { "src": "kapaklar/hikaye-tasarim-masasi.webp", "alt": "Çizimler ve kırtasiye malzemeleriyle dolu bir tasarım masası" },
       "sections": [
         {
           "heading": "Alıntı",
@@ -59,6 +60,7 @@
       "summary": "Zihni dağınıklıktan arındırmak ve üretim disiplinini korumak için düzenli olarak defter tutuyor.",
       "minutes": 2,
       "accentColor": "#047857",
+      "cover": { "src": "kapaklar/hikaye-daktilo.webp", "alt": "Loş ışıkta eski bir daktilo" },
       "sections": [
         {
           "heading": "Alıntı",
@@ -94,6 +96,7 @@
       "summary": "Mevcut işte derinleşmek için istikrar ve tekrarı; üretkenliği artırmak için ise sürekli hayal etmeyi ve araştırmayı esas alıyor.",
       "minutes": 2,
       "accentColor": "#D97706",
+      "cover": { "src": "kapaklar/hikaye-acik-kitap.webp", "alt": "Ahşap masada açık duran bir kitap" },
       "sections": [
         {
           "heading": "Alıntı",
@@ -129,6 +132,7 @@
       "summary": "Hız ve sürekli yetişme telaşının yerine; değiştiremeyeceği şeyleri bırakıp yalnızca yapabileceğine sakinlikle odaklanarak kendi dingin limanını kuran bir anlatıcının hikâyesi.",
       "minutes": 3,
       "accentColor": "#4F46E5",
+      "cover": { "src": "kapaklar/hikaye-pikap.webp", "alt": "Dönen bir plağın üzerinde pikap iğnesi" },
       "sections": [
         {
           "heading": "Alıntı",
@@ -168,6 +172,7 @@
       "summary": "Üretimi masaya kapanıp kendini zorlamakta değil; yılın 10 ayı farklı insanlardan ve yolculuklardan beslenip, Temmuz-Ağustos aylarında tüm dijital gürültüyü kapatmakta bulan bir üretim felsefesi.",
       "minutes": 3,
       "accentColor": "#0F766E",
+      "cover": { "src": "kapaklar/hikaye-gol-kiyisi.webp", "alt": "Dağların arasındaki göle bakan bir kişi" },
       "sections": [
         {
           "heading": "Alıntı",
@@ -207,6 +212,7 @@
       "summary": "Bir fincan bol köpüklü Türk kahvesi ve müzikle başlayan çalışma ritüeli; kolay yoldan üretmek yerine zorluğun içine dalıp derinlerden “inciyi” çıkarmayı seçen bir üretim anlayışı.",
       "minutes": 2,
       "accentColor": "#9A3412",
+      "cover": { "src": "kapaklar/hikaye-kahve.webp", "alt": "Ahşap masada bir fincan kahve" },
       "sections": [
         {
           "heading": "Alıntı",
@@ -242,6 +248,7 @@
       "summary": "Dikkat dağınıklığını yenmek için dış dünyadan gelen mesaj ve bilgi akışını kesip zihinde bir vakum yaratarak yalnızca 'Kesinlikle Evet!' dediğin az sayıda işe odaklanma yaklaşımı.",
       "minutes": 3,
       "accentColor": "#0369A1",
+      "cover": { "src": "kapaklar/hikaye-yalniz-agac.webp", "alt": "Altın renkli bir tarlada tek başına duran ağaç" },
       "sections": [
         {
           "heading": "Keşfet",

@@ -1,13 +1,17 @@
-// "Tüm stratejiler": search + topic filter + two-column visual grid. Scales to any count.
+// "Tüm stratejiler": search + topic filter (each topic with its own colour dot) + the strategies as
+// a two-column card grid or a compact list (the user's choice, remembered). Scales to any count.
 import { html } from "../html.js";
 import { t } from "../i18n.js";
 import { CATEGORIES, randomStrategy, search, strategies } from "../content.js";
 import { getState } from "../store.js";
 import { strategyTile } from "../cards.js";
-import { icon } from "../art.js";
+import { categoryColor, icon } from "../art.js";
 import { haptic } from "../device.js";
+import { largeTitle, tabBar } from "../navbar.js";
 
 let query = ""; // kept for the launch so coming back restores the search
+const LAYOUT_KEY = "modagir.strategiesLayout";
+const savedLayout = () => { try { return localStorage.getItem(LAYOUT_KEY) === "line" ? "line" : "grid"; } catch { return "grid"; } };
 
 // Worked out per visit: downloaded content may add or remove a topic.
 const presentCategories = () => Object.keys(CATEGORIES).filter(key => strategies.some(s => s.category === key));
@@ -16,18 +20,19 @@ export function strategiesView(params) {
   const state = getState();
   const topics = presentCategories();
   let category = topics.includes(params.get("kategori")) ? params.get("kategori") : "";
+  let layout = savedLayout();
   const chip = (value, label) => html`
-    <button type="button" class="chip" data-category="${value}" aria-pressed="${value === category}">
-      ${value ? icon(value, "chip-icon") : ""}${label}
+    <button type="button" class="chip" data-category="${value}" aria-pressed="${value === category}" ${value ? html`style="--cat-c:${categoryColor(value)}"` : ""}>
+      ${value ? html`<i class="chip-dot" aria-hidden="true"></i>` : ""}${label}
     </button>`;
 
   return {
     tab: "stratejiler",
     html: html`
-      <div class="screen list-screen" data-scroll>
+      <div class="screen list-screen has-nav-bar" data-scroll>
+        ${tabBar({ title: t("Stratejiler") })}
         <header class="list-head">
-          <p class="label">${t("Stratejiler")}</p>
-          <h1 tabindex="-1" data-autofocus>${t("Stratejileri keşfet")}</h1>
+          ${largeTitle(t("Stratejiler"))}
           <p class="hint">${t("Adım adım uygulanabilir odaklanma teknikleri. Okuduktan sonra Dene ile tek dokunuşla başla.")}</p>
         </header>
         <div class="search">
@@ -43,8 +48,14 @@ export function strategiesView(params) {
           ${chip("", t("Tümü"))}
           ${topics.map(key => chip(key, CATEGORIES[key]))}
         </div>
-        <p class="results" data-results role="status"></p>
-        <div class="grid" data-grid></div>
+        <div class="results-head">
+          <p class="results" data-results role="status"></p>
+          <div class="view-switch" role="group" aria-label="${t("Görünüm")}">
+            <button type="button" data-layout="grid" aria-pressed="${String(layout === "grid")}" aria-label="${t("Izgara görünümü")}">${icon("view-grid", "view-switch-icon")}</button>
+            <button type="button" data-layout="line" aria-pressed="${String(layout === "line")}" aria-label="${t("Liste görünümü")}">${icon("view-list", "view-switch-icon")}</button>
+          </div>
+        </div>
+        <div class="grid is-${layout}" data-grid></div>
       </div>`,
 
     mount(root, app) {
@@ -54,12 +65,21 @@ export function strategiesView(params) {
 
       const renderGrid = () => {
         const found = search(query, category);
-        grid.innerHTML = found.map(item => strategyTile(item, state, "grid").toString()).join("");
+        grid.className = `grid is-${layout}`;
+        grid.innerHTML = found.map(item => strategyTile(item, state, layout).toString()).join("");
         results.textContent = found.length ? t("{n} strateji", { n: found.length }) : t("Bu aramayla eşleşen bir strateji yok.");
         root.querySelectorAll(".chip[data-category]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.category === category)));
       };
 
       input.addEventListener("input", () => { query = input.value; renderGrid(); });
+      root.querySelector(".view-switch").addEventListener("click", event => {
+        const button = event.target.closest("[data-layout]");
+        if (!button || button.dataset.layout === layout) return;
+        layout = button.dataset.layout;
+        try { localStorage.setItem(LAYOUT_KEY, layout); } catch { /* this visit only */ }
+        root.querySelectorAll("[data-layout]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.layout === layout)));
+        renderGrid();
+      });
       input.addEventListener("keydown", event => { if (event.key === "Enter") input.blur(); });
       root.querySelector(".chips").addEventListener("click", event => {
         const button = event.target.closest(".chip");

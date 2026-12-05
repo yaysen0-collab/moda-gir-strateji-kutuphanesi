@@ -4,18 +4,32 @@
 //   3. two doors: strategies / original content, and a short intro to the original content
 // The "not a timer" pitch appears only once, as a full-screen card on the very first launch.
 import { html } from "../html.js";
-import { BRAND_MARK, t } from "../i18n.js";
+import { BRAND, BRAND_MARK, LOCALE, t } from "../i18n.js";
 import { articles, randomStrategy, sessionOrigin, strategies } from "../content.js";
 import { getState, setSetting } from "../store.js";
 import { currentSession, formatClock, isPaused, remainingMs } from "../timer.js";
 import { haptic, platform } from "../device.js";
 import { closeFocusGuide, focusReady, openFocusGuide } from "../focus-guide.js";
-import { PRIVACY_SHORT, TAGLINE, WELCOME_COMPARE, WELCOME_NO_LOCK } from "../app-info.js";
+import { PRIVACY_SHORT, WELCOME_COMPARE, WELCOME_NO_LOCK } from "../app-info.js";
 import { dndActive, dndOff, dndOn, refreshSilenceReady } from "../silence.js";
 import { deck, isAmbience, playTapeSound, setAmbience, toggleAmbience } from "../cassette.js";
-import { articleCard } from "../cards.js";
-import { icon, pattern } from "../art.js";
-import { appPill, webShowcase } from "../web-funnel.js";
+import { readCard } from "../cards.js";
+import { coverMedia, icon, pattern } from "../art.js";
+import { webShowcase } from "../web-funnel.js";
+import { largeTitle, tabBar } from "../navbar.js";
+
+/** The hero's small greeting line, by the time of day. */
+export function greeting(hour = new Date().getHours()) {
+  if (hour < 5) return t("İyi geceler");
+  if (hour < 12) return t("Günaydın");
+  if (hour < 18) return t("İyi günler");
+  return t("İyi akşamlar");
+}
+
+/** Today's date for the hero, e.g. "5 Aralık Cumartesi" / "Saturday, December 5". */
+export function todayLabel(date = new Date()) {
+  return date.toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long" });
+}
 
 export const ARTICLES_INTRO =
   t("Başarılı isimlerden alınan gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.");
@@ -100,28 +114,26 @@ export function stationView() {
     dark: true,
     html: html`
       <div class="screen station" data-scroll>
+        ${tabBar({ title: BRAND, overlay: true })}
         <section class="station-top">
-          <header class="home-brand">
-            <span class="brand on-dark">
-              <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="brand-text">${BRAND_MARK}<small class="brand-tagline">${TAGLINE}</small></span>
-            </span>
-            <a class="icon-button home-info" href="#/hakkinda" aria-label="${t("Hakkında, destek ve geri bildirim")}">${icon("info")}</a>
+          <header class="hero-head">
+            ${largeTitle(BRAND)}
+            <p class="hero-greeting">${greeting()}</p>
           </header>
-          ${webShowcase ? html`<div>${appPill()}</div>` : html`<div class="station-pills"><div data-dnd>${silenceCard(cachedReady, dndActive())}</div>${reminderRow()}</div>`}
+          ${webShowcase ? "" : html`<div class="station-pills"><div data-dnd>${silenceCard(cachedReady, dndActive())}</div>${reminderRow()}</div>`}
           ${sessionBanner()}
-
-          <h1 class="visually-hidden" tabindex="-1" data-autofocus>${t("Moda Gir ana sayfa")}</h1>
-
           <button type="button" class="deck-button" data-ambience-deck data-tape-toggle
             aria-pressed="${isAmbience()}" aria-label="${t("Kaseti tak ya da çıkar: Moda Gir ambiyansı")}">
             ${deck({ state: inserted ? "playing" : "open", label: t("Kaset çalar") })}
             <span class="deck-hint" data-ambience-label data-on="${t("Kaseti çıkar")}" data-off="${t("Kaseti tak")}">${isAmbience() ? t("Kaseti çıkar") : t("Kaseti tak")}</span>
           </button>
-          <button type="button" class="random-button" data-random>
-            <span class="tape-play" aria-hidden="true">${icon("shuffle", "random-icon")}</span>
-            <strong>${t("Bugün beni rastgele bir moda sok")}</strong>
-          </button>
+          <div class="hero-cta">
+            <p class="hero-question">${t("Bugün hangi moda giriyorsun?")}</p>
+            <button type="button" class="random-button" data-random>
+              <span class="tape-play" aria-hidden="true">${icon("shuffle", "random-icon")}</span>
+              <strong>${t("Bugün beni rastgele bir moda sok")}</strong>
+            </button>
+          </div>
         </section>
 
         <section class="station-section">
@@ -134,8 +146,8 @@ export function stationView() {
               <small>${t("Adım adım uygulanabilir odaklanma teknikleri.")}</small>
               <span class="door-meta">${t("{n} strateji", { n: strategies.length })} ${icon("arrow", "dnd-arrow")}</span>
             </a>
-            <a class="door door-articles" href="#/icerikler">
-              ${pattern("wave")}
+            <a class="door door-articles${articles[0]?.coverUrl ? " has-photo" : ""}" href="#/icerikler" style="${articles[0] ? `--accent-c:${articles[0].accentColor ?? "#4936b9"}` : ""}">
+              ${articles[0]?.coverUrl ? coverMedia(articles[0], "door") : pattern("wave")}
               <span class="door-icon">${icon("hikaye")}</span>
               <strong>${t("Özgün içerikler")}</strong>
               <small>${ARTICLES_INTRO}</small>
@@ -151,19 +163,25 @@ export function stationView() {
               <a class="see-all" href="#/icerikler">${t("Tümü")} ${icon("arrow", "see-all-icon")}</a>
             </div>
             <div class="rail" role="list">
-              ${articles.slice(0, 6).map(item => html`<div role="listitem">${articleCard(item, "feature")}</div>`)}
+              ${articles.slice(0, 6).map(item => html`<div role="listitem">${readCard(item, "spot")}</div>`)}
             </div>
           </section>` : ""}
 
         <footer class="station-foot">
-          <details class="privacy-note">
-            <summary>${icon("lock", "privacy-icon")}${t("Gizlilik ve Veri Güvenliği")}</summary>
-            <p>${PRIVACY_SHORT}</p>
-            <a class="privacy-more" href="#/hakkinda">${t("Gizlilik politikasının tamamı ›")}</a>
-          </details>
-          <nav class="foot-links" aria-label="${t("Destek")}">
-            <a href="#/geri-bildirim">${t("Geri Bildirim & İstek Gönder")}</a>
-            <a href="#/hakkinda">${t("Hakkında & Destek")}</a>
+          <nav class="inset-list" aria-label="${t("Destek")}">
+            <a class="inset-row" href="#/geri-bildirim">
+              <span class="inset-icon">${icon("hikaye")}</span><span class="inset-label">${t("Geri Bildirim & İstek Gönder")}</span>${icon("arrow", "inset-chevron")}
+            </a>
+            <a class="inset-row" href="#/hakkinda">
+              <span class="inset-icon">${icon("info")}</span><span class="inset-label">${t("Hakkında & Destek")}</span>${icon("arrow", "inset-chevron")}
+            </a>
+            <details class="inset-row privacy-note">
+              <summary><span class="inset-icon">${icon("lock")}</span><span class="inset-label">${t("Gizlilik ve Veri Güvenliği")}</span></summary>
+              <div class="inset-more">
+                <p>${PRIVACY_SHORT}</p>
+                <a class="privacy-more" href="#/hakkinda">${t("Gizlilik politikasının tamamı ›")}</a>
+              </div>
+            </details>
           </nav>
         </footer>
       </div>

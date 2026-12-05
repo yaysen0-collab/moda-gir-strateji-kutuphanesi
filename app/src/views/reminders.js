@@ -6,6 +6,7 @@
 //      Do Not Disturb and opens modagir://basla (handled in silence.js).
 // Reached from the home screen row and from the Do Not Disturb setup screen. iPhone only.
 import { html } from "../html.js";
+import { detailBar } from "../navbar.js";
 import { isEnglish, t } from "../i18n.js";
 import { getState, setSetting } from "../store.js";
 import { cancelDailyReminder, haptic, scheduleDailyReminder } from "../device.js";
@@ -26,13 +27,7 @@ export function remindersView() {
   return {
     tab: "ana",
     html: html`
-      <header class="topbar">
-        <a class="icon-button" href="#/" data-back aria-label="${t("Geri dön")}">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </a>
-        <p class="topbar-title">${t("Hatırlatıcı & Kestirmeler")}</p>
-        <span class="icon-button" aria-hidden="true"></span>
-      </header>
+      ${detailBar({ fallback: "/", title: t("Hatırlatıcı & Kestirmeler"), always: true })}
       <div class="screen setup" data-scroll>
         <h1 tabindex="-1" data-autofocus>${t("Başlamak için telefonu eline alman gerekmesin.")}</h1>
 
@@ -74,11 +69,6 @@ export function remindersView() {
       </div>`,
 
     mount(root, app) {
-      root.querySelector("[data-back]").addEventListener("click", event => {
-        event.preventDefault();
-        if (history.length > 1) history.back();
-        else app.navigate("/");
-      });
 
       const onBox = root.querySelector("[data-reminder-on]");
       const timeBox = root.querySelector("[data-reminder-time]");

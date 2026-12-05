@@ -4,12 +4,16 @@
 import { html } from "../html.js";
 import { t } from "../i18n.js";
 import { ARTICLE_KINDS, articleBySlug, bySlug, paragraphs } from "../content.js";
-import { accentStyle, icon, safeLink } from "../art.js";
+import { accentStyle, coverMedia, icon, safeLink } from "../art.js";
 import { getState } from "../store.js";
 import { currentSession, finishSession, startSession } from "../timer.js";
 import { haptic, platform } from "../device.js";
 import { appCtaBar, appTryCard, webShowcase } from "../web-funnel.js";
 import { notFoundView } from "./not-found.js";
+import { detailBar } from "../navbar.js";
+
+// A paragraph that opens with a quotation mark is someone's own words: shown as a pull-quote.
+const QUOTE = /^\s*[“"‘«]/;
 
 /** Same wording as a strategy's focus button: whether the phone will also be silenced. */
 function focusMeta(action) {
@@ -29,28 +33,31 @@ export function articleView(slug) {
     dark: true,
     html: html`
       <div class="reader" data-kind="${item.kind}">
-        <header class="topbar reader-bar">
-          <a class="icon-button" href="#/" data-replace aria-label="${t("Ana sayfaya dön")}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-          </a>
-          <p class="topbar-title">${ARTICLE_KINDS[item.kind]}</p>
-          <span class="icon-button" aria-hidden="true"></span>
-        </header>
+        ${detailBar({ fallback: "/icerikler", title: item.title, dark: true, overlay: true })}
 
         <div class="reader-scroll" data-scroll>
-          <header class="reader-hero article-hero ${item.accentColor ? "accent-cover" : ""}" style="${item.accentColor ? accentStyle(item) : ""}">
-            <span class="hero-icon">${icon(item.kind)}</span>
-            <p class="issue">${ARTICLE_KINDS[item.kind]} · ${t("{n} dk okuma", { n: item.minutes })}</p>
-            <h1 tabindex="-1" data-autofocus>${item.title}</h1>
-            <p class="summary">${item.summary}</p>
-            ${item.person ? html`<p class="person">${item.person}</p>` : ""}
+          <header class="reader-hero article-hero story-hero${item.coverUrl ? " has-photo" : ""}" style="${accentStyle(item)}">
+            ${coverMedia(item, "hero")}
+            <div class="story-hero-text">
+              <p class="hero-badges">
+                <span class="story-badge"><i aria-hidden="true"></i>${ARTICLE_KINDS[item.kind]}</span>
+                <span class="read-badge">${icon("clock", "read-badge-icon")}${t("{n} dk okuma", { n: item.minutes })}</span>
+              </p>
+              <h1 tabindex="-1" data-autofocus>${item.title}</h1>
+              <p class="summary">${item.summary}</p>
+              ${item.person ? html`
+                <p class="read-person on-dark"><b>${item.person}</b>${item.role ? html`<small>${item.role}</small>` : ""}</p>` : ""}
+            </div>
           </header>
 
-          <article class="article-body">
+          <article class="article-body paper-sheet" style="${accentStyle(item)}">
             ${item.sections.map((section, i) => html`
               <section class="article-section">
+                <p class="section-no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</p>
                 <h2>${section.heading}</h2>
-                <div class="prose">${paragraphs(section.body).map(p => html`<p>${p}</p>`)}</div>
+                <div class="prose">${paragraphs(section.body).map(p => QUOTE.test(p)
+                  ? html`<blockquote class="pull-quote"><p>${p}</p></blockquote>`
+                  : html`<p>${p}</p>`)}</div>
               </section>`)}
             ${focus ? html`
               <section class="flow-card flow-try" id="dene">

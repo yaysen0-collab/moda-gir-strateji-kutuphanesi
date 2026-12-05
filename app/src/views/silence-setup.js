@@ -1,4 +1,5 @@
 import { html } from "../html.js";
+import { detailBar } from "../navbar.js";
 import { LOCALE, isEnglish, t } from "../i18n.js";
 import { getState } from "../store.js";
 import { platform } from "../device.js";
@@ -71,13 +72,7 @@ export function silenceSetupView() {
   return {
     tab: "stratejiler",
     html: html`
-      <header class="topbar">
-        <a class="icon-button" href="#/" data-back aria-label="${t("Geri dön")}">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </a>
-        <p class="topbar-title">${t("Rahatsız Etme")}</p>
-        <span class="icon-button" aria-hidden="true"></span>
-      </header>
+      ${detailBar({ fallback: "/", title: t("Rahatsız Etme"), always: true })}
       <div class="screen setup" data-scroll>
         <h1 tabindex="-1" data-autofocus>${t("Odaklanırken sessiz kal.")}</h1>
         <div data-content><p class="hint">${t("Yükleniyor…")}</p></div>
@@ -85,11 +80,6 @@ export function silenceSetupView() {
 
     mount(root, app) {
       let active = true;
-      root.querySelector("[data-back]").addEventListener("click", event => {
-        event.preventDefault();
-        if (history.length > 1) history.back();
-        else app.navigate("/");
-      });
       refreshSilenceReady().catch(() => {});
       getSilenceStatus().then(status => {
         if (!active) return;

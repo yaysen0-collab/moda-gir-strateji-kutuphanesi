@@ -3,12 +3,14 @@ import "@fontsource-variable/dm-sans";
 import "./styles/app.css";
 
 import { html, raw } from "./html.js";
+import { back, currentPath, navigate, onHashChange, restoreScroll } from "./nav.js";
+import { connectBars } from "./navbar.js";
 import { t } from "./i18n.js";
 import { currentSession, finishSession, startSession } from "./timer.js";
 import { connectSilence } from "./silence.js";
 import { silenceSetupView } from "./views/silence-setup.js";
 import { loadState } from "./store.js";
-import { connectApp, setSystemBars } from "./device.js";
+import { connectApp, focusHeading, setSystemBars } from "./device.js";
 import { applyAmbience, isAmbience, preloadTapeSound } from "./cassette.js";
 import { stationView } from "./views/station.js";
 import { strategiesView } from "./views/strategies.js";
@@ -21,7 +23,8 @@ import { aboutView } from "./views/about.js";
 import { remindersView } from "./views/reminders.js";
 import { refreshContent, strategyOfDay } from "./content.js";
 import { lang, syncLang } from "./i18n.js";
-import { getState, setSetting } from "./store.js";
+import { getState, onChange, setSetting } from "./store.js";
+import { syncWidget } from "./widget.js";
 import { scheduleDailyReminder } from "./device.js";
 import { feedbackView } from "./views/feedback.js";
 import { notFoundView } from "./views/not-found.js";
@@ -33,7 +36,7 @@ const ROUTES = [
   [/^\/$/, () => stationView()],
   [/^\/stratejiler$/, params => strategiesView(params)],
   [/^\/strateji\/([a-z0-9-]+)(?:\/([1-4]))?$/, (slug, step) => strategyView(slug, Number(step ?? 1))],
-  [/^\/icerikler$/, () => articlesView()],
+  [/^\/icerikler$/, params => articlesView(params)],
   [/^\/icerik\/([a-z0-9-]+)$/, slug => articleView(slug)],
   // Focus session, Do Not Disturb setup and the movement tape exist only in the iOS app;
   // in a browser these addresses show the "Moda Gir uygulamasında dene" screen instead.
@@ -64,14 +67,6 @@ tabbar.setAttribute("aria-label", t("Ana sekmeler"));
 let cleanup = null;
 let lastPath = null;
 
-export const navigate = (path, { replace = false } = {}) => {
-  if (replace) location.replace(`#${path}`);
-  else location.hash = path;
-};
-
-function currentPath() {
-  return location.hash.replace(/^#/, "") || "/";
-}
 
 // Other spellings of the About & Support address (old links, the website's hakkimizda.html,
 // "#/strateji/hakkinda" from a slug-based link). They open the About screen, never "not found".
@@ -102,27 +97,38 @@ function resolve(path) {
   return notFoundView();
 }
 
-/** Renders the current route. `keepScroll` is used for in-place updates (e.g. timer state). */
-export function render({ keepScroll = false } = {}) {
+/**
+ * Renders the current route. `keepScroll` is used for in-place updates (e.g. timer state);
+ * `back`: the screen is being returned to (its scroll position comes back, pop animation).
+ */
+export function render({ keepScroll = false, back: goingBack = false } = {}) {
   const path = currentPath();
   const scrollers = keepScroll ? [...viewRoot.querySelectorAll("[data-scroll]")].map(el => el.scrollTop) : [];
   cleanup?.();
   cleanup = null;
 
   const view = resolve(path);
+  viewRoot.style.transform = ""; // the end of an edge swipe back
+  viewRoot.style.transition = "";
   viewRoot.innerHTML = view.html.toString();
+  viewRoot.classList.toggle("is-dark", Boolean(view.dark)); // bar colours (navbar.js)
   document.body.classList.toggle("immersive", Boolean(view.immersive));
   setSystemBars(Boolean(view.dark) || isAmbience());
   renderTabs(view.tab);
-  if (!keepScroll && path !== lastPath) playEnter(view.immersive ? "push" : "fade");
+  if (!keepScroll && path !== lastPath) playEnter(goingBack ? "pop" : view.immersive ? "push" : "fade");
   // `arrived`: the screen was just opened (not an in-place re-render of the same screen).
-  cleanup = view.mount?.(viewRoot, { render, navigate, arrived: !keepScroll && path !== lastPath }) ?? null;
+  const viewCleanup = view.mount?.(viewRoot, { render, navigate, arrived: !keepScroll && path !== lastPath }) ?? null;
+  const barsCleanup = connectBars(viewRoot);
+  cleanup = () => { barsCleanup(); viewCleanup?.(); };
 
   if (keepScroll) {
     viewRoot.querySelectorAll("[data-scroll]").forEach((el, i) => { el.scrollTop = scrollers[i] ?? 0; });
+  } else if (goingBack) {
+    restoreScroll(path, viewRoot);
+    focusHeading(viewRoot);
   } else if (path !== lastPath) {
     // Move focus to the new screen's heading so screen readers announce the change.
-    viewRoot.querySelector("[data-autofocus]")?.focus({ preventScroll: true });
+    focusHeading(viewRoot);
   }
   lastPath = path;
 }
@@ -130,11 +136,11 @@ export function render({ keepScroll = false } = {}) {
 // Screen change: a short (~200 ms) fade with a slight slide; a pushed screen (strategy, reading,
 // focus) comes in from the side. The class is removed when it ends so no transform lingers
 // (a transformed ancestor would trap position: fixed overlays). Reduced motion turns it off.
-const ENTER = ["enter-push", "enter-fade"];
+const ENTER = ["enter-push", "enter-fade", "enter-pop"];
 function playEnter(kind) {
   viewRoot.classList.remove(...ENTER);
   void viewRoot.offsetWidth; // restart the animation when screens follow each other quickly
-  viewRoot.classList.add(kind === "push" ? "enter-push" : "enter-fade");
+  viewRoot.classList.add(`enter-${kind}`);
 }
 viewRoot.addEventListener("animationend", event => {
   if (event.target === viewRoot) viewRoot.classList.remove(...ENTER);
@@ -155,15 +161,75 @@ function renderTabs(active) {
 // Links marked data-replace (step navigation) don't pile up history entries,
 // so the system back button returns to the library instead of walking steps.
 document.addEventListener("click", event => {
+  // Back buttons (navbar.js detailBar): one step back in the in-app history, else the link's fallback.
+  const backLink = event.target.closest("a[data-nav-back]");
+  if (backLink && !event.defaultPrevented) {
+    event.preventDefault();
+    back(backLink.getAttribute("href").slice(1));
+    return;
+  }
   const link = event.target.closest("a[data-replace]");
   if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey) return;
   event.preventDefault();
   navigate(link.getAttribute("href").slice(1), { replace: true });
 });
 
-window.addEventListener("hashchange", () => render());
+window.addEventListener("hashchange", event => {
+  const move = onHashChange(event, viewRoot); // saves the old screen's scroll before it is replaced
+  render({ back: move.back });
+});
+
+// Edge swipe back (iOS): a drag from the left edge of a screen that has a back button follows the
+// finger; let go past a third of the width (or with a quick flick) and it goes back, else it settles.
+const EDGE = 24;
+let swipe = null;
+const overlayOpen = () => document.querySelector(".guide, .shield, .gaze, .welcome");
+document.addEventListener("touchstart", event => {
+  const touch = event.touches[0];
+  if (event.touches.length !== 1 || touch.clientX > EDGE || overlayOpen() || !viewRoot.querySelector("[data-nav-back]")) return;
+  swipe = { x: touch.clientX, y: touch.clientY, at: Date.now(), dx: 0, moving: false };
+}, { passive: true });
+document.addEventListener("touchmove", event => {
+  if (!swipe) return;
+  const touch = event.touches[0];
+  const dx = touch.clientX - swipe.x;
+  const dy = touch.clientY - swipe.y;
+  if (!swipe.moving) {
+    if (Math.abs(dy) > 10 && Math.abs(dy) > dx) { swipe = null; return; } // a vertical scroll
+    if (dx < 10) return;
+    swipe.moving = true;
+    viewRoot.classList.add("is-swiping");
+  }
+  swipe.dx = Math.max(0, dx);
+  viewRoot.style.transform = `translateX(${swipe.dx}px)`;
+}, { passive: true });
+function endSwipe() {
+  if (!swipe) return;
+  const { dx, at, moving } = swipe;
+  swipe = null;
+  if (!moving) return;
+  viewRoot.classList.remove("is-swiping");
+  const flick = dx > 50 && dx / Math.max(1, Date.now() - at) > 0.5;
+  if (dx > innerWidth / 3 || flick) {
+    viewRoot.style.transition = "transform .18s ease-out";
+    viewRoot.style.transform = `translateX(${innerWidth}px)`;
+    const link = viewRoot.querySelector("[data-nav-back]");
+    setTimeout(() => {
+      if (!link || !back(link.getAttribute("href").slice(1))) { viewRoot.style.transform = ""; viewRoot.style.transition = ""; }
+    }, 160);
+  } else {
+    viewRoot.style.transition = "transform .2s ease";
+    viewRoot.style.transform = "";
+    setTimeout(() => { viewRoot.style.transition = ""; }, 220);
+  }
+}
+document.addEventListener("touchend", endSwipe);
+document.addEventListener("touchcancel", endSwipe);
 
 await loadState();
+// Home screen widget: the running session and the language, kept in step with every change.
+syncWidget(getState().session, lang);
+onChange(state => syncWidget(state.session, lang));
 // The language choice is also kept in native storage: restore it if the web view's storage was cleared.
 if (await syncLang()) await new Promise(() => {}); // restarting in the saved language
 // The daily reminder carries text: after a language change it is scheduled again in the new language.

@@ -24,7 +24,7 @@ export default {
   "İletişim": "Contact",  "Veri sorumlusu: Moda Gir, Adapazarı / Sakarya. Sorular ve silme talepleri için: {email}":    "Data controller: Taped In (Moda Gir), Adapazarı / Sakarya, Türkiye. For questions and deletion requests: {email}",
 
   // ---------------------------------------------------------------- tabs, steps, categories (main.js, content.js)
-  "Ana Sayfa": "Home",  "Stratejiler": "Strategies",  "Özgün İçerikler": "Originals",  "Ana sekmeler": "Main tabs",  "Keşfet": "Discover",  "Anla": "Understand",  "Kendine Uyarla": "Adapt",  "Uyarla": "Adapt",  "Dene": "Try",  "Odaklanma": "Focus",  "Karar Verme": "Decision-Making",  "Öğrenme": "Learning",  "Zaman Yönetimi": "Time Management",  "Disiplin": "Discipline",  "Yaratıcılık": "Creativity",  "Araştırmayı İncele ↗": "View the Research ↗",  "Kaynağı İncele ↗": "View the Source ↗",  "Hikâye": "Story",  "Kitap notu": "Book note",  "Makale": "Article",
+  "Ana Sayfa": "Home",  "Stratejiler": "Strategies",  "Özgün İçerikler": "Originals",  "Ana sekmeler": "Main tabs",  "Keşfet": "Discover",  "Anla": "Understand",  "Kendine Uyarla": "Adapt",  "Uyarla": "Adapt",  "Dene": "Try",  "Odaklanma": "Focus",  "Karar Verme": "Decision-Making",  "Öğrenme": "Learning",  "Zaman Yönetimi": "Time Management",  "Disiplin": "Discipline",  "Yaratıcılık": "Creativity",  "Araştırmayı İncele ↗": "View the Research ↗",  "Kaynağı İncele ↗": "View the Source ↗",  "Hikâye": "Story",  "Makale": "Article",
   // ---------------------------------------------------------------- cards (cards.js)
   "Denendi": "Tried",  "4 adımdan {n}. adımda": "Step {n} of 4",  "{n} dk odak": "{n} min focus",  "{n} dk okuma": "{n} min read",  "Özgün Söyleşi": "Exclusive Interview",
   // ---------------------------------------------------------------- cassette, notifications, calendar
@@ -42,7 +42,25 @@ export default {
   // ---------------------------------------------------------------- Do Not Disturb shortcut (silence.js)
   "Moda Gir Odak": "Taped In Focus",
   // ---------------------------------------------------------------- common navigation
-  "Stratejiye dön": "Back to Strategy",  "Geri dön": "Go back",  "Ana sayfaya dön": "Back to Home",  "Ana sayfa": "Home",  "İçeriğe dön": "Back to Story",  "Kütüphaneye dön": "Back to Library",  "Hakkında & Destek": "About & Support",  "Geri Bildirim & İstek Gönder": "Send Feedback & Requests",
+  "Stratejiye dön": "Back to Strategy",
+  "Geri": "Back",
+  "Sadece ilk 30 saniyeyi aşman yeterli.": "You only need to get past the first 30 seconds.",
+  "Şu an çıkmak gerçekten gerekli mi, yoksa sadece erteleme refleksi mi?": "Do you really need to leave right now, or is it just the urge to put things off?",
+  "Odakta Kal": "Stay Focused",
+  "Evet, kilidi aç": "Yes, unlock",
+  "Öne çıkan": "Featured",
+  "Türe göre süz": "Filter by type",
+  "Görünüm": "View",
+  "Liste görünümü": "List view",
+  "Izgara görünümü": "Grid view",
+  "Yakında": "Coming soon",
+  "Bugün hangi moda giriyorsun?": "Which mode are you in today?",
+  "İyi geceler": "Good night",
+  "Günaydın": "Good morning",
+  "İyi günler": "Good afternoon",
+  "İyi akşamlar": "Good evening",
+  "Geri: {label}": "Back: {label}",
+  "Hakkında": "About",  "Ana sayfaya dön": "Back to Home",  "Ana sayfa": "Home",  "İçeriğe dön": "Back to Story",  "Kütüphaneye dön": "Back to Library",  "Hakkında & Destek": "About & Support",  "Geri Bildirim & İstek Gönder": "Send Feedback & Requests",
   // ---------------------------------------------------------------- About (views/about.js)
   "Hata bildir, strateji öner ya da görüşünü yaz.": "Report a bug, suggest a strategy or share your thoughts.",  "Destek & İletişim": "Support & Contact",  "Bir sorunla mı karşılaştın ya da merak ettiğin bir şey mi var? Yaz, en kısa sürede dönelim.":    "Ran into a problem or curious about something? Write to us and we'll get back to you as soon as we can.",
   "[Moda Gir] Destek": "[Taped In] Support",  "Gizlilik Politikası": "Privacy Policy",  "Yasal metinler": "Legal",  "Gizlilik politikası, KVKK aydınlatma metni ve kullanım koşullarının güncel tam metinleri web sitemizde.":    "The full, current versions of our privacy policy, KVKK notice and terms of use are on our website.",
@@ -83,7 +101,7 @@ export default {
   "Başarılı isimlerden alınan gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.":    "Real focus stories from accomplished people, and strategies for everyday life.",
   "Bu bir kronometre değil; masaya oturamadığın, elinin sürekli telefona gittiği o ilk anı kırma istasyonu.":    "This isn't a stopwatch. It's a station for breaking that first moment when you can't sit down and your hand keeps reaching for your phone.",
   "Kafan mı dağınık? Sana uyan stratejiyi seç, 2 dakikada mantığını çöz ve tek tuşla bildirimleri susturup kasedi tak. Gerisini uygulamaya bırak.":    "Mind all over the place? Pick a strategy that fits, get the idea in 2 minutes, then silence notifications and insert the tape in one tap. Leave the rest to the app.",
-  "Günlük odak hatırlatıcısı · {time}": "Daily focus reminder · {time}",  "Düzenle": "Edit",  "Kur →": "Set up →",  "✓ Odak modu hazır": "✓ Focus mode ready",  "Rahatsız Etme Modunu Aç": "Turn On Do Not Disturb",  "Nasıl?": "How?",  "Aç →": "On →",  "Rahatsız Etme Aktif · Kapat": "Do Not Disturb On · Turn Off",  "Moda Gir ile sıradan sayaçların farkı": "How Taped In differs from ordinary timers",  "Anladım, İstasyonu Aç": "Got It, Open the Station",  "Duraklatıldı": "Paused",  "Şerit dönüyor": "Tape rolling",  "Odak oturumu": "Focus session",  "Hakkında, destek ve geri bildirim": "About, support and feedback",  "Moda Gir ana sayfa": "Taped In home",  "Kaseti tak ya da çıkar: Moda Gir ambiyansı": "Insert or eject the tape: Taped In ambience",  "Kaseti çıkar": "Eject tape",  "Kaseti tak": "Insert tape",  "Bugün beni rastgele bir moda sok": "Put me in a random mode today",  "Şu an ne yapmak istiyorsun?": "What do you want to do right now?",  "Stratejileri keşfet": "Explore strategies",  "Adım adım uygulanabilir odaklanma teknikleri.": "Step-by-step focus techniques you can actually use.",  "{n} strateji": ({ n }) => `${n} ${plural(n, "strategy", "strategies")}`,  "{n} okuma": ({ n }) => `${n} ${plural(n, "read", "reads")}`,  "Kurucunun seçkisinden": "Founder's picks",  "Tümü": "All",  "Gizlilik ve Veri Güvenliği": "Privacy & Data Security",  "Gizlilik politikasının tamamı ›": "Full privacy policy ›",  "Destek": "Support",
+  "Günlük odak hatırlatıcısı · {time}": "Daily focus reminder · {time}",  "Düzenle": "Edit",  "Kur →": "Set up →",  "✓ Odak modu hazır": "✓ Focus mode ready",  "Rahatsız Etme Modunu Aç": "Turn On Do Not Disturb",  "Nasıl?": "How?",  "Aç →": "On →",  "Rahatsız Etme Aktif · Kapat": "Do Not Disturb On · Turn Off",  "Moda Gir ile sıradan sayaçların farkı": "How Taped In differs from ordinary timers",  "Anladım, İstasyonu Aç": "Got It, Open the Station",  "Duraklatıldı": "Paused",  "Şerit dönüyor": "Tape rolling",  "Odak oturumu": "Focus session",  "Kaseti tak ya da çıkar: Moda Gir ambiyansı": "Insert or eject the tape: Taped In ambience",  "Kaseti çıkar": "Eject tape",  "Kaseti tak": "Insert tape",  "Bugün beni rastgele bir moda sok": "Put me in a random mode today",  "Şu an ne yapmak istiyorsun?": "What do you want to do right now?",  "Stratejileri keşfet": "Explore strategies",  "Adım adım uygulanabilir odaklanma teknikleri.": "Step-by-step focus techniques you can actually use.",  "{n} strateji": ({ n }) => `${n} ${plural(n, "strategy", "strategies")}`,  "{n} okuma": ({ n }) => `${n} ${plural(n, "read", "reads")}`,  "Kurucunun seçkisinden": "Founder's picks",  "Tümü": "All",  "Gizlilik ve Veri Güvenliği": "Privacy & Data Security",  "Gizlilik politikasının tamamı ›": "Full privacy policy ›",  "Destek": "Support",
   // ---------------------------------------------------------------- strategy list (views/strategies.js)
   "Adım adım uygulanabilir odaklanma teknikleri. Okuduktan sonra Dene ile tek dokunuşla başla.":    "Step-by-step focus techniques. Once you've read one, start it in a single tap with Try.",
   "Strateji ara": "Search strategies",  "Ne istiyorsun? Örn. odaklanmak": "What do you need? e.g. focus",  "Konuya göre süz": "Filter by topic",  "Rastgele strateji aç": "Open a random strategy",  "Bu aramayla eşleşen bir strateji yok.": "No strategies match this search.",

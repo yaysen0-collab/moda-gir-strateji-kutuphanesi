@@ -2,6 +2,7 @@ import { html } from "../html.js";
 import { BRAND, LOCALE, t } from "../i18n.js";
 import { CATEGORIES, STEPS, bySlug, paragraphs, sourceLinkLabel, strategies } from "../content.js";
 import { accentStyle, cover, icon, safeLink, themeOf } from "../art.js";
+import { categoryBadge } from "../cards.js";
 import { clearAnswers, getState, markDone, setAnswer, visit } from "../store.js";
 import { currentSession, finishSession, startSession } from "../timer.js";
 import { CalendarCancelled, googleCalendarUrl, haptic, isNative, platform, saveCalendarEvent } from "../device.js";
@@ -16,6 +17,18 @@ import {
 import { AWAY_MS, closeAwayCard, closeShield, openShield, showAwayCard, watchAway } from "../focus-shield.js";
 import { appCtaBar, appTryCard, webShowcase } from "../web-funnel.js";
 import { notFoundView } from "./not-found.js";
+import { detailBar } from "../navbar.js";
+
+// Reading rhythm inside the step cards: a paragraph that opens with a quotation mark becomes a
+// pull-quote; one that opens with a short label ("Hazırlıksız başlama tuzağı: …") becomes a key point,
+// its label on a line of its own and a bar in the strategy's colour on the left.
+const QUOTE = /^\s*[“"‘«]/;
+const LABEL = /^([^:.!?\n]{3,48}):\s+([\s\S]+)$/;
+function proseBlock(text) {
+  if (QUOTE.test(text)) return html`<blockquote class="pull-quote"><p>${text}</p></blockquote>`;
+  const label = LABEL.exec(text);
+  return label ? html`<p class="key-point"><strong>${label[1]}</strong>${label[2]}</p>` : html`<p>${text}</p>`;
+}
 
 const BACK_TO_DESK = t("şimdi telefonunu görüş alanından çıkarıp masana dön.");
 
@@ -246,20 +259,19 @@ export function strategyView(slug, startStep = 1) {
     dark: true,
     html: html`
       <div class="reader" data-reader>
-        <header class="topbar reader-bar">
-          <a class="icon-button" href="#/" data-replace aria-label="${t("Ana sayfaya dön")}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-          </a>
+        ${detailBar({ fallback: "/", title: item.title, dark: true, extra: html`
           <div class="read-progress" aria-hidden="true">
             ${STEPS.map((s, i) => html`<i class="${i < progress.step || progress.done ? "on" : ""}" data-progress="${i + 1}"></i>`)}
-          </div>
-          <span class="icon-button" aria-hidden="true"></span>
-        </header>
+          </div>` })}
 
         <div class="reader-scroll" data-scroll>
-          <header class="reader-hero strategy-hero" style="${accentStyle(item)}">
+          <header class="reader-hero strategy-hero${item.photoUrl ? " has-photo" : ""}" style="${accentStyle(item)}">
+            ${item.photoUrl ? html`<img class="hero-photo" src="${item.photoUrl}" alt="" decoding="async" fetchpriority="high">` : ""}
+            <p class="hero-badges">
+              ${categoryBadge(item.category)}
+              <span class="read-badge">${icon("clock", "read-badge-icon")}${t("{n} dk okuma", { n: item.minutes })}</span>
+            </p>
             <h1 tabindex="-1" data-autofocus>${item.title}</h1>
-            <p class="issue">${CATEGORIES[item.category]} · ${t("{n} dk okuma", { n: item.minutes })}</p>
             <p class="summary">${item.summary}</p>
             ${item.person ? html`<p class="person">${t("Kaynak kişi")} · ${item.person}</p>` : ""}
             <button type="button" class="deck-button reader-deck" data-ambience-deck data-tape-toggle
@@ -269,12 +281,12 @@ export function strategyView(slug, startStep = 1) {
             </button>
           </header>
 
-          <ol class="flow">
+          <ol class="flow flow-sheet" style="${accentStyle(item)}">
             ${STEPS.slice(0, 3).map((step, i) => html`
               <li class="flow-card" data-step="${i + 1}">
                 <p class="flow-label">${step.name}</p>
                 <h2>${item.steps[step.key].title}</h2>
-                <div class="prose">${paragraphs(item.steps[step.key].body).map(p => html`<p>${p}</p>`)}</div>
+                <div class="prose">${paragraphs(item.steps[step.key].body).map(proseBlock)}</div>
               </li>`)}
             <li class="flow-card flow-try" data-step="4" id="dene">
               <p class="flow-label">${t("Dene")}</p>
@@ -296,8 +308,8 @@ export function strategyView(slug, startStep = 1) {
             </aside>` : ""}
           ${next !== item ? html`
             <a class="next-card" href="#/strateji/${next.slug}" style="${accentStyle(next)}">
-              <span class="next-art accent-cover">
-                ${cover(themeOf(next), "cover-art", "xMaxYMid slice")}
+              <span class="next-art accent-cover${next.photoUrl ? " has-photo" : ""}">
+                ${next.photoUrl ? html`<img class="tile-photo" src="${next.photoUrl}" alt="" loading="lazy" decoding="async">` : cover(themeOf(next), "cover-art", "xMaxYMid slice")}
               </span>
               <span class="next-body">
                 <small>${t("Sıradaki strateji")}</small>

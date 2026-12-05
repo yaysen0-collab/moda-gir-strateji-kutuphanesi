@@ -2,9 +2,12 @@
 // (a focus session, or a sound from the Dene step).
 //
 // Shield: a full-screen, nearly black layer with the slowly turning reels, one dim line of time and
-// nothing else to tap. It keeps the screen awake, makes the rest of the app inert and opens only
-// with a 1-second press ("Kilidi aç"), so a stray tap doesn't drop you back into the app. It does
-// not block other apps (iOS doesn't allow that): its job is to make the phone dull to look at.
+// nothing else to tap. It keeps the screen awake, makes the rest of the app inert and opens in two
+// steps, so a reflex grab of the phone doesn't drop you back into the app:
+//   1. press and hold for HOLD_MS (2.5 s): a lime bar fills while the reels rewind, faster and faster;
+//   2. an intention check: "Odakta Kal" (big, lime) returns to the lock, only the small, quiet
+//      "Evet, kilidi aç" really opens it.
+// It does not block other apps (iOS doesn't allow that): its job is to make the phone dull to look at.
 //
 // Away card: iOS can't stop anyone from switching apps, so instead of locking we notice. When the
 // app comes back after the user left with a cassette running, a calm bottom card names it without
@@ -15,7 +18,7 @@ import { html, raw } from "./html.js";
 import { t } from "./i18n.js";
 import { haptic, keepAwake, keptAwake } from "./device.js";
 
-const HOLD_MS = 1000;
+const HOLD_MS = 2500;
 export const AWAY_MS = 8000;
 export const GRACE_MS = 20_000;
 
@@ -43,7 +46,7 @@ export function openShield({ title, line, onClose }) {
   layer.innerHTML = String(html`
     <div class="shield-body">
       ${REELS}
-      <p class="shield-kicker">Kaset Kilit Modu</p>
+      <p class="shield-kicker">${t("Kaset Kilit Modu")}</p>
       <p class="shield-title">${title}</p>
       <p class="shield-line" data-shield-line aria-live="off">${line() ?? ""}</p>
       <p class="shield-hint">${t("Telefonu ekranı aşağı bakacak şekilde bırak. Bildirimler susuk, iş masada seni bekliyor.")}</p>
@@ -51,11 +54,36 @@ export function openShield({ title, line, onClose }) {
     <button type="button" class="shield-unlock" data-shield-unlock>
       <span class="shield-unlock-fill" aria-hidden="true"></span>
       <span class="shield-unlock-text">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0"/></svg>')}${t("Kilidi açmak için basılı tut")}</span>
-    </button>`);
+    </button>
+    <section class="shield-confirm" data-shield-confirm role="alertdialog" aria-modal="true" aria-labelledby="shield-confirm-title" aria-describedby="shield-confirm-text" hidden>
+      <h2 id="shield-confirm-title" class="shield-confirm-title" tabindex="-1">${t("Sadece ilk 30 saniyeyi aşman yeterli.")}</h2>
+      <p id="shield-confirm-text" class="shield-confirm-text">${t("Şu an çıkmak gerçekten gerekli mi, yoksa sadece erteleme refleksi mi?")}</p>
+      <button type="button" class="shield-stay" data-shield-stay>${t("Odakta Kal")}</button>
+      <button type="button" class="shield-leave" data-shield-leave>${t("Evet, kilidi aç")}</button>
+    </section>`);
 
   const lineEl = layer.querySelector("[data-shield-line]");
   const unlock = layer.querySelector("[data-shield-unlock]");
+  const confirmCard = layer.querySelector("[data-shield-confirm]");
   const close = () => { closeShield(); onClose?.(); };
+
+  // Step 2: the intention check. The lock stays until "Evet, kilidi aç".
+  const confirming = () => !confirmCard.hidden;
+  const askToLeave = () => {
+    cancelHold();
+    layer.classList.add("is-confirming");
+    confirmCard.hidden = false;
+    haptic("warning");
+    requestAnimationFrame(() => confirmCard.querySelector("[data-shield-stay]").focus({ preventScroll: true }));
+  };
+  const stay = () => {
+    confirmCard.hidden = true;
+    layer.classList.remove("is-confirming");
+    haptic();
+    requestAnimationFrame(() => unlock.focus({ preventScroll: true }));
+  };
+  confirmCard.querySelector("[data-shield-stay]").addEventListener("click", stay);
+  confirmCard.querySelector("[data-shield-leave]").addEventListener("click", close);
 
   const timer = setInterval(() => {
     const text = line();
@@ -63,21 +91,29 @@ export function openShield({ title, line, onClose }) {
     else lineEl.textContent = text;
   }, 1000);
 
-  // Press and hold to open: the fill grows for HOLD_MS (CSS transition), letting go cancels.
+  // Step 1: press and hold. The fill grows for HOLD_MS (CSS transition) and the reels rewind
+  // (CSS, on .shield.is-holding); letting go cancels both.
   let hold = null;
-  const cancelHold = () => { clearTimeout(hold); hold = null; unlock.classList.remove("is-holding"); };
+  function cancelHold() {
+    clearTimeout(hold);
+    hold = null;
+    unlock.classList.remove("is-holding");
+    layer.classList.remove("is-holding");
+  }
   unlock.addEventListener("pointerdown", event => {
-    if (!event.isPrimary) return;
+    if (!event.isPrimary || confirming()) return;
     unlock.setPointerCapture?.(event.pointerId);
     unlock.classList.add("is-holding");
-    hold = setTimeout(() => { haptic("success"); close(); }, HOLD_MS);
+    layer.classList.add("is-holding");
+    hold = setTimeout(askToLeave, HOLD_MS);
   });
-  ["pointerup", "pointercancel", "pointerleave"].forEach(type => unlock.addEventListener(type, cancelHold));
-  // Keyboard and screen readers (a click with no pointer): opens at once.
-  unlock.addEventListener("click", event => { if (event.detail === 0) close(); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(type => unlock.addEventListener(type, () => { if (hold) cancelHold(); }));
+  // Keyboard and screen readers (a click with no pointer): straight to the intention check.
+  unlock.addEventListener("click", event => { if (event.detail === 0 && !confirming()) askToLeave(); });
   unlock.addEventListener("contextmenu", event => event.preventDefault());
 
-  const onKey = event => { if (event.key === "Escape") close(); };
+  // Escape: asks first; on the check it means "stay".
+  const onKey = event => { if (event.key === "Escape") (confirming() ? stay : askToLeave)(); };
   document.addEventListener("keydown", onKey);
   document.body.append(layer);
   document.querySelector(".app")?.setAttribute("inert", "");

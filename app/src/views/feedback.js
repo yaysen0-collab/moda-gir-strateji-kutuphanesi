@@ -3,6 +3,7 @@
 // mail app opens with the message ready (mailto) and it is also copied to the clipboard, so it
 // can be pasted anywhere if no mail app is set up. The confirmation says exactly what happened.
 import { html } from "../html.js";
+import { detailBar } from "../navbar.js";
 import { BRAND, t } from "../i18n.js";
 import { APP_VERSION, FEEDBACK_ENDPOINT, SUPPORT_EMAIL } from "../app-info.js";
 import { haptic, platform } from "../device.js";
@@ -58,13 +59,7 @@ export function feedbackView() {
   return {
     tab: "ana",
     html: html`
-      <header class="topbar">
-        <a class="icon-button" href="#/hakkinda" data-back aria-label="${t("Geri dön")}">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </a>
-        <p class="topbar-title">${t("Geri Bildirim")}</p>
-        <span class="icon-button" aria-hidden="true"></span>
-      </header>
+      ${detailBar({ fallback: "/hakkinda", title: t("Geri Bildirim"), always: true })}
       <div class="screen setup feedback" data-scroll>
         <h1 tabindex="-1" data-autofocus>${t("Geri Bildirim & İstek Gönder")}</h1>
         <p class="hint">${t("İlk kullanıcılarımızdan biri olarak söyleyeceğin her şey uygulamayı doğrudan şekillendirecek.")}</p>
@@ -113,11 +108,6 @@ export function feedbackView() {
       const done = root.querySelector("[data-done]");
       let sentText = "";
 
-      root.querySelector("[data-back]").addEventListener("click", event => {
-        event.preventDefault();
-        if (history.length > 1) history.back();
-        else app.navigate("/hakkinda");
-      });
       form.addEventListener("input", () => {
         draft.type = form.elements.type.value || draft.type;
         draft.message = form.elements.message.value;

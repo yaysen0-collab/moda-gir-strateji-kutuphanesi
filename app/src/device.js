@@ -51,16 +51,28 @@ document.addEventListener("visibilitychange", () => {
   if (!isNative && document.visibilityState === "visible" && wantAwake) requestWebWakeLock();
 });
 
+// ---------------------------------------------------------------- odak
+
+/**
+ * Moves focus to a screen's heading (so screen readers announce it), but only when the page
+ * already has focus. In an embedded preview (an iframe beside the code editor), focus() on
+ * page load would pull the keyboard away from the editor on every live reload.
+ */
+export function focusHeading(root, selector = "[data-autofocus]") {
+  if (!document.hasFocus()) return;
+  root.querySelector(selector)?.focus({ preventScroll: true });
+}
+
 // ---------------------------------------------------------------- dokunsal geri bildirim
 
 export function haptic(kind = "light") {
   if (isNative) {
-    const done = kind === "success"
-      ? Haptics.notification({ type: NotificationType.Success })
+    const done = kind === "success" ? Haptics.notification({ type: NotificationType.Success })
+      : kind === "warning" ? Haptics.notification({ type: NotificationType.Warning })
       : Haptics.impact({ style: ImpactStyle.Light });
     done.catch(() => {});
   } else {
-    navigator.vibrate?.(kind === "success" ? [30, 60, 30] : 15);
+    navigator.vibrate?.(kind === "success" ? [30, 60, 30] : kind === "warning" ? [20, 40, 20, 40, 20] : 15);
   }
 }
 

@@ -72,10 +72,18 @@ function persist() {
 
 export const getState = () => state;
 
+const listeners = new Set();
+/** Calls `fn(state)` after every change (e.g. the home screen widget, src/widget.js). Returns a stop function. */
+export function onChange(fn) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
 export function update(change) {
   change(state);
   state.history.length = Math.min(state.history.length, HISTORY_LIMIT);
   persist();
+  listeners.forEach(fn => { try { fn(state); } catch { /* a listener never breaks a save */ } });
 }
 
 /** Records reading progress. Writes to storage only when the furthest step advances. */

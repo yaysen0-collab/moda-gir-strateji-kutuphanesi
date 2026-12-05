@@ -309,7 +309,7 @@ QUOTES = {
     'turker-kilic-zorluk-denizlerinden-inci': 'Ben kendimi üretirken Beethoven’ın stiline yakın görüyorum; uğraşarak derinlerden ‘zorluk denizlerinden’ inci çıkaranlara...',
 }
 
-KIND_TR = {'hikaye': 'Hikâye', 'makale': 'Makale', 'kitap': 'Kitap notu'}
+KIND_TR = {'hikaye': 'Hikâye', 'makale': 'Makale', 'kitap': 'Makale'}  # eski 'kitap' türü makale olarak gösterilir
 
 def story_quote(article):
     quote_section = (next((s for s in article['sections'] if s['heading'].strip().lower() == 'alıntı'), None)
@@ -838,7 +838,7 @@ def load_en(strategies, articles):
         raise SystemExit('İngilizce içerik eksik: ' + ', '.join(missing))
     return [_overlay(s, en_s[s['id']]) for s in strategies], [_overlay(a, en_a[a['id']]) for a in articles]
 
-KIND_EN = {'hikaye': 'Story', 'makale': 'Article', 'kitap': 'Book note'}
+KIND_EN = {'hikaye': 'Story', 'makale': 'Article', 'kitap': 'Article'}
 EN_SOURCE = lambda url: 'View the research ↗' if web.RESEARCH_HOSTS.search(web.urlsplit(url).hostname or '') else 'View the source ↗'
 
 def app_try_card_en(title='Try This Strategy in the Taped In App'):
