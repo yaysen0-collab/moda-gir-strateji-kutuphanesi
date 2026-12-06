@@ -1,5 +1,4 @@
-// Background sounds for the "Dene" step: rain and fire are real recordings, library and lo-fi
-// are synthesized on the device (synth-sounds.js). All four loop without a gap.
+// Background sounds for the "Dene" step: rain and fire, both real recordings, looped without a gap.
 //
 //   public/audio/<name>.wav (16-bit mono PCM, first choice) or <name>.mp3 → decoded once per
 //   start → AudioBufferSourceNode (loop) → master gain. Looped with Web Audio rather than
@@ -20,21 +19,17 @@
 //           (Pixabay Content License: free to use in the app, no attribution required). 90 s loop.
 //   Both are WAV only (the old recordings' MP3s were removed): a WAV that fails falls back to the hum below.
 //
-import { renderLibrary, renderLofi } from "./synth-sounds.js";
-
 // One engine at a time. The strategy view "holds" it while mounted and "releases" it on
 // cleanup; an in-place re-render (cleanup + mount in the same tick) keeps it playing, while
 // leaving the screen stops it, drops the decoded audio and closes the AudioContext.
 
 const FILES = { rain: "yagmur", fire: "ates" };
-// No file at all: rendered on the device into a short seamless loop (synth-sounds.js).
-const SYNTHS = { library: renderLibrary, lofi: renderLofi };
 // Tried in order; `margin` = seconds of loop padding at each end (null = detect the MP3 padding).
 const recordingsFor = sound => [
   { url: new URL(`audio/${FILES[sound]}.wav`, document.baseURI).href, margin: 0.08 },
   { url: new URL(`audio/${FILES[sound]}.mp3`, document.baseURI).href, margin: null },
 ];
-export const AMBIENT_SOUNDS = [...Object.keys(FILES), ...Object.keys(SYNTHS)];
+export const AMBIENT_SOUNDS = Object.keys(FILES);
 const FADE = 0.3; // seconds, in and out: no click
 export const DEFAULT_VOLUME = 0.55;
 
@@ -52,11 +47,6 @@ async function decodeRecording(ctx, recording, bytes) {
 
 /** The WAV if it can be fetched and decoded, else the MP3. Throws if neither works. */
 async function loadRecording(ctx, sound) {
-  // Synthesized sounds play as a margin-free loop of the rendered buffer.
-  if (SYNTHS[sound]) {
-    await new Promise(resolve => setTimeout(resolve, 0)); // let the tap repaint before ~0.1 s of rendering
-    return { buffer: SYNTHS[sound](ctx), recording: { margin: 0, synth: true } };
-  }
   const cached = encoded.get(sound);
   if (cached) return decodeRecording(ctx, cached.recording, cached.bytes);
   for (const recording of recordingsFor(sound)) {
@@ -146,7 +136,7 @@ function fadeIn({ ctx, master }) {
   master.gain.linearRampToValueAtTime(volume, now + FADE);
 }
 
-/** Starts `sound` ("rain" | "fire" | "library" | "lofi") for `owner` (a strategy slug). Call from a tap, so the browser allows audio. */
+/** Starts `sound` ("rain" | "fire") for `owner` (a strategy slug). Call from a tap, so the browser allows audio. */
 export function startAmbient(owner, sound) {
   clearTimeout(pendingStop);
   if (engine?.sound === sound) { engine.owner = owner; if (paused) resumeAmbient(); return true; }
@@ -170,7 +160,7 @@ export function startAmbient(owner, sound) {
     .then(loaded => {
       if (engine !== current) return; // stopped while loading
       current.nodes = playRecording(ctx, loaded, master);
-      current.source = loaded.recording.synth ? "synth" : loaded.recording.margin != null ? "wav" : "mp3";
+      current.source = loaded.recording.margin != null ? "wav" : "mp3";
     })
     .catch(() => {
       if (engine !== current) return;
@@ -208,7 +198,7 @@ export function stopAmbient() {
 
 export const isPlaying = owner => Boolean(engine) && (owner == null || engine.owner === owner);
 export const ambientVolume = () => volume;
-/** "wav" / "mp3" (the recording), "synth" (library, lo-fi), "fallback" (deep hum), "loading", or null when stopped. */
+/** "wav" / "mp3" (the recording), "fallback" (deep hum), "loading", or null when stopped. */
 export const ambientSource = () => engine?.source ?? null;
 
 export function setAmbientVolume(value) {

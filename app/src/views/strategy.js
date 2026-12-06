@@ -49,18 +49,14 @@ function silenceStatus(state) {
   }
 }
 
-// The "ambient" action's sound player: the strategy's own sound first, the other three one tap away.
+// The "ambient" action's sound player: the strategy's own sound first, the other one a tap away.
 const SOUND_TEXT = {
   rain: { name: t("Yağmur"), start: t("Yağmur sesini başlat"), stop: t("Yağmur sesini durdur"), volume: t("Yağmur sesi seviyesi") },
   fire: { name: t("Ateş"), start: t("Ateş sesini başlat"), stop: t("Ateş sesini durdur"), volume: t("Ateş sesi seviyesi") },
-  library: { name: t("Kütüphane"), start: t("Kütüphane ortamını başlat"), stop: t("Kütüphane ortamını durdur"), volume: t("Kütüphane ortamı seviyesi") },
-  lofi: { name: t("Derin Lo-Fi"), start: t("Derin lo-fi sesini başlat"), stop: t("Derin lo-fi sesini durdur"), volume: t("Derin lo-fi seviyesi") },
 };
 const SOUND_HINT = {
   rain: t("Sözsüz yağmur · dış sesleri maskeler"),
   fire: t("Şömine çıtırtısı · sinir sistemini yatıştırır"),
-  library: t("Uzak ortam dinginliği · ara sıra sayfa çevirme"),
-  lofi: t("Kahverengi gürültü · sözsüz, düşük ritim"),
 };
 // The sound picked per strategy, kept while the app is open (default: the strategy's own).
 const pickedSound = new Map();

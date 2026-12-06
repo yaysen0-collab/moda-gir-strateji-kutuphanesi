@@ -39,6 +39,12 @@ function localize(items, texts, valid) {
   });
 }
 
+// Sounds the app no longer has (library, lo-fi): content naming one plays rain instead.
+const RETIRED_SOUNDS = { library: "rain", lofi: "rain" };
+const currentSounds = steps => steps?.try?.actions?.some(x => x.type === "ambient" && RETIRED_SOUNDS[x.sound])
+  ? { ...steps, try: { ...steps.try, actions: steps.try.actions.map(x => (x.type === "ambient" && RETIRED_SOUNDS[x.sound] ? { ...x, sound: RETIRED_SOUNDS[x.sound] } : x)) } }
+  : steps;
+
 const coverFiles = import.meta.glob("@content/kapaklar/*.{jpg,png,webp}", {
   eager: true, query: "?url", import: "default",
 });
@@ -117,7 +123,7 @@ const ACTIONS = {
   reflect: a => Array.isArray(a.prompts) && a.prompts.length > 0 && a.prompts.every(str),
   silence: () => true,
   gaze: () => true,
-  ambient: a => ["rain", "fire", "library", "lofi"].includes(a.sound),
+  ambient: a => ["rain", "fire", ...Object.keys(RETIRED_SOUNDS)].includes(a.sound),
   move: a => num(a.seconds) && a.seconds > 0,
 };
 const action = a => isObject(a) && str(a.label) && Object.hasOwn(ACTIONS, a.type) && ACTIONS[a.type](a);
@@ -174,6 +180,7 @@ function build(files) {
   const nextStrategies = localize(usable(files["tr/strategies"].strategies, validStrategy), files["en/strategies"].strategies, validStrategy)
     .map(item => ({
       ...item,
+      steps: currentSounds(item.steps),
       coverUrl: item.cover ? coverUrls[item.cover.src.split("/").pop()] ?? null : null,
       photoUrl: strategyPhotoOf(item),
       searchText: normalize([
