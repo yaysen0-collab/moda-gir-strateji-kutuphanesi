@@ -1,3 +1,4 @@
+import AVFoundation
 import UIKit
 import Capacitor
 
@@ -7,7 +8,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        // The "Dene" sounds (rain, fire, library, lo-fi) and the tape click are Web Audio in the web view.
+        // With iOS's default audio session they fall silent whenever the ring/silent switch is on, so the
+        // app looked as if it had no sound. .playback plays them regardless of the switch; .mixWithOthers
+        // keeps the user's own music or podcast playing alongside instead of stopping it.
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
         return true
     }
 
