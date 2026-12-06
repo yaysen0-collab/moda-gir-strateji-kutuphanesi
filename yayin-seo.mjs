@@ -4,7 +4,8 @@
 //   - sitemap.xml (lastmod: sayfa içeriği gerçekten değiştiği gün; seo-lastmod.json tutar)
 //   - robots.txt (arama motorları + yapay zekâ tarayıcıları, sitemap ve llms.txt referansı)
 //   - llms.txt ve llms-full.txt (https://llmstxt.org biçimi)
-// Çalışma kartı sayfaları noindex, hakkinda.html bir yönlendirme: ikisi de kapsam dışı.
+// Çalışma kartı sayfaları noindex, hakkinda.html bir yönlendirme: ikisi de kapsam dışı
+// (çalışma kartları yalnızca Firebase varsayılan adres yönlendirmesini alır).
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -56,7 +57,43 @@ const counterpart = path => {
 
 const SEO_BLOCK = /[ \t]*<!-- yayın-seo -->[\s\S]*?<!-- \/yayın-seo -->\r?\n?/g;
 const LD_JSON = /<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
-const strip = html => html.replace(SEO_BLOCK, "").replace(LD_JSON, "");
+const HOST_BLOCK = /[ \t]*<!-- yayın-host -->[\s\S]*?<!-- \/yayın-host -->\r?\n?/g;
+const strip = html => html.replace(SEO_BLOCK, "").replace(LD_JSON, "").replace(HOST_BLOCK, "");
+
+// ---------------------------------------------------------------- Firebase varsayılan adresleri
+// Firebase Hosting aynı dosyaları projenin varsayılan adreslerinde de sunar (<proje>.web.app ve
+// <proje>.firebaseapp.com); firebase.json adrese (host'a) göre yönlendirme yapamaz. Bu küçük betik
+// ziyaretçiyi oradan modagir.app'e taşır ve sayfaya noindex ekler.
+//   - Yalnızca projenin KENDİ iki varsayılan adresi eşleşir. Önizleme kanalları
+//     (<proje>--<kanal>-<hash>.web.app) eşleşmez: `firebase hosting:channel:deploy` ile açılan
+//     önizlemeler yönlendirilmeden çalışmaya devam eder. Sondaki nokta ("<proje>.web.app.") silinir.
+//   - Sınır: hem yönlendirme hem noindex JavaScript ile eklenir. JS çalıştırmayan tarayıcılar
+//     (çoğu zaman Bingbot; GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot…) bunları görmez ve
+//     web.app kopyasını 200 ile okur. Onlar için asıl koruma her sayfadaki canonical etiketidir
+//     (yayın-seo bloğu; hep https://modagir.app/... gösterir); robots.txt ve llms*.txt de web.app'te
+//     aynen sunulur.
+//   - Kesin (sunucu tarafı) çözüm: varsayılan adresleri kapatmak — Firebase konsolu → Hosting →
+//     varsayılan site alan adları (web.app / firebaseapp.com) ayarı — ya da modagir.app'i ayrı bir
+//     hosting sitesine/hedefine (firebase.json "target") taşıyıp varsayılan siteyi tek bir yönlendirme
+//     sayfasıyla bırakmak.
+const firebaseProject = (() => {
+  try { return JSON.parse(read(".firebaserc")).projects?.default || ""; } catch { return ""; }
+})();
+const hostPattern = `^${firebaseProject.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.(web\\.app|firebaseapp\\.com)$`;
+const hostGuard = firebaseProject ? [
+  "  <!-- yayın-host -->",
+  `  <script>(function(h){h=h.replace(/\\.$/,"");if(h.indexOf("--")<0&&/${hostPattern}/.test(h)){var m=document.createElement("meta");m.name="robots";m.content="noindex";document.head.appendChild(m);location.replace(${JSON.stringify(base.origin)}+location.pathname+location.search+location.hash)}})(location.hostname)</script>`,
+  "  <!-- /yayın-host -->",
+  "",
+].join("\n") : "";
+// Kapsam dışı sayfalar (çalışma kartları: kanonik/sitemap yok) yalnızca bu betiği alır; kanonik
+// sayfalara aşağıda yayın-seo bloğuyla birlikte eklenir. hakkinda.html dosyası yok (firebase.json 301).
+for (const file of JSON.parse(read("web-content-manifest.json"))) {
+  if (pages.includes(file) || !file.endsWith(".html") || !existsSync(new URL(file, root))) continue;
+  const target = new URL(file, root);
+  const html = strip(readFileSync(target, "utf8"));
+  writeFileSync(target, hostGuard ? html.replace("</head>", hostGuard + "</head>") : html);
+}
 
 // ---------------------------------------------------------------- lastmod / datePublished
 const lastmodFile = new URL("seo-lastmod.json", root);
@@ -173,7 +210,7 @@ for (const file of pages) {
     "  <!-- /yayın-seo -->",
     "",
   ];
-  writeFileSync(target, html.replace("</head>", tags.join("\n") + "</head>"));
+  writeFileSync(target, html.replace("</head>", tags.join("\n") + hostGuard + "</head>"));
   const alt = other
     ? [file, other].map(p => `    <xhtml:link rel="alternate" hreflang="${isEnglish(p) ? "en" : "tr"}" href="${escape(canonical(p))}"/>`)
       .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${escape(trUrl)}"/>`) : [];
