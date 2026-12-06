@@ -1,6 +1,6 @@
 // Background sounds for the "Dene" step: rain and fire, both real recordings, looped without a gap.
 //
-//   public/audio/<name>.wav (16-bit mono PCM, first choice) or <name>.mp3 → decoded once per
+//   public/audio/<name>.wav (16-bit PCM, 44.1 kHz stereo, first choice) or <name>.mp3 → decoded once per
 //   start → AudioBufferSourceNode (loop) → master gain. Looped with Web Audio rather than
 //   <audio loop>, which leaves a short silent gap at the loop point on mobile browsers.
 //   The WAV carries 0.08 s margins copied from the other end of the loop, so playing
@@ -13,11 +13,12 @@
 // Files are fetched again on every start until one works, so a file dropped into public/audio is picked up.
 //
 // Recordings, trimmed, levelled and made into seamless loops:
-//   rain  — "Lo-fi Rain Sounds" by Dragon Studio, Pixabay sound 444804 (Pixabay Content License). 90 s loop;
+//   rain  — "Lo-fi Rain Sounds" by Dragon Studio, Pixabay sound 444804 (Pixabay Content License). 60 s loop;
 //           the recording's mains hum (50 Hz and its harmonics up to 1 kHz) is notched out.
 //   fire  — "Christmas Fireplace Loop (original noise)" by king_of_the_christmas, Pixabay sound 178209
-//           (Pixabay Content License: free to use in the app, no attribution required). 90 s loop.
-//   Both are WAV only (the old recordings' MP3s were removed): a WAV that fails falls back to the hum below.
+//           (Pixabay Content License: free to use in the app, no attribution required). 60 s loop.
+//   Both keep the recordings' full quality (44.1 kHz stereo: the crackle and the drops live above 11 kHz,
+//   so a 22 kHz mono file sounds muffled). WAV only: a WAV that fails falls back to the hum below.
 //
 // One engine at a time. The strategy view "holds" it while mounted and "releases" it on
 // cleanup; an in-place re-render (cleanup + mount in the same tick) keeps it playing, while
