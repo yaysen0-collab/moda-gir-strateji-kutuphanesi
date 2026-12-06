@@ -13,9 +13,11 @@
 // filtered out (two low-pass stages), so it can never sound like radio hiss.
 // Files are fetched again on every start until one works, so a file dropped into public/audio is picked up.
 //
-// Recordings (both public domain, Wikimedia Commons), trimmed, levelled and made into seamless loops:
-//   rain  — "Rain against the Window" by cori (File:Rain_against_the_window.ogg)
-//   fire  — "Dry grass burning in open fireplace" by ezwa, PDSounds (File:Dry_grass_burning_in_open_fireplace.ogg)
+// Recordings, trimmed, levelled and made into seamless loops:
+//   rain  — "Rain against the Window" by cori (public domain, Wikimedia Commons: File:Rain_against_the_window.ogg)
+//   fire  — "Christmas Fireplace Loop (original noise)" by king_of_the_christmas, Pixabay sound 178209
+//           (Pixabay Content License: free to use in the app, no attribution required). 90 s loop, WAV only:
+//           the old fireplace MP3 was removed, so a failed WAV falls back to the hum, never to the old sound.
 //
 import { renderLibrary, renderLofi } from "./synth-sounds.js";
 
