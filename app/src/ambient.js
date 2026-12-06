@@ -14,10 +14,11 @@
 // Files are fetched again on every start until one works, so a file dropped into public/audio is picked up.
 //
 // Recordings, trimmed, levelled and made into seamless loops:
-//   rain  — "Rain against the Window" by cori (public domain, Wikimedia Commons: File:Rain_against_the_window.ogg)
+//   rain  — "Lo-fi Rain Sounds" by Dragon Studio, Pixabay sound 444804 (Pixabay Content License). 90 s loop;
+//           the recording's mains hum (50 Hz and its harmonics up to 1 kHz) is notched out.
 //   fire  — "Christmas Fireplace Loop (original noise)" by king_of_the_christmas, Pixabay sound 178209
-//           (Pixabay Content License: free to use in the app, no attribution required). 90 s loop, WAV only:
-//           the old fireplace MP3 was removed, so a failed WAV falls back to the hum, never to the old sound.
+//           (Pixabay Content License: free to use in the app, no attribution required). 90 s loop.
+//   Both are WAV only (the old recordings' MP3s were removed): a WAV that fails falls back to the hum below.
 //
 import { renderLibrary, renderLofi } from "./synth-sounds.js";
 
