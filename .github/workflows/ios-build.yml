@@ -255,7 +255,13 @@ jobs:
             --file "$IPA_PATH" \
             --apiKey "$API_KEY_ID" \
             --apiIssuer "$API_ISSUER_ID" \
-            --output-format normal
+            --output-format normal 2>&1 | tee "$RUNNER_TEMP/altool-upload.log"
+          # altool can print "UPLOAD FAILED" and still exit 0 (e.g. a closed version train): fail the step then.
+          if grep -q "UPLOAD FAILED" "$RUNNER_TEMP/altool-upload.log"; then
+            grep -E "detail :" "$RUNNER_TEMP/altool-upload.log" | sed 's/^ *detail : /::error::/' || true
+            echo "::error::TestFlight yüklemesi başarısız. Sürüm numarası (MARKETING_VERSION) onaylanmış sürümden yüksek olmalı."
+            exit 1
+          fi
           echo "Yüklendi. App Store Connect işlemeyi bitirince (genelde 5–30 dk) TestFlight'ta görünür."
 
       - name: Keep the .ipa
