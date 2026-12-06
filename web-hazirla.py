@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "hosting"
 # Eski /hakkinda adresini firebase.json'daki 301 yönlendirmesi /hakkimizda'ya taşır (sayfa dosyası yok).
 SKIP = set()
-EXTRA = ("robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt")
+EXTRA = ("robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "BingSiteAuth.xml")  # Bing Webmaster doğrulaması
 
 
 def main():

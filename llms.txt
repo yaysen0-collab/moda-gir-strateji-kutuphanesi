@@ -5,6 +5,7 @@
 - Dil: Türkçe (İngilizce tanıtım: https://modagir.app/en)
 - 28 strateji, 7 özgün konuk hikâyesi. Her strateji bir kaynağa (kişi, kitap ya da araştırma) dayanır.
 - Her stratejinin dört adımı: Keşfet (yöntemin özü), Anla (neden işe yarar), Kendine Uyarla (kendi hayatına taşı), Dene (bugün atılacak somut adım).
+- iOS uygulaması (iPhone ve iPad, ücretsiz; İngilizce adı Taped In): https://apps.apple.com/app/id6837970093
 - İletişim: iletisim@modagir.app
 
 ## Ana sayfalar

@@ -31,6 +31,8 @@ const strategies = JSON.parse(read("content/strategies.json")).strategies;
 const articles = JSON.parse(read("content/articles.json")).articles.filter(a => !a.hidden); // gizlenen içerik yok sayılır
 const settings = read("assets/js/ayarlar.js");
 const setting = name => (settings.match(new RegExp(`${name}:\\s*"(https://[^"\\s]+|[^"\\s]*@[^"\\s]+)"`)) || [])[1] || "";
+// The App Store address the app itself uses (app/src/app-info.js), so the site and the app never disagree.
+const APP_STORE_URL = (read("app/src/app-info.js").match(/APP_STORE_URL\s*=\s*"(https:\/\/apps\.apple\.com\/[^"\s]+)"/) || [])[1] || "";
 
 const escape = value => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 const unescape = value => value.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
@@ -116,6 +118,15 @@ function structuredData(path, title, description, dates) {
           ...(setting("CONTACT_EMAIL") ? { email: setting("CONTACT_EMAIL") } : {}) },
         { "@type": "WebSite", "@id": `${absolute("./")}#website`, url: absolute("./"), name: "Moda Gir", alternateName: "Taped In",
           inLanguage: ["tr", "en"], publisher: { "@id": publisher["@id"] }, description: unescape(description) },
+        ...(APP_STORE_URL ? [{
+          "@type": "MobileApplication", "@id": `${absolute("./")}#app`, name: isEnglish(path) ? "Taped In" : "Moda Gir",
+          alternateName: isEnglish(path) ? "Moda Gir" : "Taped In", operatingSystem: "iOS, iPadOS",
+          applicationCategory: "ProductivityApplication",
+          applicationSubCategory: isEnglish(path) ? "Focus and getting started" : "Odaklanma ve başlama",
+          inLanguage: ["tr", "en"], url: canonical(path), installUrl: APP_STORE_URL, downloadUrl: APP_STORE_URL,
+          image: absolute(LOGO), description: unescape(description), publisher: { "@id": publisher["@id"] },
+          offers: { "@type": "Offer", price: "0", priceCurrency: "TRY", availability: "https://schema.org/InStock" },
+        }] : []),
       ],
     };
   }
@@ -206,6 +217,7 @@ const intro = [
   "- Dil: Türkçe (İngilizce tanıtım: https://modagir.app/en)",
   `- ${strategies.length} strateji, ${articles.length} özgün konuk hikâyesi. Her strateji bir kaynağa (kişi, kitap ya da araştırma) dayanır.`,
   "- Her stratejinin dört adımı: Keşfet (yöntemin özü), Anla (neden işe yarar), Kendine Uyarla (kendi hayatına taşı), Dene (bugün atılacak somut adım).",
+  ...(APP_STORE_URL ? [`- iOS uygulaması (iPhone ve iPad, ücretsiz; İngilizce adı Taped In): ${APP_STORE_URL}`] : []),
   ...(email ? [`- İletişim: ${email}`] : []),
   "",
 ];
