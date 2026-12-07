@@ -58,7 +58,10 @@ const counterpart = path => {
 const SEO_BLOCK = /[ \t]*<!-- yayın-seo -->[\s\S]*?<!-- \/yayın-seo -->\r?\n?/g;
 const LD_JSON = /<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
 const HOST_BLOCK = /[ \t]*<!-- yayın-host -->[\s\S]*?<!-- \/yayın-host -->\r?\n?/g;
-const strip = html => html.replace(SEO_BLOCK, "").replace(LD_JSON, "").replace(HOST_BLOCK, "");
+// Görünür tarih (strateji ve hikâye sayfalarının üst satırında). Hash'ten önce silinir: yoksa tarihin
+// kendisi içeriği "değiştirir" ve lastmod her build'de bugüne kayardı.
+const DATE_BLOCK = /<!-- yayın-tarih -->[\s\S]*?<!-- \/yayın-tarih -->/g;
+const strip = html => html.replace(SEO_BLOCK, "").replace(LD_JSON, "").replace(HOST_BLOCK, "").replace(DATE_BLOCK, "");
 
 // ---------------------------------------------------------------- Firebase varsayılan adresleri
 // Firebase Hosting aynı dosyaları projenin varsayılan adreslerinde de sunar (<proje>.web.app ve
@@ -171,6 +174,32 @@ function structuredData(path, title, description, dates) {
     isPartOf: { "@id": `${absolute("./")}#website` } };
 }
 
+// ---------------------------------------------------------------- görünür tarih + RSS
+const CATEGORY = { "odaklanma": "Odaklanma", "karar-verme": "Karar Verme", "ogrenme": "Öğrenme",
+  "zaman-yonetimi": "Zaman Yönetimi", "disiplin": "Disiplin", "yaraticilik": "Yaratıcılık" };
+const TR_MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+const trDate = iso => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${TR_MONTHS[m - 1]} ${y}`; };
+const rfc822 = iso => new Date(`${iso}T09:00:00+03:00`).toUTCString(); // RSS pubDate (İstanbul sabahı)
+// Article JSON-LD alan sayfalar (yalnızca Türkçe strateji ve hikâyeler): tarih görünür, RSS'e girer.
+const feedEntry = path => {
+  let match = path.match(/^stratejiler\/(.+)\.html$/);
+  if (match && strategyBySlug[match[1]]) return { kind: "Strateji", item: strategyBySlug[match[1]] };
+  match = path.match(/^icerikler\/(.+)\.html$/);
+  if (match && articleBySlug[match[1]]) return { kind: "Hikâye", item: articleBySlug[match[1]] };
+  return null;
+};
+// Google: görünür tarih, datePublished/dateModified ile aynı olmalı. Sayfanın ilk "eyebrow" satırına eklenir.
+const withDate = (html, file, dates) => {
+  const updated = dates.modified > dates.published;
+  const iso = updated ? dates.modified : dates.published;
+  const stamp = `<!-- yayın-tarih --> · ${updated ? "Güncelleme" : "Yayın"} <time datetime="${iso}">${trDate(iso)}</time><!-- /yayın-tarih -->`;
+  const eyebrow = /(<div class="page-intro">\s*<p class="eyebrow">[^<]*)(<\/p>)/;
+  if (!eyebrow.test(html)) throw new Error(`Tarih satırı eklenemedi (page-intro/eyebrow yok): ${file}`);
+  return html.replace(eyebrow, `$1${stamp}$2`);
+};
+const FEED = "rss.xml";
+const feedItems = [];
+
 // ---------------------------------------------------------------- sayfalara etiketler
 const sitemapEntries = [];
 for (const file of pages) {
@@ -181,6 +210,8 @@ for (const file of pages) {
   const modified = entry?.hash === hash ? entry.date : today;
   lastmod[file] = { hash, date: modified };
   const dates = { published: firstCommit(file) > modified ? modified : firstCommit(file), modified };
+  const feed = feedEntry(file);
+  if (feed) feedItems.push({ ...feed, url: canonical(file), dates });
 
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "Moda Gir";
   const description = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
@@ -197,6 +228,7 @@ for (const file of pages) {
     "  <!-- yayın-seo -->",
     `  <link rel="canonical" href="${escape(self)}">`,
     ...alternates,
+    `  <link rel="alternate" type="application/rss+xml" title="Moda Gir · stratejiler ve hikâyeler" href="${escape(absolute(FEED))}">`,
     `  <meta property="og:url" content="${escape(self)}">`,
     ...(html.includes('property="og:title"') ? [] : [`  <meta property="og:title" content="${title}">`]),
     ...(html.includes('property="og:description"') ? [] : [`  <meta property="og:description" content="${description}">`]),
@@ -210,7 +242,8 @@ for (const file of pages) {
     "  <!-- /yayın-seo -->",
     "",
   ];
-  writeFileSync(target, html.replace("</head>", tags.join("\n") + hostGuard + "</head>"));
+  const body = feed ? withDate(html, file, dates) : html;
+  writeFileSync(target, body.replace("</head>", tags.join("\n") + hostGuard + "</head>"));
   const alt = other
     ? [file, other].map(p => `    <xhtml:link rel="alternate" hreflang="${isEnglish(p) ? "en" : "tr"}" href="${escape(canonical(p))}"/>`)
       .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${escape(trUrl)}"/>`) : [];
@@ -223,6 +256,37 @@ writeFileSync(new URL("sitemap.xml", root), [
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
   ...sitemapEntries,
   "</urlset>",
+  "",
+].join("\n"));
+
+// ---------------------------------------------------------------- rss.xml
+// Türkçe strateji ve hikâyeler, en yeni yayın önce. lastBuildDate bugün değil en son içerik değişikliği:
+// içerik değişmediyse dosya da değişmez.
+feedItems.sort((a, b) => b.dates.published.localeCompare(a.dates.published) || a.url.localeCompare(b.url));
+const xml = value => escape(value).replaceAll(">", "&gt;");
+const newest = feedItems.reduce((max, f) => (f.dates.modified > max ? f.dates.modified : max), "");
+writeFileSync(new URL(FEED, root), [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+  "  <channel>",
+  "    <title>Moda Gir · stratejiler ve hikâyeler</title>",
+  `    <link>${xml(absolute("./"))}</link>`,
+  `    <atom:link href="${xml(absolute(FEED))}" rel="self" type="application/rss+xml"/>`,
+  "    <description>Başarılı insanların odaklanma ve başlama yöntemleri: Keşfet • Anla • Kendine Uyarla • Dene. Yeni stratejiler ve özgün konuk hikâyeleri.</description>",
+  "    <language>tr</language>",
+  ...(newest ? [`    <lastBuildDate>${rfc822(newest)}</lastBuildDate>`] : []),
+  ...feedItems.map(({ kind, item, url, dates }) => [
+    "    <item>",
+    `      <title>${xml(item.title)}</title>`,
+    `      <link>${xml(url)}</link>`,
+    `      <guid isPermaLink="true">${xml(url)}</guid>`,
+    `      <pubDate>${rfc822(dates.published)}</pubDate>`,
+    `      <category>${xml(kind === "Strateji" ? (CATEGORY[item.category] || item.category) : "Hikâye")}</category>`,
+    `      <description>${xml(item.summary)}</description>`,
+    "    </item>",
+  ].join("\n")),
+  "  </channel>",
+  "</rss>",
   "",
 ].join("\n"));
 
@@ -241,8 +305,6 @@ writeFileSync(new URL("robots.txt", root), [
 ].join("\n"));
 
 // ---------------------------------------------------------------- llms.txt / llms-full.txt
-const CATEGORY = { "odaklanma": "Odaklanma", "karar-verme": "Karar Verme", "ogrenme": "Öğrenme",
-  "zaman-yonetimi": "Zaman Yönetimi", "disiplin": "Disiplin", "yaraticilik": "Yaratıcılık" };
 const STEP = [["discover", "Keşfet"], ["understand", "Anla"], ["adapt", "Kendine Uyarla"], ["try", "Dene"]];
 const md = text => String(text).replace(/\r\n/g, "\n").trim();
 const email = setting("CONTACT_EMAIL");
