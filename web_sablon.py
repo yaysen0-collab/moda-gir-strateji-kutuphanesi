@@ -174,7 +174,8 @@ def shell(title, description, body, *, worksheet=False):
 <main id="icerik">{body}</main>{'' if worksheet else FOOTER}</body></html>"""
 
 
-def article(item, related=()):
+def article(item, related=(), guide=""):
+    """guide: dört adımın ardından gelen, yalnızca web'e özgü uygulamalı rehber HTML'i (web-rehber.json)."""
     title = escape(item["title"])
     sections = ['<div class="strategy-flow" role="group" aria-label="Strateji adımları">']
     for key, default_title in STEP_TITLES.items():
@@ -187,6 +188,7 @@ def article(item, related=()):
             sections.append(f'<a class="action" href="../calisma-kartlari/{item["slug"]}.html">Çalışma kartı sorularına göz at <span aria-hidden="true">→</span></a>')
         sections.append("</section>")
     sections.append("</div>")
+    sections.append(guide)
     if item["source"] or item["source_url"]:
         source = paragraphs(item["source"])
         link = f'<p>{source_link(item["source_url"])}</p>' if item["source_url"] else ""

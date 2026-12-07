@@ -1,0 +1,1126 @@
+{
+  "_not": "Yalnızca web: strateji sayfalarının altındaki 'uygulamalı rehber' (kimler için, örnek, sık hatalar, sorular). Mobil uygulamanın içeriği content/ altındadır ve bu dosyadan etkilenmez. Anahtar: strateji slug'ı. Gerçek kişiler ya da araştırmalar hakkında yeni iddia eklenmez; kaynak, stratejinin kendi kaynak notudur.",
+  "schemaVersion": 1,
+  "strategies": {
+    "once-malzemeyi-topla-sonra-yola-cik": {
+      "tr": {
+        "who": "Yazı, rapor, ödev, sunum ya da kod gibi kaynağa dayanan işlerde çalışırken sık sık 'bir şeye bakayım' diyerek tarayıcıya dönenler için. Özellikle oturumun ilk yarım saatinde ilerleyemediğini, sekmeler arasında dolaşıp durduğunu fark ediyorsan bu strateji tam sana göre.",
+        "example": "Diyelim ki yarın teslim edeceğin bir dönem ödevine başlıyorsun. Doğrudan yazmaya oturmak yerine ilk 20 dakikayı yalnızca toplamaya ayır: makaleleri indir, alıntılamak istediğin cümleleri tek bir belgeye yapıştır, kullanacağın tabloları ve kaynakça bilgilerini aynı klasöre koy.\nToplama bittiğinde kısa bir mola ver ve tarayıcıdaki gereksiz sekmeleri kapat. Ardından 45 dakikalık yazma oturumunu başlat. Yazarken bir bilgi eksik kalırsa aramak yerine metne [KAYNAK EKLE] gibi bir işaret bırak ve devam et. Oturum bitince işaretleri tek seferde doldur.",
+        "mistakes": [
+          "Toplama aşamasını sonsuza uzatmak: Hazırlık da bir erteleme biçimine dönüşebilir. Toplamaya baştan bir süre sınırı koy.",
+          "Her şeyi toplamaya çalışmak: Amaç bütün bilgiye sahip olmak değil, bu oturumda gerçekten kullanacağın malzemeyi önüne koymak.",
+          "Eksik bilgiyi o anda aramak: Tek bir arama bile yeni sekmeler ve dağılmayla sonuçlanabilir. Eksikleri işaretle, sonra topla."
+        ],
+        "faq": [
+          {
+            "q": "Toplama aşaması ne kadar sürmeli?",
+            "a": "Kısa işlerde 10–15 dakika, uzun projelerde 20–30 dakika genelde yeterlidir. Süreyi baştan belirlemek hazırlığın kendisinin bir kaçışa dönüşmesini engeller."
+          },
+          {
+            "q": "Çalışırken gerçekten acil bir bilgi gerekirse ne yapmalıyım?",
+            "a": "Önce bir işaret bırakıp devam edip edemeyeceğine bak. Edemiyorsan aramayı tek bir sekmeyle ve belirli bir soruyla sınırla, cevabı bulunca sekmeyi hemen kapat."
+          }
+        ]
+      },
+      "en": {
+        "who": "For anyone doing source-based work (essays, reports, homework, presentations or code) who keeps turning back to the browser to 'check one thing'. If you notice you make little progress in the first half hour of a session because you keep wandering between tabs, this strategy is for you.",
+        "example": "Say you are starting a term paper due tomorrow. Instead of sitting down to write right away, spend the first 20 minutes only gathering: download the articles, paste the sentences you want to quote into one document, and put the tables and reference details you will use into the same folder.\nWhen gathering is done, take a short break and close the browser tabs you no longer need. Then start a 45-minute writing session. If a detail is missing while you write, leave a marker such as [ADD SOURCE] in the text instead of searching, and keep going. Fill in all the markers in one pass when the session ends.",
+        "mistakes": [
+          "Letting the gathering phase run forever: preparation can turn into another form of procrastination. Give gathering a time limit up front.",
+          "Trying to collect everything: the goal is not to own all the information, only to put in front of you the material you will actually use in this session.",
+          "Searching for a missing detail on the spot: even one search can end in new tabs and a scattered mind. Mark the gap and collect it later."
+        ],
+        "faq": [
+          {
+            "q": "How long should the gathering phase take?",
+            "a": "For short tasks 10–15 minutes is usually enough; for long projects 20–30 minutes. Setting the time in advance keeps the preparation itself from becoming an escape."
+          },
+          {
+            "q": "What if I really need a piece of information while working?",
+            "a": "First check whether you can leave a marker and keep going. If you cannot, limit the search to a single tab and one specific question, and close the tab as soon as you have the answer."
+          }
+        ]
+      }
+    },
+    "surekli-yari-dikkat-tuzagi": {
+      "tr": {
+        "who": "Çalışırken telefonunu, e-postasını ya da mesajlaşma uygulamalarını 'bir göz atayım' diye sık sık kontrol edenler için. Gün sonunda çok yorulduğun hâlde asıl işinde az ilerlediğini hissediyorsan ya da her bildirim sesiyle dikkatinin koptuğunu fark ediyorsan bu stratejiyle başlayabilirsin.",
+        "example": "Bir sabah çalışma oturumunu düşün. Başlamadan önce telefonunu Rahatsız Etme moduna al, ekranı aşağı bakacak şekilde başka bir odaya ya da çantana koy. Bilgisayarda yalnızca o işin gerektirdiği pencereleri açık bırak; e-posta ve mesajlaşma sekmelerini kapat.\nArdından 45 dakikalık tek bir oturum başlat. Bu süre boyunca aklına gelen 'şunu da kontrol edeyim' düşüncelerini bir kâğıda not al ama harekete geçme. Oturum bitince 10 dakikanı yalnızca mesajlara ve e-postalara ayır, sonra yeni oturuma geç. Gün içinde kontrol saatlerini önceden belirlemek, 'bir şey kaçırıyor muyum' kaygısını da azaltır.",
+        "mistakes": [
+          "Bildirimleri kapatıp telefonu masada bırakmak: Ekranı görünen bir telefon, sessizde olsa bile bakma isteğini canlı tutar. Telefonu görüş alanından çıkar.",
+          "Kontrol saatini belirsiz bırakmak: 'Sonra bakarım' yeterli değildir. Mesajlara ne zaman bakacağını önceden belirlediğinde zihnin daha kolay bırakır.",
+          "İlk denemede çok uzun bir süre seçmek: Uzun oturumlar zorlarsa 25 dakikayla başla, alıştıkça süreyi uzat."
+        ],
+        "faq": [
+          {
+            "q": "İşim gereği hemen ulaşılabilir olmam gerekiyorsa ne yapmalıyım?",
+            "a": "Rahatsız Etme modunda yalnızca belirli kişilerin aramalarına izin verebilirsin. Böylece gerçekten acil durumlar sana ulaşır, geri kalan her şey kontrol saatini bekler."
+          },
+          {
+            "q": "Bu yöntem çoklu görevden (multitasking) farklı mı?",
+            "a": "Evet. Çoklu görev aynı anda birkaç işi yapmaya çalışmaktır. Sürekli yarı dikkat ise tek bir işi yaparken zihnin bir kısmını sürekli gelebilecek mesajlara ayırmaktır; bu strateji o 'arka plan taramasını' kapatmayı hedefler."
+          }
+        ]
+      },
+      "en": {
+        "who": "For anyone who keeps checking their phone, email or messaging apps 'just for a second' while working. If you feel exhausted at the end of the day yet have made little progress on the real work, or you notice that every notification sound breaks your focus, start with this strategy.",
+        "example": "Picture a morning work session. Before you begin, turn on Do Not Disturb and put your phone face down in another room or in your bag. On the computer, keep open only the windows that task needs; close the email and messaging tabs.\nThen start one 45-minute session. Whenever a 'let me just check' thought comes up, write it on a piece of paper but do not act on it. When the session ends, spend 10 minutes on messages and email only, then move on to the next session. Deciding your check-in times for the day in advance also eases the worry of 'am I missing something?'",
+        "mistakes": [
+          "Silencing notifications but leaving the phone on the desk: a visible phone keeps the urge to look alive, even when it is silent. Move it out of sight.",
+          "Leaving the check-in time vague: 'I'll look later' is not enough. Your mind lets go more easily when you know exactly when you will check messages.",
+          "Choosing a very long session on the first try: if long sessions feel hard, start with 25 minutes and lengthen it as you get used to it."
+        ],
+        "faq": [
+          {
+            "q": "What if my job requires me to be reachable right away?",
+            "a": "In Do Not Disturb you can allow calls from specific people only. Real emergencies still reach you, and everything else waits for your check-in time."
+          },
+          {
+            "q": "Is this different from multitasking?",
+            "a": "Yes. Multitasking is trying to do several tasks at once. Continuous partial attention is doing one task while keeping part of your mind on messages that might arrive; this strategy aims to switch off that background scanning."
+          }
+        ]
+      }
+    },
+    "nefesle-zihinsel-daginikligi-sifirla-fizyolojik-ic-cekis": {
+      "tr": {
+        "who": "Bir işe başlamadan önce içi kıpır kıpır olanlar, toplantı ya da sınav öncesi gerilenler veya çalışırken zihni bir konudan diğerine atlayanlar için. Masadan kalkmadan, kimseye fark ettirmeden ve bir dakikadan kısa sürede uygulanabildiği için yoğun günlerde de kullanılabilir.",
+        "example": "Önemli bir e-postayı yazmaya oturdun ama aklın hâlâ bir önceki toplantıda. Ekrana bakmadan önce sırtını dikleştir ve omuzlarını gevşet. Burnundan derin bir nefes al; ciğerlerin dolmuş gibi hissettiğinde burnundan kısa bir nefes daha çek. Sonra ağzından, aldığından daha uzun sürede yavaşça bırak.\nBunu üç kez tekrarla ve son nefesten sonra birkaç saniye bekle. Ardından yazacağın e-postanın yalnızca ilk cümlesine odaklan. Gün içinde dikkatinin kaydığını fark ettiğin her an aynı üç turu yeniden yapabilirsin.",
+        "mistakes": [
+          "Nefesi zorlamak: İkinci nefes kısa ve hafif olmalı; ciğerleri sonuna kadar zorlamak rahatlatmak yerine gerebilir.",
+          "Nefes vermeyi kısa tutmak: Etkinin önemli kısmı uzun ve yavaş nefes vermede. Nefes verme, nefes almadan uzun sürmeli.",
+          "Yalnızca kriz anında kullanmak: Oturum başlangıcında düzenli uygulamak, gün içinde gerektiğinde hızlıca başvurmayı kolaylaştırır."
+        ],
+        "faq": [
+          {
+            "q": "Kaç tekrar yapmalıyım?",
+            "a": "Oturum başında 3 tur, dağıldığını fark ettiğinde de yaklaşık 1 dakikalık bir uygulama çoğu kişi için yeterlidir. Kendini nasıl hissettiğine göre ayarlayabilirsin."
+          },
+          {
+            "q": "Herkes uygulayabilir mi?",
+            "a": "Bu bir nefes egzersizidir; tıbbi bir tedavi değildir. Solunum ya da kalp rahatsızlığın varsa veya uygularken baş dönmesi hissedersen bırak ve bir sağlık uzmanına danış."
+          }
+        ]
+      },
+      "en": {
+        "who": "For anyone who feels restless before starting a task, gets tense before a meeting or an exam, or whose mind keeps jumping from one topic to another while working. You can do it without leaving your desk, without anyone noticing, and in under a minute, so it works on busy days too.",
+        "example": "You have sat down to write an important email, but your mind is still in the previous meeting. Before you look at the screen, straighten your back and relax your shoulders. Breathe in deeply through your nose; when your lungs feel full, take one more short breath in through your nose. Then let it out slowly through your mouth, taking longer than you did to breathe in.\nRepeat this three times and wait a few seconds after the last breath. Then focus only on the first sentence of the email. Any time during the day you notice your attention slipping, you can do the same three rounds again.",
+        "mistakes": [
+          "Forcing the breath: the second inhale should be short and light; pushing your lungs to the limit can make you tenser instead of calmer.",
+          "Keeping the exhale short: much of the effect comes from a long, slow exhale. The exhale should last longer than the inhale.",
+          "Using it only in a crisis: practising it regularly at the start of a session makes it easier to reach for quickly when you need it."
+        ],
+        "faq": [
+          {
+            "q": "How many rounds should I do?",
+            "a": "Three rounds at the start of a session, and about a minute whenever you notice you are scattered, is enough for most people. Adjust it to how you feel."
+          },
+          {
+            "q": "Can anyone do it?",
+            "a": "This is a breathing exercise, not a medical treatment. If you have a breathing or heart condition, or you feel dizzy while doing it, stop and talk to a health professional."
+          }
+        ]
+      }
+    },
+    "odagini-tek-bir-mekana-muhurle-baglama-bagli-bellek": {
+      "tr": {
+        "who": "Evden çalışanlar, öğrenciler ve yatakta, koltukta ya da mutfak masasında 'şuradan hallederim' diyerek çalışmaya başlayanlar için. Masaya oturduğunda bile toparlanmakta zorlanıyorsan, dinlenme ile çalışma alanların birbirine karışmış olabilir.",
+        "example": "Evde tek bir masa köşesini, hatta tek bir sandalyeyi yalnızca derin çalışmaya ayırdığını düşün. Bu köşeye otururken her seferinde aynı küçük işareti kullan: masa lambasını yak ve çalışma defterini önüne koy.\nBu köşede yalnızca çalış. Sosyal medyaya bakmak, video izlemek ya da yemek yemek istediğinde kalk ve başka bir yere geç. İlk günlerde sık sık kalkman normaldir. Birkaç haftanın sonunda o köşeye oturmak, işe başlamanın kendisi gibi hissettirmeye başlar.",
+        "mistakes": [
+          "Çalışma köşesini molalarda da kullanmak: Aynı sandalyede dizi izlemek, köşenin 'yalnızca iş' anlamını zayıflatır. Mola için yerini değiştir.",
+          "Mükemmel bir çalışma odası beklemek: Ayrı bir odaya gerek yok. Tek bir masa ucu ya da sabit bir sandalye de işe yarar.",
+          "İşareti unutmak: Lamba, defter ya da kulaklık gibi küçük bir başlangıç işareti, beynine 'şimdi odak zamanı' demenin en kolay yoludur."
+        ],
+        "faq": [
+          {
+            "q": "Küçük bir evde yaşıyorum, ayrı bir köşe ayıramıyorsam ne yapmalıyım?",
+            "a": "Mekânı yerle değil işaretle de ayırabilirsin. Mutfak masasında çalışıyorsan, çalışırken aynı örtüyü serip aynı lambayı yakmak ve iş bitince bunları kaldırmak o masayı geçici bir çalışma alanına çevirir."
+          },
+          {
+            "q": "Kütüphane ya da kafe de işe yarar mı?",
+            "a": "Evet. Önemli olan, o yerle yalnızca çalışmayı eşleştirmen. Hep aynı kütüphanede aynı masaya oturmak da bir süre sonra aynı etkiyi verir."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people who work from home, for students, and for anyone who starts working in bed, on the sofa or at the kitchen table thinking 'I'll just get it done here'. If you struggle to settle even when you sit down to work, your rest and work spaces may have blended together.",
+        "example": "Imagine setting aside one corner of a desk at home, or even a single chair, only for deep work. Every time you sit there, use the same small signal: switch on the desk lamp and put your work notebook in front of you.\nIn that corner, only work. When you want to check social media, watch a video or eat, get up and move somewhere else. Getting up often in the first days is normal. After a few weeks, sitting down in that corner starts to feel like starting work itself.",
+        "mistakes": [
+          "Using the work corner for breaks too: watching a show from the same chair weakens its 'work only' meaning. Change places for breaks.",
+          "Waiting for a perfect study room: you do not need a separate room. One end of a table or a fixed chair works too.",
+          "Forgetting the signal: a small starting cue such as a lamp, a notebook or headphones is the easiest way to tell your brain 'now it is focus time'."
+        ],
+        "faq": [
+          {
+            "q": "I live in a small home; what if I cannot set aside a separate corner?",
+            "a": "You can separate the space with a signal rather than a location. If you work at the kitchen table, laying out the same mat and switching on the same lamp while you work, and putting them away when you finish, turns that table into a temporary workspace."
+          },
+          {
+            "q": "Does a library or a café work too?",
+            "a": "Yes. What matters is that you pair that place only with work. Always sitting at the same table in the same library has the same effect after a while."
+          }
+        ]
+      }
+    },
+    "gunun-ilk-isigiyla-biyolojik-odak-saatini-kur": {
+      "tr": {
+        "who": "Sabahları uyandıktan sonra uzun süre kendine gelemeyenler, güne doğrudan telefon ekranıyla başlayanlar ve öğlene kadar zihni bulanık hissedenler için. Gece geç uyuyup sabah zor kalkıyorsan da bu alışkanlıkla başlayabilirsin.",
+        "example": "Yarın sabahı düşün. Alarm çaldığında telefonu açmak yerine önce perdeyi aç, ardından pencereye, balkona ya da kapının önüne çık. Güneşe doğrudan bakmadan 10–15 dakika gökyüzünü ve çevreni görebileceğin bir yerde dur; mümkünse kısa bir yürüyüş yap.\nKahveni dışarıda içebilir ya da bu süreyi günün planını düşünmek için kullanabilirsin. Ardından masaya geç ve günün ilk iş bloğunu başlat. Hava kapalı olsa bile dışarıdaki ışık, kapalı bir odanın ışığından genellikle çok daha güçlüdür.",
+        "mistakes": [
+          "Işığı pencere camının arkasından almaya çalışmak: Mümkünse pencereyi açmak ya da dışarı çıkmak daha etkilidir.",
+          "Güneşe doğrudan bakmak: Amaç gözünü güneşe dikmek değil, açık havada bulunmaktır. Güneşe asla doğrudan bakma.",
+          "Önce telefonu kontrol etmek: Güne bildirimlerle başlamak, ışık molasını kolayca unutturur. Telefonu bu 15 dakikadan sonraya bırak."
+        ],
+        "faq": [
+          {
+            "q": "Hava bulutlu ya da yağmurluysa da işe yarar mı?",
+            "a": "Bulutlu havada da dışarıdaki ışık iç mekândan genellikle daha güçlüdür. Kapalı günlerde dışarıda biraz daha uzun kalmayı deneyebilirsin."
+          },
+          {
+            "q": "Güneş doğmadan önce uyanıyorsam ne yapmalıyım?",
+            "a": "Odandaki ışıkları açarak başlayabilir, güneş doğduktan sonra ilk fırsatta kısa bir süre dışarı çıkabilirsin. Önemli olan her gün aynı alışkanlığı sürdürmek."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people who take a long time to come round after waking, who start the day straight on their phone screen, and whose mind feels foggy until noon. If you go to bed late and struggle to get up, you can start with this habit too.",
+        "example": "Think of tomorrow morning. When the alarm goes off, open the curtains instead of your phone, then step to the window, onto the balcony or outside the front door. Stay for 10–15 minutes somewhere you can see the sky and your surroundings, without looking directly at the sun; if you can, take a short walk.\nYou can drink your coffee outside or use this time to think through the day's plan. Then go to your desk and start the first work block of the day. Even on an overcast day, outdoor light is usually far stronger than the light in a closed room.",
+        "mistakes": [
+          "Trying to get the light through the window glass: opening the window or going outside is more effective if you can.",
+          "Looking directly at the sun: the goal is to be outdoors, not to stare at the sun. Never look directly at it.",
+          "Checking your phone first: starting the day with notifications makes it easy to forget the light break. Leave the phone until after these 15 minutes."
+        ],
+        "faq": [
+          {
+            "q": "Does it still work when it is cloudy or raining?",
+            "a": "Even on cloudy days, outdoor light is usually stronger than indoor light. On overcast days, try staying outside a little longer."
+          },
+          {
+            "q": "What if I wake up before sunrise?",
+            "a": "You can start by switching on the lights in your room and go outside briefly at the first chance after sunrise. What matters is keeping the same habit every day."
+          }
+        ]
+      }
+    },
+    "zihnini-asiri-yukleme-uc-parcaya-bol": {
+      "tr": {
+        "who": "Büyük bir projeye, uzun bir ödeve ya da karmaşık bir konuya bakınca donup kalanlar ve bu yüzden kolay bir işe kaçanlar için. 'Nereden başlayacağımı bilmiyorum' cümlesini sık kuruyorsan bu strateji tam sana göre.",
+        "example": "Diyelim ki önünde 'sunumu hazırla' gibi büyük ve belirsiz bir iş var. Masaya oturduğunda tüm sunumu düşünmek yerine yalnızca ilk üç küçük adımı yaz: 1) Ana mesajı tek cümleyle yaz. 2) Slaytların başlıklarını sırala. 3) İlk slaydın içeriğini doldur.\nSonra kartında yalnızca ilk adımı görünür bırak, diğerlerini kâğıda yazıp zihninden çıkar. İlk adım bitince ikinciye geç. Üç adım tamamlandığında bir sonraki üç adımı aynı şekilde yaz. Büyük iş, her seferinde yalnızca üç küçük parça olarak önüne gelir.",
+        "mistakes": [
+          "Parçaları hâlâ çok büyük tutmak: 'Raporu yaz' bir parça değildir. Her parça, yaklaşık bir oturumda bitirebileceğin kadar küçük ve somut olmalı.",
+          "Tüm projeyi baştan planlamaya çalışmak: Planlama da bir kaçış olabilir. Yalnızca sıradaki üç adımı belirle.",
+          "Üç parçayı aynı anda yapmaya çalışmak: Aynı anda yalnızca birinci parçayla ilgilen, diğerleri kâğıtta beklesin."
+        ],
+        "faq": [
+          {
+            "q": "Neden üç parça? Dört ya da beş olsa olmaz mı?",
+            "a": "Amaç zihnine aynı anda az sayıda iş vermek. Üç parça hem akılda kolay tutulur hem de ilerlediğini görmeni sağlar. Sana dört parça daha rahat geliyorsa bu da olur, yeter ki liste uzayıp gitmesin."
+          },
+          {
+            "q": "Bir parçada takılırsam ne yapmalıyım?",
+            "a": "O parçayı da kendi içinde üç daha küçük adıma böl. Takıldığın yer genellikle hâlâ fazla büyük ya da belirsiz kalmış bir adımdır."
+          }
+        ]
+      },
+      "en": {
+        "who": "For anyone who freezes when looking at a big project, a long assignment or a complex topic, and escapes to an easy task because of it. If you often say 'I don't know where to start', this strategy is for you.",
+        "example": "Say you are facing a big, vague task such as 'prepare the presentation'. When you sit down, instead of thinking about the whole presentation, write down only the first three small steps: 1) Write the main message in one sentence. 2) List the slide titles. 3) Fill in the first slide.\nThen keep only the first step visible on your card; write the other two on paper and let them go from your mind. When the first step is done, move to the second. When all three are done, write the next three steps the same way. The big task only ever reaches you as three small pieces at a time.",
+        "mistakes": [
+          "Keeping the pieces too big: 'write the report' is not a piece. Each piece should be small and concrete enough to finish in roughly one session.",
+          "Trying to plan the whole project up front: planning can be an escape too. Decide only the next three steps.",
+          "Working on all three pieces at once: deal only with the first piece; let the others wait on paper."
+        ],
+        "faq": [
+          {
+            "q": "Why three pieces? Wouldn't four or five do?",
+            "a": "The aim is to give your mind only a few tasks at a time. Three pieces are easy to hold in mind and still let you see your progress. If four feels more comfortable, that works too, as long as the list does not keep growing."
+          },
+          {
+            "q": "What if I get stuck on one piece?",
+            "a": "Split that piece into three smaller steps of its own. Where you get stuck is usually a step that is still too big or too vague."
+          }
+        ]
+      }
+    },
+    "ates-citirtisiyla-sinir-sistemini-sakinlestir": {
+      "tr": {
+        "who": "Yoğun ya da stresli bir günün ardından çalışmaya oturanlar, akşam saatlerinde gergin hissedenler ve sessiz bir odada bile çevredeki küçük seslere takılanlar için. Satırları okuyup hiçbir şey anlamadığını fark ediyorsan önce zihnini yumuşatmayı deneyebilirsin.",
+        "example": "Uzun bir iş gününün akşamında okuman gereken bir metin olduğunu düşün. Masaya oturduğunda hemen başlamak yerine kulaklığını tak ve ateş çıtırtısı sesini aç. Birkaç dakika yalnızca sesi dinle, omuzlarını ve çeneni gevşet.\nKendini biraz daha sakin hissettiğinde metni açıp okumaya başla. Bu oturumda saat tutma; ses arka planda devam ederken kendi ritminde ilerle. Yorulduğunda sesi kapatıp kısa bir mola ver.",
+        "mistakes": [
+          "Sesi çok yüksek açmak: Ses, dikkatini çekecek kadar değil, arka planda kalacak kadar olmalı.",
+          "Gerginken hemen zor bir işe dalmak: Önce birkaç dakika yalnızca sesi dinlemek, geçişi kolaylaştırır.",
+          "Ateş sesini dikkat dağıtan başka seslerle karıştırmak: Aynı anda müzik, video ya da bildirim sesleri açık olmasın."
+        ],
+        "faq": [
+          {
+            "q": "Gerçek bir şömine ya da ateş gerekli mi?",
+            "a": "Hayır. Bir ateş çıtırtısı kaydını kulaklıkla dinlemek yeterli. Moda Gir uygulamasında da bu ses hazır olarak bulunuyor."
+          },
+          {
+            "q": "Bu sesi her çalışmada kullanmalı mıyım?",
+            "a": "Özellikle gergin ya da yorgun olduğun oturumlarda işe yarar. Sakin olduğun ve sessizlikte rahat çalıştığın zamanlarda gerek yoktur."
+          }
+        ]
+      },
+      "en": {
+        "who": "For anyone sitting down to work after a busy or stressful day, people who feel tense in the evenings, and those who get caught on small sounds even in a quiet room. If you notice you read the lines without taking anything in, try softening your mind first.",
+        "example": "Imagine you have a text to read on the evening of a long workday. When you sit down, instead of starting right away, put on your headphones and play the crackling fire sound. Listen only to the sound for a few minutes and relax your shoulders and jaw.\nWhen you feel a little calmer, open the text and start reading. Do not watch the clock in this session; move at your own pace while the sound continues in the background. When you get tired, turn the sound off and take a short break.",
+        "mistakes": [
+          "Playing the sound too loud: it should stay in the background, not pull your attention.",
+          "Diving straight into a hard task while tense: listening only to the sound for a few minutes first makes the transition easier.",
+          "Mixing the fire sound with other distracting sounds: keep music, videos and notification sounds off at the same time."
+        ],
+        "faq": [
+          {
+            "q": "Do I need a real fireplace or fire?",
+            "a": "No. Listening to a recording of a crackling fire through headphones is enough. The Taped In app also has this sound built in."
+          },
+          {
+            "q": "Should I use this sound every time I work?",
+            "a": "It helps most in sessions when you feel tense or tired. When you are calm and comfortable working in silence, you do not need it."
+          }
+        ]
+      }
+    },
+    "en-kuvvetli-aninda-hamle-yap": {
+      "tr": {
+        "who": "İşlere hazırlıksız başlayıp ilk zorlukta tıkananlar ve en kritik işlerini günün en yorgun saatlerine bırakanlar için. Önemli bir sunum, sınav ya da teslim öncesinde 'nereden çıktı bu sorun' dediğin anlar sık oluyorsa bu strateji sana göre.",
+        "example": "Diyelim ki yarın önemli bir proje raporu üzerinde çalışacaksın. Bugün akşam, başlamadan önce 3 dakikalık bir keşif yap: Rapor için hangi bilgiler hazır, hangileri eksik, seni en çok nerede zorlayabilir? Bunları kısa maddeler hâlinde yaz.\nArdından kendine en berrak olduğun saati sor. Sabahları zihnin daha açıksa raporun en zor bölümünü yarın sabahın ilk saatine koy; e-postalar ve kolay işler öğleden sonraya kalsın. Zamanı geldiğinde masaya, engelleri önceden bilen ve enerjisi yerinde biri olarak otur.",
+        "mistakes": [
+          "Keşfi uzun bir planlamaya çevirmek: Birkaç dakikalık hızlı bir kontrol yeterli. Amaç her şeyi bilmek değil, büyük engelleri önceden görmek.",
+          "Herkesin 'en verimli saatini' kendine uyarlamak: Senin en kuvvetli saatin sabah değil akşam da olabilir. Kendi enerjini gözlemle.",
+          "Kuvvetli saati küçük işlerle doldurmak: En berrak saatini e-postaya harcarsan zor iş yine yorgun saatlere kalır."
+        ],
+        "faq": [
+          {
+            "q": "En kuvvetli saatimi nasıl bulurum?",
+            "a": "Bir hafta boyunca günün farklı saatlerinde enerjini 1'den 5'e kadar not et. Düzenli olarak yüksek çıkan saat, en zor işlerini koyman gereken saattir."
+          },
+          {
+            "q": "Keşif sırasında işin çok zor olduğunu görürsem ne olacak?",
+            "a": "Bu iyi bir bulgu. Zorluğu önceden gördüğün için işi parçalara bölebilir, eksik bilgiyi önceden toplayabilir ya da yardım isteyebilirsin. Sürprizle karşılaşmaktan çok daha kolaydır."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people who start tasks unprepared and get stuck at the first difficulty, and who leave their most critical work for the most tired hours of the day. If you often find yourself asking 'where did this problem come from?' before an important presentation, exam or deadline, this strategy is for you.",
+        "example": "Say you will work on an important project report tomorrow. This evening, before you start, do a 3-minute survey: which information for the report is ready, what is missing, and where is it most likely to challenge you? Write these down as short bullet points.\nThen ask yourself when you are at your clearest. If your mind is sharper in the mornings, put the hardest part of the report in the first hour of tomorrow morning; leave emails and easy tasks for the afternoon. When the time comes, sit down as someone who already knows the obstacles and has energy to spare.",
+        "mistakes": [
+          "Turning the survey into long planning: a quick check of a few minutes is enough. The goal is not to know everything, only to spot the big obstacles in advance.",
+          "Adopting everyone else's 'most productive hour': your strongest hour may be in the evening, not the morning. Observe your own energy.",
+          "Filling your strongest hour with small tasks: if you spend your clearest hour on email, the hard work ends up in the tired hours again."
+        ],
+        "faq": [
+          {
+            "q": "How do I find my strongest hour?",
+            "a": "For a week, note your energy from 1 to 5 at different times of the day. The hour that is regularly high is where your hardest work belongs."
+          },
+          {
+            "q": "What if the survey shows the task is very hard?",
+            "a": "That is a useful finding. Because you saw the difficulty in advance, you can break the task into pieces, gather missing information early or ask for help. That is much easier than being caught by surprise."
+          }
+        ]
+      }
+    },
+    "bakisini-tek-bir-noktaya-kilitle-gorsel-odak": {
+      "tr": {
+        "who": "Çalışmaya başlarken gözleri ekranda sekmeler, bildirimler ve odanın içinde dolaşanlar için. Masaya oturduktan sonra 'bir türlü toparlanamıyorum' hissini yaşıyorsan, odaklanmayı bakışını sabitleyerek başlatmayı deneyebilirsin.",
+        "example": "Bir çalışma oturumuna başlamadan önce ekrandaki gereksiz pencereleri kapat ve masandaki dağınıklığı görüş alanından çıkar. Ardından tam ekran odak modunu aç ya da duvarda, ekranda veya masada tek bir sabit nokta seç.\nBu noktaya 30–60 saniye boyunca gözünü ayırmadan bak. Gözlerin sulanırsa ya da yorulursa göz kırpmaktan çekinme. Süre bitince bakışını doğrudan önündeki işin ilk satırına taşı ve hemen başla.",
+        "mistakes": [
+          "Gözleri zorlamak: Göz kırpmamaya çalışmak ya da noktaya gergin bir şekilde bakmak gerekmez. Rahat ama sabit bir bakış yeterli.",
+          "Ritüelden sonra hemen telefona bakmak: Bakışını sabitledikten sonra ilk iş, önündeki görevin ilk adımı olmalı.",
+          "Çevreyi sadeleştirmeden başlamak: Ekranda on sekme açıkken birkaç saniyelik odak kolayca dağılır. Önce görsel kalabalığı azalt."
+        ],
+        "faq": [
+          {
+            "q": "Ne kadar süre bakmalıyım?",
+            "a": "30 saniye ile 1 dakika arası çoğu kişi için yeterlidir. Amaç gözlerini yormak değil, dikkatini tek bir yere toplamak."
+          },
+          {
+            "q": "Gözlük ya da lens kullanıyorsam yapabilir miyim?",
+            "a": "Evet, her zaman nasıl görüyorsan öyle uygula. Gözlerinde rahatsızlık ya da ağrı hissedersen bırak ve gerekiyorsa bir göz uzmanına danış."
+          }
+        ]
+      },
+      "en": {
+        "who": "For anyone whose eyes wander across tabs, notifications and the room as they start working. If you sit down at your desk and still feel 'I just can't settle', try starting your focus by fixing your gaze.",
+        "example": "Before starting a work session, close the windows you do not need on screen and move the clutter on your desk out of sight. Then open the full-screen focus mode, or choose a single fixed point on the wall, the screen or the desk.\nLook at that point for 30–60 seconds without looking away. If your eyes water or feel tired, blink freely. When the time is up, move your gaze straight to the first line of the task in front of you and begin right away.",
+        "mistakes": [
+          "Straining your eyes: you do not need to avoid blinking or stare tensely. A relaxed but steady gaze is enough.",
+          "Checking your phone right after the ritual: once your gaze is fixed, the first thing should be the first step of the task in front of you.",
+          "Starting without simplifying your view: with ten tabs open, a few seconds of focus scatters easily. Reduce the visual clutter first."
+        ],
+        "faq": [
+          {
+            "q": "How long should I look?",
+            "a": "Between 30 seconds and a minute is enough for most people. The aim is not to tire your eyes but to gather your attention in one place."
+          },
+          {
+            "q": "Can I do it if I wear glasses or contact lenses?",
+            "a": "Yes, do it the way you normally see. If your eyes feel uncomfortable or hurt, stop, and see an eye specialist if needed."
+          }
+        ]
+      }
+    },
+    "dikkat-kalintisini-temizle-ve-geri-don": {
+      "tr": {
+        "who": "Gün içinde sık sık iş değiştirenler, toplantılar ya da mesajlar arasında çalışmaya çalışanlar ve 'sadece bir mesaja baktım' dedikten sonra uzun süre toparlanamayanlar için. Yeni bir işe geçtiğinde aklının hâlâ bir önceki konuda olduğunu fark ediyorsan bu strateji sana göre.",
+        "example": "Bir toplantıdan çıkıp hemen rapor yazmaya oturduğunu düşün. Başlamadan önce toplantı için tek satırlık bir kapanış notu yaz: 'Toplantı bitti; yapılacak tek iş, cuma günü bütçeyi göndermek.' Bu not, zihnine o konunun güvenle bir kenara konduğunu söyler.\nArdından derin bir nefes al ve raporun yalnızca ilk fiziksel adımını yaz: 'Giriş paragrafının ilk cümlesini yaz.' Sonra hemen o adıma başla. Gün içinde dikkatin her dağıldığında aynı kısa ritüeli tekrarla: kapanış notu, nefes, tek sonraki adım.",
+        "mistakes": [
+          "Geçiş yapmadan yeni işe atlamak: Bir önceki konuyu kapatmadan başlamak, zihninin bir kısmını orada bırakır.",
+          "Kapanış notunu uzun tutmak: Tek bir satır yeterli. Uzun not yazmak, o konuya yeniden dalmana yol açabilir.",
+          "Dağıldığında kendini suçlamak: Dikkatin kayması normaldir. Önemli olan, kısa ritüelle hızlıca geri dönmek."
+        ],
+        "faq": [
+          {
+            "q": "Gün içinde çok fazla iş değiştirmek zorundaysam ne yapmalıyım?",
+            "a": "Benzer işleri bir araya toplamayı dene. Örneğin tüm mesajlara ve e-postalara belirli saatlerde bakmak, gün içindeki geçiş sayısını azaltır."
+          },
+          {
+            "q": "Kapanış notunu nereye yazmalıyım?",
+            "a": "Her zaman aynı yere: bir defter, telefonundaki tek bir not ya da Moda Gir'deki çalışma kartı. Notların tek yerde olması, onları sonra bulmanı kolaylaştırır."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people who switch tasks often during the day, who try to work between meetings or messages, and who cannot pull themselves together for a long time after 'just checking one message'. If you notice your mind is still on the previous topic when you move to a new task, this strategy is for you.",
+        "example": "Imagine you come out of a meeting and sit down straight away to write a report. Before you start, write a one-line closing note for the meeting: 'Meeting done; the only action is to send the budget on Friday.' This note tells your mind that the topic has been safely set aside.\nThen take a deep breath and write down only the first physical step of the report: 'Write the first sentence of the introduction.' Then start that step right away. Whenever your attention scatters during the day, repeat the same short ritual: closing note, breath, one next step.",
+        "mistakes": [
+          "Jumping into the new task without a transition: starting without closing the previous topic leaves part of your mind behind.",
+          "Making the closing note long: a single line is enough. Writing a long note can pull you back into that topic.",
+          "Blaming yourself when you get distracted: attention drifting is normal. What matters is coming back quickly with the short ritual."
+        ],
+        "faq": [
+          {
+            "q": "What if I have to switch tasks a lot during the day?",
+            "a": "Try grouping similar tasks together. For example, checking all messages and emails at set times reduces the number of switches during the day."
+          },
+          {
+            "q": "Where should I write the closing note?",
+            "a": "Always in the same place: a notebook, a single note on your phone or the work card in Taped In. Keeping notes in one place makes them easy to find later."
+          }
+        ]
+      }
+    },
+    "sureyi-sikistir-odagi-keskinlestir": {
+      "tr": {
+        "who": "Önlerinde bütün bir gün olduğu hâlde işleri yetiştiremeyenler, basit görevleri saatlerce uzatanlar ve teslim tarihi yaklaşınca birden hızlananlar için. 'Daha çok vaktim var' düşüncesiyle işi ertelediğini fark ediyorsan bu strateji tam sana göre.",
+        "example": "Bugün bir sunum taslağı hazırlayacaksın ve aklından 'buna bütün öğleden sonra lazım' diye geçiyor. Bu süreyi yarıya indir: Takviminde yalnızca 14.00–15.30 arasını bu işe ayır. Bitiş saatinden hemen sonraya bir toplantı, bir yürüyüş ya da bir arkadaşla görüşme gibi kaçırmak istemeyeceğin bir şey koy.\nOturum başladığında yalnızca bu bitiş çizgisine odaklan. Mükemmel olmayan ama tamamlanmış bir taslak, yarım kalmış kusursuz bir taslaktan daha değerlidir. Süre bitince işi bırak; eksikleri bir sonraki kısa oturuma not et.",
+        "mistakes": [
+          "Süreyi gerçekçi olmayacak kadar kısaltmak: Yarıya indirmek iyi bir başlangıçtır, ama işi imkânsız hâle getirecek bir süre seçme.",
+          "Bitiş çizgisini esnetmek: 'Beş dakika daha' demek, sınırın etkisini hemen ortadan kaldırır. Bitiş saatinden sonra gerçek bir plan koy.",
+          "Her işe bu yöntemi uygulamak: Derin düşünme gerektiren yaratıcı işlerde bazen daha geniş bir zaman gerekir. Yöntemi uzayıp giden işlerde kullan."
+        ],
+        "faq": [
+          {
+            "q": "İş süre bitince tamamlanmazsa ne olacak?",
+            "a": "Geldiğin yeri not et ve bir sonraki kısa oturumu planla. Çoğu zaman işin büyük kısmının bittiğini görürsün. Kalan kısım için yine net bir süre belirle."
+          },
+          {
+            "q": "Bu yöntem stres yaratmaz mı?",
+            "a": "Süre gerçekçi olduğunda stres değil, netlik yaratır. Kendini fazla baskı altında hissediyorsan süreyi biraz uzat; amaç kendini zorlamak değil, ucu açık zamanı sınırlamak."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people who cannot get things done even with a whole day ahead of them, who stretch simple tasks over hours, and who suddenly speed up as a deadline approaches. If you notice you put work off thinking 'I have plenty of time', this strategy is for you.",
+        "example": "Today you will prepare a presentation draft, and you are thinking 'this needs the whole afternoon'. Cut that time in half: block only 2:00–3:30 pm in your calendar for this task. Right after the end time, put something you will not want to miss, such as a meeting, a walk or catching up with a friend.\nWhen the session starts, focus only on that finish line. A draft that is not perfect but finished is worth more than a flawless draft left half done. When time is up, stop; note what is missing for the next short session.",
+        "mistakes": [
+          "Cutting the time unrealistically short: halving it is a good start, but do not pick a time that makes the task impossible.",
+          "Stretching the finish line: saying 'five more minutes' removes the effect of the limit at once. Put a real plan right after the end time.",
+          "Using this method for every task: creative work that needs deep thinking sometimes needs more room. Use the method on tasks that keep dragging on."
+        ],
+        "faq": [
+          {
+            "q": "What if the task is not finished when time runs out?",
+            "a": "Note where you got to and plan the next short session. Most of the time you will find most of the work is done. Set a clear time for the rest as well."
+          },
+          {
+            "q": "Won't this create stress?",
+            "a": "When the time is realistic, it creates clarity, not stress. If you feel too much pressure, lengthen the time a little; the goal is not to push yourself but to put a limit on open-ended time."
+          }
+        ]
+      }
+    },
+    "acik-donguleri-kapat-zeigarnik-etkisi": {
+      "tr": {
+        "who": "Çalışırken aklına sürekli alakasız işler gelenler, yarım kalmış görevleri düşünmekten önündeki işe odaklanamayanlar ve gece yatınca yapılacakları hatırlayıp uyuyamayanlar için. Zihninin bir köşesinin hep 'şunu da unutmayayım' dediğini hissediyorsan bu strateji sana göre.",
+        "example": "Çalışmaya oturmadan önce yanına bir kâğıt al ve 2 dakika boyunca aklındaki tüm yarım işleri yaz: aranacak bir kişi, ödenecek bir fatura, cevap verilmemiş bir mesaj, yarın alınacak bir şey. Sıralamaya ya da düzene dikkat etme, yalnızca yaz.\nArdından listede yalnızca bu oturumda yapacağın tek görevi seç ve yanına bir yıldız koy. Diğer her şeyin yanına 'oturumdan sonra' yaz. Çalışırken aklına yeni bir şey gelirse aynı kâğıda ekle ve işine dön. Oturum bitince listeye dönüp neyi ne zaman yapacağına karar ver.",
+        "mistakes": [
+          "Listeyi zihninde tutmaya çalışmak: Yarım işleri kâğıda dökmeden 'sonra hallederim' demek, onları arka planda açık bırakır.",
+          "Listeyi yazıp sonra hiç bakmamak: Zihnin ancak listeye güvendiğinde rahatlar. Oturum sonunda listeye mutlaka dön.",
+          "Listedeki her şeyi hemen yapmaya kalkmak: Amaç listeyi bitirmek değil, şu anki oturumda yalnızca tek işe odaklanmak."
+        ],
+        "faq": [
+          {
+            "q": "Kâğıda mı yazmalıyım, telefona mı?",
+            "a": "İkisi de olur. Telefon kullanıyorsan not uygulamasını açıp kapattıktan sonra başka uygulamalara geçmemeye dikkat et. Bu yüzden birçok kişi için kâğıt daha az dağıtıcıdır."
+          },
+          {
+            "q": "Liste çok uzarsa ne yapmalıyım?",
+            "a": "Uzun bir liste normaldir; önemli olan onu zihninden çıkarmak. Oturumdan sonra listeyi gözden geçirip bugün, bu hafta ve daha sonra olarak üçe ayırabilirsin."
+          }
+        ]
+      },
+      "en": {
+        "who": "For anyone who keeps thinking of unrelated tasks while working, who cannot focus on the task in front of them because of half-finished ones, and who lies awake at night remembering things to do. If a corner of your mind always seems to say 'don't forget this', this strategy is for you.",
+        "example": "Before you sit down to work, take a sheet of paper and spend 2 minutes writing down every unfinished task on your mind: a person to call, a bill to pay, an unanswered message, something to buy tomorrow. Do not worry about order or neatness; just write.\nThen choose the one task you will do in this session and put a star next to it. Write 'after the session' next to everything else. If something new comes to mind while you work, add it to the same paper and go back to your task. When the session ends, return to the list and decide what to do when.",
+        "mistakes": [
+          "Trying to keep the list in your head: saying 'I'll deal with it later' without writing unfinished tasks down keeps them open in the background.",
+          "Writing the list and never looking at it again: your mind only relaxes when it trusts the list. Always come back to it at the end of the session.",
+          "Trying to do everything on the list at once: the goal is not to finish the list but to focus on just one task in this session."
+        ],
+        "faq": [
+          {
+            "q": "Should I write on paper or on my phone?",
+            "a": "Either works. If you use your phone, be careful not to drift into other apps after closing the notes app. That is why paper is less distracting for many people."
+          },
+          {
+            "q": "What if the list gets very long?",
+            "a": "A long list is normal; what matters is getting it out of your head. After the session, you can review it and split it into today, this week and later."
+          }
+        ]
+      }
+    },
+    "dusunme-ve-uygulamayi-ayirma": {
+      "tr": {
+        "who": "Boş bir sayfaya ya da ekrana bakıp tıkananlar, yazı, tasarım ya da proje gibi hem düşünme hem üretme gerektiren işlerde çalışanlar için. Masaya oturduğunda neyi nasıl yapacağını o anda bulmaya çalışıyor ve sık sık duraksıyorsan bu strateji sana göre.",
+        "example": "Yarın bir blog yazısı yazacağını düşün. Masaya oturmadan önce telefonu cebine koy ve 10 dakikalık bir yürüyüşe çık ya da pencerenin önünde ekransız otur. Bu sürede yalnızca yazının kurgusunu düşün: Ne anlatacağım? Hangi sırayla? Okur yazıdan ne almalı?\nKafanda giriş, gelişme ve sonuç netleştiğinde masaya dön ve bunları üç kısa madde olarak yaz. Ardından yalnızca yazmaya odaklan; artık 'ne yazsam?' diye düşünmüyor, hazır olanı kâğıda döküyorsun.",
+        "mistakes": [
+          "Kurgu molasını telefonla geçirmek: Yürürken bildirimlere bakmak, düşünme zamanını dikkat dağınıklığına çevirir. Bu 10 dakika ekransız olmalı.",
+          "Her detayı zihinde çözmeye çalışmak: Ana hatların netleşmesi yeterli. Küçük ayrıntılar yazarken kendiliğinden oturur.",
+          "Kurguyu hiç not etmemek: Masaya döndüğünde ilk iş, kafandaki planı birkaç maddeyle yazmak olmalı; yoksa kolayca dağılır."
+        ],
+        "faq": [
+          {
+            "q": "Yürüyüşe çıkma imkânım yoksa ne yapmalıyım?",
+            "a": "Odanın içinde ya da koridorda kısa bir tur, pencerenin önünde oturmak ya da yalnızca gözlerini kapatıp düşünmek de işe yarar. Önemli olan ekrandan ve üretme baskısından birkaç dakika uzak kalmak."
+          },
+          {
+            "q": "Bu yöntem yalnızca yazarlar için mi?",
+            "a": "Hayır. Bir sunum, bir kod parçası, bir proje planı ya da bir e-posta için de işe yarar. Önce ne yapacağını düşün, sonra yap."
+          }
+        ]
+      },
+      "en": {
+        "who": "For anyone who freezes in front of a blank page or screen, and for people whose work, such as writing, design or projects, needs both thinking and making. If you try to work out what to do and how while sitting at your desk, and you keep pausing, this strategy is for you.",
+        "example": "Imagine you will write a blog post tomorrow. Before sitting down, put your phone in your pocket and go for a 10-minute walk, or sit by the window without a screen. During this time, think only about the structure of the post: what will I say, in what order, and what should the reader take away?\nWhen the opening, middle and ending are clear in your head, go back to your desk and write them down as three short bullet points. Then focus only on writing; you are no longer wondering 'what should I write?', you are putting down what is already ready.",
+        "mistakes": [
+          "Spending the thinking break on your phone: checking notifications while walking turns thinking time into distraction. These 10 minutes should be screen-free.",
+          "Trying to solve every detail in your head: getting the main outline clear is enough. Small details fall into place as you write.",
+          "Never writing the plan down: the first thing when you return to your desk should be writing the plan in a few bullet points; otherwise it scatters easily."
+        ],
+        "faq": [
+          {
+            "q": "What if I cannot go for a walk?",
+            "a": "A short lap around the room or hallway, sitting by the window or simply closing your eyes to think also works. What matters is staying away from the screen and the pressure to produce for a few minutes."
+          },
+          {
+            "q": "Is this method only for writers?",
+            "a": "No. It works for a presentation, a piece of code, a project plan or an email too. Think about what you will do first, then do it."
+          }
+        ]
+      }
+    },
+    "irade-enerjini-sabaha-sakla": {
+      "tr": {
+        "who": "Öğleden sonraları en basit işe bile başlayamayanlar, güne 'bugün ne yapsam?' diye düşünerek başlayanlar ve gün içinde küçük kararlar arasında yorulanlar için. En zor işlerini sürekli günün sonuna erteliyorsan bu strateji sana göre.",
+        "example": "Bu akşam yatmadan önce 5 dakika ayır. Yarın sabah yapacağın tek önemli işi seç ve bir kâğıda yaz. Gerekli dosyayı bilgisayarda aç bırak ya da çalışacağın defteri masanın ortasına koy. Masayı topla, telefonun şarj yerini çalışma alanının dışına taşı.\nSabah masaya oturduğunda düşünmen gereken hiçbir şey kalmamış olur: iş seçilmiş, malzeme hazır. İlk 90 dakikayı bu işe ver; e-postalar, mesajlar ve küçük kararlar bu sürenin sonrasına kalsın. Kıyafet ya da kahvaltı gibi rutin kararları da önceden sabitleyebilirsin.",
+        "mistakes": [
+          "Akşam hazırlığını atlamak: Sabah 'ne yapacağım' sorusunu yanıtlamak bile ilk enerjinin bir kısmını tüketir. Kararı bir gece önceden ver.",
+          "Güne e-postayla başlamak: E-postalar ve mesajlar, gün başlar başlamaz yeni kararlar üretir. Bunları ilk iş bloğundan sonraya bırak.",
+          "Sabah listesine birden fazla iş koymak: Amaç tek bir önemli işe odaklanmak. Liste uzadıkça yine seçim yapmak zorunda kalırsın."
+        ],
+        "faq": [
+          {
+            "q": "Sabahları çalışamıyorsam bu yöntem bana göre değil mi?",
+            "a": "Yöntemin özü saat değil, kararları önceden vermek. Hangi saatte çalışıyorsan, o oturumun işini ve hazırlığını bir önceki gün ya da birkaç saat öncesinden belirle."
+          },
+          {
+            "q": "Hangi kararları önceden sabitlemeliyim?",
+            "a": "Her gün tekrar eden ve önemli olmayan kararlar: ne giyeceğin, kahvaltıda ne yiyeceğin, işe hangi görevle başlayacağın. Bunları sabitlemek zihnini asıl işe saklar."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people who cannot start even the simplest task in the afternoon, who begin the day wondering 'what should I do today?', and who wear themselves out on small decisions during the day. If you keep pushing your hardest work to the end of the day, this strategy is for you.",
+        "example": "Set aside 5 minutes tonight before bed. Choose the one important task you will do tomorrow morning and write it on a piece of paper. Leave the file you need open on the computer, or put the notebook you will use in the middle of your desk. Tidy the desk and move your phone charger out of your work area.\nWhen you sit down in the morning, there is nothing left to decide: the task is chosen and the materials are ready. Give the first 90 minutes to this task; emails, messages and small decisions wait until after. You can also fix routine decisions such as clothes or breakfast in advance.",
+        "mistakes": [
+          "Skipping the evening preparation: even answering 'what will I do?' in the morning uses up some of your first energy. Decide the night before.",
+          "Starting the day with email: emails and messages create new decisions as soon as the day begins. Leave them until after the first work block.",
+          "Putting more than one task on the morning list: the goal is to focus on one important task. The longer the list, the more choosing you have to do again."
+        ],
+        "faq": [
+          {
+            "q": "If I cannot work in the mornings, is this method not for me?",
+            "a": "The heart of the method is not the time of day but deciding in advance. Whenever you work, set the task and the preparation for that session the day before or a few hours earlier."
+          },
+          {
+            "q": "Which decisions should I fix in advance?",
+            "a": "Decisions that repeat every day and do not matter much: what to wear, what to eat for breakfast, which task to start work with. Fixing them saves your mind for the real work."
+          }
+        ]
+      }
+    },
+    "dikkat-dagiticiya-20-saniye-engel-koy": {
+      "tr": {
+        "who": "İrade gücüyle telefonu bırakmaya çalışıp her seferinde yenilenler ve elinin farkında olmadan telefona uzandığını fark edenler için. Ders çalışırken ya da iş yaparken birkaç dakikada bir 'acaba ne olmuş?' diye ekrana bakıyorsan bu strateji sana göre.",
+        "example": "Bir çalışma oturumuna başlamadan önce telefonunu Rahatsız Etme moduna al ve yan odadaki bir çekmeceye ya da çantanın en dibine koy. Ona ulaşmak için kalkıp yürümen, çekmeceyi açman gerekmeli.\nAynı anda iyi alışkanlığın yolunu kolaylaştır: Çalışacağın defteri, kitabı ya da dosyayı masanın tam ortasında açık bırak. Böylece başlamak birkaç saniye, telefona ulaşmak ise yirmi saniyeden fazla sürer. 30 dakikalık oturumu başlat; telefona bakma isteği gelirse ne kadar zahmetli olduğunu hatırla ve işine dön.",
+        "mistakes": [
+          "Telefonu yalnızca ters çevirmek: Telefon hâlâ elinin altındaysa ulaşmak bir saniye sürer. Engel, gerçekten zahmet gerektirmeli.",
+          "Yalnızca kötü alışkanlığa engel koymak: Çalışma malzemesini hazırlamazsan başlamak da zor kalır. İki tarafı birlikte düzenle.",
+          "Bilgisayardaki dikkat dağıtıcıları unutmak: Telefonu uzaklaştırıp tarayıcıda sosyal medyayı açık bırakmak aynı sorunu yaratır. O sekmeleri de kapat."
+        ],
+        "faq": [
+          {
+            "q": "Telefonumu başka bir odaya koyamıyorsam ne yapmalıyım?",
+            "a": "Kapalı bir çantaya, bir kutuya ya da arkanda kalan bir rafa koy. Amaç tam olarak 20 saniye değil, telefona ulaşmanın düşünmeden yapılamayacak kadar zahmetli olması."
+          },
+          {
+            "q": "Bu yöntem bilgisayardaki uygulamalar için de işe yarar mı?",
+            "a": "Evet. Dikkat dağıtıcı sitelerden çıkış yapmak, kısayollarını kaldırmak ya da sekmeleri kapatmak, onlara ulaşmayı birkaç adım uzatır ve aynı etkiyi verir."
+          }
+        ]
+      },
+      "en": {
+        "who": "For anyone who tries to put the phone down through willpower and loses every time, and for people who notice their hand reaching for the phone without thinking. If you check the screen every few minutes while studying or working, wondering 'what's happened?', this strategy is for you.",
+        "example": "Before starting a work session, switch your phone to Do Not Disturb and put it in a drawer in the next room or at the bottom of your bag. Getting to it should mean standing up, walking and opening the drawer.\nAt the same time, make the good habit easier: leave the notebook, book or file you will work on open in the middle of your desk. That way starting takes a few seconds, while reaching the phone takes more than twenty. Start a 30-minute session; if the urge to check the phone comes, remember how much effort it would take and go back to your work.",
+        "mistakes": [
+          "Only turning the phone face down: if the phone is still within reach, getting to it takes a second. The barrier has to require real effort.",
+          "Putting a barrier only on the bad habit: if you do not prepare your work materials, starting stays hard too. Arrange both sides together.",
+          "Forgetting distractions on the computer: moving the phone away while leaving social media open in the browser creates the same problem. Close those tabs too."
+        ],
+        "faq": [
+          {
+            "q": "What if I cannot put my phone in another room?",
+            "a": "Put it in a closed bag, a box or on a shelf behind you. The point is not exactly 20 seconds, but making the phone too much effort to reach without thinking."
+          },
+          {
+            "q": "Does this work for apps on the computer too?",
+            "a": "Yes. Logging out of distracting sites, removing their shortcuts or closing their tabs adds a few steps to reaching them and has the same effect."
+          }
+        ]
+      }
+    },
+    "uc-dakikalik-tempolu-hareketle-odak-yakiti-pompala": {
+      "tr": {
+        "who": "Uzun süre oturduktan sonra zihni ağırlaşanlar, öğleden sonra enerjisi düşenler ve kahveye rağmen bir türlü açılamayanlar için. Saatlerce masada kalıp basit bir cümleyi bile toparlayamadığını fark ediyorsan bu strateji sana göre.",
+        "example": "Öğle yemeğinden sonra masaya döndüğünü ve gözlerinin kapanmaya başladığını düşün. Ekrana bakmaya devam etmek yerine ayağa kalk ve 3 dakika boyunca tempolu hareket et: yerinde hızlı yürüyüş, birkaç squat, kolları ve bacakları esneten hareketler. Kalp atışın hafifçe hızlansın, ama nefes nefese kalma.\nSüre bitince bir bardak su iç ve doğrudan masana dön. Önündeki işin ilk adımına hemen başla. Gün içinde enerjinin düştüğünü her hissettiğinde aynı 3 dakikalık hareketi tekrarlayabilirsin.",
+        "mistakes": [
+          "Hareketi fazla yoğun yapmak: Amaç antrenman değil, kısa bir canlanma. Seni yoracak kadar zorlama.",
+          "Hareketten sonra telefona dönmek: Hareketin ardından ilk iş masaya dönüp işe başlamak olmalı; yoksa kazandığın canlılık başka yere harcanır.",
+          "Yalnızca enerji tamamen bittiğinde kalkmak: Uzun oturumların arasına düzenli olarak kısa hareket molaları koymak daha etkilidir."
+        ],
+        "faq": [
+          {
+            "q": "Ofiste ya da kütüphanedeysem nasıl yapabilirim?",
+            "a": "Merdivenleri inip çıkmak, koridorda hızlı bir tur atmak ya da ayakta birkaç esneme hareketi yapmak da işe yarar. Herkesin önünde squat yapmana gerek yok."
+          },
+          {
+            "q": "Sağlık sorunum varsa yapmalı mıyım?",
+            "a": "Hareketi kendi durumuna göre hafiflet. Kalp, eklem ya da başka bir sağlık sorunun varsa hangi hareketlerin sana uygun olduğunu bir sağlık uzmanına danış."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people whose mind feels heavy after sitting for a long time, whose energy drops in the afternoon, and who still cannot wake up properly despite coffee. If you notice you have been at your desk for hours and cannot put together even a simple sentence, this strategy is for you.",
+        "example": "Imagine you are back at your desk after lunch and your eyes are starting to close. Instead of continuing to stare at the screen, stand up and move briskly for 3 minutes: fast walking on the spot, a few squats, movements that stretch your arms and legs. Let your heart rate rise slightly, but do not get out of breath.\nWhen the time is up, drink a glass of water and go straight back to your desk. Start the first step of your task right away. Whenever you feel your energy dropping during the day, you can repeat the same 3 minutes of movement.",
+        "mistakes": [
+          "Making the movement too intense: the goal is a short boost, not a workout. Do not push hard enough to tire yourself out.",
+          "Going back to your phone after moving: the first thing after moving should be returning to your desk and starting work; otherwise the energy you gained goes elsewhere.",
+          "Only getting up when your energy is completely gone: regular short movement breaks between long sessions work better."
+        ],
+        "faq": [
+          {
+            "q": "How can I do this in an office or a library?",
+            "a": "Walking up and down the stairs, a brisk lap of the corridor or a few standing stretches also work. You do not need to do squats in front of everyone."
+          },
+          {
+            "q": "Should I do it if I have a health condition?",
+            "a": "Make the movement gentler to suit you. If you have a heart, joint or other health condition, ask a health professional which movements are right for you."
+          }
+        ]
+      }
+    },
+    "zihnini-yoran-sesi-birak-isitsel-maskeleme": {
+      "tr": {
+        "who": "Kafede, ortak bir ofiste, yurtta ya da kalabalık bir evde çalışanlar ve çevredeki konuşmalara takılıp aynı paragrafı defalarca okuyanlar için. Çalışırken sözlü şarkı ya da podcast dinleyip odaklanamadığını fark ediyorsan da bu strateji sana göre.",
+        "example": "Yan odadan televizyon ve konuşma sesleri gelirken bir makale okuman gerektiğini düşün. Kulaklığını tak ve sözsüz bir yağmur sesi aç. Sesi, çevredeki konuşmaları bastıracak ama seni rahatsız etmeyecek bir seviyeye ayarla.\nBir süre sonra yağmur sesi arka planda bir duvar gibi kalır ve dışarıdaki konuşmaları daha az fark edersin. Saat tutmadan okumaya devam et. Ortam sessizleştiğinde sesi kısabilir ya da tamamen kapatabilirsin.",
+        "mistakes": [
+          "Sözlü müzik ya da podcast ile çalışmak: Anlaşılır kelimeler, okuma ve yazma gibi işlerde dikkatini bölebilir. Sözsüz sesler tercih et.",
+          "Sesi çok yüksek açmak: Gürültüyü bastırmak için sesi aşırı açmak kulaklarını yorar. Rahat bir seviyede tut.",
+          "Sesi sık sık değiştirmek: Her birkaç dakikada başka bir ses ya da şarkı aramak, kendi başına bir dikkat dağıtıcıdır. Bir ses seç ve onunla kal."
+        ],
+        "faq": [
+          {
+            "q": "Yağmur yerine başka bir ses kullanabilir miyim?",
+            "a": "Evet. Önemli olan sesin sözsüz ve tekdüze olması. Ateş çıtırtısı ya da benzer doğa sesleri de aynı amaçla kullanılabilir; Moda Gir uygulamasında yağmur ve ateş sesleri hazır bulunuyor."
+          },
+          {
+            "q": "Sessiz bir odada da kullanmalı mıyım?",
+            "a": "Gerek yok. Bu strateji, özellikle çevrede dikkat dağıtan konuşmalar ya da ani sesler olduğunda işe yarar. Sessizlikte rahat çalışıyorsan öyle devam et."
+          }
+        ]
+      },
+      "en": {
+        "who": "For anyone working in a café, a shared office, a dorm or a busy home, and for people who get caught on nearby conversations and read the same paragraph over and over. If you notice you cannot focus while listening to songs with lyrics or podcasts, this strategy is for you too.",
+        "example": "Imagine you need to read an article while TV and conversation drift in from the next room. Put on your headphones and play a wordless rain sound. Set the volume so it covers the nearby talk but does not bother you.\nAfter a while, the rain stays in the background like a wall, and you notice the conversations outside less. Keep reading without watching the clock. When things get quiet, you can turn the sound down or off.",
+        "mistakes": [
+          "Working with songs with lyrics or podcasts: understandable words can split your attention during tasks such as reading and writing. Choose wordless sounds.",
+          "Playing it too loud: turning the volume way up to drown out noise tires your ears. Keep it at a comfortable level.",
+          "Changing the sound often: searching for a different sound or song every few minutes is a distraction in itself. Pick one sound and stay with it."
+        ],
+        "faq": [
+          {
+            "q": "Can I use a different sound instead of rain?",
+            "a": "Yes. What matters is that the sound is wordless and steady. A crackling fire or similar nature sounds can serve the same purpose; the Taped In app has rain and fire sounds built in."
+          },
+          {
+            "q": "Should I use it in a quiet room too?",
+            "a": "There is no need. This strategy helps most when there are distracting conversations or sudden sounds around you. If you work comfortably in silence, keep doing that."
+          }
+        ]
+      }
+    },
+    "eger-o-zaman-tetikleyicisi-kur": {
+      "tr": {
+        "who": "'Bugün kesin yaparım' dediği işleri akşama, sonra ertesi güne bırakanlar ve yapılacaklar listesi sürekli uzayanlar için. Bir işi ne zaman ve nerede yapacağını belirlemeden yalnızca niyet olarak tutuyorsan bu strateji sana göre.",
+        "example": "Uzun zamandır ertelediğin bir işi düşün: örneğin bir başvuru formunu doldurmak. 'Bu hafta hallederim' yerine şu cümleyi kur: 'Eğer yarın sabah kahvemi masaya koyarsam, o zaman başvuru formunun ilk sayfasını açacağım.'\nArdından bu işi takviminde net bir saate yerleştir ve takvim notuna ilk fiziksel adımı yaz: 'Formu aç, kişisel bilgileri doldur.' Ertesi sabah kahveni masaya koyduğun an, ne yapacağını düşünmene gerek kalmaz; tetikleyici geldi, eylem belli.",
+        "mistakes": [
+          "Tetikleyiciyi belirsiz bırakmak: 'Boş vaktim olunca' bir tetikleyici değildir. Belirli bir saat, yer ya da her gün yaptığın bir eylem seç.",
+          "Eylemi fazla büyük tutmak: 'Projeyi bitireceğim' yerine 'dosyayı açıp ilk başlığı yazacağım' gibi küçük ve somut bir ilk adım seç.",
+          "Aynı anda çok fazla tetikleyici kurmak: Önce bir ya da iki önemli iş için başla. Çok fazla kural kolayca unutulur."
+        ],
+        "faq": [
+          {
+            "q": "İyi bir tetikleyici nasıl seçilir?",
+            "a": "Her gün zaten yaptığın ve kaçırmayacağın bir anı kullan: kahveni koymak, bilgisayarı açmak, öğle yemeğinden dönmek gibi. Yeni alışkanlığı bu sabit anın hemen arkasına bağla."
+          },
+          {
+            "q": "Tetikleyici geldiğinde yine başlamazsam ne olacak?",
+            "a": "Planı küçült. Genellikle sorun, eylemin hâlâ fazla büyük ya da belirsiz olmasıdır. İlk adımı iki dakikada yapılabilecek kadar küçült ve tekrar dene."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people who push 'I'll definitely do it today' tasks to the evening and then to the next day, and whose to-do list keeps getting longer. If you keep a task only as an intention, without deciding when and where you will do it, this strategy is for you.",
+        "example": "Think of a task you have been putting off for a long time, such as filling in an application form. Instead of 'I'll get to it this week', make this sentence: 'If I put my coffee on the desk tomorrow morning, then I will open the first page of the application form.'\nThen put the task at a specific time in your calendar and write the first physical step in the calendar note: 'Open the form, fill in personal details.' The next morning, the moment you put your coffee down, you do not need to think about what to do; the trigger has arrived and the action is clear.",
+        "mistakes": [
+          "Leaving the trigger vague: 'when I have free time' is not a trigger. Choose a specific time, place or something you do every day.",
+          "Making the action too big: instead of 'I'll finish the project', pick a small, concrete first step such as 'open the file and write the first heading'.",
+          "Setting up too many triggers at once: start with one or two important tasks. Too many rules are easily forgotten."
+        ],
+        "faq": [
+          {
+            "q": "How do I choose a good trigger?",
+            "a": "Use a moment you already go through every day and will not miss: putting your coffee down, turning on the computer, coming back from lunch. Attach the new habit right after that fixed moment."
+          },
+          {
+            "q": "What if the trigger comes and I still do not start?",
+            "a": "Shrink the plan. The problem is usually that the action is still too big or too vague. Make the first step small enough to do in two minutes and try again."
+          }
+        ]
+      }
+    },
+    "sesli-dusunerek-zihnindeki-sisi-dagit": {
+      "tr": {
+        "who": "Bir sorunu zihninde dakikalarca evirip çevirip somut bir adıma dönüştüremeyenler, karmaşık bir konuyu öğrenmeye çalışanlar ve ne yapacağını bildiği hâlde bir türlü başlayamayanlar için. Kafanın içinde aynı düşüncelerin döndüğünü hissediyorsan bu strateji sana göre.",
+        "example": "Bir rapor üzerinde çalışırken bir noktada takıldığını düşün. Ekrana bakıp düşünmeye devam etmek yerine, odada yüksek sesle ya da fısıltıyla sorunu sanki karşında bir arkadaşın varmış gibi anlat: 'Şu bölümde iki farklı veriyi karşılaştırmam gerekiyor ama hangisinin önce geleceğine karar veremiyorum, çünkü…'\nCümleleri kurarken çoğu zaman cevabın kendiliğinden belirdiğini fark edersin. Netleşen fikri tek cümleyle karta yaz ve doğrudan o adıma geç. Oturumun başında da aynı şeyi yapabilirsin: 'Şu an yalnızca şunu yapacağım ve bitince elimde şu olacak.'",
+        "mistakes": [
+          "Yalnızca içinden düşünmeye devam etmek: Yöntemin etkisi düşünceyi gerçekten kelimelere dökmekten gelir. Sesli söyle ya da yaz.",
+          "Uzun bir konuşmaya dönüştürmek: Amaç kendini dinlemek değil, sorunu birkaç cümlede netleştirmek. Kısa ve öz kal.",
+          "Netleşen fikri kaydetmemek: Sesli düşündükten sonra ortaya çıkan cümleyi hemen not et; yoksa birkaç dakika sonra yine bulanıklaşabilir."
+        ],
+        "faq": [
+          {
+            "q": "Yanımda başkaları varken nasıl yapabilirim?",
+            "a": "Fısıldayarak konuşabilir ya da düşünceni bir kâğıda tam cümlelerle yazabilirsin. Yazmak da düşünceyi kelimelere dökmeyi gerektirdiği için benzer bir netlik sağlar."
+          },
+          {
+            "q": "Bir nesneye anlatmak gerçekten işe yarar mı?",
+            "a": "Karşında kimse olmasa da, birine anlatıyormuş gibi konuşmak açıklamayı daha düzenli yapmanı sağlar. Bir fincana ya da bir oyuncağa anlatmak da olur; önemli olan anlatmak."
+          }
+        ]
+      },
+      "en": {
+        "who": "For anyone who turns a problem over in their head for minutes without turning it into a concrete step, people trying to learn a complex topic, and those who know what to do but still cannot start. If you feel the same thoughts circling in your head, this strategy is for you.",
+        "example": "Imagine you get stuck at some point while working on a report. Instead of staring at the screen and thinking, explain the problem out loud or in a whisper, as if a friend were sitting across from you: 'In this section I need to compare two different sets of data, but I can't decide which comes first, because…'\nAs you form the sentences, you will often notice the answer appearing on its own. Write the idea that became clear as one sentence on your card and move straight to that step. You can do the same at the start of a session: 'Right now I will only do this, and when I finish I will have this.'",
+        "mistakes": [
+          "Keeping on thinking silently: the effect comes from actually putting the thought into words. Say it out loud or write it.",
+          "Turning it into a long speech: the aim is not to listen to yourself but to make the problem clear in a few sentences. Keep it short.",
+          "Not recording the idea that became clear: note the sentence that comes out right away; otherwise it can blur again a few minutes later."
+        ],
+        "faq": [
+          {
+            "q": "How can I do this when other people are around?",
+            "a": "You can whisper, or write your thought on paper in full sentences. Writing also requires putting the thought into words, so it brings similar clarity."
+          },
+          {
+            "q": "Does explaining to an object really work?",
+            "a": "Even with no one in front of you, talking as if you were explaining to someone makes your explanation more orderly. Explaining to a mug or a toy works too; what matters is explaining."
+          }
+        ]
+      }
+    },
+    "telefonun-sessiz-varligi-beyin-gocu-etkisi": {
+      "tr": {
+        "who": "Telefonunu sessize alıp ekranı aşağı çevirerek masada tutanlar ve 'dokunmuyorum, o yüzden sorun yok' diye düşünenler için. Çalışırken telefonun orada olduğunu bilmek bile aklını kurcalıyorsa bu strateji sana göre.",
+        "example": "Bir sınav çalışması ya da önemli bir iş oturumuna başladığını düşün. Telefonunu masada ters çevirmek yerine Rahatsız Etme moduna al ve yan odaya, kapalı bir çekmeceye ya da kapısı kapalı bir çantaya bırak. Rahatsız Etme ayarında yalnızca en yakın bir iki kişinin aramalarına izin ver.\nMasana döndüğünde görüş alanında telefon olmadığından emin ol. Oturum boyunca bir şeyi kontrol etmek istersen bunu bir kâğıda not et ve molaya bırak. Oturum bittiğinde telefonu al ve notlarına bak.",
+        "mistakes": [
+          "Telefonu masada ters çevirmekle yetinmek: Telefon görüş alanında ya da elinin uzanabileceği yerdeyse, ona bakmasan da aklının bir köşesini meşgul eder.",
+          "Akıllı saatle bildirimleri almaya devam etmek: Telefonu uzaklaştırıp bilekte bildirim almak aynı bölünmeyi yaratır. Saatte de Rahatsız Etme'yi aç.",
+          "'Ya acil bir şey olursa?' kaygısıyla geri dönmek: Bunun için yalnızca belirli kişilerin aramalarına izin veren ayarı kullan."
+        ],
+        "faq": [
+          {
+            "q": "Telefonumu çalışırken bir uygulama için kullanmam gerekiyorsa ne yapmalıyım?",
+            "a": "Gerekli işi mümkünse bilgisayarda yap. Telefon şartsa, yalnızca o uygulamayı kullan ve işin bitince telefonu yeniden uzaklaştır."
+          },
+          {
+            "q": "Moda Gir neden diğer uygulamaları kilitlemiyor?",
+            "a": "Kilitli bir telefon bile masada durduğu sürece dikkati çeker. Bu yüzden Moda Gir, uygulamaları kilitlemek yerine Rahatsız Etme modu, fiziksel uzaklaştırma ve iOS Kestirme kilidiyle telefonu masadan tamamen ayırmayı hedefler."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people who silence their phone and keep it face down on the desk, thinking 'I'm not touching it, so it's fine'. If simply knowing the phone is there bothers you while you work, this strategy is for you.",
+        "example": "Imagine you are starting a study session or an important work session. Instead of turning your phone face down on the desk, switch on Do Not Disturb and leave it in the next room, in a closed drawer or in a zipped bag. In the Do Not Disturb settings, allow calls only from one or two of your closest people.\nWhen you return to your desk, make sure there is no phone in sight. If you want to check something during the session, write it on a piece of paper and leave it for the break. When the session ends, pick up the phone and go through your notes.",
+        "mistakes": [
+          "Settling for turning the phone face down on the desk: if the phone is in sight or within reach, it occupies a corner of your mind even when you do not look at it.",
+          "Still getting notifications on a smartwatch: moving the phone away while getting alerts on your wrist creates the same interruption. Turn on Do Not Disturb on the watch too.",
+          "Going back out of 'what if something urgent happens?': use the setting that allows calls only from specific people for that."
+        ],
+        "faq": [
+          {
+            "q": "What if I need to use my phone for an app while working?",
+            "a": "If possible, do that task on the computer. If the phone is a must, use only that app and move the phone away again when you are done."
+          },
+          {
+            "q": "Why doesn't Taped In lock other apps?",
+            "a": "Even a locked phone draws attention while it sits on the desk. That is why Taped In aims to separate the phone from your desk entirely with Do Not Disturb, physical distance and an iOS Shortcut lock, instead of locking apps."
+          }
+        ]
+      }
+    },
+    "gelecekteki-kendini-simdiden-bagla-on-taahhut": {
+      "tr": {
+        "who": "'Birazdan başlarım' dediği işleri günün sonuna sıkıştıranlar ve karar anı geldiğinde iradesinin hep kolay olanı seçtiğini fark edenler için. Planı yaparken kararlı olup uygulama zamanı geldiğinde vazgeçiyorsan bu strateji sana göre.",
+        "example": "Pazar akşamı, zihnin henüz berrakken haftanın bir çalışma saatini belirle: 'Salı akşam 19.00–20.30 arası sınavın ilk ünitesine çalışacağım.' Ardından o saatte elinin gidebileceği yolları şimdiden kapat: Salı akşamı için sosyal medya uygulamalarından çıkış yap, dizi platformunun şifresini bir arkadaşına geçici olarak ver ya da o saatte kütüphanede bir masa ayırt.\nBir arkadaşına 'Salı akşamı çalıştığımı sana fotoğrafla göstereceğim' diye söz vermek de bağlayıcılığı artırır. Salı akşamı geldiğinde pazarlık edecek bir şey kalmaz: karar çoktan verilmiş, kaçış yolları kapanmıştır.",
+        "mistakes": [
+          "Taahhüdü belirsiz bırakmak: 'Bu hafta daha çok çalışacağım' bağlayıcı değildir. Saati, işi ve kapatacağın dikkat dağıtıcıyı netleştir.",
+          "Kolayca geri alınabilecek bir engel koymak: Tek dokunuşla kaldırabileceğin bir sınır, zayıf anında hemen kaldırılır. Biraz zahmet gerektirsin.",
+          "Kendini aşırı cezalandıran kurallar koymak: Ön taahhüt seni sıkıştırmak için değil, desteklemek için var. Gerçekçi ve sürdürülebilir sınırlar seç."
+        ],
+        "faq": [
+          {
+            "q": "Başkasına söz vermek gerçekten gerekli mi?",
+            "a": "Şart değil, ama işe yarayabilir. Başka birinin bildiği bir söz, yalnızca kendine verdiğin sözden daha zor bozulur. Çalışma arkadaşı edinmek de benzer bir etki yaratır."
+          },
+          {
+            "q": "Taahhüdü bozarsam ne olacak?",
+            "a": "Kendini suçlamak yerine neyin işe yaramadığına bak. Belki saat uygun değildi ya da engel çok kolay kaldırılabiliyordu. Bir sonraki taahhüdü buna göre düzenle."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people who squeeze 'I'll start in a bit' tasks into the end of the day, and who notice their willpower always picks the easy option when the moment of decision comes. If you feel determined while making the plan but give up when it is time to act, this strategy is for you.",
+        "example": "On Sunday evening, while your mind is still clear, set a study time for the week: 'Tuesday evening from 7:00 to 8:30 pm I will study the first unit for the exam.' Then close off the paths your hand might reach for at that time: log out of social media apps for Tuesday evening, give the password for the streaming service to a friend for now, or book a table at the library for that time.\nPromising a friend 'I'll send you a photo of me studying on Tuesday evening' also makes the commitment stronger. When Tuesday evening comes, there is nothing left to bargain over: the decision has already been made and the escape routes are closed.",
+        "mistakes": [
+          "Leaving the commitment vague: 'I'll study more this week' does not bind you. Make the time, the task and the distraction you will shut off clear.",
+          "Using a barrier that is easy to undo: a limit you can lift with one tap gets lifted in your weakest moment. Make it take some effort.",
+          "Setting rules that punish you too hard: pre-commitment is there to support you, not to trap you. Choose realistic, sustainable limits."
+        ],
+        "faq": [
+          {
+            "q": "Do I really need to make a promise to someone else?",
+            "a": "It is not required, but it can help. A promise someone else knows about is harder to break than one you make only to yourself. Finding a study partner has a similar effect."
+          },
+          {
+            "q": "What if I break the commitment?",
+            "a": "Instead of blaming yourself, look at what did not work. Maybe the time was wrong, or the barrier was too easy to remove. Adjust your next commitment accordingly."
+          }
+        ]
+      }
+    },
+    "90-dakika-calis-20-dakika-dinlendir": {
+      "tr": {
+        "who": "Saatlerce masada oturup gün sonunda az iş çıkardığını fark edenler, yorulduğunda masadan kalkmadan telefonda gezinerek 'mola veren' ve öğleden sonra zihni tamamen bulanıklaşanlar için. Uzun çalışma günlerini daha az tükenerek geçirmek istiyorsan bu strateji sana göre.",
+        "example": "Sabah 09.30'da başlayan bir çalışma günü düşün. Takviminde 09.30–11.00 arasını tek bir önemli işe ayır ve hemen arkasına 11.00–11.20 arası 'ekransız mola' yaz. Bu 90 dakika boyunca yalnızca o işe odaklan; e-posta ve mesajlar bekleyebilir.\n11.00 olduğunda iş iyi gidiyor olsa bile kalk. Pencereden dışarı bak, kısa bir yürüyüş yap, su iç ya da gözlerini kapatıp otur; telefona ve haber sitelerine bakma. 20 dakika sonra masaya döndüğünde ikinci 90 dakikalık bloğa başla. Günde iki ya da üç böyle blok çoğu zaman yeterlidir.",
+        "mistakes": [
+          "Molayı telefonla geçirmek: Ekranda gezinmek gözlerini ve zihnini dinlendirmez. Mola gerçekten ekransız olmalı.",
+          "90 dakikayı mutlak kural sanmak: Bazı günler 60, bazı günler 100 dakikada yorulursun. Süreyi kendi enerjine göre ayarla.",
+          "Molayı atlayıp devam etmek: Yorgunluk birikir ve sonraki bloklar verimsizleşir. Kısa da olsa molayı ver."
+        ],
+        "faq": [
+          {
+            "q": "90 dakika boyunca hiç ara vermemeli miyim?",
+            "a": "Su içmek ya da gözlerini birkaç saniye uzağa çevirmek gibi çok kısa aralar sorun değil. Önemli olan, bu süre boyunca başka işlere ve dikkat dağıtıcılara geçmemek."
+          },
+          {
+            "q": "90 dakika benim için çok uzunsa ne yapmalıyım?",
+            "a": "Daha kısa bloklarla başla, örneğin 45 ya da 60 dakika. Odaklanma kapasiten arttıkça süreyi yavaş yavaş uzatabilirsin."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people who sit at their desk for hours and notice they got little done by the end of the day, who 'take a break' by scrolling on the phone without leaving the desk, and whose mind goes completely foggy in the afternoon. If you want to get through long work days with less burnout, this strategy is for you.",
+        "example": "Picture a work day that starts at 9:30 am. In your calendar, give 9:30 to 11:00 to one important task and right after it write 11:00 to 11:20 'screen-free break'. For those 90 minutes, focus only on that task; email and messages can wait.\nWhen 11:00 comes, get up even if the work is going well. Look out of the window, take a short walk, drink some water or sit with your eyes closed; do not look at your phone or news sites. When you return to your desk after 20 minutes, start the second 90-minute block. Two or three blocks like this a day are often enough.",
+        "mistakes": [
+          "Spending the break on your phone: scrolling on a screen does not rest your eyes or your mind. The break should be truly screen-free.",
+          "Treating 90 minutes as an absolute rule: some days you tire at 60 minutes, others at 100. Adjust the length to your own energy.",
+          "Skipping the break and carrying on: fatigue builds up and later blocks become less productive. Take the break, even a short one."
+        ],
+        "faq": [
+          {
+            "q": "Should I not stop at all during the 90 minutes?",
+            "a": "Very short pauses, such as drinking water or looking into the distance for a few seconds, are fine. What matters is not switching to other tasks or distractions during this time."
+          },
+          {
+            "q": "What if 90 minutes is too long for me?",
+            "a": "Start with shorter blocks, such as 45 or 60 minutes. As your ability to focus grows, you can slowly make them longer."
+          }
+        ]
+      }
+    },
+    "zihnini-kagida-aktararak-gorsel-hafizani-devreye-sok": {
+      "tr": {
+        "who": "Ekrandaki bir dokümana dakikalarca bakıp konuyu kafasında oturtamayanlar, karmaşık bir proje ya da ödev karşısında nereden başlayacağını bilemeyenler için. Düşüncelerin dağınık geliyor ve her şeyi aynı anda düşünüyorsan bu strateji sana göre.",
+        "example": "Bir sunum hazırlaman gerektiğini ve elinde birçok dağınık not olduğunu düşün. Ekranı 3 dakikalığına kapat, düz bir kâğıt ve kalem al. Kâğıda yalnızca üç kutu çiz ve her kutuya bir başlık yaz: örneğin 'Sorun', 'Çözüm', 'Sonraki adım'. Kutuların arasına oklar ekle.\nŞimdi işin iskeleti önünde. Kâğıdı masanın yanına koy ve ilk kutuya ait bölümle başla. Çalışırken tıkandığında yeniden ekrana dalmak yerine kâğıda dön, gerekirse yeni bir küçük şema çiz.",
+        "mistakes": [
+          "Kâğıda her şeyi yazmaya çalışmak: Amaç ayrıntılı bir metin değil, sade bir iskelet. Üç kutu ve birkaç kelime yeterli.",
+          "Güzel çizmeye uğraşmak: Şemanın düzgün görünmesi önemli değil. Kendi anlayacağın kadar basit tut.",
+          "Şemayı çizip kenara atmak: Kâğıdı çalışma boyunca görünür bir yerde tut ve takıldığında ona dön."
+        ],
+        "faq": [
+          {
+            "q": "Tablette kalemle çizmek de aynı işi görür mü?",
+            "a": "Elle çizmek önemli olduğu için tablette kalemle çizmek de işe yarayabilir. Yine de bildirimlerin ve diğer uygulamaların dikkatini dağıtmamasına dikkat et; düz kâğıt bu konuda daha güvenli."
+          },
+          {
+            "q": "Neden tam üç kutu?",
+            "a": "Üç kutu, bir işi başa, ortaya ve sona ayırmak için basit bir başlangıçtır. İşin doğası farklıysa dört ya da beş kutu da kullanabilirsin; amaç sade kalmak."
+          }
+        ]
+      },
+      "en": {
+        "who": "For anyone who stares at a document on screen for minutes without the topic settling in their head, and for people who do not know where to start on a complex project or assignment. If your thoughts feel scattered and you are thinking about everything at once, this strategy is for you.",
+        "example": "Imagine you need to prepare a presentation and you have lots of scattered notes. Close the screen for 3 minutes and take a plain sheet of paper and a pen. Draw just three boxes on the paper and write a heading in each: for example 'Problem', 'Solution', 'Next step'. Add arrows between the boxes.\nNow the skeleton of the work is in front of you. Put the paper beside your desk and start with the section for the first box. When you get stuck while working, go back to the paper instead of diving into the screen again, and draw a new small sketch if needed.",
+        "mistakes": [
+          "Trying to write everything on the paper: the goal is a simple skeleton, not a detailed text. Three boxes and a few words are enough.",
+          "Trying to draw nicely: it does not matter if the sketch looks neat. Keep it simple enough that you understand it.",
+          "Drawing the sketch and throwing it aside: keep the paper somewhere visible while you work and go back to it when you get stuck."
+        ],
+        "faq": [
+          {
+            "q": "Does drawing with a stylus on a tablet do the same job?",
+            "a": "Since drawing by hand is the key part, a stylus on a tablet can work too. Still, make sure notifications and other apps do not distract you; plain paper is safer in that respect."
+          },
+          {
+            "q": "Why exactly three boxes?",
+            "a": "Three boxes are a simple starting point for splitting a task into a beginning, middle and end. If the work is different, you can use four or five; the point is to keep it simple."
+          }
+        ]
+      }
+    },
+    "girdileri-kes-dusuncelerine-bosluk-ac-cevrimdisi-kurali": {
+      "tr": {
+        "who": "Gün boyu haber, mesaj ve sosyal medya akışıyla dolup kendi fikirlerini geliştirmekte zorlananlar, yazı, tasarım ya da strateji gibi özgün düşünce gerektiren işlerde çalışanlar için. Çalışırken aklına gelen her şeyi hemen internette aratıyorsan bu strateji sana göre.",
+        "example": "Bir makale taslağı yazacağını düşün. Başlamadan önce telefonunu uçak moduna al, bilgisayarda Wi-Fi'ı kapat ve yalnızca gerekli dosyaları açık bırak. Önüne bir 'sonra bak' kâğıdı koy.\nYazarken aklına bir soru gelirse ('Bu kavramın tam tanımı neydi?') aramak yerine kâğıda yaz ve devam et. 90 dakikalık çevrimdışı blok bittiğinde interneti aç ve kâğıttaki soruları 15 dakikalık tek bir pencerede toplu olarak araştır. Çoğu zaman bazı soruların artık önemli olmadığını görürsün.",
+        "mistakes": [
+          "Çevrimdışı bloğu çok uzun tutmakla başlamak: Hemen saatlerce bağlantısız kalmaya çalışmak zor gelebilir. Önce günde 30–60 dakikayla başla.",
+          "Merak ettiklerini not etmeden bastırmak: Soruları yazmazsan zihnin onları tutmaya çalışır. Kâğıda yaz ve rahatla.",
+          "Çevrimiçi pencereyi sınırsız bırakmak: Toplu arama zamanı da sınırlı olmalı; yoksa bir sorudan diğerine geçip saatler kaybedebilirsin."
+        ],
+        "faq": [
+          {
+            "q": "İşim internete bağlı kalmamı gerektiriyorsa ne yapmalıyım?",
+            "a": "Tamamen çevrimdışı olamıyorsan girdileri azalt: bildirimleri kapat, e-posta ve mesaj uygulamalarını kapat, yalnızca iş için gereken sekmeleri açık tut. Amaç dışarıdan gelen akışı kesmek."
+          },
+          {
+            "q": "Acil bir mesajı kaçırırsam ne olacak?",
+            "a": "Rahatsız Etme modunda belirli kişilerin aramalarına izin verebilirsin. Çoğu mesaj bir iki saat beklemekten zarar görmez; yakınlarına hangi saatlerde çevrimdışı olduğunu söylemek de yardımcı olur."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people who fill up all day on news, messages and social media feeds and struggle to develop their own ideas, and for anyone whose work, such as writing, design or strategy, needs original thinking. If you look up everything that comes to mind straight away while working, this strategy is for you.",
+        "example": "Imagine you are going to write an article draft. Before starting, put your phone in airplane mode, turn off Wi-Fi on the computer and keep only the files you need open. Put a 'look up later' sheet of paper in front of you.\nIf a question comes up while writing ('what was the exact definition of this concept?'), write it on the paper instead of searching and keep going. When the 90-minute offline block is over, turn the internet back on and research the questions on the paper together in a single 15-minute window. You will often find that some questions no longer matter.",
+        "mistakes": [
+          "Starting with very long offline blocks: trying to stay disconnected for hours right away can feel hard. Start with 30 to 60 minutes a day.",
+          "Pushing questions away without noting them: if you do not write them down, your mind tries to hold on to them. Write them on paper and relax.",
+          "Leaving the online window open-ended: the batch search time should be limited too; otherwise you can jump from one question to the next and lose hours."
+        ],
+        "faq": [
+          {
+            "q": "What if my work requires me to stay online?",
+            "a": "If you cannot go fully offline, cut down the inputs: turn off notifications, close email and messaging apps, and keep only the tabs you need for work. The aim is to stop the incoming stream."
+          },
+          {
+            "q": "What if I miss an urgent message?",
+            "a": "Do Not Disturb lets you allow calls from specific people. Most messages are not harmed by waiting an hour or two; telling the people close to you when you are offline also helps."
+          }
+        ]
+      }
+    },
+    "iyi-giderken-durma-teknigi": {
+      "tr": {
+        "who": "Bir işe başladığında tükenene kadar devam eden ve ertesi gün masaya oturmakta zorlananlar, yeni bir alışkanlık kurmaya çalışıp birkaç günde bırakanlar için. Büyük hedeflerin baskısıyla hiç başlayamıyorsan bu strateji sana göre.",
+        "example": "Her gün biraz roman yazmak istediğini düşün. İlk gün kendine saatlerce yazma hedefi koymak yerine yalnızca 5 dakikalık bir oturum başlat. Süre dolduğunda, cümleler akıyor ve bir sonraki sahnenin ne olacağını biliyor olsan bile dur.\nKalkmadan önce bir kâğıda yarın nereden devam edeceğini tek cümleyle yaz: 'Ayşe kapıyı açınca ne gördüğünü anlat.' Ertesi gün masaya oturduğunda ne yazacağını zaten bildiğin için başlamak kolaylaşır. Alışkanlık oturdukça süreyi yavaş yavaş artırabilirsin.",
+        "mistakes": [
+          "Çok iyi gidiyor diye devam etmek: Asıl nokta keyifliyken durmak. Tükenene kadar devam edersen ertesi güne başlama isteği azalır.",
+          "Bir sonraki adımı not etmemek: Durmadan önce yarın nereden başlayacağını yazmazsan ertesi gün yine 'nereden başlasam?' sorusuyla karşılaşırsın.",
+          "Kısa süreyi küçümsemek: 5 dakika önemsiz görünebilir, ama her gün masaya oturmak alışkanlığın kendisini kurar."
+        ],
+        "faq": [
+          {
+            "q": "Teslim tarihi yaklaşan bir işte de durmalı mıyım?",
+            "a": "Teslim baskısı varken daha uzun çalışman gerekebilir. Yine de oturumu tamamen tükenmiş olarak değil, bir sonraki adımı bilerek bitirmeye çalış; ertesi gün başlamak kolaylaşır."
+          },
+          {
+            "q": "5 dakika ne zaman yeterli olmaz?",
+            "a": "Alışkanlık oturduğunda ve masaya oturmak zor gelmediğinde süreyi artırabilirsin. Önemli olan, yeni süreyle de keyifli giderken durma ilkesini korumak."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people who keep going until they are drained once they start a task and then struggle to sit down the next day, and for those who try to build a new habit and drop it after a few days. If the pressure of big goals stops you from starting at all, this strategy is for you.",
+        "example": "Imagine you want to write some of a novel every day. On the first day, instead of setting yourself a goal of hours of writing, start a session of just 5 minutes. When the time is up, stop, even if the sentences are flowing and you know what the next scene will be.\nBefore getting up, write on a piece of paper in one sentence where you will continue tomorrow: 'Describe what Ayşe sees when she opens the door.' When you sit down the next day, starting is easier because you already know what to write. As the habit settles in, you can slowly make the session longer.",
+        "mistakes": [
+          "Carrying on because it is going so well: the whole point is to stop while it is enjoyable. If you keep going until you are drained, your wish to start the next day shrinks.",
+          "Not noting the next step: if you do not write down where to start tomorrow before stopping, you face 'where do I start?' again the next day.",
+          "Looking down on the short time: 5 minutes may seem trivial, but sitting down every day is what builds the habit itself."
+        ],
+        "faq": [
+          {
+            "q": "Should I stop even when a deadline is close?",
+            "a": "With a deadline, you may need to work longer. Still, try to end the session knowing the next step rather than completely drained; starting the next day becomes easier."
+          },
+          {
+            "q": "When is 5 minutes no longer enough?",
+            "a": "Once the habit is settled and sitting down no longer feels hard, you can make it longer. What matters is keeping the rule of stopping while it is going well with the new length too."
+          }
+        ]
+      }
+    },
+    "gozunu-uzaga-cevirerek-zihinsel-yorgunlugu-sifirla": {
+      "tr": {
+        "who": "Günün büyük bölümünü bilgisayar ya da telefon ekranına bakarak geçirenler, bir süre sonra gözleri yanan, başı ağırlaşan ve okuduğunu anlamakta zorlananlar için. Molalarını da telefon ekranında geçiriyorsan bu strateji sana göre.",
+        "example": "Bilgisayar başında bir rapor üzerinde çalıştığını ve 40 dakika geçtiğini düşün. Ekrandan başını kaldır ve pencereden dışarıya ya da odanın en uzak köşesine bak; en az 6 metre uzaktaki bir ağaca, binaya ya da gökyüzüne. 20 saniye boyunca bakışını orada tut ve gözlerinin gevşemesine izin ver.\nArdından birkaç kez rahatça göz kırp ve işine dön. Bu kısa molayı çalışma blokları arasında ya da her 20–30 dakikada bir tekrarlayabilirsin. Mola sırasında telefona bakma; gözünü yine yakın bir ekrana kilitlemiş olursun.",
+        "mistakes": [
+          "Molada telefona bakmak: Telefon da yakın bir ekran olduğu için gözler dinlenmez. Uzağa bakmak şart.",
+          "Uzak noktayı yeterince uzak seçmemek: Masanın karşısındaki duvar çoğu zaman yeterince uzak değildir. Pencereden dışarı ya da odanın en uzak köşesine bak.",
+          "Yalnızca gözler ağrıdığında yapmak: Kısa uzağa bakma aralarını düzenli olarak yapmak, yorgunluk birikmeden önce gözlerini rahatlatır."
+        ],
+        "faq": [
+          {
+            "q": "Penceresiz bir odada çalışıyorsam ne yapmalıyım?",
+            "a": "Odanın en uzak köşesine ya da koridorun ucuna bak. Mümkünse kısa bir süre için odadan çık ve uzak bir noktaya odaklan."
+          },
+          {
+            "q": "Gözlerimde sürekli ağrı ya da bulanık görme varsa bu yeterli mi?",
+            "a": "Bu yöntem bir dinlenme alışkanlığıdır, tedavi yerine geçmez. Gözlerinde süren ağrı, kuruluk ya da görme değişikliği varsa bir göz doktoruna başvur."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people who spend most of the day looking at a computer or phone screen, whose eyes start to burn after a while, whose head feels heavy and who find it hard to understand what they read. If you spend your breaks on your phone screen too, this strategy is for you.",
+        "example": "Imagine you are working on a report at your computer and 40 minutes have passed. Lift your head from the screen and look out of the window or at the far corner of the room: at a tree, a building or the sky at least 6 metres (20 feet) away. Keep your gaze there for 20 seconds and let your eyes relax.\nThen blink comfortably a few times and go back to work. You can repeat this short break between work blocks or every 20 to 30 minutes. Do not look at your phone during the break; that would lock your eyes onto a close screen again.",
+        "mistakes": [
+          "Looking at your phone during the break: the phone is a close screen too, so your eyes do not rest. Looking far away is essential.",
+          "Not choosing a point far enough away: the wall across from your desk is often not far enough. Look out of the window or at the farthest corner of the room.",
+          "Only doing it when your eyes hurt: doing short far-looking breaks regularly relaxes your eyes before fatigue builds up."
+        ],
+        "faq": [
+          {
+            "q": "What if I work in a room without a window?",
+            "a": "Look at the farthest corner of the room or the end of the corridor. If possible, step out of the room briefly and focus on a distant point."
+          },
+          {
+            "q": "Is this enough if I have constant eye pain or blurry vision?",
+            "a": "This method is a resting habit, not a treatment. If you have ongoing eye pain, dryness or changes in your vision, see an eye doctor."
+          }
+        ]
+      }
+    },
+    "gorevi-degil-zamanini-takvime-muhurle-zaman-bloklama": {
+      "tr": {
+        "who": "Yapılacaklar listesi uzadıkça en önemli işini sürekli erteleyenler, gün sonunda çok sayıda küçük işi bitirip asıl işe hiç dokunmadığını fark edenler için. Toplantılar ve gelen talepler gününü sürekli bölüyorsa bu strateji sana göre.",
+        "example": "Bu hafta bitirmen gereken önemli bir proje raporu olduğunu düşün. Listeye 'Raporu yaz' eklemek yerine takvimini aç ve yarın 10.00–11.00 arasına 'Derin Odak Bloğu: Rapor, giriş bölümü' adlı bir etkinlik oluştur. Bu bloğu bir toplantı gibi ele al ve o saate başka bir şey koyma.\nYarın 10.00 olduğunda listenin geri kalanını görmezden gel ve yalnızca raporun giriş bölümüyle ilgilen. 11.00'de blok bitince ne kadar ilerlediğine bak; iş bitmediyse bir sonraki bloğu takvime hemen ekle.",
+        "mistakes": [
+          "Bloğa birden fazla iş koymak: Bir blok, tek bir işe ayrılmalı. Birden fazla iş koyarsan yine aralarında seçim yapmak zorunda kalırsın.",
+          "Süreyi gerçekçi olmayan biçimde kısa tutmak: İşlerin çoğu tahmin ettiğimizden uzun sürer. Bloğa biraz pay bırak.",
+          "Bloğu kolayca başka işlere vermek: Bir başkası o saate toplantı istediğinde, mümkünse başka bir saat öner; bloğunu da bir randevu kadar ciddiye al."
+        ],
+        "faq": [
+          {
+            "q": "Gün içinde planlanmamış işler çıkarsa ne olacak?",
+            "a": "Takviminde gün içinde birkaç boş aralık bırak. Beklenmedik işler bu aralıklara yerleşir ve derin odak bloğun korunmuş olur."
+          },
+          {
+            "q": "Yapılacaklar listesini tamamen bırakmalı mıyım?",
+            "a": "Hayır. Liste işleri toplamak için iyi bir yer. Fark, önemli işleri listede bekletmek yerine takvimde belirli bir saate taşımak."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people who keep putting off their most important task as their to-do list grows, and who notice at the end of the day that they finished lots of small tasks but never touched the real one. If meetings and incoming requests keep breaking up your day, this strategy is for you.",
+        "example": "Imagine you have an important project report to finish this week. Instead of adding 'write the report' to your list, open your calendar and create an event called 'Deep Focus Block: report, introduction' tomorrow from 10:00 to 11:00. Treat this block like a meeting and put nothing else at that time.\nWhen 10:00 comes tomorrow, ignore the rest of the list and deal only with the report's introduction. When the block ends at 11:00, look at how far you got; if the work is not finished, add the next block to your calendar right away.",
+        "mistakes": [
+          "Putting more than one task in a block: a block should be for one task. If you put in several, you have to choose between them again.",
+          "Making the time unrealistically short: most tasks take longer than we expect. Leave some slack in the block.",
+          "Giving the block away easily: when someone asks for a meeting at that time, suggest another time if you can; take your block as seriously as an appointment."
+        ],
+        "faq": [
+          {
+            "q": "What if unplanned work comes up during the day?",
+            "a": "Leave a few empty slots in your calendar during the day. Unexpected tasks fit into those slots and your deep focus block stays protected."
+          },
+          {
+            "q": "Should I give up my to-do list completely?",
+            "a": "No. A list is a good place to collect tasks. The difference is moving important tasks to a specific time in your calendar instead of leaving them waiting on the list."
+          }
+        ]
+      }
+    },
+    "yeni-bir-uyaran-geldiginde-bes-dakika-bekle": {
+      "tr": {
+        "who": "Çalışırken aklına gelen her soruyu hemen aratanlar, işin ortasında farkında olmadan telefona ya da başka bir sekmeye geçenler için. 'Şuna bir bakayım' diyerek başlayıp dakikalarca başka yerlerde kaybolduğunu fark ediyorsan bu strateji sana göre.",
+        "example": "Bir ödev üzerinde çalışırken aklına birden geçen hafta izlediğin bir filmin oyuncusunun adı geldiğini düşün. Hemen aramak yerine masandaki 'Sonra Bak' kâğıdına tek kelime yaz: 'oyuncu'. Ardından kendine şunu söyle: '5 dakika daha çalışıp sonra bakacağım.'\n5 dakika sonra kâğıda baktığında o merakın büyük ölçüde geçtiğini görebilirsin. Hâlâ merak ediyorsan bir sonraki molaya bırak. Gün sonunda kâğıttaki maddeleri toplu olarak gözden geçir; çoğunun artık önemli olmadığını fark edeceksin.",
+        "mistakes": [
+          "Dürtüyü tamamen yasaklamaya çalışmak: 'Asla bakmayacağım' demek direnci artırır. 'Sonra bakacağım' demek daha kolay sürdürülür.",
+          "Not almadan ertelemek: Merakını bir yere yazmazsan zihnin onu hatırlamaya çalışır ve dikkatin yine bölünür.",
+          "5 dakika sonra hemen dürtüye dönmek: Amaç ertelenen şeye bakmak değil, dalganın geçmesini beklemek. Hâlâ önemliyse molada bak."
+        ],
+        "faq": [
+          {
+            "q": "Gerçekten önemli bir şey aklıma gelirse ne yapmalıyım?",
+            "a": "Onu da kâğıda yaz. Önemli şeyler birkaç dakika sonra da önemli olacaktır. Gerçekten acil bir durumsa elbette bekleme; bu yöntem gündelik merak ve dürtüler içindir."
+          },
+          {
+            "q": "Bu yöntem telefon bildirimleri için de geçerli mi?",
+            "a": "Evet. Bir bildirim sesi geldiğinde hemen bakmak yerine 5 dakika bekle. Daha da iyisi, çalışırken bildirimleri tamamen kapat; böylece dürtü baştan azalır."
+          }
+        ]
+      },
+      "en": {
+        "who": "For people who look up every question that comes to mind while working, and who switch to the phone or another tab mid-task without noticing. If you start with 'let me just check this' and realise you have been lost elsewhere for minutes, this strategy is for you.",
+        "example": "Imagine you are working on an assignment and suddenly the name of an actor from a film you watched last week pops into your head. Instead of searching right away, write one word on the 'Check Later' sheet on your desk: 'actor'. Then tell yourself: 'I'll work 5 more minutes and then look.'\nWhen you check the sheet after 5 minutes, you may find the curiosity has mostly gone. If you still want to know, leave it for the next break. At the end of the day, go through the items on the sheet together; you will notice most of them no longer matter.",
+        "mistakes": [
+          "Trying to ban the urge completely: saying 'I will never look' increases resistance. 'I'll look later' is easier to keep up.",
+          "Putting it off without a note: if you do not write the thought down, your mind tries to remember it and your attention splits again.",
+          "Going straight back to the urge after 5 minutes: the goal is not to look at what you postponed but to wait for the wave to pass. If it still matters, look during a break."
+        ],
+        "faq": [
+          {
+            "q": "What if something truly important comes to mind?",
+            "a": "Write that down too. Important things will still be important a few minutes later. If it is a real emergency, of course do not wait; this method is for everyday curiosity and urges."
+          },
+          {
+            "q": "Does this work for phone notifications too?",
+            "a": "Yes. When a notification sound comes, wait 5 minutes instead of checking right away. Even better, turn notifications off completely while you work, so the urge is smaller from the start."
+          }
+        ]
+      }
+    }
+  }
+}

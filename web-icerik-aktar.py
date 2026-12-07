@@ -15,6 +15,40 @@ def load():
     articles = [a for a in json.loads((ROOT/'content/articles.json').read_text(encoding='utf-8'))['articles'] if not a.get('hidden')]
     return json.loads((ROOT/'content/strategies.json').read_text(encoding='utf-8'))['strategies'], articles
 
+# ---------------------------------------------------------------- uygulamalı rehber (yalnızca web)
+# web-rehber.json: dört adımın altına "kimler için, örnek, sık hatalar, sorular". Mobil içerik
+# (content/) değişmez; rehberi olmayan strateji sayfası eskisi gibi üretilir.
+# Açılır kapanır paneller (<details>): metin HTML'de durur, arama motorları ve yapay zekâ okur;
+# ziyaretçi yalnızca merak ettiği başlığı açar.
+GUIDE_LABELS = {
+    'tr': ('Kimler için?', 'Örnek: adım adım bir oturum', 'Sık yapılan hatalar', 'Sık sorulan sorular'),
+    'en': ('Who is it for?', 'A worked example', 'Common mistakes', 'Frequently asked questions'),
+}
+GUIDE_HEADING = {'tr': ('Daha derine in', 'Merak ettiğin başlığa dokun.'),
+                 'en': ('Go deeper', 'Tap a topic to open it.')}
+
+def load_guides():
+    path = ROOT/'web-rehber.json'
+    return json.loads(path.read_text(encoding='utf-8'))['strategies'] if path.exists() else {}
+
+GUIDES = load_guides()
+
+def guide_html(slug, lang):
+    g = (GUIDES.get(slug) or {}).get(lang)
+    if not g:
+        return ''
+    who, example, mistakes, faq = GUIDE_LABELS[lang]
+    panels = [(who, web.paragraphs(g['who'])), (example, web.paragraphs(g['example']))]
+    if g.get('mistakes'):
+        panels.append((mistakes, '<ul>' + ''.join(f'<li>{e(m)}</li>' for m in g['mistakes']) + '</ul>'))
+    if g.get('faq'):
+        panels.append((faq, ''.join(f'<h4>{e(x["q"])}</h4>{web.paragraphs(x["a"])}' for x in g['faq'])))
+    title, hint = GUIDE_HEADING[lang]
+    items = ''.join(f'<details class="guide-item"><summary><span class="guide-num" aria-hidden="true">{n:02d}</span>'
+                    f'<h3>{label}</h3></summary><div class="guide-body">{body}</div></details>'
+                    for n, (label, body) in enumerate(panels, 1))
+    return f'<section class="strategy-guide"><h2>{title}</h2><p class="guide-hint">{hint}</p>{items}</section>'
+
 def adapt(s):
     item = {**s, 'image':'', 'source':s['source']['note'], 'source_url':s['source'].get('url') or '', 'intents':', '.join(s['intents']), 'worksheet':'', 'ready':True}
     for key, step in s['steps'].items():
@@ -901,7 +935,7 @@ def en_strategy_page(s, related):
                 if action.get('type') == 'reflect':
                     body += '<p class="label">Ask yourself</p><ul>' + ''.join(f'<li>{e(q)}</li>' for q in action['prompts']) + '</ul>'
         steps.append(f'<section class="strategy-step"><h2>{e(step["title"])}</h2>{extra}{body}</section>')
-    content = '<div class="strategy-flow" role="group" aria-label="Strategy steps">' + ''.join(steps) + '</div>'
+    content = '<div class="strategy-flow" role="group" aria-label="Strategy steps">' + ''.join(steps) + '</div>' + guide_html(s['slug'], 'en')
     src = s.get('source') or {}
     if src.get('note') or src.get('url'):
         link = f'<p><a class="source-link" href="{e(src["url"])}" target="_blank" rel="noopener">{EN_SOURCE(src["url"])}</a></p>' if src.get('url') else ''
@@ -971,7 +1005,7 @@ def pages():
         output[path] = web.public_page(path,items)
     for s,item in zip(strategies,items):
         related = [x for x in items if x['id'] != item['id'] and x['category']==item['category']][:3]
-        html = web.article(item,related)
+        html = web.article(item,related,guide_html(s['slug'],'tr'))
         # Tek okuma sütunu: geri bağlantısı, başlık, özet ve dört adım aynı genişlik ve eksende.
         html = html.replace('<section class="section paper"><div class="wrap"><a class="action back" data-tape-intro',
                             '<section class="section paper"><div class="wrap strategy-read"><a class="action back" data-tape-intro', 1)
