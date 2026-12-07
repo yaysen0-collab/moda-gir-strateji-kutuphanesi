@@ -379,7 +379,9 @@ def quote_card(article, number, lang='tr'):
     photo = photo_path(article.get('cover'))  # kartlar kök dizindeki sayfalarda (index.html, en.html, icerikler.html)
     media, extra_class = '', ''
     if photo:
-        media = f'<img class="quote-photo" src="{photo}" alt="" loading="lazy" decoding="async"><span class="photo-shade" aria-hidden="true"></span>'
+        # width/height: hikâye fotoğraflarının gerçek boyutu (1400×1050, 4:3). CSS kartı zaten
+        # tamamen kaplatıyor (object-fit: cover); öznitelikler tarayıcıya en-boy oranını önceden bildirir.
+        media = f'<img class="quote-photo" src="{photo}" width="1400" height="1050" alt="" loading="lazy" decoding="async"><span class="photo-shade" aria-hidden="true"></span>'
         extra_class, ink, on_ink = ' has-photo', '#FFFFFF', c['deep']
     return (f'<article class="quote-card {size}{extra_class}" style="--q-deep:{c["deep"]};--q:{c["mid"]};--q-bright:{c["bright"]};--q-ink:{ink};--q-on-ink:{on_ink}">{media}'
             f'<div class="quote-head"><p class="quote-person"><strong>{e(article["person"])}</strong>{role}</p>'
