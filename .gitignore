@@ -38,3 +38,6 @@ npm-debug.log*
 # Firebase Hosting (web-hazirla.py çıktısı ve CLI önbelleği)
 hosting/
 .firebase/
+
+# İş planı ve müşteri paneli (yerelde kalır, repoya girmez)
+app/founder/
