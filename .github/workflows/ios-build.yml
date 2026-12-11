@@ -28,7 +28,7 @@ on:
   workflow_dispatch:
     inputs:
       upload:
-        description: "TestFlight'a yükle (kapalıysa yalnızca .ipa üretilir ve artifact olarak saklanır)"
+        description: "TestFlight'a yükle (kapalıysa yalnızca derleme denenir; repo public olduğu için .ipa artifact olarak saklanmaz)"
         type: boolean
         default: true
   push:
@@ -263,14 +263,6 @@ jobs:
             exit 1
           fi
           echo "Yüklendi. App Store Connect işlemeyi bitirince (genelde 5–30 dk) TestFlight'ta görünür."
-
-      - name: Keep the .ipa
-        uses: actions/upload-artifact@v4
-        with:
-          name: ModaGir-ipa-${{ github.run_number }}
-          path: ${{ env.IPA_PATH }}
-          retention-days: 14
-          if-no-files-found: ignore
 
       - name: Keep xcodebuild logs (on failure)
         if: failure()
