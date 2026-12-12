@@ -415,4 +415,5 @@ export default {
   "Vazgeç": "Cancelar",
   "Kasedi çıkar": "Sacar la cinta",
   "Odağa devam et": "Seguir concentrado",
+  "45 saniye boyunca sesi takip ettim.": "Seguí el sonido durante 45 segundos.",
 };

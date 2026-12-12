@@ -19,6 +19,23 @@ function fitText(ctx, text, maxWidth) {
   return `${cut.trimEnd()}…`;
 }
 
+/** The three slanted tape bars and the name, centred on the line `y`. */
+export function drawBrand(ctx, brand, left, y, display) {
+  [[0, 46, "#fff"], [26, 70, "#fff"], [52, 92, LIME]].forEach(([x, h, color]) => {
+    const top = y - h / 2;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(left + x + h * 0.3, top);
+    ctx.lineTo(left + x + h * 0.3 + 16, top);
+    ctx.lineTo(left + x + 16, top + h);
+    ctx.lineTo(left + x, top + h);
+    ctx.fill();
+  });
+  ctx.fillStyle = "#fff";
+  ctx.font = `700 64px ${display}`;
+  ctx.fillText(brand, left + 116, y + 22);
+}
+
 /**
  * @param {HTMLCanvasElement} canvas
  * @param {{ clock: string, startedAt: number, endedAt: number, title?: string }} session
@@ -36,20 +53,7 @@ export async function drawCard(canvas, { clock, startedAt, endedAt, title }, { b
   ctx.fillRect(0, 0, CARD_W, CARD_H);
   ctx.textBaseline = "alphabetic";
 
-  // The brand: the three slanted tape bars and the name.
-  [[0, 46, "#fff"], [26, 70, "#fff"], [52, 92, LIME]].forEach(([x, h, color]) => {
-    const y = 330 - h / 2;
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(PAD + x + h * 0.3, y);
-    ctx.lineTo(PAD + x + h * 0.3 + 16, y);
-    ctx.lineTo(PAD + x + 16, y + h);
-    ctx.lineTo(PAD + x, y + h);
-    ctx.fill();
-  });
-  ctx.fillStyle = "#fff";
-  ctx.font = `700 64px ${display}`;
-  ctx.fillText(brand, PAD + 116, 352);
+  drawBrand(ctx, brand, PAD, 330, display);
 
   const digitsTop = CARD_DIGITS.top * CARD_H;
   const digitsHeight = drawSegments(ctx, clock, PAD, digitsTop, inner);

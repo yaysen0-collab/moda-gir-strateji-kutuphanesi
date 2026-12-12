@@ -1037,6 +1037,7 @@ body.gaze-open { overflow: hidden; }
 .beat-facts > div { padding-top: 12px; border-top: 1px solid #ffffff26; }
 .beat-facts dd { margin: 0; color: #fff; font: 700 1.45rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
 .beat-facts dt { margin-top: 4px; color: #cfc8f5; font-size: .88rem; line-height: 1.35; }
+.beat-again [data-leave] { grid-column: 1 / -1; }
 .beat-message { display: grid; justify-items: center; gap: 12px; text-align: center; }
 .beat-message .beat-bars { height: 48px; }
 .beat-message .beat-bars i:nth-child(2n) { height: 24px; }

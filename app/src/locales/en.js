@@ -168,4 +168,5 @@ export default {
   "Vazgeç": "Cancel",
   "Kasedi çıkar": "Eject the tape",
   "Odağa devam et": "Keep focusing",
+  "45 saniye boyunca sesi takip ettim.": "I followed the sound for 45 seconds.",
 };

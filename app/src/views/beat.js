@@ -6,12 +6,14 @@
 // answered or the time to answer is over.
 // Sound, timing and scoring: tactile-beat.js. Only transform / opacity are animated.
 import { html, raw } from "../html.js";
-import { t } from "../i18n.js";
+import { lang, t } from "../i18n.js";
 import { articleBySlug } from "../content.js";
 import { formatClock } from "../timer.js";
 import { haptic, keepAwake } from "../device.js";
 import { back } from "../nav.js";
 import { LATE, REGULAR, TOTAL, dropAudio, findLag, judgeLast, prepareAudio, score, startRun } from "../tactile-beat.js";
+import { drawBeatCard } from "../beat-card.js";
+import { shareCard } from "../share-card.js";
 import { notFoundView } from "./not-found.js";
 
 // Under the pad: what the last tap was, so a missing green ring is never a riddle.
@@ -128,7 +130,8 @@ export function beatView(slug) {
         </div>`;
 
       const finish = () => {
-        const r = score(run.beats, taps, lag);
+        const { beats } = run;
+        const r = score(beats, taps, lag);
         const caught = new Set(r.matched.values());
         haptic("success");
         showPanel("done", html`
@@ -136,14 +139,39 @@ export function beatView(slug) {
             ${dial(TOTAL, Math.round(r.percent / 100 * TOTAL))}
             <h2 class="beat-score" tabindex="-1" aria-label="${t("%{n} Eşleşme", { n: r.percent })}"><b>${t("%{n}", { n: r.percent })}</b><span>${t("Eşleşme")}</span></h2>
           </div>
-          ${tape(raw(run.beats.map(beat => mark(beat, caught.has(beat) ? "hit" : "miss")).join("")))}
+          ${tape(raw(beats.map(beat => mark(beat, caught.has(beat) ? "hit" : "miss")).join("")))}
           <dl class="beat-facts">
             <div><dd>${r.hits} / ${r.total}</dd><dt>${t("ses yakalandı")}</dt></div>
             <div><dd>${r.missed}</dd><dt>${t("vuruş kaçtı")}</dt></div>
             <div><dd>${lag || r.reaction == null ? "—" : `${r.reaction} ms`}</dd><dt>${lag ? t("Kulaklık gecikmesi nedeniyle ölçülemedi") : t("ortalama tepki süresi")}</dt></div>
             <div><dd>${r.extra}</dd><dt>${t("erken ya da boş dokunuş")}</dt></div>
           </dl>
-          ${buttons(t("Tekrar Dene"))}`);
+          <div class="focus-controls beat-again">
+            <button type="button" class="button ghost" data-share disabled>${t("Paylaş")}</button>
+            <button type="button" class="button primary" data-again>${t("Tekrar Dene")}</button>
+            <button type="button" class="button ghost" data-leave>${t("Stratejiye Dön")}</button>
+          </div>
+          <p class="done-error" role="status" data-share-status></p>`);
+        offerCard({ ...r, reaction: lag ? null : r.reaction, beats, caught, at: Date.now() });
+      };
+
+      /** "Paylaş": the result as a picture, drawn beforehand so the tap itself opens the share sheet. */
+      const offerCard = result => {
+        const share = panel.querySelector("[data-share]");
+        const status = panel.querySelector("[data-share-status]");
+        const canvas = document.createElement("canvas");
+        drawBeatCard(canvas, result).then(() => { share.disabled = false; });
+        share.addEventListener("click", async () => {
+          share.disabled = true;
+          status.textContent = "";
+          haptic();
+          try {
+            await shareCard(canvas, lang === "tr" ? "moda-gir-ritim.png" : "taped-in-rhythm.png");
+          } catch {
+            status.textContent = t("Paylaşım ekranı açılamadı. Yeniden dene.");
+          }
+          share.disabled = false;
+        });
       };
 
       const message = (title, text, label) => html`
