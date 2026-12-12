@@ -113,4 +113,31 @@ export default {
 
   // ---------------------------------------------------------------- web showcase (web-funnel.js)
   "Bu Stratejiyi Moda Gir Uygulamasında Dene": "Try This Strategy in the Taped In App",  "Tek dokunuşla Rahatsız Etme moduna geçmek, çalışma kartlarını kullanmak ve odak ritüelini başlatmak için iOS uygulamasını indir.":    "Download the iOS app to turn on Do Not Disturb in one tap, use the worksheet cards and start your focus ritual.",
-  "App Store'da Aç": "Open in the App Store",  "iOS · ücretsiz indir": "iOS · free download",  "Uygulamada Dene": "Get the App",  "iOS uygulaması · indirme bağlantısı": "iOS app · download link",  "[Moda Gir] iOS uygulaması çıkınca haber ver": "[Taped In] Let me know when the iOS app is out",  "iOS uygulaması yakında · çıkınca haber al": "iOS app coming soon · get notified",  "Tek dokunuşla Rahatsız Etme": "One-tap Do Not Disturb",  "Çalışma kartları & notlar": "Worksheet cards & notes",  "Kasetli odak ritüeli": "Cassette focus ritual",  "Moda Gir iOS uygulamasında": "In the Taped In iOS app",  "Odak ritüeli iOS uygulamasında": "Focus ritual in the iOS app",  "Moda Gir uygulaması": "Taped In app",  "Bu bölüm Moda Gir uygulamasında": "This part lives in the Taped In app",  "Odak Ritüeli Moda Gir Uygulamasında": "The Focus Ritual Lives in the Taped In App",  "Stratejilere göz at": "Browse Strategies",};
+  "App Store'da Aç": "Open in the App Store",  "iOS · ücretsiz indir": "iOS · free download",  "Uygulamada Dene": "Get the App",  "iOS uygulaması · indirme bağlantısı": "iOS app · download link",  "[Moda Gir] iOS uygulaması çıkınca haber ver": "[Taped In] Let me know when the iOS app is out",  "iOS uygulaması yakında · çıkınca haber al": "iOS app coming soon · get notified",  "Tek dokunuşla Rahatsız Etme": "One-tap Do Not Disturb",  "Çalışma kartları & notlar": "Worksheet cards & notes",  "Kasetli odak ritüeli": "Cassette focus ritual",  "Moda Gir iOS uygulamasında": "In the Taped In iOS app",  "Odak ritüeli iOS uygulamasında": "Focus ritual in the iOS app",  "Moda Gir uygulaması": "Taped In app",  "Bu bölüm Moda Gir uygulamasında": "This part lives in the Taped In app",  "Odak Ritüeli Moda Gir Uygulamasında": "The Focus Ritual Lives in the Taped In App",  "Stratejilere göz at": "Browse Strategies",
+
+  // ---------------------------------------------------------------- rhythm exercise (views/beat.js)
+  "1. Aşama · Düzenli Ritim": "Stage 1 · Steady Rhythm",
+  "2. Aşama · Düzensiz Ritim — Sese Bağlı Kal": "Stage 2 · Irregular Rhythm — Stay with the Sound",
+  "Kalan süre": "Time left",
+  "Egzersizi kapat ve stratejiye dön": "Close the exercise and go back to the strategy",
+  "Tahmin etme; ritim değişse bile sesi duyduğun an dokun.": "Don't guess; even when the rhythm changes, tap the moment you hear the sound.",
+  "Sesi Duyunca Dokun": "Tap When You Hear It",
+  "Stratejiye Dön": "Back to the Strategy",
+  "Tekrar Dene": "Try Again",
+  "%{n} Eşleşme": "{n}% Match",
+  "Yakalanan vuruş": "Beats caught",
+  "{x} / {y} ses yakalandı": "{x} of {y} sounds",
+  "Kaçan vuruş": "Beats missed",
+  "{n} vuruş kaçtı": "{n} missed",
+  "Ortalama tepki süresi": "Average reaction time",
+  "Kulaklık gecikmesi nedeniyle ölçülemedi": "Not measured: headphone delay",
+  "Erken ya da boş dokunuş": "Early or empty taps",
+  "Egzersiz durdu": "Exercise stopped",
+  "Ses kesildiği ya da uygulamadan çıktığın için ölçüm yarım kaldı. Baştan başlayabilirsin.": "The sound was cut off or you left the app, so the measurement wasn't finished. You can start over.",
+  "Sesi aç ve başla": "Turn up the sound and start",
+  "Telefonunun sesini aç ya da kulaklığını tak. 45 saniye boyunca duyduğun her vuruşta dokun.": "Turn up your phone or put on headphones. For 45 seconds, tap on every beat you hear.",
+  "Başla": "Start",
+  "Ritim egzersizini başlat": "Start the rhythm exercise",
+  "45 sn · sesini aç": "45 sec · sound on",
+  "45 sn · tam ekran · sesini aç ya da kulaklık tak": "45 sec · full screen · sound on or headphones",
+};

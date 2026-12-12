@@ -70,6 +70,11 @@ Tam ekran görsel odak modu. Ekranı sakin bir şafak gölü manzarası kaplar (
 ```
 Hareket kaseti. Dene alanında tek bir düğme olarak görünür. Basınca tam ekran kaset sahnesi açılır (`#/hareket/<slug>`). Sahnede satır içi SVG bir insan silüeti yaklaşık 3 saniyelik döngüyle squat yapar, çevresinde nabız halkası atar. Altında `seconds` süreli (30–600 sn) geri sayım ve bant çubuğu vardır; geri sayım sahne açılınca başlar. Duraklat / Devam et, "Kasedi çıkar" ile stratejiye dönülür. Süre bitince titreşim verir. Açıkken ekran kararmaz. Görsel dosyası indirmez, yalnızca CSS `transform` / `opacity` animasyonu kullanır. "Azaltılmış hareket" ayarı açıksa figür sabit durur. `exercise`: şimdilik yalnızca `squat`.
 
+```json
+{"type": "tactile-beat", "label": "Ritim Egzersizini Başlat"}
+```
+İşitsel-taktil ritim egzersizi. Tam ekran sahne açılır (`#/ritim/<slug>`): 45 saniye boyunca "tik tak" çalar, kullanıcı sesi duyduğu an ortadaki büyük daireye dokunur. İlk 15 saniye saniyede bir vuruş, sonraki 30 saniye 0,55–1,65 sn arası değişen aralıklar (`app/src/tactile-beat.js`). Ses cihazda üretilir, dosya indirmez. Sesten sonraki 320 ms içindeki dokunuş eşleşme sayılır (düzenli ritmi izleyenler sesten çok az önce dokunduğu için 80 ms erken pay vardır); daha erken ya da boş dokunuşlar ayrı sayılır. Sonunda eşleşme oranı, yakalanan ve kaçan vuruş, ortalama tepki süresi görünür; sonuç hiçbir yere kaydedilmez. "×", ESC ve geri ile kapanır; ekrandan ya da uygulamadan çıkınca ses ve zamanlayıcılar tamamen durur. Süre ve aralıklar sabittir, ek ayar almaz. 1.3 sürümünden eski uygulamalar bu türü tanımaz ve stratejiyi göstermez.
+
 Bilinmeyen ya da yazım hatası olan alanlar doğrulamada hata verir. Yeni bir alan eklemek için önce `icerik-aktar.py` dosyasındaki şemayı güncelle ve `schemaVersion` değerini artır.
 
 # Özgün içerikler · `articles.json` (şema 1)

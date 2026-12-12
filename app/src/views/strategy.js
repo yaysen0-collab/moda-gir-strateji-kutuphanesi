@@ -10,6 +10,7 @@ import { deck, isAmbience, toggleAmbience } from "../cassette.js";
 import { SHORTCUT_NAME, quickSilence, quickSilenceState } from "../silence.js";
 import { closeGaze, openGaze } from "../gaze.js";
 import { SQUAT_FIGURE, moveMeta } from "../move.js";
+import { prepareAudio } from "../tactile-beat.js";
 import {
   AMBIENT_SOUNDS, ambientVolume, holdAmbient, isAmbientPaused, isPlaying, onAmbientChange, pauseAmbient,
   releaseAmbient, resumeAmbient, setAmbientVolume, startAmbient, stopAmbient,
@@ -121,6 +122,7 @@ function primaryAction(item, state) {
   const actions = item.steps.try.actions;
   const move = actions.find(a => a.type === "move");
   if (move) return { kind: "move", action: move, label: t("Hareket kasetini başlat"), meta: moveMeta(move) };
+  if (actions.some(a => a.type === "tactile-beat")) return { kind: "beat", label: t("Ritim egzersizini başlat"), meta: t("45 sn · sesini aç") };
   const focus = actions.find(a => a.type === "focus");
   if (focus) return { kind: "focus", action: focus, label: t("Odaklanmaya başla"), meta: focusMeta(focus) };
   if (actions.some(a => a.type === "silence")) return { kind: "silence", label: t("Rahatsız Etme'yi aç"), meta: t("Sayaç yok · telefonunu bırak") };
@@ -155,6 +157,14 @@ function secondaryActions(item, state, primaryKind) {
           <span class="try-focus-play" aria-hidden="true">▶</span>
           <span><strong>${action.label}</strong><small>${moveMeta(action)}</small></span>
           <span class="try-move-thumb" aria-hidden="true">${SQUAT_FIGURE}</span>
+        </button>`;
+    }
+    if (action.type === "tactile-beat") {
+      // Opens the full-screen tapping exercise (views/beat.js).
+      return html`
+        <button type="button" class="try-option try-focus try-beat" data-beat-open>
+          <span class="try-focus-play" aria-hidden="true">▶</span>
+          <span><strong>${action.label}</strong><small>${t("45 sn · tam ekran · sesini aç ya da kulaklık tak")}</small></span>
         </button>`;
     }
     if (action.type === "gaze") {
@@ -467,8 +477,14 @@ export function strategyView(slug, startStep = 1) {
       const openMove = () => { haptic(); app.navigate(`/hareket/${item.slug}`); };
       root.querySelector("[data-move-open]")?.addEventListener("click", openMove);
 
+      // Tapping exercise ("tactile-beat"): the sound is unlocked by this very tap.
+      const openBeat = () => { haptic(); prepareAudio(); app.navigate(`/ritim/${item.slug}`); };
+      root.querySelector("[data-beat-open]")?.addEventListener("click", openBeat);
+
       root.querySelector("[data-primary]")?.addEventListener("click", () => {
-        if (primary.kind === "move") {
+        if (primary.kind === "beat") {
+          openBeat();
+        } else if (primary.kind === "move") {
           openMove();
         } else if (primary.kind === "focus") {
           startFocus();

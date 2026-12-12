@@ -973,6 +973,42 @@ body.gaze-open { overflow: hidden; }
 .move-ring { animation-name: move-pulse; animation-timing-function: ease-out; }
 .move-ring-late { animation-delay: 1.5s; }
 /* Ayakta (0%, 100%) → aşağıda kısa bekleme (45–55%): diz öne, kalça geri, gövde öne eğik, kollar ileri. */
+/* ---------------------------------------------------------------- ritim egzersizi ("tactile-beat")
+   Tam ekran dokunma sahnesi (views/beat.js): üstte süre ve aşama, ortada tek büyük daire.
+   Ses dalgası (.beat-wave) ve lime eşleşme halkası (.beat-glow) yalnızca transform / opacity ile oynar. */
+.reader .flow-try .try-option.try-beat { background: #bef264; border: 2px solid #141c07; color: #141c07; }
+.reader .flow-try .try-beat .try-focus-play { background: #141c07; color: #bef264; }
+.reader .flow-try .try-beat small { color: #141c07; opacity: .8; }
+.beat-screen { background: #1c1539; gap: 12px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.beat-screen [hidden] { display: none; }
+.beat-top { align-items: start; }
+.beat-top .beat-status { grid-column: 2; grid-row: 1; padding-top: 6px; }
+.beat-clock { font-size: clamp(2.6rem, 13vw, 3.4rem); }
+.beat-phase { margin-top: 8px; color: #bef264; font-size: .95rem; font-weight: 700; line-height: 1.35; min-height: 2.7em; text-wrap: balance; }
+.beat-stage { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.beat-reminder { max-width: 32ch; color: #ddd8fb; font-size: 1rem; line-height: 1.5; text-align: center; text-wrap: balance; }
+.beat-pad-wrap { position: relative; display: grid; width: min(230px, 60vw); aspect-ratio: 1; margin: auto; }
+.beat-pad-wrap > * { grid-area: 1 / 1; border-radius: 50%; }
+.beat-pad {
+  width: 100%; height: 100%; padding: 24px; border: 1.5px solid #ffffff3d; background: #281e4b; color: #fff;
+  font: 700 1.2rem/1.3 var(--sans); cursor: pointer; touch-action: none; will-change: transform; -webkit-tap-highlight-color: transparent;
+}
+.beat-pad:focus { outline: none; }
+.beat-pad:focus-visible { outline: 2px solid #ffffff80; outline-offset: 14px; }
+.beat-wave, .beat-glow { pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.beat-wave { border: 2px solid #c3b4ff; }
+.beat-glow { z-index: 1; border: 4px solid #bef264; box-shadow: 0 0 28px 4px #bef26480; }
+.beat-panel { width: 100%; max-width: 440px; margin: auto; display: grid; gap: 20px; }
+.beat-card { padding: 26px 20px; border: 1px solid #ffffff26; border-radius: var(--radius); background: #281e4b; text-align: center; }
+.beat-card h2 { font: 700 1.5rem/1.2 var(--display); }
+.beat-card h2:focus { outline: none; }
+.beat-card h2 + p { margin-top: 10px; color: #ddd8fb; line-height: 1.5; }
+.beat-card .beat-score { color: #bef264; font-size: clamp(2.1rem, 10.5vw, 3rem); line-height: 1.05; letter-spacing: -.02em; }
+.beat-facts { margin: 22px 0 0; text-align: left; }
+.beat-facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-top: 1px solid #ffffff1f; }
+.beat-facts dt { color: #c9c2f2; font-size: .9rem; }
+.beat-facts dd { margin: 0; color: #fff; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+
 @keyframes move-shin  { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(30deg); } }
 @keyframes move-thigh { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(-108deg); } }
 @keyframes move-torso { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(110deg); } }

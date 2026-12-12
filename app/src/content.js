@@ -130,6 +130,7 @@ const action = a => isObject(a) && str(a.label) && Object.hasOwn(ACTIONS, a.type
 
 function validStrategy(s) {
   return isObject(s) && str(s.id) && SLUG.test(s.slug) && str(s.title) && text(s.summary)
+  "tactile-beat": () => true,
     && Object.hasOwn(CATEGORIES, s.category) && num(s.minutes) && optText(s.person) && optColor(s.accentColor)
     && Array.isArray(s.intents) && s.intents.every(text) && source(s.source)
     && (s.cover == null || (isObject(s.cover) && str(s.cover.src)))

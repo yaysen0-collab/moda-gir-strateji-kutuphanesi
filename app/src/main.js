@@ -19,6 +19,7 @@ import { articlesView } from "./views/articles.js";
 import { articleView } from "./views/article.js";
 import { focusView } from "./views/focus.js";
 import { moveView } from "./views/move.js";
+import { beatView } from "./views/beat.js";
 import { aboutView } from "./views/about.js";
 import { remindersView } from "./views/reminders.js";
 import { refreshContent, strategyOfDay } from "./content.js";
@@ -38,11 +39,12 @@ const ROUTES = [
   [/^\/strateji\/([a-z0-9-]+)(?:\/([1-4]))?$/, (slug, step) => strategyView(slug, Number(step ?? 1))],
   [/^\/icerikler$/, params => articlesView(params)],
   [/^\/icerik\/([a-z0-9-]+)$/, slug => articleView(slug)],
-  // Focus session, Do Not Disturb setup and the movement tape exist only in the iOS app;
+  // Focus session, Do Not Disturb setup, the movement tape and the tapping exercise exist only in the iOS app;
   // in a browser these addresses show the "Moda Gir uygulamasında dene" screen instead.
   [/^\/odak$/, () => (webShowcase ? appOnlyView() : focusView())],
   [/^\/odak\/sessiz$/, () => (webShowcase ? appOnlyView() : silenceSetupView())],
   [/^\/hareket\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: t("Stratejiye dön") }) : moveView(slug))],
+  [/^\/ritim\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: t("Stratejiye dön") }) : beatView(slug))],
   // Daily reminder and Siri / lock screen shortcut (iPhone); the web shows the app card.
   [/^\/hatirlatici$/, () => (webShowcase ? appOnlyView() : remindersView())],
   // The daily reminder and the "Moda Gir" Siri shortcut land here: today's strategy, at its Dene step.

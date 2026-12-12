@@ -114,8 +114,11 @@ def validate_action(action, where):
         keys(action, where, ("type", "label", "exercise", "seconds"))
         check(action["exercise"] in MOVE_EXERCISES, f"{where}.exercise", f"{', '.join(sorted(MOVE_EXERCISES))} olmalı.")
         integer(action["seconds"], f"{where}.seconds", 30, 600)
+    elif kind == "tactile-beat":
+        # Tam ekran ritim egzersizi: 45 sn "tik tak", sesi duyunca dokunma, sonunda eşleşme oranı.
+        keys(action, where, ("type", "label"))
     else:
-        raise Invalid(f"{where}.type: focus, calendar, reflect, silence, gaze, ambient veya move olmalı.")
+        raise Invalid(f"{where}.type: focus, calendar, reflect, silence, gaze, ambient, move veya tactile-beat olmalı.")
     text(action["label"], f"{where}.label", 60)
 
 
