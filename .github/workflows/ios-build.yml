@@ -38,6 +38,10 @@ on:
         description: "Yalnızca Apple Watch önizlemesi: simülatörde derle, ekran görüntülerini artifact olarak sakla"
         type: boolean
         default: false
+      watch_dayaniklilik:
+        description: "Önizlemeye ek: sayacı başlat, beklet, yeniden aç (çökme testi)"
+        type: boolean
+        default: false
       durum:
         description: "Yalnızca son yüklemelerin TestFlight durumunu sor"
         type: boolean
@@ -421,13 +425,42 @@ jobs:
             xcrun simctl shutdown "$ID"
           done
 
+      # The session is kept between launches: started for real, left running, then opened again, on the newest
+      # watchOS and on 8.5 (the closest to a Series 3 that a simulator can get).
+      - name: Start, wait and open again
+        if: ${{ inputs.watch_dayaniklilik == true }}
+        run: |
+          set -uo pipefail
+          B=com.modagir.app.watchkitapp
+          xcodebuild -downloadPlatform watchOS -buildVersion 8.5 2>&1 | tail -3 || true
+          xcrun simctl list runtimes | grep -i watch
+          OLD=$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform=="watchOS" and (.version|startswith("8.")))] | last | .identifier // empty')
+          NEW=$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform=="watchOS" and .isAvailable)] | last | .identifier')
+          run_on() {
+            local ID; ID=$(xcrun simctl create "dayanik-$1" "$2" "$3") || return 0
+            xcrun simctl bootstatus "$ID" -b > /dev/null; xcrun simctl install "$ID" "$WATCH_APP"
+            alive() { xcrun simctl spawn "$ID" launchctl list | grep -q "$B" && echo "$1: $2 -> CALISIYOR" || echo "$1: $2 -> KAPANMIS"; xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/ekran/dayanik-$1-$3.png" 2>/dev/null; }
+            for kind in acil sureli; do
+              xcrun simctl launch --terminate-running-process "$ID" $B -ekran "basla-$kind" tr; sleep 8; alive "$1" "$kind basladi" "$kind-1"
+              sleep 75; alive "$1" "$kind 80 sn sonra" "$kind-2"
+              xcrun simctl terminate "$ID" $B; sleep 3
+              xcrun simctl launch "$ID" $B; sleep 12; alive "$1" "$kind yeniden acildi" "$kind-3"
+              xcrun simctl terminate "$ID" $B
+            done
+            xcrun simctl shutdown "$ID"
+          }
+          [ -n "$OLD" ] && run_on eski com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-3-42mm "$OLD"
+          run_on yeni "$(xcrun simctl list runtimes -j | jq -r --arg r "$NEW" '[.runtimes[] | select(.identifier==$r) | .supportedDeviceTypes[]] | first | .identifier')" "$NEW"
+          for f in "$HOME"/Library/Logs/DiagnosticReports/ModaGirWatch*; do [ -e "$f" ] && { echo "COKME: $f"; cp "$f" "$RUNNER_TEMP/ekran/"; head -c 6000 "$f"; }; done
+          true
+
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: watch-ekranlari
           path: |
-            ${{ runner.temp }}/ekran/*.png
+            ${{ runner.temp }}/ekran/*
             ${{ runner.temp }}/xcodebuild-watch.log
           retention-days: 7
           if-no-files-found: ignore

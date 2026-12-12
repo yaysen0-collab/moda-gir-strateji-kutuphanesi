@@ -33,3 +33,14 @@ for item in get("builds", **{"filter[app]": app, "sort": "-uploadedDate", "limit
     a = item["attributes"]
     beta = get(f"builds/{item['id']}/buildBetaDetail")["data"] or {}
     print(" ", a["version"], a["uploadedDate"], a["processingState"], "encryption:", a["usesNonExemptEncryption"], (beta.get("attributes") if beta else None))
+
+# Crash reports testers shared. Only the exception and the crashed thread are printed, never who sent it.
+print("CRASHES")
+for item in get(f"apps/{app}/betaFeedbackCrashSubmissions", limit=5, sort="-createdDate")["data"]:
+    a = item["attributes"]
+    print("==", a.get("createdDate"), a.get("deviceModel"), a.get("osVersion"))
+    log = get(f"betaFeedbackCrashSubmissions/{item['id']}/crashLog")["data"]
+    lines = ((log or {}).get("attributes", {}).get("logText") or "").splitlines()
+    at = next((i for i, line in enumerate(lines) if "Crashed:" in line), None)
+    for line in [x for x in lines if x.startswith(("Process", "Version", "OS Version", "Exception", "Termination", "Triggered"))] + (lines[at:at + 30] if at is not None else []):
+        print("  ", line[:200])

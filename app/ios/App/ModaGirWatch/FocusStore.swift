@@ -233,6 +233,8 @@ final class FocusStore: NSObject, ObservableObject, WCSessionDelegate {
             asking = true
         case "durakladi": session = FocusSession(startedAt: now, minutes: 45, pausedSeconds: 1904)
         case "acil": session = FocusSession(startedAt: now.addingTimeInterval(-4062), minutes: 0, open: true)
+        case "basla-acil": startOpen()   // really started and saved: the next launch finds it running
+        case "basla-sureli": start(minutes: 25)
         case "bitti": result = FocusResult(seconds: 1500, completed: true)
         default: break
         }
