@@ -236,6 +236,37 @@
           }
         ]
       }
+    },
+    "ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec": {
+      "title": "Apaga el teléfono y retírate a tu rincón: crear sin oír el mundo",
+      "role": "Autor, educador y emprendedor",
+      "summary": "Un ritual para escribir libros: apagar por completo el teléfono y retirarse a unos pocos lugares favoritos, como un café, una biblioteca o un jardín, para silenciar el mundo exterior.",
+      "sections": [
+        {
+          "heading": "Descubre",
+          "body": "El autor, educador y emprendedor Ahmet Şerif İzgören tiene un ritual de dos pasos para escribir un libro: apagar el teléfono e ir a uno de los pocos lugares especiales donde le gusta trabajar. Sin sistemas complicados ni herramientas especiales: corta sus lazos con el mundo digital y se retira a un rincón reservado solo para escribir.\n“Cuando voy a escribir un libro, apago el teléfono móvil y voy a uno de los pocos lugares especiales donde me gusta trabajar, un café, una biblioteca o un jardín, y escribo allí sin oír nada de lo que me rodea”. — Ahmet Şerif İzgören"
+        },
+        {
+          "heading": "Comprende",
+          "body": "No en silencio, sino apagado del todo: dejar el teléfono en vibración o en silencio mantiene viva una pregunta en el fondo de la mente: “¿me habrá llegado una llamada o un mensaje?”. Al apagarlo por completo, Ahmet Şerif İzgören cierra la última puerta que el mundo digital tiene hacia la mente. Sin ninguna notificación por la que preguntarse, la atención ya no tiene por dónde escaparse.\nLugares condicionados para crear (concentración ligada al contexto): en lugar de intentar concentrarte cada día en la misma mesa desordenada, elegir 2 o 3 rincones reservados solo para crear, como un café, una biblioteca o un jardín, crea un poderoso umbral psicológico. En cuanto entras en ese rincón, tu mente sabe a qué has venido. Los sonidos y la gente dejan de ser ruido; la mente se vuelve hacia dentro y entra en un flujo tan profundo que ya no oyes lo que te rodea."
+        },
+        {
+          "heading": "Adapta",
+          "body": "Elige tus 2 o 3 “refugios creativos”: busca una mesa de biblioteca, un rincón tranquilo de un café o un lugar al aire libre, separado de tu rutina y de los espacios donde descansas, al que vayas solo para concentrarte y crear.\nApaga el teléfono al cruzar el umbral: en cuanto te sientes allí, no te conformes con el modo avión; si puedes, apágalo del todo, guárdalo en la bolsa y disfruta de un espacio sin lazos con el mundo exterior."
+        }
+      ],
+      "source": {
+        "note": "Ahmet Şerif İzgören — Autor, educador y emprendedor. Cita compartida con la aprobación de Ahmet Şerif İzgören."
+      },
+      "try": {
+        "title": "¿Qué puedes hacer hoy?",
+        "body": "Apaga el teléfono, retírate a tu rincón especial y concéntrate en una sola cosa sin oír lo que te rodea. Si inicias el temporizador en este teléfono, activa No molestar, déjalo boca abajo y no lo toques durante 45 minutos.",
+        "actions": [
+          {
+            "label": "Retírate a tu rincón (45 min)"
+          }
+        ]
+      }
     }
   }
 }

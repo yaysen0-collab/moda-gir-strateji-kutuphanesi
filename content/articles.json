@@ -348,6 +348,54 @@
       },
       "relatedStrategy": null,
       "sample": false
+    },
+    {
+      "id": "ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec",
+      "slug": "ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec",
+      "kind": "makale",
+      "title": "Telefonu Kapat, Özel Köşene Çekil: Çevreyi Duymadan Üretmek",
+      "person": "Ahmet Şerif İzgören",
+      "role": "Yazar, Eğitmen & Girişimci",
+      "summary": "Kitap yazarken cep telefonunu tamamen kapatıp kafe, kütüphane veya bahçe gibi sevdiği birkaç özel mekâna çekilerek dış dünyayı tamamen susturma ritüeli.",
+      "minutes": 3,
+      "accentColor": "#B45309",
+      "cover": {
+        "src": "kapaklar/hikaye-kutuphane-kosesi.webp",
+        "alt": "Kütüphanenin pencere kenarında boş bir koltuk ve küçük bir masa"
+      },
+      "sections": [
+        {
+          "heading": "Keşfet",
+          "body": "Yazar, eğitmen ve girişimci Ahmet Şerif İzgören'in kitap yazma ritüeli iki adımdan oluşuyor: telefonu kapatmak ve çalışmayı sevdiği birkaç özel yerden birine gitmek. Ne karmaşık bir sistem ne de özel bir araç var; dijital dünyayla bağını kesiyor ve yalnızca yazmaya ayırdığı köşesine çekiliyor.\n“Kitap yazacağımda, cep telefonumu kapatıp, bir kafe, kütüphane ya da bahçe, birkaç özel yerim var çalışmayı sevdiğim orada yazarım, çevreyi hiç duymam.” — Ahmet Şerif İzgören"
+        },
+        {
+          "heading": "Anla",
+          "body": "Sessize Almak Değil, Tamamen Kapatmak: Telefonu yalnızca titreşime veya sessize almak, zihnin arka planında sürekli “acaba bir arama ya da mesaj düştü mü?” beklentisini canlı tutar. Ahmet Şerif İzgören'in telefonu tamamen kapatma tercihi ise dijital dünyanın zihne uzanan son kapısını da kapatıyor. Merak edecek bir bildirim kalmayınca dikkatin sızacağı yer de kalmıyor.\nÜretime Şartlanmış Özel Mekânlar (Bağlama Bağlı Odak): Her gün aynı dağınık masada odaklanmaya çalışmak yerine kafe, kütüphane veya bahçe gibi yalnızca üretmeye ayrılmış 2–3 özel köşe belirlemek güçlü bir psikolojik eşik yaratır. O köşeye adım attığında zihnin ne için geldiğini bilir. Dışarıdaki sesler ve kalabalık gürültü olmaktan çıkar; zihin içe döner ve çevreyi duymayacak kadar derin bir akışa geçer."
+        },
+        {
+          "heading": "Kendine Uyarla",
+          "body": "Kendi 2–3 “üretim sığınağını” seç: Günlük rutininden ve dinlenme alanlarından ayrı, sadece derin odak ve üretim için gideceğin bir kütüphane masası, sakin bir kafe köşesi veya açık hava noktası belirle.\nEşikten geçerken telefonu kapat: O mekâna oturduğun an telefonu uçak moduna almakla yetinme; mümkünse tamamen kapatıp çantana kaldır ve dış dünyayla bağını kestiğin bu alanın tadını çıkar."
+        }
+      ],
+      "source": {
+        "note": "Ahmet Şerif İzgören — Yazar, Eğitmen & Girişimci. Alıntı Ahmet Şerif İzgören'in onayıyla paylaşılmıştır.",
+        "url": null
+      },
+      "try": {
+        "title": "Bugün ne yapabilirsin?",
+        "body": "Telefonu kapat, özel köşene çekil ve çevreyi duymadan sadece tek bir işe odaklan. Sayacı bu telefonda başlatacaksan onu Rahatsız Etme moduna al, yüzüstü bırak ve 45 dakika boyunca eline alma.",
+        "actions": [
+          {
+            "type": "focus",
+            "label": "Köşene Çekil (45 dk)",
+            "minutes": 45,
+            "silence": true,
+            "keepAwake": true
+          }
+        ]
+      },
+      "relatedStrategy": "odagini-tek-bir-mekana-muhurle-baglama-bagli-bellek",
+      "sample": false
     }
   ]
 }
