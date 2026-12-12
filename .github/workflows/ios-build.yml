@@ -96,6 +96,12 @@ jobs:
         working-directory: ${{ env.APP_DIR }}
         run: npm run build
 
+      # Rain and fire are played with the app's own code in real WebKit, with files served the way
+      # Capacitor serves them on an iPhone (a desktop browser can't show that difference).
+      - name: Check the rain and fire sounds in WebKit
+        working-directory: ${{ env.APP_DIR }}
+        run: swift ios/scripts/ses_testi.swift dist src/ambient.js
+
       - name: Capacitor sync (iOS)
         working-directory: ${{ env.APP_DIR }}
         run: npx cap sync ios

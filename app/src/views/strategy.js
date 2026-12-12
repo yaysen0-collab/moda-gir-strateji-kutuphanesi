@@ -419,8 +419,9 @@ export function strategyView(slug, startStep = 1) {
       };
       const unsubscribeAmbient = onAmbientChange(playing => showAmbient(playing && isPlaying(item.slug)));
       const playSound = () => {
-        if (startAmbient(item.slug, soundOf(item, ambientAction))) soundStartedAt = Date.now();
-        else ambientBox?.querySelector("[data-ambient-hint]")?.replaceChildren(t("Bu cihaz sesi oynatamıyor."));
+        const failed = () => ambientBox?.querySelector("[data-ambient-hint]")?.replaceChildren(t("Bu cihaz sesi oynatamıyor."));
+        if (startAmbient(item.slug, soundOf(item, ambientAction), failed)) soundStartedAt = Date.now();
+        else failed();
       };
       const toggleAmbientSound = () => {
         if (isPlaying(item.slug)) stopAmbient();
