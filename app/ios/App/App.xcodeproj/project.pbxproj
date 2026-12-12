@@ -30,6 +30,7 @@
 		C7A1C40000000000000000B2 /* FocusStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A1C40000000000000000A2 /* FocusStore.swift */; };
 		C7A1C40000000000000000B3 /* Segments.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A1C40000000000000000A3 /* Segments.swift */; };
 		C7A1C40000000000000000B9 /* Cassette.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A1C40000000000000000A9 /* Cassette.swift */; };
+		C7A1C40000000000000000BA /* Trail.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A1C40000000000000000AA /* Trail.swift */; };
 		C7A1C40000000000000000B4 /* Copy.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A1C40000000000000000A4 /* Copy.swift */; };
 		C7A1C40000000000000000B5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C7A1C40000000000000000A5 /* Assets.xcassets */; };
 		C7A1C40000000000000000B6 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C7A1C40000000000000000A6 /* InfoPlist.xcstrings */; };
@@ -112,6 +113,7 @@
 		C7A1C40000000000000000A2 /* FocusStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusStore.swift; sourceTree = "<group>"; };
 		C7A1C40000000000000000A3 /* Segments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Segments.swift; sourceTree = "<group>"; };
 		C7A1C40000000000000000A9 /* Cassette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cassette.swift; sourceTree = "<group>"; };
+		C7A1C40000000000000000AA /* Trail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trail.swift; sourceTree = "<group>"; };
 		C7A1C40000000000000000A4 /* Copy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Copy.swift; sourceTree = "<group>"; };
 		C7A1C40000000000000000A5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C7A1C40000000000000000A6 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
@@ -210,6 +212,7 @@
 				C7A1C40000000000000000A2 /* FocusStore.swift */,
 				C7A1C40000000000000000A3 /* Segments.swift */,
 				C7A1C40000000000000000A4 /* Copy.swift */,
+				C7A1C40000000000000000AA /* Trail.swift */,
 				C7A1C40000000000000000A9 /* Cassette.swift */,
 				C7A1C40000000000000000A5 /* Assets.xcassets */,
 				C7A1C40000000000000000A6 /* InfoPlist.xcstrings */,
@@ -393,6 +396,7 @@
 				C7A1C40000000000000000B2 /* FocusStore.swift in Sources */,
 				C7A1C40000000000000000B3 /* Segments.swift in Sources */,
 				C7A1C40000000000000000B4 /* Copy.swift in Sources */,
+				C7A1C40000000000000000BA /* Trail.swift in Sources */,
 				C7A1C40000000000000000B9 /* Cassette.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -575,7 +579,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				PRODUCT_BUNDLE_IDENTIFIER = com.modagir.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -598,7 +602,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.modagir.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
@@ -621,7 +625,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.modagir.app.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -646,7 +650,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.modagir.app.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -669,7 +673,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.modagir.app.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -694,7 +698,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.modagir.app.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;

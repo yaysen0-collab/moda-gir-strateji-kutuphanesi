@@ -15,10 +15,15 @@ private let softInk = Color(red: 207 / 255, green: 198 / 255, blue: 247 / 255) /
 
 @main
 struct ModaGirWatchApp: App {
-    @StateObject private var store = FocusStore.shared
+    @WKExtensionDelegateAdaptor(WatchDelegate.self) private var delegate
+    @StateObject private var store: FocusStore
+    @State private var safe: Bool
     @Environment(\.scenePhase) private var phase
 
     init() {
+        Trail.begin()
+        _safe = State(initialValue: Trail.safe)
+        _store = StateObject(wrappedValue: FocusStore.shared)
         #if DEBUG
         let words = ProcessInfo.processInfo.arguments
         if let i = words.firstIndex(of: "-ekran"), words.count > i + 2 { FocusStore.shared.show(words[i + 1], lang: words[i + 2]) }
@@ -28,7 +33,9 @@ struct ModaGirWatchApp: App {
     var body: some Scene {
         WindowGroup {
             Group {
-                if let session = store.session {
+                if safe {
+                    SafeView { safe = false; store.connect() }
+                } else if let session = store.session {
                     RunningView(session: session)
                 } else if let result = store.result {
                     DoneView(result: result)
@@ -37,8 +44,16 @@ struct ModaGirWatchApp: App {
                 }
             }
             .environmentObject(store)
+            .onAppear {
+                Trail.mark("ekran")
+                if !safe { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { store.connect() } }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 3) { Trail.opened() }
+            }
         }
-        .onChange(of: phase) { now in if now == .active { store.tick() } }
+        .onChange(of: phase) { now in
+            Trail.mark(now == .active ? "onde" : now == .inactive ? "bekliyor" : "arkada")
+            if now == .active { store.tick() }
+        }
     }
 }
 

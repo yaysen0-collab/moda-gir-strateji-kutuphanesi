@@ -41,14 +41,22 @@ final class FocusStore: NSObject, ObservableObject, WCSessionDelegate {
     @Published private(set) var lang = "en"
     private var changedAt: Double = 0 // ms; tells which device's news is newer
     private let defaults = UserDefaults.standard
+    private var linked = false
 
     override private init() {
         super.init()
         let device = String((Locale.preferredLanguages.first ?? "en").lowercased().prefix(2))
         lang = defaults.string(forKey: "lang") ?? (["tr", "es"].contains(device) ? device : "en")
         changedAt = defaults.double(forKey: "changedAt")
-        if let data = defaults.data(forKey: "session") { session = try? JSONDecoder().decode(FocusSession.self, from: data) }
-        guard WCSession.isSupported() else { return }
+        if !Trail.safe, let data = defaults.data(forKey: "session") { session = try? JSONDecoder().decode(FocusSession.self, from: data) }
+        Trail.mark("sayac")
+    }
+
+    /// After the first screen is up, so that the link can never hold up opening the app.
+    func connect() {
+        guard !linked, WCSession.isSupported() else { return }
+        linked = true
+        Trail.mark("baglanti")
         WCSession.default.delegate = self
         WCSession.default.activate()
     }
@@ -213,6 +221,7 @@ final class FocusStore: NSObject, ObservableObject, WCSessionDelegate {
     }
 
     func session(_ link: WCSession, activationDidCompleteWith state: WCSessionActivationState, error: Error?) {
+        DispatchQueue.main.async { Trail.mark("baglandi") }
         receive(link.receivedApplicationContext)
     }
     func session(_ link: WCSession, didReceiveApplicationContext context: [String: Any]) { receive(context) }

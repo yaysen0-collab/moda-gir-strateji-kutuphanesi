@@ -439,7 +439,7 @@ jobs:
           run_on() {
             local ID; ID=$(xcrun simctl create "dayanik-$1" "$2" "$3") || return 0
             xcrun simctl bootstatus "$ID" -b > /dev/null; xcrun simctl install "$ID" "$WATCH_APP"
-            alive() { xcrun simctl spawn "$ID" launchctl list | grep -q "$B" && echo "$1: $2 -> CALISIYOR" || echo "$1: $2 -> KAPANMIS"; xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/ekran/dayanik-$1-$3.png" 2>/dev/null; }
+            alive() { xcrun simctl spawn "$ID" launchctl list > "$RUNNER_TEMP/l.txt"; grep -q "$B" "$RUNNER_TEMP/l.txt" && echo "$1: $2 -> CALISIYOR" || echo "$1: $2 -> KAPANMIS"; xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/ekran/dayanik-$1-$3.png" 2>/dev/null; }
             for kind in acil sureli; do
               xcrun simctl launch --terminate-running-process "$ID" $B -ekran "basla-$kind" tr; sleep 8; alive "$1" "$kind basladi" "$kind-1"
               sleep 75; alive "$1" "$kind 80 sn sonra" "$kind-2"
