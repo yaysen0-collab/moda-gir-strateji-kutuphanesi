@@ -13,8 +13,9 @@ const MIN_GAP = 0.55;
 const MAX_GAP = 1.65;
 // How far from the sound a tap still counts. Hearing, deciding and touching takes 0.2–0.4 s, and
 // people who follow a steady beat naturally land a little before it. While the rhythm is irregular
-// there is nothing to follow, so an early tap there is a guess. Windows of two beats never overlap.
-const LATE = 0.42;
+// there is nothing to follow, so an early tap there is a guess.
+// A tap inside LATE after a sound is always a catch, never "early".
+const LATE = 0.45;
 const earlyFor = beat => (beat <= REGULAR ? 0.25 : 0.12);
 
 /** Beat times: 0, 1 … 15, then short steady runs alternating with irregular ones. */
@@ -40,37 +41,40 @@ export function makeBeats(random = Math.random) {
   }
 }
 
+/** Whether the tap falls in the window after a sound. `lag` only makes it longer, so it can never turn a catch into a miss. */
+const afterSound = (beats, tap, lag) => beats.some(beat => tap >= beat && tap <= beat + LATE + lag);
+
 /**
- * Pairs each beat with the first free tap in its window. `lag`: extra delay of the headphones (see findLag).
- * `matched`: tap index → beat it answered; `extra` = early or empty taps. Reaction time comes from the
- * irregular part only: in the steady part people move with the beat instead of reacting to it.
+ * Pairs each beat with one tap: the first free one after the sound, else one just before it.
+ * `lag`: extra delay of the headphones (see findLag). `matched`: tap index → beat it answered.
+ * `extra`: taps that belong to no sound (a second tap for the same sound is not held against anyone).
  */
 export function score(beats, taps, lag = 0) {
   const matched = new Map();
   const delays = [];
   for (const beat of beats) {
-    const index = taps.findIndex((tap, i) => !matched.has(i) && tap - lag >= beat - earlyFor(beat) && tap - lag <= beat + LATE);
-    if (index < 0) continue;
-    matched.set(index, beat);
-    if (beat > REGULAR && taps[index] - lag > beat) delays.push(taps[index] - lag - beat);
+    const free = (from, to) => taps.findIndex((tap, i) => !matched.has(i) && tap >= from && tap <= to);
+    let index = free(beat, beat + LATE + lag);
+    if (index >= 0) delays.push(Math.max(0, taps[index] - lag - beat));
+    else index = free(beat - earlyFor(beat), beat);
+    if (index >= 0) matched.set(index, beat);
   }
   const hits = matched.size;
   return {
-    matched, hits, total: beats.length, missed: beats.length - hits, extra: taps.length - hits,
+    matched, hits, total: beats.length, missed: beats.length - hits,
+    extra: taps.filter((tap, i) => !matched.has(i) && !afterSound(beats, tap, lag)).length,
     percent: Math.round((hits / beats.length) * 100),
     reaction: delays.length ? Math.round((delays.reduce((a, b) => a + b, 0) / delays.length) * 1000) : null,
   };
 }
 
-/** What happened to the last tap: "hit", "early" (before the sound, or a second tap) or "late". */
+/** What happened to the last tap: "hit", "early" or "late". */
 export function judgeLast(beats, taps, lag = 0) {
-  const { matched } = score(beats, taps, lag);
-  if (matched.has(taps.length - 1)) return "hit";
-  const at = taps.at(-1) - lag;
-  const previous = beats.findLast?.(beat => beat <= at) ?? beats.filter(beat => beat <= at).at(-1);
-  const next = beats.find(beat => beat > at) ?? Infinity;
-  const answered = [...matched.values()].includes(previous);
-  return previous != null && !answered && at - previous < next - at ? "late" : "early";
+  const tap = taps.at(-1);
+  if (afterSound(beats, tap, lag) || score(beats, taps, lag).matched.has(taps.length - 1)) return "hit";
+  const previous = beats.filter(beat => beat <= tap).at(-1) ?? -Infinity;
+  const next = beats.find(beat => beat > tap) ?? Infinity;
+  return tap - previous < next - tap ? "late" : "early";
 }
 
 /**
@@ -82,7 +86,7 @@ export function findLag(taps) {
   const steady = taps.filter(tap => tap > 0 && tap < REGULAR).slice(-4);
   if (steady.length < 4) return 0;
   const late = steady.map(tap => tap % 1).sort((a, b) => a - b);
-  if (late[0] < 0.34 || late[3] > 0.75 || late[3] - late[0] > 0.16) return 0;
+  if (late[0] < LATE || late[3] > 0.75 || late[3] - late[0] > 0.16) return 0;
   return (late[1] + late[2]) / 2 - 0.2;
 }
 
