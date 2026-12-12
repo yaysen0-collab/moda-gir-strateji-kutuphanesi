@@ -226,6 +226,15 @@
       ],
       "source": {
         "note": "Prof. Dr. Sultan Tarlacı — Department of Neurology & Department of Neuroscience, Üsküdar University Faculty of Medicine. Quote shared with Prof. Dr. Sultan Tarlacı's approval."
+      },
+      "try": {
+        "title": "What can you do today?",
+        "body": "On the screen that opens next, you'll see a large tapping area in the center. First you'll hear 'tick-tock' sounds at steady intervals; tap the area the moment you hear each one.\nAfter a while the sound will deliberately turn irregular and start arriving at random intervals. Don't try to guess the rhythm; stay with the sound and keep tapping on every beat you hear. When the time is up, you'll see how many beats you caught and how many you missed.",
+        "actions": [
+          {
+            "label": "Start the Rhythm Exercise"
+          }
+        ]
       }
     }
   }

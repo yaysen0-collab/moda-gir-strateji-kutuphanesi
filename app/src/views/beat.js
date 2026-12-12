@@ -1,13 +1,15 @@
-// Full-screen tapping exercise (the "tactile-beat" action, #/ritim/<slug>): a "tik tak" that starts
-// steady and then turns irregular, one big pad to tap when it sounds, and a short result.
+// Full-screen tapping exercise (the "tactile-beat" action of an article, #/ritim/<slug>): a "tik tak"
+// that starts steady and then turns irregular, one big pad to tap when it sounds, and a result.
+// Look: a watch dial with one mark per second around the pad, and a tape underneath on which every
+// sound leaves a mark once it has been heard (never before: the next one must not be predictable).
 // Sound, timing and scoring: tactile-beat.js. Only transform / opacity are animated.
-import { html } from "../html.js";
+import { html, raw } from "../html.js";
 import { t } from "../i18n.js";
-import { bySlug } from "../content.js";
+import { articleBySlug } from "../content.js";
 import { formatClock } from "../timer.js";
 import { haptic, keepAwake } from "../device.js";
 import { back } from "../nav.js";
-import { REGULAR, TOTAL, dropAudio, findLag, judgeLast, prepareAudio, score, startRun } from "../tactile-beat.js";
+import { LATE, REGULAR, TOTAL, dropAudio, findLag, judgeLast, prepareAudio, score, startRun } from "../tactile-beat.js";
 import { notFoundView } from "./not-found.js";
 
 // Under the pad: what the last tap was, so a missing green ring is never a riddle.
@@ -20,35 +22,56 @@ const FEEDBACK = {
 const PHASE_STEADY = t("1. Aşama · Düzenli Ritim");
 const PHASE_IRREGULAR = t("2. Aşama · Düzensiz Ritim — Sese Bağlı Kal");
 
+/** The dial: `count` marks around a circle, the first at twelve o'clock; every fifth is longer. */
+const dial = (count, lit = 0) => raw(`<svg class="beat-dial" viewBox="0 0 320 320" aria-hidden="true" focusable="false">${
+  Array.from({ length: count }, (_, i) =>
+    `<line${i < lit ? ' class="on"' : ""} x1="160" y1="6" x2="160" y2="${i % 5 ? 16 : 23}" transform="rotate(${(i * 360 / count).toFixed(2)} 160 160)"/>`).join("")}</svg>`);
+
+/** The tape: 45 seconds from left to right, with the change of rhythm marked. */
+const tape = marks => html`
+  <div class="beat-tape" aria-hidden="true">
+    <div class="beat-tape-line" data-tape>${marks}</div>
+    <p class="beat-tape-names"><span>${t("Düzenli")}</span><span>${t("Düzensiz")}</span></p>
+  </div>`;
+const mark = (beat, kind) => `<i class="beat-mark${kind ? ` is-${kind}` : ""}" style="left:${(beat / TOTAL * 100).toFixed(2)}%"></i>`;
+
 export function beatView(slug) {
-  const item = bySlug.get(slug);
-  if (!item?.steps.try.actions.some(a => a.type === "tactile-beat")) return notFoundView();
-  const strategyPath = `/strateji/${item.slug}/4`;
+  const item = articleBySlug.get(slug);
+  if (!item?.try?.actions.some(a => a.type === "tactile-beat")) return notFoundView();
+  const articlePath = `/icerik/${item.slug}`;
 
   return {
     immersive: true,
     dark: true,
     html: html`
       <div class="focus-screen beat-screen" data-state="starting">
-        <h1 class="visually-hidden" tabindex="-1" data-autofocus>${item.title}</h1>
+        <h1 class="visually-hidden" tabindex="-1" data-autofocus>${item.try.actions[0].label}</h1>
         <header class="focus-top beat-top">
-          <div class="beat-status" data-status>
-            <p class="clock beat-clock" role="timer" aria-label="${t("Kalan süre")}" data-clock>${formatClock(TOTAL * 1000)}</p>
-            <p class="beat-phase" data-phase>${PHASE_STEADY}</p>
-          </div>
-          <a class="icon-button focus-close" href="#${strategyPath}" data-close aria-label="${t("Egzersizi kapat ve stratejiye dön")}">
+          <p class="beat-clock" role="timer" aria-label="${t("Kalan süre")}" data-clock>${formatClock(TOTAL * 1000)}</p>
+          <a class="icon-button focus-close" href="#${articlePath}" data-close aria-label="${t("Egzersizi kapat ve stratejiye dön")}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </a>
         </header>
 
         <div class="beat-stage" data-stage>
-          <p class="beat-reminder">${t("Tahmin etme; ritim değişse bile sesi duyduğun an dokun.")}</p>
-          <div class="beat-pad-wrap">
-            <i class="beat-wave" aria-hidden="true" data-wave></i>
-            <i class="beat-glow" aria-hidden="true" data-glow></i>
-            <button type="button" class="beat-pad" data-pad>${t("Sesi Duyunca Dokun")}</button>
+          <div class="beat-intro">
+            <p class="beat-phase" data-phase>${PHASE_STEADY}</p>
+            <p class="beat-reminder">${t("Tahmin etme; ritim değişse bile sesi duyduğun an dokun.")}</p>
+          </div>
+          <div class="beat-face">
+            ${dial(TOTAL)}
+            <div class="beat-pad-wrap">
+              <i class="beat-wave" aria-hidden="true" data-wave></i>
+              <i class="beat-wave" aria-hidden="true" data-wave></i>
+              <button type="button" class="beat-pad" data-pad>
+                <span class="beat-bars" aria-hidden="true" data-bars><i></i><i></i><i></i><i></i><i></i></span>
+                <span>${t("Sesi Duyunca Dokun")}</span>
+              </button>
+              <i class="beat-glow" aria-hidden="true" data-glow></i>
+            </div>
           </div>
           <p class="beat-feedback" data-feedback>${HINT}</p>
+          ${tape("")}
         </div>
 
         <section class="beat-panel" data-panel hidden></section>
@@ -57,18 +80,24 @@ export function beatView(slug) {
     mount(root) {
       const $ = name => root.querySelector(`[data-${name}]`);
       const screen = root.querySelector(".beat-screen");
-      const [clock, phase, pad, wave, glow, panel, stage, status, feedback] = ["clock", "phase", "pad", "wave", "glow", "panel", "stage", "status", "feedback"].map($);
+      const [clock, phase, pad, glow, panel, stage, feedback, line] = ["clock", "phase", "pad", "glow", "panel", "stage", "feedback", "tape"].map($);
+      const waves = root.querySelectorAll("[data-wave]");
+      const bars = $("bars").children;
+      const seconds = root.querySelectorAll(".beat-dial line");
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
       let gone = false;
       let run = null;
       let taps = [];
       let lag = 0;
-      let nextBeat = 0;
+      let nextBeat = 0;  // the next sound to be heard
+      let nextMark = 0;  // the next sound whose window is still open
+      let lit = 0;
       let ticker = 0;
 
-      const animate = (element, frames, duration) => {
+      const animate = (element, frames, options) => {
         element.getAnimations().forEach(a => a.cancel());
-        element.animate(calm ? frames.map(({ opacity }) => ({ opacity: opacity ?? 1 })) : frames, { duration, easing: "ease-out" });
+        if (calm && frames.every(f => f.opacity == null)) return;
+        element.animate(calm ? frames.map(({ opacity }) => ({ opacity })) : frames, { easing: "ease-out", ...options });
       };
 
       const halt = () => {
@@ -77,13 +106,13 @@ export function beatView(slug) {
         run = null;
         keepAwake(false);
       };
-      const leave = () => back(strategyPath);
+      const leave = () => back(articlePath);
 
       const showPanel = (state, content) => {
         halt();
         screen.dataset.state = state;
         stage.hidden = true;
-        status.hidden = true;
+        clock.hidden = true;
         panel.hidden = false;
         panel.innerHTML = String(content);
         panel.querySelector("h2").focus({ preventScroll: true });
@@ -98,28 +127,44 @@ export function beatView(slug) {
 
       const finish = () => {
         const r = score(run.beats, taps, lag);
+        const caught = new Set(r.matched.values());
         haptic("success");
         showPanel("done", html`
-          <div class="beat-card">
-            <h2 class="beat-score" tabindex="-1">${t("%{n} Eşleşme", { n: r.percent })}</h2>
-            <dl class="beat-facts">
-              <div><dt>${t("Yakalanan vuruş")}</dt><dd>${t("{x} / {y} ses yakalandı", { x: r.hits, y: r.total })}</dd></div>
-              <div><dt>${t("Kaçan vuruş")}</dt><dd>${t("{n} vuruş kaçtı", { n: r.missed })}</dd></div>
-              <div><dt>${t("Ortalama tepki süresi")}</dt><dd>${lag ? t("Kulaklık gecikmesi nedeniyle ölçülemedi") : r.reaction == null ? "—" : `${r.reaction} ms`}</dd></div>
-              <div><dt>${t("Erken ya da boş dokunuş")}</dt><dd>${r.extra}</dd></div>
-            </dl>
+          <div class="beat-face beat-result">
+            ${dial(TOTAL, Math.round(r.percent / 100 * TOTAL))}
+            <h2 class="beat-score" tabindex="-1" aria-label="${t("%{n} Eşleşme", { n: r.percent })}"><b>${t("%{n}", { n: r.percent })}</b><span>${t("Eşleşme")}</span></h2>
           </div>
+          ${tape(raw(run.beats.map(beat => mark(beat, caught.has(beat) ? "hit" : "miss")).join("")))}
+          <dl class="beat-facts">
+            <div><dd>${r.hits} / ${r.total}</dd><dt>${t("ses yakalandı")}</dt></div>
+            <div><dd>${r.missed}</dd><dt>${t("vuruş kaçtı")}</dt></div>
+            <div><dd>${lag || r.reaction == null ? "—" : `${r.reaction} ms`}</dd><dt>${lag ? t("Kulaklık gecikmesi nedeniyle ölçülemedi") : t("ortalama tepki süresi")}</dt></div>
+            <div><dd>${r.extra}</dd><dt>${t("erken ya da boş dokunuş")}</dt></div>
+          </dl>
           ${buttons(t("Tekrar Dene"))}`);
       };
 
+      const message = (title, text, label) => html`
+        <div class="beat-message">
+          <span class="beat-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <h2 tabindex="-1">${title}</h2>
+          <p>${text}</p>
+        </div>
+        ${buttons(label)}`;
+
       const interrupted = () => {
         if (!run) return;
-        showPanel("stopped", html`
-          <div class="beat-card">
-            <h2 tabindex="-1">${t("Egzersiz durdu")}</h2>
-            <p>${t("Ses kesildiği ya da uygulamadan çıktığın için ölçüm yarım kaldı. Baştan başlayabilirsin.")}</p>
-          </div>
-          ${buttons(t("Tekrar Dene"))}`);
+        showPanel("stopped", message(t("Egzersiz durdu"),
+          t("Ses kesildiği ya da uygulamadan çıktığın için ölçüm yarım kaldı. Baştan başlayabilirsin."), t("Tekrar Dene")));
+      };
+
+      /** Marks on the tape follow the score: lime once caught, dim once the time to answer is over. */
+      const paintMarks = now => {
+        const caught = new Set(score(run.beats, taps, lag).matched.values());
+        for (; nextMark < nextBeat && now > run.beats[nextMark] + LATE + lag; nextMark++);
+        [...line.children].forEach((element, i) => {
+          element.className = `beat-mark${caught.has(run.beats[i]) ? " is-hit" : i < nextMark ? " is-miss" : ""}`;
+        });
       };
 
       const tick = () => {
@@ -128,20 +173,26 @@ export function beatView(slug) {
         clock.textContent = formatClock((TOTAL - Math.max(0, now)) * 1000);
         const label = now < REGULAR ? PHASE_STEADY : PHASE_IRREGULAR;
         if (phase.textContent !== label) phase.textContent = label;
-        // Sound wave, at the moment the beat is heard.
+        while (lit < now) seconds[lit++]?.classList.add("on");
+        // At the moment a beat is heard: waves, the bars jump, and a mark on the tape.
         if (now >= run.beats[nextBeat]) {
-          while (now >= run.beats[nextBeat]) nextBeat++;
-          animate(wave, [{ transform: "scale(1)", opacity: 0.75 }, { transform: "scale(1.28)", opacity: 0 }], 480);
+          for (; now >= run.beats[nextBeat]; nextBeat++) line.insertAdjacentHTML("beforeend", mark(run.beats[nextBeat]));
+          waves.forEach((wave, i) => animate(wave, [{ transform: "scale(1)", opacity: 0.7 - i * 0.3 }, { transform: `scale(${1.16 + i * 0.16})`, opacity: 0 }], { duration: 460 + i * 160 }));
+          [...bars].forEach((bar, i) => animate(bar, [{ transform: "scaleY(1)" }, { transform: `scaleY(${[2, 3.2, 4.2, 2.8, 1.8][i]})`, offset: 0.2 }, { transform: "scaleY(1)" }], { duration: 340 }));
+          paintMarks(now);
+        } else if (nextMark < nextBeat && now > run.beats[nextMark] + LATE + lag) {
+          paintMarks(now);
         }
       };
 
       const begin = async () => {
         halt();
         taps = [];
-        lag = 0;
-        nextBeat = 0;
+        lag = nextBeat = nextMark = lit = 0;
         panel.hidden = true;
-        stage.hidden = status.hidden = false;
+        stage.hidden = clock.hidden = false;
+        seconds.forEach(second => second.classList.remove("on"));
+        line.replaceChildren();
         clock.textContent = formatClock(TOTAL * 1000);
         phase.textContent = PHASE_STEADY;
         feedback.textContent = HINT;
@@ -150,12 +201,8 @@ export function beatView(slug) {
         const started = await startRun();
         if (gone) { started?.stop(); return; }
         if (!started) { // opened without a tap (a link, a reload): sound needs one first
-          showPanel("ready", html`
-            <div class="beat-card">
-              <h2 tabindex="-1">${t("Sesi aç ve başla")}</h2>
-              <p>${t("Telefonunun sesini aç ya da kulaklığını tak. 45 saniye boyunca duyduğun her vuruşta dokun.")}</p>
-            </div>
-            ${buttons(t("Başla"))}`);
+          showPanel("ready", message(t("Sesi aç ve başla"),
+            t("Telefonunun sesini aç ya da kulaklığını tak. 45 saniye boyunca duyduğun her vuruşta dokun."), t("Başla")));
           return;
         }
         run = started;
@@ -176,12 +223,13 @@ export function beatView(slug) {
         feedback.textContent = FEEDBACK[result];
         feedback.dataset.kind = result;
         if (result === "hit") {
-          animate(pad, [{ transform: "scale(.95)" }, { transform: "scale(.95)", offset: 0.35 }, { transform: "scale(1)" }], 220);
-          animate(glow, [{ opacity: 1 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], 380);
+          animate(pad, [{ transform: "scale(.95)" }, { transform: "scale(.95)", offset: 0.35 }, { transform: "scale(1)" }], { duration: 220 });
+          animate(glow, [{ opacity: 1 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], { duration: 420 });
           haptic();
         } else {
-          animate(pad, [{ transform: "scale(.985)" }, { transform: "scale(1)" }], 120);
+          animate(pad, [{ transform: "scale(.985)" }, { transform: "scale(1)" }], { duration: 120 });
         }
+        paintMarks(run.now());
       };
       pad.addEventListener("pointerdown", event => { event.preventDefault(); tap(event); });
       pad.addEventListener("keydown", event => {

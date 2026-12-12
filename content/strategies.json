@@ -1432,58 +1432,6 @@
           ]
         }
       }
-    },
-    {
-      "id": "isitsel-taktil-ritim-capasi-sese-dokunarak-odaklan",
-      "slug": "isitsel-taktil-ritim-capasi-sese-dokunarak-odaklan",
-      "title": "Sese Dokunarak Dağılan Dikkati Sabitle (İşitsel-Taktil Çapa)",
-      "category": "odaklanma",
-      "photo": {
-        "src": "stratejiler/strateji-29-ritim.webp",
-        "alt": "Bakır tonlarında bir saatin açıkta duran çarkları"
-      },
-      "theme": "zihin",
-      "accentColor": "#0E7490",
-      "summary": "Düzenli başlayıp rastgele düzensizleşen 'tik tak' seslerine parmak dokunuşuyla eşlik etmek, işitsel algı ile dokunsal tepkiyi birleştirerek zihinsel dağınıklığı saniyeler içinde toplar.",
-      "minutes": 1,
-      "person": "Prof. Dr. Sultan Tarlacı",
-      "source": {
-        "note": "Prof. Dr. Sultan Tarlacı (Nöroloji & Nörobilim ABD) — İşitsel-Taktil Dikkat ve Zamanlama Pratiği",
-        "url": null
-      },
-      "intents": [
-        "dağılan dikkat",
-        "tik tak sesi",
-        "metronom",
-        "ritim egzersizi",
-        "odak ısınması"
-      ],
-      "cover": null,
-      "sample": false,
-      "steps": {
-        "discover": {
-          "title": "Yöntemin özü",
-          "body": "Zihnin düşünceler arasında savrulurken sadece 'odaklanmalıyım' demek neden yetmiyor?\nSoyut düşüncelerle savaşmak yerine, dikkati dış dünyadaki somut ve ritmik bir 'tik tak' sesine bağlamak beyne geri döneceği net bir çapa verir."
-        },
-        "understand": {
-          "title": "Neden işe yarar?",
-          "body": "İşitsel-taktil dikkat çapası: Nöroloji ve nörobilim uzmanı Prof. Dr. Sultan Tarlacı'nın dikkat ve zamanlama güçlüğü yaşayan hastalarına önerdiği bu yöntemde, mekanik 'tik tak' sesi duyulduğu anda parmakla dokunularak işitsel ve dokunsal devreler tek noktada birleştirilir.\nDüzenden düzensizliğe geçiş: Ritim sabit akarken aniden düzensiz (rastgele) aralıklarla gelmeye başladığında beyin otomatik pilottan çıkar; her sesi yakalayıp parmakla eşleşmek dikkati diri tutar ve odak keskinliğini ölçülebilir kılar."
-        },
-        "adapt": {
-          "title": "Kendi hayatına taşı",
-          "body": "Çalışmaya başlamadan önce 45 saniyelik ritim ısınması yap: Masaya oturmadan önce kulaklıkla veya telefon hoparlörüyle sese parmağınla eşlik et.\nEzbere değil, sese göre dokun: Ritim bozulduğunda veya hızı değiştiğinde tahmin yürütme; gerçekten sesi duyduğun an dokunarak dikkatini diri tut."
-        },
-        "try": {
-          "title": "Bugün ne yapabilirsin?",
-          "body": "Birazdan açılacak ekranda ortada büyük bir dokunma alanı göreceksin. Önce düzenli aralıklarla 'tik tak' sesleri duyacaksın; her sesi duyduğun an ortadaki alana dokun.\nBir süre sonra ses bilerek düzensizleşecek ve rastgele aralıklarla gelmeye başlayacak. Ritmi tahmin etmeye çalışma; sese bağlı kalarak duyduğun her vuruşta dokunmaya devam et. Süre bittiğinde kaç vuruşu yakaladığını ve kaçını kaçırdığını göreceksin.",
-          "actions": [
-            {
-              "type": "tactile-beat",
-              "label": "Ritim Egzersizini Başlat"
-            }
-          ]
-        }
-      }
     }
   ]
 }

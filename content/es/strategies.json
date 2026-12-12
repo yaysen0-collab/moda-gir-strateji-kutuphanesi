@@ -1070,43 +1070,6 @@
           ]
         }
       }
-    },
-    "isitsel-taktil-ritim-capasi-sese-dokunarak-odaklan": {
-      "title": "Fija la atención dispersa tocando al ritmo del sonido (ancla auditivo-táctil)",
-      "summary": "Acompañar con el dedo un 'tic-tac' que empieza regular y luego se vuelve aleatorio une el oído con el tacto y reúne en segundos una mente dispersa.",
-      "source": {
-        "note": "Prof. Dr. Sultan Tarlacı (Departamentos de Neurología y Neurociencia) — Práctica auditivo-táctil de atención y sincronización"
-      },
-      "intents": [
-        "atención dispersa",
-        "sonido tic-tac",
-        "metrónomo",
-        "ejercicio de ritmo",
-        "calentamiento de concentración"
-      ],
-      "steps": {
-        "discover": {
-          "title": "La idea central",
-          "body": "Cuando tu mente salta de un pensamiento a otro, ¿por qué no basta con decirte 'tengo que concentrarme'?\nEn lugar de luchar contra pensamientos abstractos, atar la atención a un 'tic-tac' concreto y rítmico del mundo exterior le da al cerebro un ancla clara a la que volver."
-        },
-        "understand": {
-          "title": "Por qué funciona",
-          "body": "El ancla auditivo-táctil: En este método, que Prof. Dr. Sultan Tarlacı, especialista en neurología y neurociencia, recomienda a sus pacientes con dificultades de atención y sincronización, tocas con el dedo en el instante en que oyes un 'tic-tac' mecánico, y así los circuitos del oído y del tacto se unen en un solo punto.\nDel orden al desorden: Cuando un ritmo estable empieza de repente a llegar a intervalos irregulares (aleatorios), el cerebro sale del piloto automático; atrapar cada sonido y responder con el dedo mantiene viva la atención y hace medible la nitidez de tu concentración."
-        },
-        "adapt": {
-          "title": "Hazlo tuyo",
-          "body": "Haz un calentamiento rítmico de 45 segundos antes de trabajar: Antes de sentarte a la mesa, acompaña el sonido con el dedo, con auriculares o con el altavoz del teléfono.\nToca según el sonido, no de memoria: Cuando el ritmo se rompa o cambie de velocidad, no adivines; mantén viva la atención tocando justo cuando de verdad oyes el sonido."
-        },
-        "try": {
-          "title": "¿Qué puedes hacer hoy?",
-          "body": "En la pantalla que se abrirá verás en el centro una gran zona para tocar. Primero oirás sonidos de 'tic-tac' a intervalos regulares; toca la zona en cuanto oigas cada uno.\nAl cabo de un rato, el sonido se volverá irregular a propósito y empezará a llegar a intervalos aleatorios. No intentes adivinar el ritmo; sigue el sonido y continúa tocando con cada golpe que oigas. Cuando termine el tiempo, verás cuántos golpes acertaste y cuántos se te escaparon.",
-          "actions": [
-            {
-              "label": "Empezar el ejercicio de ritmo"
-            }
-          ]
-        }
-      }
     }
   }
 }

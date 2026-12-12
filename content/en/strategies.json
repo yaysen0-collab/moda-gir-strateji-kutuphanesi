@@ -1062,43 +1062,6 @@
           ]
         }
       }
-    },
-    "isitsel-taktil-ritim-capasi-sese-dokunarak-odaklan": {
-      "title": "Steady a Scattered Mind by Tapping to the Sound (Auditory-Tactile Anchor)",
-      "summary": "Tapping along to a 'tick-tock' that starts steady and then turns random joins hearing with touch and gathers a scattered mind within seconds.",
-      "source": {
-        "note": "Prof. Dr. Sultan Tarlacı (Departments of Neurology & Neuroscience) — Auditory-Tactile Attention and Timing Practice"
-      },
-      "intents": [
-        "scattered attention",
-        "tick-tock sound",
-        "metronome",
-        "rhythm exercise",
-        "focus warm-up"
-      ],
-      "steps": {
-        "discover": {
-          "title": "The core idea",
-          "body": "When your mind is being tossed from thought to thought, why isn't it enough to just say 'I have to focus'?\nInstead of fighting abstract thoughts, tying your attention to a concrete, rhythmic 'tick-tock' in the outside world gives the brain a clear anchor to come back to."
-        },
-        "understand": {
-          "title": "Why it works",
-          "body": "The auditory-tactile anchor: In this method, which neurology and neuroscience specialist Prof. Dr. Sultan Tarlacı recommends to his patients who struggle with attention and timing, you tap with a finger the moment you hear a mechanical 'tick-tock', bringing the circuits for hearing and touch together at a single point.\nFrom order to disorder: When a steady rhythm suddenly starts arriving at irregular (random) intervals, the brain drops out of autopilot; catching every sound and matching it with your finger keeps attention alive and makes the sharpness of your focus measurable."
-        },
-        "adapt": {
-          "title": "Make it yours",
-          "body": "Do a 45-second rhythm warm-up before you start working: Before you sit down at your desk, tap along to the sound with headphones or your phone's speaker.\nTap to the sound, not from memory: When the rhythm breaks or changes speed, don't guess; keep your attention alive by tapping at the moment you actually hear the sound."
-        },
-        "try": {
-          "title": "What can you do today?",
-          "body": "On the screen that opens next, you'll see a large tapping area in the center. First you'll hear 'tick-tock' sounds at steady intervals; tap the area the moment you hear each one.\nAfter a while the sound will deliberately turn irregular and start arriving at random intervals. Don't try to guess the rhythm; stay with the sound and keep tapping on every beat you hear. When the time is up, you'll see how many beats you caught and how many you missed.",
-          "actions": [
-            {
-              "label": "Start the Rhythm Exercise"
-            }
-          ]
-        }
-      }
     }
   }
 }

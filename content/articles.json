@@ -336,7 +336,17 @@
         "note": "Prof. Dr. Sultan Tarlacı — Üsküdar Üniversitesi Tıp Fakültesi Nöroloji Anabilim Dalı & Nörobilim Anabilim Dalı. Alıntı Prof. Dr. Sultan Tarlacı'nın onayıyla paylaşılmıştır.",
         "url": null
       },
-      "relatedStrategy": "isitsel-taktil-ritim-capasi-sese-dokunarak-odaklan",
+      "try": {
+        "title": "Bugün ne yapabilirsin?",
+        "body": "Birazdan açılacak ekranda ortada büyük bir dokunma alanı göreceksin. Önce düzenli aralıklarla 'tik tak' sesleri duyacaksın; her sesi duyduğun an ortadaki alana dokun.\nBir süre sonra ses bilerek düzensizleşecek ve rastgele aralıklarla gelmeye başlayacak. Ritmi tahmin etmeye çalışma; sese bağlı kalarak duyduğun her vuruşta dokunmaya devam et. Süre bittiğinde kaç vuruşu yakaladığını ve kaçını kaçırdığını göreceksin.",
+        "actions": [
+          {
+            "type": "tactile-beat",
+            "label": "Ritim Egzersizini Başlat"
+          }
+        ]
+      },
+      "relatedStrategy": null,
       "sample": false
     }
   ]

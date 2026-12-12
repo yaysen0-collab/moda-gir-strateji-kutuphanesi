@@ -44,7 +44,7 @@ const ROUTES = [
   [/^\/odak$/, () => (webShowcase ? appOnlyView() : focusView())],
   [/^\/odak\/sessiz$/, () => (webShowcase ? appOnlyView() : silenceSetupView())],
   [/^\/hareket\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: t("Stratejiye dön") }) : moveView(slug))],
-  [/^\/ritim\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: t("Stratejiye dön") }) : beatView(slug))],
+  [/^\/ritim\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/icerik/${slug}`, backLabel: t("Stratejiye dön") }) : beatView(slug))],
   // Daily reminder and Siri / lock screen shortcut (iPhone); the web shows the app card.
   [/^\/hatirlatici$/, () => (webShowcase ? appOnlyView() : remindersView())],
   // The daily reminder and the "Moda Gir" Siri shortcut land here: today's strategy, at its Dene step.

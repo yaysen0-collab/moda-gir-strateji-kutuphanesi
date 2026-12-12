@@ -983,43 +983,82 @@ body.gaze-open { overflow: hidden; }
 }
 
 /* ---------------------------------------------------------------- ritim egzersizi ("tactile-beat")
-   Tam ekran dokunma sahnesi (views/beat.js): üstte süre ve aşama, ortada tek büyük daire.
-   Ses dalgası (.beat-wave) ve lime eşleşme halkası (.beat-glow) yalnızca transform / opacity ile oynar. */
+   Tam ekran dokunma sahnesi (views/beat.js): saat kadranı (her saniyeye bir çizgi), içinde dokunma
+   alanı; altında her sesin iz bıraktığı bant. Yakalanan ses lime, kaçan sönük kalır.
+   Yalnızca transform / opacity ile oynar. */
 .reader .flow-try .try-option.try-beat { background: #bef264; border: 2px solid #141c07; color: #141c07; }
 .reader .flow-try .try-beat .try-focus-play { background: #141c07; color: #bef264; }
 .reader .flow-try .try-beat small { color: #141c07; opacity: .8; }
-.beat-screen { background: #1c1539; gap: 12px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.beat-screen {
+  gap: 0; background: radial-gradient(120% 62% at 50% 50%, #31235f 0%, #1c1539 68%) #1c1539;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
 .beat-screen [hidden] { display: none; }
-.beat-top { align-items: start; }
-.beat-top .beat-status { grid-column: 2; grid-row: 1; padding-top: 6px; }
-.beat-clock { font-size: clamp(2.6rem, 13vw, 3.4rem); }
-.beat-phase { margin-top: 8px; color: #bef264; font-size: .95rem; font-weight: 700; line-height: 1.35; min-height: 2.7em; text-wrap: balance; }
-.beat-stage { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; }
-.beat-reminder { max-width: 32ch; color: #ddd8fb; font-size: 1rem; line-height: 1.5; text-align: center; text-wrap: balance; }
-.beat-pad-wrap { position: relative; display: grid; width: min(230px, 60vw); aspect-ratio: 1; margin: auto auto 26px; }
+.beat-top { min-height: var(--tap); }
+.beat-clock { grid-column: 2; grid-row: 1 / span 2; font: 700 1.9rem/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.beat-top .focus-close { border-radius: 50%; background: #ffffff14; color: #fff; }
+.beat-stage { flex: 1; width: 100%; max-width: 440px; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 14px; }
+.beat-intro { display: grid; gap: 8px; text-align: center; min-height: 6.2rem; align-content: start; }
+.beat-phase { color: #bef264; font: 700 1.2rem/1.25 var(--display); text-wrap: balance; }
+.beat-reminder { max-width: 34ch; margin-inline: auto; color: #cfc8f5; font-size: .95rem; line-height: 1.45; text-wrap: balance; }
+
+.beat-face { position: relative; flex: none; display: grid; place-items: center; width: min(330px, 84vw, 46vh); aspect-ratio: 1; }
+.beat-stage .beat-face { margin-top: auto; }
+.beat-dial { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+.beat-dial line { stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .2; transition: opacity .3s; }
+.beat-dial line.on { stroke: #bef264; opacity: 1; }
+.beat-pad-wrap { position: relative; display: grid; width: 70%; aspect-ratio: 1; }
 .beat-pad-wrap > * { grid-area: 1 / 1; border-radius: 50%; }
 .beat-pad {
-  width: 100%; height: 100%; padding: 24px; border: 1.5px solid #ffffff3d; background: #281e4b; color: #fff;
-  font: 700 1.2rem/1.3 var(--sans); cursor: pointer; touch-action: none; will-change: transform; -webkit-tap-highlight-color: transparent;
+  width: 100%; height: 100%; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  border: 1px solid #ffffff2e; color: #fff;
+  background: linear-gradient(165deg, #46357f 0%, #281e4b 62%); box-shadow: inset 0 1px 0 #ffffff38, 0 18px 34px -16px #0a0618;
+  font: 700 1.12rem/1.25 var(--sans); cursor: pointer; touch-action: none; will-change: transform; -webkit-tap-highlight-color: transparent;
 }
+.beat-pad > span:last-child { max-width: 8.5em; text-wrap: balance; }
 .beat-pad:focus { outline: none; }
-.beat-pad:focus-visible { outline: 2px solid #ffffff80; outline-offset: 14px; }
-.beat-feedback { min-height: 3em; margin-bottom: auto; color: #c9c2f2; font-size: 1rem; font-weight: 700; line-height: 1.5; text-align: center; }
-.beat-feedback[data-kind="hit"] { color: #bef264; }
-.beat-feedback[data-kind="early"], .beat-feedback[data-kind="late"] { color: #fdba74; }
+.beat-pad:focus-visible { outline: 2px solid #ffffff80; outline-offset: 5px; }
+.beat-bars { display: flex; align-items: center; justify-content: center; gap: 5px; height: 34px; }
+.beat-bars i { width: 4px; height: 8px; border-radius: 2px; background: #bef264; will-change: transform; }
 .beat-wave, .beat-glow { pointer-events: none; opacity: 0; will-change: transform, opacity; }
 .beat-wave { border: 2px solid #c3b4ff; }
-.beat-glow { z-index: 1; border: 4px solid #bef264; box-shadow: 0 0 28px 4px #bef26480; }
-.beat-panel { width: 100%; max-width: 440px; margin: auto; display: grid; gap: 20px; }
-.beat-card { padding: 26px 20px; border: 1px solid #ffffff26; border-radius: var(--radius); background: #281e4b; text-align: center; }
-.beat-card h2 { font: 700 1.5rem/1.2 var(--display); }
-.beat-card h2:focus { outline: none; }
-.beat-card h2 + p { margin-top: 10px; color: #ddd8fb; line-height: 1.5; }
-.beat-card .beat-score { color: #bef264; font-size: clamp(2.1rem, 10.5vw, 3rem); line-height: 1.05; letter-spacing: -.02em; }
-.beat-facts { margin: 22px 0 0; text-align: left; }
-.beat-facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-top: 1px solid #ffffff1f; }
-.beat-facts dt { color: #c9c2f2; font-size: .9rem; }
-.beat-facts dd { margin: 0; color: #fff; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.beat-glow { border: 4px solid #bef264; box-shadow: 0 0 26px 2px #bef26473, inset 0 0 22px #bef26433; }
+.beat-feedback { min-height: 1.5em; margin: 6px 0 auto; color: #cfc8f5; font-size: 1rem; font-weight: 700; line-height: 1.5; text-align: center; }
+.beat-feedback[data-kind="hit"] { color: #bef264; }
+.beat-feedback[data-kind="early"], .beat-feedback[data-kind="late"] { color: #fdba74; }
+
+.beat-tape { width: 100%; }
+.beat-tape-line { position: relative; height: 34px; margin-inline: 3px; border-bottom: 1px solid #ffffff2e; }
+.beat-tape-line::after { content: ""; position: absolute; left: 32.2%; bottom: -5px; height: 10px; border-left: 1px solid #ffffff73; } /* 14,5. saniye: ritim değişiyor */
+.beat-mark { position: absolute; bottom: 4px; width: 3px; height: 26px; margin-left: -1.5px; border-radius: 2px; background: #fff; opacity: .45; transform: scaleY(.45); transform-origin: bottom; transition: transform .18s ease-out; }
+.beat-mark.is-hit { background: #bef264; opacity: 1; transform: none; }
+.beat-mark.is-miss { background: #fdba74; opacity: .75; transform: scaleY(.22); }
+.beat-tape-names { display: grid; grid-template-columns: 1fr 2fr; margin-top: 8px; color: #cfc8f5; font-size: .8rem; font-weight: 600; text-align: center; }
+
+.beat-panel { width: 100%; max-width: 400px; margin: auto; display: grid; justify-items: center; gap: 22px; }
+.beat-panel h2:focus { outline: none; }
+.beat-result { width: min(230px, 62vw, 32vh); }
+.beat-score { display: grid; justify-items: center; gap: 4px; color: #bef264; }
+.beat-score b { font: 700 clamp(2.6rem, 14vw, 3.6rem)/1 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.beat-score span { color: #fff; font: 700 1rem/1.2 var(--sans); }
+.beat-facts { width: 100%; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+.beat-facts > div { padding-top: 12px; border-top: 1px solid #ffffff26; }
+.beat-facts dd { margin: 0; color: #fff; font: 700 1.45rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.beat-facts dt { margin-top: 4px; color: #cfc8f5; font-size: .88rem; line-height: 1.35; }
+.beat-message { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.beat-message .beat-bars { height: 48px; }
+.beat-message .beat-bars i:nth-child(2n) { height: 24px; }
+.beat-message .beat-bars i:nth-child(3) { height: 40px; }
+.beat-message h2 { font: 700 1.7rem/1.15 var(--display); }
+.beat-message p { max-width: 34ch; color: #cfc8f5; line-height: 1.5; text-wrap: balance; }
+@media (max-height: 640px) {
+  .beat-intro { min-height: 4.6rem; gap: 4px; }
+  .beat-phase { font-size: 1.05rem; }
+  .beat-reminder { font-size: .85rem; }
+  .beat-pad { gap: 8px; font-size: 1rem; }
+  .beat-stage { gap: 8px; padding-top: 4px; }
+  .beat-panel { gap: 16px; }
+}
 
 /* ---------------------------------------------------------------- renkli çalışma kartı destesi
    Lime Dene zemininde: önde radyal derin mor kart, üstte stratejinin imza rengiyle başlayan

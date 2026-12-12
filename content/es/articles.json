@@ -226,6 +226,15 @@
       ],
       "source": {
         "note": "Prof. Dr. Sultan Tarlacı — Departamento de Neurología y Departamento de Neurociencia, Facultad de Medicina de la Universidad de Üsküdar. Cita compartida con la aprobación del Prof. Dr. Sultan Tarlacı."
+      },
+      "try": {
+        "title": "¿Qué puedes hacer hoy?",
+        "body": "En la pantalla que se abrirá verás en el centro una gran zona para tocar. Primero oirás sonidos de 'tic-tac' a intervalos regulares; toca la zona en cuanto oigas cada uno.\nAl cabo de un rato, el sonido se volverá irregular a propósito y empezará a llegar a intervalos aleatorios. No intentes adivinar el ritmo; sigue el sonido y continúa tocando con cada golpe que oigas. Cuando termine el tiempo, verás cuántos golpes acertaste y cuántos se te escaparon.",
+        "actions": [
+          {
+            "label": "Empezar el ejercicio de ritmo"
+          }
+        ]
       }
     }
   }

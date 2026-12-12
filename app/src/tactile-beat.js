@@ -15,7 +15,7 @@ const MAX_GAP = 1.65;
 // people who follow a steady beat naturally land a little before it. While the rhythm is irregular
 // there is nothing to follow, so an early tap there is a guess.
 // A tap inside LATE after a sound is always a catch, never "early".
-const LATE = 0.45;
+export const LATE = 0.45;
 const earlyFor = beat => (beat <= REGULAR ? 0.25 : 0.12);
 
 /** Beat times: 0, 1 … 15, then short steady runs alternating with irregular ones. */

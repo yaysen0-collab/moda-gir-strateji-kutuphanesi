@@ -70,11 +70,6 @@ Tam ekran görsel odak modu. Ekranı sakin bir şafak gölü manzarası kaplar (
 ```
 Hareket kaseti. Dene alanında tek bir düğme olarak görünür. Basınca tam ekran kaset sahnesi açılır (`#/hareket/<slug>`). Sahnede satır içi SVG bir insan silüeti yaklaşık 3 saniyelik döngüyle squat yapar, çevresinde nabız halkası atar. Altında `seconds` süreli (30–600 sn) geri sayım ve bant çubuğu vardır; geri sayım sahne açılınca başlar. Duraklat / Devam et, "Kasedi çıkar" ile stratejiye dönülür. Süre bitince titreşim verir. Açıkken ekran kararmaz. Görsel dosyası indirmez, yalnızca CSS `transform` / `opacity` animasyonu kullanır. "Azaltılmış hareket" ayarı açıksa figür sabit durur. `exercise`: şimdilik yalnızca `squat`.
 
-```json
-{"type": "tactile-beat", "label": "Ritim Egzersizini Başlat"}
-```
-İşitsel-taktil ritim egzersizi. Tam ekran sahne açılır (`#/ritim/<slug>`): 45 saniye boyunca "tik tak" çalar, kullanıcı sesi duyduğu an ortadaki büyük daireye dokunur. İlk 15 saniye saniyede bir vuruş, sonraki 30 saniye 0,55–1,65 sn arası değişen aralıklar (`app/src/tactile-beat.js`). Ses cihazda üretilir, dosya indirmez. Sesten sonraki 450 ms içindeki dokunuş her zaman eşleşme sayılır ve tepki süresine girer; erken pay düzenli bölümde 250 ms, düzensiz bölümde 120 ms'dir. Dairenin altında her dokunuşun sonucu yazar (yakaladın, erken, geç). Daha erken ya da boş dokunuşlar ayrı sayılır. Sonunda eşleşme oranı, yakalanan ve kaçan vuruş, ortalama tepki süresi görünür; sonuç hiçbir yere kaydedilmez. "×", ESC ve geri ile kapanır; ekrandan ya da uygulamadan çıkınca ses ve zamanlayıcılar tamamen durur. Süre ve aralıklar sabittir, ek ayar almaz. 1.3 sürümünden eski uygulamalar bu türü tanımaz ve stratejiyi göstermez.
-
 Bilinmeyen ya da yazım hatası olan alanlar doğrulamada hata verir. Yeni bir alan eklemek için önce `icerik-aktar.py` dosyasındaki şemayı güncelle ve `schemaVersion` değerini artır.
 
 # Özgün içerikler · `articles.json` (şema 1)
@@ -93,8 +88,15 @@ Uygulamadaki **Özgün İçerikler** sekmesi bu dosyadan beslenir. Dosya elle d�
 | `sections` | `[{heading, body}]` | 1–12 bölüm. `body` içindeki her satır bir paragraftır. |
 | `source` | `{note, url}` veya `null` | |
 | `relatedStrategy` | strateji `slug` değeri veya `null` | Okuma ekranının altında "04 Dene" düğmesi bu stratejiye götürür |
-| `try` | `{title, body, actions}`, isteğe bağlı | Okuma ekranının sonunda lime zeminli "Dene" alanı. `actions` tek bir `focus` aksiyonudur (stratejilerdeki gibi `label`, `minutes`, `silence`, `keepAwake`). Varsa alttaki düğme oturumu doğrudan başlatır ve `relatedStrategy` bağlantısının yerini alır. |
+| `try` | `{title, body, actions}`, isteğe bağlı | Okuma ekranının sonunda lime zeminli "Dene" alanı. `actions` tek bir aksiyondur: `focus` (stratejilerdeki gibi `label`, `minutes`, `silence`, `keepAwake`) ya da `tactile-beat` (aşağıda). Varsa alttaki düğme oturumu doğrudan başlatır ve `relatedStrategy` bağlantısının yerini alır. |
 | `sample` | true/false | |
+
+### Ritim egzersizi (yalnızca özgün içeriklerin `try` alanında)
+
+```json
+{"type": "tactile-beat", "label": "Ritim Egzersizini Başlat"}
+```
+İşitsel-taktil ritim egzersizi. Tam ekran sahne açılır (`#/ritim/<slug>`): 45 saniye boyunca "tik tak" çalar, kullanıcı sesi duyduğu an ortadaki büyük daireye dokunur. İlk 15 saniye saniyede bir vuruş, sonraki 30 saniye 0,55–1,65 sn arası değişen aralıklar (`app/src/tactile-beat.js`). Ses cihazda üretilir, dosya indirmez. Sesten sonraki 450 ms içindeki dokunuş her zaman eşleşme sayılır ve tepki süresine girer; erken pay düzenli bölümde 250 ms, düzensiz bölümde 120 ms'dir. Dairenin altında her dokunuşun sonucu yazar (yakaladın, erken, geç); zaman çizgisinde her ses ayrı işaretlenir. Daha erken ya da boş dokunuşlar ayrı sayılır. Sonunda eşleşme oranı, yakalanan ve kaçan vuruş, ortalama tepki süresi görünür; sonuç hiçbir yere kaydedilmez. "×", ESC ve geri ile kapanır; ekrandan ya da uygulamadan çıkınca ses ve zamanlayıcılar tamamen durur. Süre ve aralıklar sabittir, ek ayar almaz. 1.3 sürümünden eski uygulamalar bu türü tanımaz ve içeriği göstermez.
 
 **Sıralama:** Ana ekran, iki dosyada da ilk 6 kaydı "öne çıkanlar" olarak gösterir. Öne çıkarmak istediğin içeriği dosyanın başına taşı.
 

@@ -1,13 +1,15 @@
 // Reading screen for one original article. Same calm reading layout as a strategy;
-// an optional "try" block ends it with a lime "Dene" card that starts a focus session,
+// an optional "try" block ends it with a lime "Dene" card that starts a focus session
+// or the tapping exercise (views/beat.js),
 // otherwise a linked strategy's fixed bottom button leads straight to "04 Dene".
 import { html } from "../html.js";
 import { t } from "../i18n.js";
-import { ARTICLE_KINDS, articleBySlug, bySlug, paragraphs } from "../content.js";
+import { articleBySlug, bySlug, paragraphs } from "../content.js";
 import { accentStyle, coverMedia, icon, safeLink } from "../art.js";
 import { getState } from "../store.js";
 import { currentSession, finishSession, startSession } from "../timer.js";
 import { haptic, platform } from "../device.js";
+import { prepareAudio } from "../tactile-beat.js";
 import { appCtaBar, appTryCard, webShowcase } from "../web-funnel.js";
 import { notFoundView } from "./not-found.js";
 import { detailBar } from "../navbar.js";
@@ -26,13 +28,19 @@ export function articleView(slug) {
   if (!item) return notFoundView();
   const tryStep = item.try ?? null;
   const focus = tryStep?.actions.find(a => a.type === "focus") ?? null;
-  const related = !focus && item.relatedStrategy ? bySlug.get(item.relatedStrategy) : null;
+  const beat = tryStep?.actions.find(a => a.type === "tactile-beat") ?? null;
+  const action = focus ?? beat;
+  // Card button, then the fixed bottom button.
+  const start = focus ? { label: t("Odaklanmaya başla"), meta: focusMeta(focus), shortMeta: focusMeta(focus) }
+    : beat ? { label: t("Ritim egzersizini başlat"), meta: t("45 sn · tam ekran · sesini aç ya da kulaklık tak"), shortMeta: t("45 sn · sesini aç") }
+    : null;
+  const related = !action && item.relatedStrategy ? bySlug.get(item.relatedStrategy) : null;
 
   return {
     immersive: true,
     dark: true,
     html: html`
-      <div class="reader" data-kind="${item.kind}">
+      <div class="reader reader-article">
         ${detailBar({ fallback: "/icerikler", title: item.title, dark: true, overlay: true })}
 
         <div class="reader-scroll" data-scroll>
@@ -40,7 +48,6 @@ export function articleView(slug) {
             ${coverMedia(item, "hero")}
             <div class="story-hero-text">
               <p class="hero-badges">
-                <span class="story-badge"><i aria-hidden="true"></i>${ARTICLE_KINDS[item.kind]}</span>
                 <span class="read-badge">${icon("clock", "read-badge-icon")}${t("{n} dk okuma", { n: item.minutes })}</span>
               </p>
               <h1 tabindex="-1" data-autofocus>${item.title}</h1>
@@ -59,15 +66,15 @@ export function articleView(slug) {
                   ? html`<blockquote class="pull-quote"><p>${p}</p></blockquote>`
                   : html`<p>${p}</p>`)}</div>
               </section>`)}
-            ${focus ? html`
+            ${action ? html`
               <section class="flow-card flow-try" id="dene">
                 <p class="flow-label">${t("Dene")}</p>
                 <h2>${tryStep.title}</h2>
                 <div class="prose">${paragraphs(tryStep.body).map(p => html`<p>${p}</p>`)}</div>
                 ${webShowcase ? appTryCard({ title: t("Bu Ritüeli Moda Gir Uygulamasında Dene") }) : html`
-                  <button type="button" class="try-option try-focus" data-focus-start>
+                  <button type="button" class="try-option try-focus${beat ? " try-beat" : ""}" data-try-start>
                     <span class="try-focus-play" aria-hidden="true">▶</span>
-                    <span><strong>${focus.label}</strong><small>${focusMeta(focus)}</small></span>
+                    <span><strong>${action.label}</strong><small>${start.meta}</small></span>
                   </button>`}
               </section>` : ""}
           </article>
@@ -80,12 +87,12 @@ export function articleView(slug) {
             </aside>` : ""}
         </div>
 
-        ${focus && webShowcase ? appCtaBar(t("Bu ritüeli Moda Gir iOS uygulamasında başlat")) : ""}
-        ${focus && !webShowcase ? html`
+        ${action && webShowcase ? appCtaBar(t("Bu ritüeli Moda Gir iOS uygulamasında başlat")) : ""}
+        ${action && !webShowcase ? html`
           <footer class="cta-bar">
-            <button type="button" class="cta" data-focus-start>
+            <button type="button" class="cta" data-try-start>
               <span class="tape-play" aria-hidden="true">▶</span>
-              <span class="cta-text"><strong><span class="cta-step">${t("Dene —")}</span> ${t("Odaklanmaya başla")}</strong><small>${focusMeta(focus)}</small></span>
+              <span class="cta-text"><strong><span class="cta-step">${t("Dene —")}</span> ${start.label}</strong><small>${start.shortMeta}</small></span>
             </button>
           </footer>` : ""}
         ${related ? html`
@@ -98,7 +105,9 @@ export function articleView(slug) {
       </div>`,
 
     mount(root, app) {
-      if (!focus || webShowcase) return;
+      if (!action || webShowcase) return;
+      // The sound is unlocked by this very tap.
+      const startBeat = () => { haptic(); prepareAudio(); app.navigate(`/ritim/${item.slug}`); };
       const startFocus = () => {
         if (currentSession()) {
           if (!confirm(t("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?"))) return;
@@ -108,7 +117,7 @@ export function articleView(slug) {
         haptic();
         app.navigate("/odak");
       };
-      root.querySelectorAll("[data-focus-start]").forEach(button => button.addEventListener("click", startFocus));
+      root.querySelectorAll("[data-try-start]").forEach(button => button.addEventListener("click", focus ? startFocus : startBeat));
     },
   };
 }
