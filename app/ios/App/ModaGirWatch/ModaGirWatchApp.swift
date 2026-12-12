@@ -290,22 +290,26 @@ private struct LeaveCard: View {
                     .padding(.vertical, 4)
                 Button { store.asking = false } label: { MainLabel(text: copy.stay) }
                     .buttonStyle(.plain)
-                if !session.open && !session.isPaused {
-                    quiet(copy.pause) { store.togglePause() }
+                HStack(spacing: 6) { // side by side: all of it fits a Series 3 without scrolling
+                    if !session.open && !session.isPaused {
+                        quiet(copy.pause) { store.togglePause() }
+                    }
+                    quiet(copy.finish) { store.finish() }
                 }
-                quiet(copy.yes) { store.finish() }
             }
             .padding(.horizontal, 8)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.black.opacity(0.92).ignoresSafeArea())
+        .background(Color.black.ignoresSafeArea())
         .transition(.opacity)
     }
 
     private func quiet(_ text: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(text)
-                .font(.system(size: 15, weight: .semibold, design: .rounded))
+                .font(.system(size: 14, weight: .semibold, design: .rounded))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
                 .foregroundStyle(softInk)
                 .frame(maxWidth: .infinity, minHeight: 36)
                 .background(Capsule().fill(Color.white.opacity(0.12)))

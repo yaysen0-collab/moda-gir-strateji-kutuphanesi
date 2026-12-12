@@ -21,8 +21,7 @@ struct Copy {
     var finish: String { pick("Bitir", "Finish", "Terminar") }
     var sure: String { pick("Bitiriyor musun?", "Finish now?", "¿Terminar ahora?") }
     var hold: String { pick("Basılı tut", "Hold", "Mantén pulsado") }
-    var reflex: String { pick("Gerçekten gerekli mi, yoksa erteleme refleksi mi?", "Really needed, or just the urge to put it off?", "¿De verdad hace falta o es solo el impulso de aplazar?") }
-    var yes: String { pick("Evet, bitir", "Yes, finish", "Sí, terminar") }
+    var reflex: String { pick("Bu bir erteleme refleksi mi?", "Just the urge to put it off?", "¿Es solo el impulso de aplazar?") }
     var stay: String { pick("Odakta kal", "Stay focused", "Seguir") }
     var ended: String { pick("Kaset sona erdi", "Tape finished", "La cinta terminó") }
     var threshold: String { pick("Eşiği geçtin.", "You crossed the threshold.", "Cruzaste el umbral.") }
