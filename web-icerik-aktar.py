@@ -60,11 +60,8 @@ def adapt(s):
 
 # ---------------------------------------------------------------- uygulama kartı (web vitrini)
 # The interactive "04 Dene" tools (timer, notes, calendar file) are not offered on the web.
-# Their place is taken by the same card the app's browser build shows (app/src/web-funnel.js);
+# Their place is taken by one card: the app's own quiet corner (a real photo and its clock) and a link to the app;
 # the link settings are read from app/src/app-info.js so both stay in step.
-APP_TRY_TITLE = 'Bu Stratejiyi Moda Gir Uygulamasında Dene'
-APP_TRY_TEXT = 'Tek dokunuşla Rahatsız Etme moduna geçmek, çalışma kartlarını kullanmak ve odak ritüelini başlatmak için iOS uygulamasını indir.'
-
 def app_config():
     text = (ROOT/'app/src/app-info.js').read_text(encoding='utf-8')
     value = lambda name: (re.search(rf'export const {name} = "([^"]*)"', text) or [None, ''])[1]
@@ -83,20 +80,36 @@ def app_link():
 def link_attrs(link):
     return ' target="_blank" rel="noopener"' if link['external'] else ''
 
-# Küçük, sabit (dönmeyen) kaset ikonu: "Uygulamada Dene" rozeti ve hikâye kartlarının etiketi.
-CASSETTE_ICON = ('<svg class="cassette-icon" viewBox="0 0 24 16" aria-hidden="true" focusable="false" fill="none" '
-                 'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
-                 '<rect x="1" y="1" width="22" height="14" rx="2.5"/><path d="M4.5 1.5v3.5h15V1.5" opacity=".55"/>'
-                 '<circle cx="8" cy="9" r="2.2"/><circle cx="16" cy="9" r="2.2"/><path d="M10.2 9h3.6M6 15l1.3-2.6h9.4L18 15"/></svg>')
-
-def app_try_card(title=APP_TRY_TITLE, text=APP_TRY_TEXT):
-    link = app_link()
-    return (f'<div class="app-try" data-app-try><div class="app-try-tag" aria-hidden="true">{CASSETTE_ICON}'
-            '<span class="app-try-tag-text">Kaseti Tak</span><span class="app-try-tag-dot">•</span>'
-            '<span class="app-try-tag-text">Moda Gir</span><span class="app-try-tag-side">A</span></div>'
-            f'<h3>{e(title)}</h3><p>{e(text)}</p><ul class="app-try-list"><li>Tek dokunuşla Rahatsız Etme</li><li>Çalışma kartları &amp; notlar</li><li>Kasetli odak ritüeli</li></ul>'
+def app_card(link, title, prefix):
+    """Sayfa sonundaki uygulama kartı: "Köşeni seç"teki kafe fotoğrafı, üstünde uygulamanın saati, tek cümle, tek düğme.
+    Fotoğraf: app/assets/mekanlar/KAYNAKLAR.md (sync_photos kopyalar); rakamlar app/src/segments.js çizimi."""
+    folder = f'{prefix}assets/images/uygulama/'
+    return (f'<div class="app-try" data-app-try><img class="app-try-photo" src="{folder}kafe.webp" width="1700" height="1492" alt="" loading="lazy" decoding="async">'
+            f'<img class="app-try-clock" src="{folder}sayac.svg" width="371" height="114" alt="" loading="lazy">'
+            f'<h3>{title}</h3>'
             f'<a class="app-try-button" href="{e(link["href"])}"{link_attrs(link)}><span class="app-try-play" aria-hidden="true">▶</span>'
             f'<span><strong>{e(link["label"])}</strong><small>{e(link["meta"])}</small></span></a></div>')
+
+def app_try_card(prefix='../'):
+    return app_card(app_link(), 'Bunu uygulamada dene', prefix)
+
+def photo_hero(html, field, prefix, alt=''):
+    """Uygulamadaki gibi: sayfanın başlığı kendi kapak fotoğrafının üstünde. Fotoğraf yoksa başlık olduğu gibi kalır."""
+    photo = photo_path(field, prefix)
+    if not photo:
+        return html
+    new, count = re.subn(r'<div class="page-intro">([\s\S]*?)</div>', lambda m: (
+        f'<header class="photo-hero"><img src="{photo}" width="1400" height="1050" alt="{e(alt)}" fetchpriority="high" decoding="async">'
+        f'<div class="page-intro">{m.group(1)}</div></header>'), html, count=1)
+    if not count:
+        raise SystemExit(f'Başlık bulunamadı: {photo}')
+    return new
+
+def strategy_hero(html, strategy, prefix, invitation, alt=''):
+    """Strateji sayfası: fotoğraflı başlık, altında kaset çalar (site.js data-tape-story), hikâye sayfalarıyla aynı düzen."""
+    html = html.replace('class="action back" data-tape-intro', 'class="action back"', 1)
+    html = html.replace('<div class="article-content">', f'<div class="story-tape" data-tape-story data-invitation="{invitation}" hidden></div><div class="article-content">', 1)
+    return photo_hero(html, strategy.get('photo'), prefix, alt)
 
 def worksheet_page(s, item):
     """calisma-kartlari/<slug>.html: sorular editoryal bir kartta (salt okunur), ardından uygulama kartı.
@@ -352,6 +365,9 @@ def sync_photos():
             out = dst/file.name
             if not out.exists() or out.read_bytes() != file.read_bytes():
                 shutil.copyfile(file, out)
+    out = ROOT/'assets/images/uygulama/kafe.webp'  # app_card
+    out.parent.mkdir(exist_ok=True)
+    shutil.copyfile(ROOT/'app/assets/mekanlar/kafe.webp', out)
 
 def photo_path(field, prefix=''):
     """content'teki "stratejiler/x.webp" ya da "kapaklar/x.webp" → sitedeki yolu (yoksa None)."""
@@ -1019,17 +1035,11 @@ def load_en(strategies, articles):
 
 EN_SOURCE = lambda url: 'View the research ↗' if web.RESEARCH_HOSTS.search(web.urlsplit(url).hostname or '') else 'View the source ↗'
 
-def app_try_card_en(title='Try This Strategy in the Taped In App'):
+def app_try_card_en(prefix='../../'):
     store = app_config()[0]
-    link = ({'href': store, 'label': 'Open in the App Store', 'meta': 'iPhone app', 'external': True} if store
+    link = ({'href': store, 'label': 'Open in the App Store', 'meta': 'iPhone · free', 'external': True} if store
             else {**app_link(), 'label': 'Try it in the app', 'meta': 'iPhone app'})
-    return (f'<div class="app-try" data-app-try><div class="app-try-tag" aria-hidden="true">{CASSETTE_ICON}'
-            '<span class="app-try-tag-text">Insert the tape</span><span class="app-try-tag-dot">•</span>'
-            '<span class="app-try-tag-text">Taped In</span><span class="app-try-tag-side">A</span></div>'
-            f'<h3>{e(title)}</h3><p>Download the iOS app to turn on Do Not Disturb in one tap, use the worksheet cards and start your focus ritual.</p>'
-            '<ul class="app-try-list"><li>One-tap Do Not Disturb</li><li>Worksheet cards &amp; notes</li><li>Cassette focus ritual</li></ul>'
-            f'<a class="app-try-button" href="{e(link["href"])}"{link_attrs(link)}><span class="app-try-play" aria-hidden="true">▶</span>'
-            f'<span><strong>{e(link["label"])}</strong><small>{e(link["meta"])}</small></span></a></div>')
+    return app_card(link, 'Try it in the app', prefix)
 
 def en_strategy_page(s, related):
     p = '../../'
@@ -1055,6 +1065,7 @@ def en_strategy_page(s, related):
             f'<div class="article-lead article-lead--text"><div class="page-intro"><p class="eyebrow">{CATEGORY_EN[s["category"]]} · {s["minutes"]} min</p>'
             f'<h1>{e(s["title"])}</h1><p>{e(s["summary"])}</p></div></div>'
             f'<div class="article-content">{content}{app_try_card_en()}</div></div></section>')
+    body = strategy_hero(body, s, p, 'Enter strategy mode')
     return web.page('en', f'{s["title"]} · Taped In', s['summary'], body, prefix=p,
                     current='en/strategies.html', alternate=f'stratejiler/{s["slug"]}.html', body_class='')
 
@@ -1072,7 +1083,7 @@ def en_story_page(a, strategies_en):
     sections = ''.join(f'<section class="strategy-step"><h2>{e(x["heading"])}</h2>{web.paragraphs(x["body"])}</section>' for x in a['sections'])
     if a.get('try'):
         sections += f'<section class="strategy-step"><h2>{e(a["try"]["title"])}</h2>{web.paragraphs(a["try"]["body"])}{beat_button(a, "en")}</section>'
-    sections += app_try_card_en('Try This Approach in the Taped In App')
+    sections += app_try_card_en()
     related = next((x for x in strategies_en if x['slug'] == a.get('relatedStrategy')), None)
     cta = f'<a class="action" href="{p}en/strategies/{related["slug"]}.html">Related strategy: {e(related["title"])} →</a>' if related else ''
     src = a.get('source') or {}
@@ -1082,6 +1093,7 @@ def en_story_page(a, strategies_en):
             f'<div class="page-intro"><p class="eyebrow">{a["minutes"]} min{person}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div>'
             '<div class="story-tape" data-tape-story data-invitation="Enter strategy mode" hidden></div>'
             f'<div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Source</h2>{web.paragraphs(src.get("note") or "")}{link}</section>{cta}</div></div></section>')
+    body = photo_hero(body, a.get('cover'), p)
     return web.page('en', f'{a["title"]} · Taped In', a['summary'], body, prefix=p,
                     current='en.html#stories', alternate=f'icerikler/{a["slug"]}.html', body_class='')
 
@@ -1128,6 +1140,7 @@ def pages():
                             '<section class="section paper"><div class="wrap strategy-read"><a class="action back" data-tape-intro', 1)
         marker = '</section></div>'
         html = html.replace(marker, app_try_card()+marker,1)
+        html = strategy_hero(html, s, '../', 'Strateji moduna gir', (s.get('photo') or {}).get('alt') or '')
         output[f'stratejiler/{s["slug"]}.html'] = html
         if item['worksheet']:
             output[f'calisma-kartlari/{s["slug"]}.html'] = worksheet_page(s, item)
@@ -1141,8 +1154,9 @@ def pages():
         if a.get('try'):  # an article's own "Dene" (e.g. Bager Akbay): the app card, as in the app
             tr=a['try']
             sections+=f'<section class="strategy-step"><h2>{e(tr["title"])}</h2>{web.paragraphs(tr["body"])}{beat_button(a, "tr")}</section>'
-        sections+=app_try_card('Bu Yaklaşımı Moda Gir Uygulamasında Dene')
+        sections+=app_try_card()
         body=f'<section class="section paper"><div class="wrap strategy-read story-read"><a href="../icerikler.html" class="action back">← Özgün içerikler</a><div class="page-intro"><p class="eyebrow">{a["minutes"]} dk · {e(a["person"])}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div><div class="story-tape" data-tape-story data-invitation="Strateji moduna gir" hidden></div><div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Kaynak</h2>{web.paragraphs(a["source"]["note"])}</section>{cta}</div></div></section>'
+        body=photo_hero(body, a.get('cover'), '../', (a.get('cover') or {}).get('alt') or '')
         output[href]=web.shell(a['title'],a['summary'],body)
     intro='Kurucunun bizzat iletişime geçerek başarılı isimlerden e-posta yoluyla aldığı gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.'
     listing=f'<section class="section paper"><div class="wrap"><div class="page-intro"><p class="eyebrow">Kurucunun seçkisinden · Özgün içerikler</p><h1>Gerçek isimler,<br>gerçek hikâyeler.</h1><p>{intro}</p></div><div class="quote-list">{"".join(cards)}</div></div></section>'

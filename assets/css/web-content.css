@@ -12,9 +12,6 @@
 @media(prefers-reduced-motion:reduce){.card .strategy-cover{transition:none}.card:hover .strategy-cover{transform:none}}
 .app-store-soon{text-decoration:none}.app-store-soon:hover,.app-store-soon:focus-visible{background:#3a3152}
 /* Web vitrini: "Bu Stratejiyi Moda Gir Uygulamasında Dene" — the app's browser card (app/src/web-funnel.js). */
-.app-try{display:grid;gap:14px;max-width:620px;margin-top:26px;padding:22px 22px 20px;border-radius:24px;background:#1e1633;border:1px solid #ffffff1f;color:#f4f2fb;box-shadow:0 16px 34px #1b142729}.app-try h3{margin:4px 0 0;font:600 clamp(1.3rem,2.4vw,1.6rem)/1.18 var(--serif);letter-spacing:-.03em;color:#fff}.app-try p{margin:0;color:#d7cee7;font-size:.95rem;line-height:1.6}.app-try-list{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}.app-try-list li{padding:6px 11px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff1f;color:#e5dfff;font-size:.78rem;font-weight:600}.app-try-button{display:flex;align-items:center;gap:13px;justify-self:start;min-height:58px;margin-top:4px;padding:6px 22px 6px 6px;border-radius:999px;background:#e2fc83;color:#141c07;text-decoration:none}.app-try-button:hover,.app-try-button:focus-visible{background:#eeffb5}.app-try-button:focus-visible{outline:2px solid #e2fc83;outline-offset:4px}.app-try-play{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#141c07;color:#e2fc83;font-size:.9rem}.app-try-button strong{display:block;font-size:1rem;line-height:1.25}.app-try-button small{display:block;font-size:.78rem;font-weight:600;opacity:.8}
-@media(max-width:700px){.app-try{padding:18px 16px}.app-try-button{justify-self:stretch}}
-.article-content .app-try a.app-try-button,.article-content .app-try a.app-try-button *{text-decoration:none}.article-content .app-try .app-try-list li{margin:0;line-height:1.3}.article-content .app-try h3,.article-content .app-try p{max-width:none}
 /* Özgün içerik kartları: fotoğraf açık ve temiz, yazının tamamı altında. İlk kart geniş, diğerleri üç sütun. */
 .quote-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4.4vw,64px) clamp(20px,2.4vw,34px);margin-top:clamp(28px,3.4vw,48px)}
 .quote-card{position:relative;display:grid;grid-template-rows:auto 1fr;gap:20px;min-width:0}
@@ -63,12 +60,6 @@
 .section.paper>.wrap:has(>.action.back[data-tape-intro]) .strategy-flow,.section.paper>.wrap:has(>.action.back[data-tape-intro]) .strategy-step{width:100%;max-width:none;margin-inline:0;box-sizing:border-box}
 .section.paper>.wrap:has(>.action.back[data-tape-intro]) .strategy-step p{max-width:75ch}
 #ozgun-icerikler .page-intro h2{margin-bottom:clamp(12px,1.4vw,18px)}
-/* "Uygulamada Dene" kartı: sabit, editoryal analog etiket rozeti (animasyon yok). */
-.app-try-tag{position:relative;display:flex;align-items:center;gap:10px;justify-self:start;max-width:100%;padding:11px 44px 11px 14px;border-radius:8px;background:#FFF8EC;color:#1A1230;border-top:5px solid #E2FC83;box-shadow:inset 0 -1px 0 #1a12301f;font:800 .68rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
-.app-try-tag::after{content:"";position:absolute;left:14px;right:44px;bottom:5px;height:1px;background:repeating-linear-gradient(90deg,#1a123040 0 6px,transparent 6px 10px)}
-.app-try-tag .cassette-icon{flex:none;width:22px;height:15px}
-.app-try-tag-dot{color:#7A5CE0}
-.app-try-tag-side{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1A1230;color:#E2FC83;font-size:.6rem;letter-spacing:0}
 /* Çalışma kartı sayfası: sorular dengeli iç boşluklu editoryal bir kartta. */
 .article-content .ws-sheet{display:grid;gap:clamp(18px,2.4vw,26px);padding:clamp(22px,3.6vw,44px);border-radius:24px;background:#fff;border:1px solid #2f235421;box-shadow:0 12px 30px #28214f0f}
 .ws-sheet-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:clamp(14px,2vw,20px);border-bottom:1px solid #2f235421}
@@ -81,13 +72,6 @@
 .ws-no small{font:700 .7rem/1 var(--sans);letter-spacing:.08em;color:#8a83a8;margin-left:2px}
 .ws-q p{margin:0;max-width:62ch;font-size:clamp(1rem,.94rem + .3vw,1.15rem);line-height:1.55;color:#1d1838;font-weight:600}
 .ws-sheet + .app-try{margin-top:clamp(22px,3vw,32px)}
-/* "Uygulamada Dene" kartı ve rozeti: bulunduğu alanda tam ortada, içerik simetrik. */
-.app-try{margin-inline:auto;justify-items:center;text-align:center}
-.app-try-tag{justify-self:center}
-.app-try p{max-width:52ch}
-.app-try-list{justify-content:center}
-.app-try-button{justify-self:center;text-align:left}
-@media(max-width:700px){.app-try-button{justify-self:stretch;justify-content:center}}
 [hidden]{display:none!important}
 /* İletişim sayfaları (/iletisim, /en/contact): Hakkımızda diliyle, 1080px ortalı sütun. */
 .wrap.page-read{width:min(1080px,calc(100% - 2 * clamp(20px,5.5vw,88px)));max-width:1080px;margin-inline:auto}
@@ -232,3 +216,37 @@
 /* Geçici bağlantı (site.js data-until): gizliyken .button görünümü onu geri getirmesin. */
 [data-until][hidden]{display:none}
 [data-until]:not([hidden]){display:inline-flex;align-items:center;touch-action:manipulation}
+
+/* Uygulama kartı (web-icerik-aktar.py app_card): uygulamadaki "Köşeni seç" kafesi, üstünde saati; tek cümle, tek düğme. */
+.app-try{position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:start;align-content:end;gap:18px;min-height:clamp(430px,46vw,520px);margin-top:26px;padding:clamp(24px,4vw,48px);border-radius:26px;background:#140d0c;color:#fff;box-sizing:border-box}
+.app-try::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d0808cc 0%,#0d080873 36%,#0d080800 62%),linear-gradient(0deg,#0d080899 0%,#0d080800 45%)}
+/* Wider than the card: the lamp sits to the right of the clock. */
+.app-try .app-try-photo{position:absolute;top:0;left:0;z-index:-2;width:132%;max-width:none;height:100%;object-fit:cover;object-position:0 27%}
+.app-try .app-try-clock{width:min(100%,clamp(230px,32vw,370px));height:auto}
+.article-content .app-try h3{margin:0;max-width:none;font:700 clamp(1.7rem,1.2rem + 1.9vw,2.7rem)/1.08 var(--serif);letter-spacing:-.035em;color:#fff;text-wrap:balance}
+.app-try .app-try-button{display:inline-flex;align-items:center;gap:14px;min-height:60px;margin-top:4px;padding:7px 26px 7px 7px;border-radius:999px;text-align:left}
+.app-try .app-try-button,.app-try .app-try-button *{text-decoration:none!important}
+.app-try .app-try-play{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;font-size:.95rem}
+.app-try .app-try-button strong{display:block;font:700 1.08rem/1.2 var(--serif)}
+.app-try .app-try-button small{display:block;font-size:.88rem;line-height:1.3}
+.app-try .app-try-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:620px){
+  .app-try{min-height:min(135vw,540px);justify-items:stretch;gap:14px}
+  .app-try::before{background:linear-gradient(0deg,#0d0808f2 0%,#0d0808b3 38%,#0d080800 72%)}
+  .app-try .app-try-photo{width:100%;object-position:46% 50%}
+  .app-try .app-try-button{justify-content:center}
+}
+
+/* Yazı ve strateji sayfalarının başlığı, uygulamadaki gibi kendi kapak fotoğrafının üstünde (photo_hero). */
+.section.paper:has(.photo-hero){padding-top:clamp(20px,3vw,40px)}
+.photo-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:end;min-height:clamp(420px,44vw,540px);margin-top:16px;border-radius:26px;background:#17112b}
+.photo-hero>img,.article-lead .photo-hero>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-height:none;border-radius:0;object-fit:cover}
+.photo-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#110c20f0 0%,#110c20cc 36%,#110c2073 62%,#110c201a 100%)}
+.photo-hero .page-intro{max-width:none;margin:0;padding:clamp(24px,4vw,48px)}
+.photo-hero .page-intro .eyebrow,.strategy-mode .photo-hero .page-intro .eyebrow{margin-bottom:12px;color:#e2fc83;text-shadow:0 0 3px #110c20,0 1px 12px #110c20}
+.strategy-read .photo-hero .page-intro h1{max-width:21ch;margin-bottom:14px;color:#fff;text-wrap:balance}
+.strategy-read .photo-hero .page-intro p:last-child{max-width:60ch;color:#f0ecfa}
+@media(max-width:620px){
+  .photo-hero{min-height:min(125vw,520px)}
+  .photo-hero::before{background:linear-gradient(0deg,#110c20f2 0%,#110c20d9 45%,#110c2040 78%,#110c201a 100%)}
+}
