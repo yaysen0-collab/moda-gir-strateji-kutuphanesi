@@ -693,14 +693,46 @@ body.ambience {
 }
 .focus-top { width: 100%; display: grid; grid-template-columns: var(--tap) 1fr var(--tap); align-items: center; text-align: center; }
 .focus-top .label { color: var(--lime); grid-column: 2; }
+/* The running timer (views/focus.js): the deck, the digits and two buttons; no text. Turned sideways the
+   deck moves beside the digits. With a place (places.js) its photo fills the screen instead of the deck. */
+.focus-run-top { position: relative; z-index: 1; width: 100%; display: flex; justify-content: space-between; align-items: center; }
+.focus-run-right { display: flex; gap: 4px; }
+.focus-run-right .icon-button { color: #ffffffcc; }
+.focus-run-right svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.run-clock { width: 100%; max-width: 440px; margin-block: auto; }
+.run-digits { width: min(100%, 340px); margin: 0 auto; transition: opacity .2s ease; }
+.move-screen .run-digits { width: min(62vw, 240px); }
+.is-paused .run-digits, .move-screen:not([data-state="running"]) .run-digits { opacity: .5; }
+.run-clock .tape-progress { margin-top: 28px; }
+.focus-screen.has-place { position: relative; background: #0b0910; }
+.place-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.focus-run.has-place::before { /* veil: the digits and buttons stay readable on a bright photo */
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(#08060f8c, #08060f59 30%, #08060f66 62%, #08060fc7);
+}
+.focus-run.has-place > :not(.place-photo) { position: relative; z-index: 2; }
+.focus-run.has-place .focus-controls .ghost { background: #0b09106b; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .focus-run {
+    display: grid; grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); gap: 4px 32px; justify-items: center;
+    padding: calc(var(--safe-top) + 6px) calc(var(--safe-right) + 20px) calc(var(--safe-bottom) + 14px) calc(var(--safe-left) + 20px);
+  }
+  .focus-run-top { grid-area: 1 / 1 / 2 / 3; }
+  .focus-run .silence-pill { grid-area: 2 / 1 / 3 / 3; }
+  .focus-run .focus-deck { grid-area: 3 / 1 / 5 / 2; align-self: center; width: min(100%, calc((100dvh - var(--safe-top) - var(--safe-bottom) - 90px) * 1.5)); }
+  .run-clock { grid-area: 3 / 2 / 4 / 3; align-self: center; margin: 0; }
+  .focus-run .focus-controls { grid-area: 4 / 2 / 5 / 3; }
+  .focus-run .run-digits { width: 100%; }
+  .run-clock .tape-progress { margin-top: 18px; }
+  .focus-run.has-place .run-clock { grid-column: 1 / 3; max-width: none; }
+  .focus-run.has-place .run-digits { width: min(100%, 130vh); }
+  .focus-run.has-place .focus-controls { grid-column: 1 / 3; }
+}
 .focus-length { grid-column: 2; color: #c9c2f2; font-size: .9rem; }
 .focus-top .icon-button { grid-row: 1 / span 2; }
 .focus-deck { width: 100%; max-width: 440px; border-radius: var(--radius); overflow: hidden; border: 1px solid #c5afe272; }
 .timer { text-align: center; margin-block: auto; }
-.clock { font: 700 clamp(3.6rem, 19vw, 5.2rem)/1 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.clock-state { color: #c9c2f2; font-size: .95rem; margin-top: 8px; }
 .ritual-line { max-width: 34ch; margin: 16px auto 0; color: #ddd8fb; font-size: .98rem; line-height: 1.5; }
-.is-paused .clock { opacity: .6; }
 .tape-progress { width: min(260px, 70vw); height: 4px; margin: 16px auto 0; border-radius: 2px; background: #ffffff1f; overflow: hidden; }
 .tape-progress i { display: block; height: 100%; background: var(--lime); transform-origin: left; transform: scaleX(0); }
 .focus-controls { width: 100%; max-width: 440px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; }
@@ -717,12 +749,11 @@ body.ambience {
   display: inline-flex; align-items: center; max-width: 100%; min-height: 40px; margin: -4px auto 0;
   border-radius: 999px; background: #ffffff12; border: 1px solid #ffffff26; color: #e7e3ff; font-size: .82rem; font-weight: 600;
 }
-.silence-pill.is-on { gap: 7px; padding: 0 14px; color: #d9f99d; background: #bef2641a; border-color: #bef26440; }
 .silence-pill-main {
   display: inline-flex; align-items: center; gap: 7px; min-width: 0; min-height: 40px; padding: 0 4px 0 14px;
   border: 0; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer;
 }
-.silence-pill-main span, .silence-pill.is-on span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.silence-pill-main span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .silence-pill-icon { flex: none; width: 15px; height: 15px; color: var(--lime); }
 .silence-pill-x {
   flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
@@ -909,21 +940,26 @@ body.ambience {
 .reader .flow-try .try-gaze small { color: #141c07; opacity: .8; }
 
 /* ---------------------------------------------------------------- tam ekran odak noktası
-   Her şeyin üstünde derin mor sahne; ortada sabit ışık noktası, çevresinde yavaşça nefes alan
-   ince lime halka. Yazı yok, sayaç yok. Halka kendi katmanında: yalnızca transform/opacity. */
+   Her şeyin üstünde durgun göl fotoğrafı; ağaç ve sabit nokta tam ortada. Yazı yok: küçük bir
+   geri sayım ve kapatma çarpısı. */
 body.gaze-open { overflow: hidden; }
 .gaze {
   position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden;
-  background: #c9b6d3; /* the scene's own mid tone while it paints */
+  background: #8d95a0; /* close to the photo's own tone while it loads */
 }
-/* Calm dawn lake, cropped to fill any screen; the horizon and the point stay in the exact centre. */
-.gaze-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The photo is cropped to fill any screen; the tree and the point stay in the exact centre. */
+.gaze-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .gaze-point { position: relative; width: min(30vmin, 140px); aspect-ratio: 1; }
-.gaze-scene, .gaze-point { stroke: none; } /* the global svg rule outlines icons, not the scene */
+.gaze-point { stroke: none; } /* the global svg rule outlines icons, not the point */
 .gaze-exit {
   position: absolute; z-index: 1; top: calc(var(--safe-top) + 10px); right: calc(var(--safe-right) + 10px);
-  min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px;
-  background: #1a103040; color: #ffffffcc; font: 600 .85rem/1 var(--sans); letter-spacing: .04em;
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: #1018247a; color: #fff;
+}
+.gaze-exit svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.gaze-clock {
+  position: absolute; bottom: calc(var(--safe-bottom) + 18px); left: 50%; translate: -50% 0; width: 104px; padding: 10px 14px;
+  border-radius: 999px; background: #1018247a;
 }
 .gaze-exit:focus-visible { outline: 2px solid #ffffffb3; color: #fff; }
 
@@ -947,7 +983,6 @@ body.gaze-open { overflow: hidden; }
 }
 .move-figure { width: min(240px, 62vw); height: auto; overflow: visible; }
 .move-screen:not([data-state="running"]) .move-figure * { animation-play-state: paused; }
-.move-screen[data-state="done"] .clock { opacity: .6; }
 .move-figure line, .move-head { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .move-figure .move-ground { stroke: #ffffff33; stroke-width: 2; }
 .move-ring { fill: none; stroke: #bef264; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
@@ -1268,38 +1303,65 @@ body.gaze-open { overflow: hidden; }
 .compare-row.is-us dt { color: var(--lime); }
 .welcome-card .welcome-note { font-size: .88rem; line-height: 1.5; color: #bfb6e6; }
 
-/* ---------------------------------------------------------------- Kaset Kilit Modu (focus-shield.js)
-   Neredeyse siyah, tek renk, tek satır zaman. Yalnızca makaralar yavaşça döner (transform). */
-.shield {
-  position: fixed; inset: 0; z-index: 80; display: grid; grid-template-rows: 1fr auto; justify-items: center;
-  padding: calc(var(--safe-top) + 24px) var(--pad-r) calc(var(--safe-bottom) + 24px) var(--pad-l);
-  background: #08060f; color: #d9d3f2; animation: fade-in .3s ease-out both;
+/* ---------------------------------------------------------------- "Köşeni seç" (views/corner.js): four photos fill the screen */
+.corner {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; background: #0b0910; color: #fff;
+  padding: calc(var(--safe-top) + 8px) calc(var(--safe-right) + 10px) calc(var(--safe-bottom) + 10px) calc(var(--safe-left) + 10px);
 }
-.shield-body { align-self: center; display: grid; justify-items: center; gap: 10px; max-width: 340px; text-align: center; }
-.shield-reels { width: 120px; height: 56px; fill: none; stroke: #bef26499; stroke-width: 1.6; stroke-linecap: round; }
+.corner-top { display: flex; align-items: center; gap: 4px; }
+.corner-top h1 { font: 700 1.5rem/1.2 var(--display); letter-spacing: -.02em; }
+.corner-top h1:focus { outline: none; }
+.corner-grid { flex: 1; min-height: 0; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: 10px; }
+.corner-tile {
+  position: relative; overflow: hidden; padding: 0; border: 0; border-radius: 22px; background: #1d1a26; color: #fff; cursor: pointer;
+  transition: transform .15s ease-out;
+}
+.corner-tile:active { transform: scale(.97); }
+.corner-tile:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+.corner-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.corner-tile::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, #08060fcc); }
+.corner-tile span { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 13px; text-align: left; font: 700 1.1rem/1.2 var(--display); }
+
+/* ---------------------------------------------------------------- Kaset Kilit Modu (focus-shield.js)
+   Siyah zemin, üstte kaset, altında yedi parçalı rakamlar; yazı yok. Yan çevrilebilir. Seçili bir
+   köşe varsa fotoğrafı kısık ışıkta arkada durur. Yalnızca makaralar yavaşça döner (transform). */
+.shield {
+  position: fixed; inset: 0; z-index: 80; overflow: hidden; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 16px;
+  padding: calc(var(--safe-top) + 24px) var(--pad-r) calc(var(--safe-bottom) + 24px) var(--pad-l);
+  background: #000; color: #d9d3f2; animation: fade-in .3s ease-out both;
+}
+.shield-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .42; }
+.shield-face {
+  position: relative; align-self: center; justify-self: center; display: grid; justify-items: center; gap: clamp(20px, 5vh, 44px);
+  width: 100%; max-width: min(1100px, 260vh);
+  animation: shield-drift 240s ease-in-out infinite alternate; /* a few px over minutes: no OLED burn-in */
+}
+@keyframes shield-drift { from { transform: translate(-4px, -5px); } to { transform: translate(4px, 5px); } }
+.shield-digits { width: 100%; }
+.shield-cassette { width: clamp(120px, 22vh, 190px); height: auto; overflow: visible; fill: none; stroke: #bef264b3; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s ease; }
 .shield-reel { transform-box: fill-box; transform-origin: center; animation: shield-spin 8s linear infinite; }
 @keyframes shield-spin { to { transform: rotate(360deg); } }
-.shield-kicker { font-size: .8rem; font-weight: 700; color: #bef264b3; }
-.shield-title { font: 700 1.2rem/1.25 var(--display); letter-spacing: -.01em; color: #efeaff; }
-.shield-line { font: 600 clamp(1.4rem, 7vw, 2.2rem)/1.1 var(--display); font-variant-numeric: tabular-nums; color: #ffffff8c; }
-.shield-hint { margin-top: 6px; font-size: .9rem; line-height: 1.5; color: #9d95bf; }
-.shield-unlock {
-  position: relative; overflow: hidden; width: min(100%, 340px); min-height: 56px; padding: 0 18px;
-  border: 1px solid #ffffff26; border-radius: 999px; background: #ffffff0a; color: #cfc8ea;
-  font: 600 .95rem var(--sans); cursor: pointer;
-  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+.shield-actions { position: relative; display: flex; justify-content: center; align-items: center; gap: 12px; transition: opacity .8s ease; }
+.shield.is-quiet .shield-actions { opacity: .4; }
+.shield-unlock, .shield-turn {
+  position: relative; display: grid; place-items: center; flex: none; width: 64px; height: 64px; padding: 0; overflow: hidden;
+  border: 1px solid #ffffff33; border-radius: 50%; background: #16141d; color: #d9d3f2; cursor: pointer;
 }
-.shield-unlock-fill { position: absolute; inset: 0; background: #bef26459; transform: scaleX(0); transform-origin: left; transition: transform .2s ease-out; }
-.shield-unlock.is-holding { border-color: #bef26499; color: #f3ffe0; }
-.shield-unlock.is-holding .shield-unlock-fill { transform: scaleX(1); transition: transform 2.5s linear; }
+.shield-unlock { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.shield-unlock svg, .shield-turn svg { position: relative; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.shield-unlock:focus-visible, .shield-turn:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.shield-unlock-fill { position: absolute; inset: 0; background: #bef26480; transform: scaleY(0); transform-origin: bottom; transition: transform .2s ease-out; }
+.shield-unlock.is-holding { border-color: var(--lime); color: #fff; }
+.shield-unlock.is-holding .shield-unlock-fill { transform: scaleY(1); transition: transform 2.5s linear; }
+.shield-hold-hint { position: absolute; bottom: calc(100% + 10px); left: 0; right: 0; text-align: center; font-size: 1rem; font-weight: 600; color: #fff; }
 /* While held, the reels rewind: backwards, picking up speed over the 2.5 s. */
 .shield.is-holding .shield-reel { animation: shield-rewind 2.5s cubic-bezier(.55, 0, 1, .45) forwards; }
 @keyframes shield-rewind { from { transform: rotate(0deg); } to { transform: rotate(-2520deg); } }
-.shield.is-holding .shield-reels { stroke: var(--lime); }
+.shield.is-holding .shield-cassette { stroke: var(--lime); }
 
 /* Step 2, the intention check: the lock stays dim behind; one big way back, one quiet way out. */
-.shield.is-confirming .shield-body { opacity: .25; }
-.shield.is-confirming .shield-unlock { visibility: hidden; }
+.shield.is-confirming .shield-cassette { opacity: .25; }
+.shield.is-confirming .shield-actions { visibility: hidden; }
 .shield.is-confirming .shield-reel { animation-play-state: paused; }
 .shield-confirm {
   position: absolute; left: var(--pad-l); right: var(--pad-r); bottom: calc(var(--safe-bottom) + 20px);
@@ -1321,11 +1383,10 @@ body.gaze-open { overflow: hidden; }
   justify-self: center; min-height: 44px; padding: 0 14px; border: 0; background: none;
   color: #8a82ad; font: 600 .86rem var(--sans); text-decoration: underline; text-underline-offset: 3px;
 }
-.shield-unlock-text { position: relative; display: inline-flex; align-items: center; gap: 8px; }
-.shield-unlock svg, .focus-lock svg, .ambient-lock svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.focus-lock svg, .ambient-lock svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 @media (prefers-reduced-motion: reduce) {
   .shield-reel, .shield.is-holding .shield-reel { animation: none; }
-  .shield, .shield-confirm { animation: none; }
+  .shield, .shield-face, .shield-confirm { animation: none; }
 }
 
 /* "Uygulamadan çıktın" kartı (.guide), ortalanmış metinle. */
@@ -1895,8 +1956,7 @@ a.inset-row:active, .inset-row > summary:active { background: var(--lavender); }
 
 /* ================================================================ Acil Durum
    Home: a red siren key beside the title, the only red thing on the screen. One tap starts counting up.
-   Lock (focus-shield.js, emergency face): only white seven-segment digits on black, edge to edge.
-   It starts with every bar lit for a moment; bars light up fast and fade out a little slower. */
+   Its lock (focus-shield.js) starts with every bar lit for a moment; bars light up fast and fade out a little slower. */
 .station-top .hero-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .hero-name { display: grid; gap: 4px; min-width: 0; }
 .station-top .hero-name:has(+ .acil-button) .large-title { font-size: clamp(34px, 10vw, 46px); white-space: nowrap; }
@@ -1915,43 +1975,25 @@ a.inset-row:active, .inset-row > summary:active { background: var(--lavender); }
 @media (max-width: 359px) { .acil-button { padding: 8px 12px; } .acil-siren { display: none; } }
 
 .acil-under { min-height: 100%; background: #000; }
-.shield.is-acil { grid-template-columns: minmax(0, 1fr); gap: 16px; overflow: hidden; background: #000; }
-.shield-actions { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; }
-.acil-face {
-  align-self: center; position: relative; width: 100%; max-width: 1100px;
-  animation: acil-drift 240s ease-in-out infinite alternate; /* a few px over minutes: no OLED burn-in */
-}
-@keyframes acil-drift { from { transform: translate(-4px, -5px); } to { transform: translate(4px, 5px); } }
 .segments { display: block; width: 100%; height: auto; overflow: visible; fill: #fff; stroke: none; transition: opacity .25s ease-out; }
 .segments path { opacity: 0; transition: opacity .22s ease-in; }
 .segments path.is-on { opacity: 1; transition: opacity .06s linear; }
-.is-acil.is-testing .segments { animation: acil-power .65s linear both; }
+.shield.is-testing .segments { animation: acil-power .65s linear both; }
 @keyframes acil-power { 0%, 18% { opacity: 0; } 24% { opacity: .75; } 30% { opacity: .25; } 38%, 100% { opacity: 1; } }
-.acil-hint { position: absolute; inset: 100% 0 auto; margin: 28px 0 0; text-align: center; text-wrap: balance; font-size: 1rem; line-height: 1.4; color: #b3b0bd; }
-.acil-hint, .is-acil .shield-actions { transition: opacity .8s ease; }
-.is-acil.is-quiet .acil-hint { opacity: 0; }
-.is-acil.is-quiet .shield-actions { opacity: .4; }
-.acil-rotate {
-  display: grid; place-items: center; flex: none; width: 56px; height: 56px; padding: 0; border-radius: 50%;
-  border: 1px solid #ffffff26; background: #ffffff0a; color: #cfc8ea; cursor: pointer;
-}
-.acil-rotate svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .shield.is-holding .segments { opacity: .35; transition: opacity 2.5s linear; } /* held: the digits run out of power */
 .shield.is-confirming .segments { opacity: .16; }
-.shield.is-confirming .acil-hint, .shield.is-confirming .acil-rotate { visibility: hidden; }
 
-@media (orientation: landscape) {
-  .shield.is-acil {
-    gap: 8px; padding: calc(var(--safe-top) + 14px) calc(var(--safe-right) + 22px) calc(var(--safe-bottom) + 14px) calc(var(--safe-left) + 22px);
+@media (orientation: landscape) and (max-height: 560px) {
+  .shield {
+    gap: 8px; padding: calc(var(--safe-top) + 12px) calc(var(--safe-right) + 22px) calc(var(--safe-bottom) + 12px) calc(var(--safe-left) + 22px);
   }
-  .acil-face { max-width: 260vh; }
-  .acil-hint { margin-top: 18px; }
-  .is-acil .shield-unlock { min-height: 48px; }
-  .acil-rotate { width: 48px; height: 48px; }
-  .is-acil .shield-confirm { top: 50%; bottom: auto; translate: 0 -50%; padding-top: 20px; gap: 8px; }
+  .shield-face { gap: 16px; max-width: 150vh; }
+  .shield-face:has([data-long]) { max-width: 230vh; }
+  .shield-cassette { width: 30vh; }
+  .shield-unlock, .shield-turn { width: 48px; height: 48px; }
+  .shield-confirm { top: 50%; bottom: auto; translate: 0 -50%; padding-top: 20px; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .acil-face { animation: none; }
   .segments, .segments path, .segments path.is-on { transition: none; }
 }
 
@@ -1965,6 +2007,7 @@ a.inset-row:active, .inset-row > summary:active { background: var(--lavender); }
 .done-line { margin: 0; max-width: 34ch; text-align: center; text-wrap: balance; font-size: 1rem; line-height: 1.4; color: #d6d2e2; }
 .done-actions { display: grid; gap: 6px; width: 100%; max-width: 440px; }
 .done-actions .primary { background: var(--lime); color: var(--lime-ink); }
+.done-card-link { margin-left: 20px; display: inline-flex; align-items: center; }
 .done-links { display: flex; justify-content: center; gap: 12px; }
 .done-link { min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; border: 0; background: none; color: #fff; font: 600 1rem var(--sans); text-decoration: none; cursor: pointer; }
 .done-error { margin: 0; text-align: center; font-size: .95rem; color: #ffb4a3; }
@@ -1977,5 +2020,4 @@ a.inset-row:active, .inset-row > summary:active { background: var(--lavender); }
   .station-top .random-button .tape-play { width: 40px; height: 40px; }
   .station-top .random-button strong { font-size: .94rem; white-space: normal; text-wrap: balance; }
   .hero-question { font-size: 19px; }
-  .is-acil .shield-unlock { text-wrap: balance; }
 }

@@ -3,7 +3,7 @@
 import { Filesystem, Directory } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 import { BRAND, LOCALE, lang, t } from "./i18n.js";
-import { isNative } from "./device.js";
+import { haptic, isNative } from "./device.js";
 import { drawCard as draw } from "./card-art.js";
 
 export const FONTS = { display: '"Bricolage Grotesque Variable", system-ui, sans-serif', sans: '"DM Sans Variable", system-ui, sans-serif' };
@@ -11,6 +11,22 @@ export const FONTS = { display: '"Bricolage Grotesque Variable", system-ui, sans
 export const drawCard = (canvas, session) => draw(canvas, session, {
   brand: BRAND, line: t("boyunca odaktaydım."), locale: LOCALE, ...FONTS,
 });
+
+/** Wires a "Paylaş" button: enabled once the card is drawn (`ready`); a failure is told in `status`. */
+export function connectShare({ button, status, canvas, ready, name }) {
+  ready.then(() => { button.disabled = false; });
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    status.textContent = "";
+    haptic();
+    try {
+      await shareCard(canvas, name);
+    } catch {
+      status.textContent = t("Paylaşım ekranı açılamadı. Yeniden dene.");
+    }
+    button.disabled = false;
+  });
+}
 
 /** Opens the share sheet with the card. Resolves to false when the user closed it. */
 export async function shareCard(canvas, name = lang === "tr" ? "moda-gir-odak.png" : "taped-in-focus.png") {

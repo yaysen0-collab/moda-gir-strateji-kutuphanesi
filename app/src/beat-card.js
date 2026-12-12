@@ -2,7 +2,7 @@
 // with every sound caught or missed, and the numbers. Drawn on the device; shared with share-card.js.
 import { BRAND, LOCALE, t } from "./i18n.js";
 import { FONTS } from "./share-card.js";
-import { CARD_H, CARD_W, drawBrand } from "./card-art.js";
+import { CARD_H, CARD_W, drawBrand, wrap } from "./card-art.js";
 import { REGULAR, TOTAL } from "./tactile-beat.js";
 
 const LIME = "#bef264";
@@ -10,17 +10,6 @@ const MISS = "#fdba74";
 const SOFT = "#cfc8f5";
 const PAD = 84;
 const INNER = CARD_W - 2 * PAD;
-
-/** Splits `text` into lines no wider than `width` in the current font. */
-function wrap(ctx, text, width) {
-  const lines = [];
-  for (const word of text.split(" ")) {
-    const longer = lines.length ? `${lines.at(-1)} ${word}` : word;
-    if (lines.length && ctx.measureText(longer).width <= width) lines[lines.length - 1] = longer;
-    else lines.push(word);
-  }
-  return lines;
-}
 
 /**
  * @param {HTMLCanvasElement} canvas

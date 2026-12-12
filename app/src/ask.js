@@ -1,6 +1,8 @@
 // A yes / no question in the app's own card. Used instead of confirm(): some browsers never show that
 // dialog (or let people switch it off) and answer "no" silently, which makes the button look dead.
 import { html } from "./html.js";
+import { t } from "./i18n.js";
+import { currentSession, finishSession } from "./timer.js";
 
 let open = null; // { settle }
 
@@ -43,3 +45,15 @@ export function ask({ title, yes, no }) {
 }
 
 export function closeAsk() { open?.settle(false); }
+
+/** Before a new focus session: asks about one that is still running. False: the user keeps it. */
+export async function endRunningSession() {
+  if (!currentSession()) return true;
+  const replace = await ask({
+    title: t("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?"),
+    yes: t("Bitir ve yenisini başlat"),
+    no: t("Vazgeç"),
+  });
+  if (replace) finishSession(false);
+  return replace;
+}

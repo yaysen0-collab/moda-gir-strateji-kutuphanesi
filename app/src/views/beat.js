@@ -13,7 +13,7 @@ import { haptic, keepAwake } from "../device.js";
 import { back } from "../nav.js";
 import { LATE, REGULAR, TOTAL, dropAudio, findLag, judgeLast, prepareAudio, score, startRun } from "../tactile-beat.js";
 import { drawBeatCard } from "../beat-card.js";
-import { shareCard } from "../share-card.js";
+import { connectShare } from "../share-card.js";
 import { notFoundView } from "./not-found.js";
 
 // Under the pad: what the last tap was, so a missing green ring is never a riddle.
@@ -157,20 +157,10 @@ export function beatView(slug) {
 
       /** "Paylaş": the result as a picture, drawn beforehand so the tap itself opens the share sheet. */
       const offerCard = result => {
-        const share = panel.querySelector("[data-share]");
-        const status = panel.querySelector("[data-share-status]");
         const canvas = document.createElement("canvas");
-        drawBeatCard(canvas, result).then(() => { share.disabled = false; });
-        share.addEventListener("click", async () => {
-          share.disabled = true;
-          status.textContent = "";
-          haptic();
-          try {
-            await shareCard(canvas, lang === "tr" ? "moda-gir-ritim.png" : "taped-in-rhythm.png");
-          } catch {
-            status.textContent = t("Paylaşım ekranı açılamadı. Yeniden dene.");
-          }
-          share.disabled = false;
+        connectShare({
+          button: panel.querySelector("[data-share]"), status: panel.querySelector("[data-share-status]"),
+          canvas, ready: drawBeatCard(canvas, result), name: lang === "tr" ? "moda-gir-ritim.png" : "taped-in-rhythm.png",
         });
       };
 

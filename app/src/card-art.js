@@ -11,6 +11,30 @@ export const CARD_DIGITS = { left: PAD / CARD_W, top: 700 / CARD_H, width: (CARD
 const LIME = "#bef264";
 const DAY = 86_400_000;
 
+/** Splits `text` into lines no wider than `width` in the current font. */
+export function wrap(ctx, text, width) {
+  const lines = [];
+  for (const word of text.split(" ")) {
+    const longer = lines.length ? `${lines.at(-1)} ${word}` : word;
+    if (lines.length && ctx.measureText(longer).width <= width) lines[lines.length - 1] = longer;
+    else lines.push(word);
+  }
+  return lines;
+}
+
+/** Fills the card with a photo under an even veil of `shade` (an rgba colour). False if it can't be loaded. */
+export async function drawPhoto(ctx, src, shade) {
+  const image = new Image();
+  image.src = src;
+  try { await image.decode(); } catch { return false; }
+  const scale = Math.max(CARD_W / image.naturalWidth, CARD_H / image.naturalHeight);
+  const width = image.naturalWidth * scale, height = image.naturalHeight * scale;
+  ctx.drawImage(image, (CARD_W - width) / 2, (CARD_H - height) / 2, width, height);
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+  return true;
+}
+
 function fitText(ctx, text, maxWidth) {
   if (ctx.measureText(text).width <= maxWidth) return text;
   let cut = text;
@@ -37,11 +61,12 @@ export function drawBrand(ctx, brand, left, y, display) {
 
 /**
  * @param {HTMLCanvasElement} canvas
- * @param {{ clock: string, startedAt: number, endedAt: number, title?: string }} session
+ * @param {{ clock: string, startedAt: number, endedAt: number, title?: string, photo?: string }} session
+ *   `photo`: the place the session ran in, behind everything.
  * @param {{ brand: string, line: string, locale: string, display: string, sans: string }} look
  *   `line` sits under the digits; `display` and `sans` are font families.
  */
-export async function drawCard(canvas, { clock, startedAt, endedAt, title }, { brand, line, locale, display, sans }) {
+export async function drawCard(canvas, { clock, startedAt, endedAt, title, photo }, { brand, line, locale, display, sans }) {
   await Promise.all([document.fonts.load(`700 80px ${display}`), document.fonts.load(`600 40px ${sans}`)]).catch(() => {});
 
   canvas.width = CARD_W;
@@ -50,6 +75,9 @@ export async function drawCard(canvas, { clock, startedAt, endedAt, title }, { b
   const inner = CARD_W - 2 * PAD;
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, CARD_W, CARD_H);
+  const placed = photo ? await drawPhoto(ctx, photo, "rgba(8, 6, 15, .58)") : false;
+  const soft = placed ? "#ece8f6" : "#b9b3cf";
+  const rest = placed ? "rgba(255, 255, 255, .34)" : "#3a3746";
   ctx.textBaseline = "alphabetic";
 
   drawBrand(ctx, brand, PAD, 330, display);
@@ -59,7 +87,7 @@ export async function drawCard(canvas, { clock, startedAt, endedAt, title }, { b
   ctx.font = `700 76px ${display}`;
   ctx.fillText(line, PAD, digitsTop + digitsHeight + 124);
   if (title) {
-    ctx.fillStyle = "#b9b3cf";
+    ctx.fillStyle = soft;
     ctx.font = `600 42px ${sans}`;
     ctx.fillText(fitText(ctx, title, inner), PAD, digitsTop + digitsHeight + 196);
   }
@@ -73,7 +101,7 @@ export async function drawCard(canvas, { clock, startedAt, endedAt, title }, { b
   const barTop = 1290;
   for (let i = 0; i < 48; i++) {
     const on = i >= first && i <= last;
-    ctx.fillStyle = on ? LIME : "#3a3746";
+    ctx.fillStyle = on ? LIME : rest;
     ctx.fillRect(PAD + (i * (inner - 10)) / 47, on ? barTop - 34 : barTop, 10, on ? 98 : 64);
   }
   const time = ms => new Date(ms).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
@@ -81,7 +109,7 @@ export async function drawCard(canvas, { clock, startedAt, endedAt, title }, { b
   ctx.fillStyle = "#fff";
   ctx.font = `600 42px ${sans}`;
   ctx.fillText(from === to ? from : `${from} – ${to}`, PAD, barTop + 136);
-  ctx.fillStyle = "#b9b3cf";
+  ctx.fillStyle = soft;
   ctx.textAlign = "right";
   ctx.fillText(new Date(startedAt).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" }), CARD_W - PAD, barTop + 136);
   ctx.textAlign = "left";

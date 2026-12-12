@@ -3,12 +3,13 @@
 // or the tapping exercise (views/beat.js),
 // otherwise a linked strategy's fixed bottom button leads straight to "04 Dene".
 import { html } from "../html.js";
-import { ask } from "../ask.js";
+import { endRunningSession } from "../ask.js";
 import { t } from "../i18n.js";
 import { articleBySlug, bySlug, paragraphs } from "../content.js";
 import { accentStyle, coverMedia, icon, safeLink } from "../art.js";
 import { getState } from "../store.js";
-import { currentSession, finishSession, startSession } from "../timer.js";
+import { startSession } from "../timer.js";
+import { hasPlaces } from "../places.js";
 import { haptic, platform } from "../device.js";
 import { prepareAudio } from "../tactile-beat.js";
 import { appCtaBar, appTryCard, webShowcase } from "../web-funnel.js";
@@ -110,15 +111,8 @@ export function articleView(slug) {
       // The sound is unlocked by this very tap.
       const startBeat = () => { haptic(); prepareAudio(); app.navigate(`/ritim/${item.slug}`); };
       const startFocus = async () => {
-        if (currentSession()) {
-          const replace = await ask({
-            title: t("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?"),
-            yes: t("Bitir ve yenisini başlat"),
-            no: t("Vazgeç"),
-          });
-          if (!replace) return;
-          finishSession(false);
-        }
+        if (hasPlaces(item)) { haptic(); app.navigate(`/kose/${item.slug}`); return; } // pick a place first (corner.js)
+        if (!await endRunningSession()) return;
         startSession({ minutes: focus.minutes, articleSlug: item.slug, silence: focus.silence, keepAwake: focus.keepAwake });
         haptic();
         app.navigate("/odak");

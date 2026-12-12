@@ -9,16 +9,18 @@ import {
 import { haptic, keepAwake } from "../device.js";
 import { acknowledgeSilenceForGood, dndActive, dndOff, silenceAcknowledged } from "../silence.js";
 import { deck, playTapeSound } from "../cassette.js";
-import { segmentClock } from "../segments.js";
+import { segmentClock, showSegments } from "../segments.js";
 import { CARD_DIGITS } from "../card-art.js";
-import { drawCard, shareCard } from "../share-card.js";
+import { connectShare, drawCard } from "../share-card.js";
+import { TURN_ICON, allowTurn, canRotate, turnScreen } from "../orientation.js";
+import { placeOf } from "../places.js";
 import {
   AWAY_MS, GRACE_MS, closeAwayCard, holdShield, openShield, releaseShield, showAwayCard, watchAway,
 } from "../focus-shield.js";
 
-// silenceState (set by silence.js) → one small line under the header, never a big box.
-// Status ("shortcut") is shown quietly; a request is a single tap, and once the user has confirmed
-// or dismissed it (settings.silenceAck, saved on the device) it is never shown again.
+// silenceState (set by silence.js) → one small line, only when there is something to do: a single tap,
+// and once the user has confirmed or dismissed it (settings.silenceAck, saved on the device) it is never
+// shown again. Nothing is said while Do Not Disturb is simply on.
 const MOON = '<svg class="silence-pill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
 const DISMISS = html`<button type="button" class="silence-pill-x" data-silence-dismiss aria-label="${t("Bir daha gösterme")}">×</button>`;
 
@@ -26,9 +28,6 @@ function silencePill(session) {
   if (isPaused(session) || !session.silence || session.silenceSeen) return "";
   const state = session.silenceState;
   const moon = raw(MOON);
-  if (state === "shortcut") {
-    return html`<p class="silence-pill is-on" role="status">${moon}<span>${t("Rahatsız Etme açık")}</span></p>`;
-  }
   if (silenceAcknowledged()) return "";
   let action = "";
   if (state === "ios-setup") {
@@ -45,9 +44,9 @@ function silencePill(session) {
 // The result of the session that just ended, shown once on the finish screen.
 let lastResult = null;
 
-/** The lock screen's digits shrink into their place on the card. Upright only; sideways the screen is still turning. */
-function flyDigits(root, canvas, clock) {
-  if (innerWidth > innerHeight || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+/** The lock screen's digits (`from`) shrink into their place on the card. Upright only; sideways the screen is still turning. */
+function flyDigits(root, canvas, clock, from) {
+  if (!from?.width || innerWidth > innerHeight || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const card = canvas.getBoundingClientRect();
   const layer = document.createElement("div");
   layer.className = "done-fly";
@@ -58,11 +57,11 @@ function flyDigits(root, canvas, clock) {
   });
   root.querySelector(".focus-done").append(layer);
   const box = layer.getBoundingClientRect();
-  const dx = innerWidth / 2 - (box.left + box.width / 2);
-  const dy = innerHeight * 0.44 - (box.top + box.height / 2);
+  const dx = from.left + from.width / 2 - (box.left + box.width / 2);
+  const dy = from.top + from.height / 2 - (box.top + box.height / 2);
   canvas.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: 700, easing: "ease-out" });
   layer.animate(
-    [{ transform: `translate(${dx}px, ${dy}px) scale(${(innerWidth - 40) / width})` }, { transform: "none" }],
+    [{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / width})` }, { transform: "none" }],
     { duration: 600, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "both" },
   ).finished.then(() => setTimeout(() => layer.remove(), 120), () => layer.remove());
 }
@@ -98,21 +97,11 @@ function resultView(result) {
     mount(root, app) {
       const canvas = root.querySelector("[data-card]");
       const share = root.querySelector("[data-share]");
-      if (result.open) flyDigits(root, canvas, clock);
-      drawCard(canvas, { clock, startedAt: result.startedAt, endedAt: result.endedAt, title: origin?.title })
-        .then(() => { share.disabled = false; });
-      share.addEventListener("click", async () => {
-        const status = root.querySelector("[data-share-status]");
-        share.disabled = true;
-        status.textContent = "";
-        haptic();
-        try {
-          await shareCard(canvas);
-        } catch {
-          status.textContent = t("Paylaşım ekranı açılamadı. Yeniden dene.");
-        }
-        share.disabled = false;
+      if (result.open) flyDigits(root, canvas, clock, result.from);
+      const ready = drawCard(canvas, {
+        clock, startedAt: result.startedAt, endedAt: result.endedAt, title: origin?.title, photo: placeOf(result.place)?.photo,
       });
+      connectShare({ button: share, status: root.querySelector("[data-share-status]"), canvas, ready });
       root.querySelector("[data-dnd-off]")?.addEventListener("click", async () => {
         haptic();
         await dndOff();
@@ -134,8 +123,9 @@ function emergencyView() {
       openShield({
         emergency: { seconds: () => elapsedMs() / 1000 },
         line: () => (live() ? formatElapsed(elapsedMs(live())) : null),
-        onClose: () => {
-          lastResult = finishSession(true);
+        onClose: from => {
+          const entry = finishSession(true);
+          lastResult = entry && { ...entry, from };
           haptic("success");
           app.render();
         },
@@ -148,34 +138,35 @@ function emergencyView() {
 function runningView(session) {
   const origin = sessionOrigin(session);
   const paused = isPaused(session);
+  const place = placeOf(session.place);
 
   return {
     immersive: true,
     dark: true,
     html: html`
-      <div class="focus-screen ${paused ? "is-paused" : ""}">
-        <header class="focus-top">
+      <div class="focus-screen focus-run${paused ? " is-paused" : ""}${place ? " has-place" : ""}">
+        ${place ? html`<img class="place-photo" src="${place.photo}" alt="">` : ""}
+        <header class="focus-run-top">
           <a class="icon-button" href="${origin ? origin.href : "#/"}"
             aria-label="${t("Oturumu arka planda sürdür ve geri dön")}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </a>
-          <p class="label">${origin ? origin.title : t("Serbest ritüel")}</p>
-          <p class="focus-length">${t("{n} dakikalık kaset", { n: session.minutes })}</p>
-          <button type="button" class="icon-button focus-close" data-finish aria-label="${t("Kasedi çıkar ve oturumu bitir")}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-          </button>
+          <span class="focus-run-right">
+            ${canRotate() ? html`<button type="button" class="icon-button" data-turn aria-label="${t("Ekranı yan ya da dik çevir")}">${raw(TURN_ICON)}</button>` : ""}
+            <button type="button" class="icon-button" data-finish aria-label="${t("Kasedi çıkar ve oturumu bitir")}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </span>
         </header>
 
         ${silencePill(session)}
 
-        <div class="focus-deck">${deck({ state: paused ? "loaded" : "playing", label: paused ? t("Kaset duraklatıldı") : t("Kaset çalıyor") })}</div>
+        ${place ? "" : html`<div class="focus-deck">${deck({ state: paused ? "loaded" : "playing", label: paused ? t("Kaset duraklatıldı") : t("Kaset çalıyor") })}</div>`}
 
-        <div class="timer" role="timer" aria-label="${t("Kasetin kalan süresi")}">
-          <p class="clock" data-clock tabindex="-1" data-autofocus>${formatClock(remainingMs(session))}</p>
+        <div class="run-clock">
+          <p class="visually-hidden" role="timer" aria-label="${t("Kasetin kalan süresi")}" data-clock tabindex="-1" data-autofocus>${formatClock(remainingMs(session))}</p>
+          <div class="run-digits" data-digits></div>
           <div class="tape-progress" aria-hidden="true"><i data-bar></i></div>
-          <p class="ritual-line">${paused
-            ? t("Kaset duraklatıldı. Hazır olduğunda devam et; iş masada seni bekliyor.")
-            : t("Kasedi taktın, bildirimleri susturdun. Şimdi telefonu masanın kenarına bırak ve sadece önündeki işe geç.")}</p>
         </div>
 
         <div class="focus-controls ${paused ? "single" : ""}">
@@ -189,11 +180,16 @@ function runningView(session) {
 
     mount(root, app) {
       const clock = root.querySelector("[data-clock]");
+      const digits = root.querySelector("[data-digits]");
       const bar = root.querySelector("[data-bar]");
       const total = session.minutes * 60_000;
 
       const paint = left => {
-        clock.textContent = formatClock(left);
+        const text = formatClock(left);
+        if (clock.textContent !== text || !digits.firstElementChild) {
+          clock.textContent = text;
+          showSegments(digits, text);
+        }
         bar.style.transform = `scaleX(${1 - left / total})`;
       };
       // Only called asynchronously (interval / visibility), never during mount.
@@ -213,6 +209,8 @@ function runningView(session) {
       const onVisible = () => { if (document.visibilityState === "visible") tick(); };
       document.addEventListener("visibilitychange", onVisible);
       if (session.keepAwake && !paused) keepAwake(true);
+      const keepUpright = allowTurn();
+      root.querySelector("[data-turn]")?.addEventListener("click", () => { haptic(); turnScreen(); });
 
       root.querySelector("[data-toggle]").addEventListener("click", () => {
         if (isPaused()) resumeSession(); else pauseSession();
@@ -233,7 +231,7 @@ function runningView(session) {
         playTapeSound("eject");
         haptic();
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        setTimeout(() => app.navigate(origin ? origin.href.slice(1) : "/", { replace: true }), reduce ? 0 : 700);
+        setTimeout(() => app.navigate(origin ? origin.href.slice(1) : "/", { replace: true }), reduce || place ? 0 : 700);
       });
       // Silence pill: "sessize aldım" / × are remembered on the device, so the hint never returns.
       const forgetHint = () => {
@@ -254,8 +252,8 @@ function runningView(session) {
         return live && !isPaused(live) && remainingMs(live) > 0 ? live : null;
       };
       const openLock = () => openShield({
-        title: origin ? origin.title : t("Serbest ritüel"),
-        line: () => (running() ? t("{time} kaldı", { time: formatClock(remainingMs(running())) }) : null),
+        photo: place?.photo,
+        line: () => (running() ? formatClock(remainingMs(running())) : null),
       });
       root.querySelector("[data-lock]")?.addEventListener("click", openLock);
 
@@ -278,6 +276,7 @@ function runningView(session) {
 
       return () => {
         closeAsk();
+        keepUpright();
         stopAway();
         releaseShield();
         setTimeout(() => { if (!running()) closeAwayCard(); }, 0);

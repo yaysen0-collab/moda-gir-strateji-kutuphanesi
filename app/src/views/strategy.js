@@ -1,11 +1,11 @@
 import { html } from "../html.js";
-import { ask } from "../ask.js";
+import { endRunningSession } from "../ask.js";
 import { BRAND, LOCALE, t } from "../i18n.js";
 import { CATEGORIES, STEPS, bySlug, paragraphs, sourceLinkLabel, strategies } from "../content.js";
 import { accentStyle, cover, icon, safeLink, themeOf } from "../art.js";
 import { categoryBadge } from "../cards.js";
 import { clearAnswers, getState, markDone, setAnswer, visit } from "../store.js";
-import { currentSession, finishSession, startSession } from "../timer.js";
+import { formatElapsed, startSession } from "../timer.js";
 import { CalendarCancelled, googleCalendarUrl, haptic, isNative, platform, saveCalendarEvent } from "../device.js";
 import { deck, isAmbience, toggleAmbience } from "../cassette.js";
 import { SHORTCUT_NAME, quickSilence, quickSilenceState } from "../silence.js";
@@ -71,7 +71,7 @@ const ambientLabel = (action, playing, sound = action.sound) => {
   if (/^Start\b/.test(action.label)) return action.label.replace(/^Start\b/, "Stop");
   return SOUND_TEXT[action.sound].stop;
 };
-// When the sound started, for the lock screen's quiet "12 dk" line.
+// When the sound started: the lock screen counts up from here.
 let soundStartedAt = 0;
 
 function defaultStart(action) {
@@ -125,7 +125,7 @@ function primaryAction(item, state) {
   const focus = actions.find(a => a.type === "focus");
   if (focus) return { kind: "focus", action: focus, label: t("Odaklanmaya başla"), meta: focusMeta(focus) };
   if (actions.some(a => a.type === "silence")) return { kind: "silence", label: t("Rahatsız Etme'yi aç"), meta: t("Sayaç yok · telefonunu bırak") };
-  if (actions.some(a => a.type === "gaze")) return { kind: "gaze", label: t("Odak noktasını aç"), meta: t("Tam ekran · sayaç yok") };
+  if (actions.some(a => a.type === "gaze")) return { kind: "gaze", label: t("Odak noktasını aç"), meta: t("Tam ekran · 5 dakika") };
   const ambient = actions.find(a => a.type === "ambient");
   if (ambient) {
     const playing = isPlaying(item.slug);
@@ -159,11 +159,11 @@ function secondaryActions(item, state, primaryKind) {
         </button>`;
     }
     if (action.type === "gaze") {
-      // Full screen, nothing but a breathing ring and a still point (gaze.js).
+      // Full screen: a quiet lake, a still point and five minutes (gaze.js).
       return html`
         <button type="button" class="try-option try-focus try-gaze" data-gaze-open>
           <span class="try-focus-play" aria-hidden="true">${icon("odaklanma", "try-icon")}</span>
-          <span><strong>${action.label}</strong><small>${t("Tam ekran · yalnızca ortadaki noktaya bak")}</small></span>
+          <span><strong>${action.label}</strong><small>${t("5 dakika · yalnızca ortadaki noktaya bak")}</small></span>
         </button>`;
     }
     if (action.type === "silence") {
@@ -294,6 +294,7 @@ export function strategyView(slug, startStep = 1) {
                 <button type="button" class="done-toggle" data-done aria-pressed="${Boolean(progress.done)}">
                   ${progress.done ? t("✓ Denendi") : t("Denedim olarak işaretle")}
                 </button>`}
+              ${!webShowcase && progress.done ? html`<a class="done-toggle done-card-link" href="#/tamam/${item.slug}">${t("Kartını paylaş")}</a>` : ""}
             </li>
           </ol>
 
@@ -358,24 +359,24 @@ export function strategyView(slug, startStep = 1) {
         tapeButton.setAttribute("aria-pressed", String(isAmbience()));
       });
 
+      // Done: its card, ready to share (views/done.js); back returns here.
+      const showCard = () => app.navigate(`/tamam/${item.slug}`);
+      const startGaze = () => {
+        haptic();
+        openGaze({ onDone: () => { markDone(item.id, true); showCard(); } });
+      };
       const toggleDone = () => {
         const nowDone = !getState().progress[item.id]?.done;
         markDone(item.id, nowDone);
-        if (nowDone) haptic("success");
-        app.render({ keepScroll: true });
+        if (!nowDone) { app.render({ keepScroll: true }); return; }
+        haptic("success");
+        // Leaving the screen would stop the sound; the card is then one tap away, beside "Denendi".
+        if (isPlaying(item.slug)) app.render({ keepScroll: true }); else showCard();
       };
       root.querySelector("[data-done]")?.addEventListener("click", toggleDone);
 
       const startFocus = async () => {
-        if (currentSession()) {
-          const replace = await ask({
-            title: t("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?"),
-            yes: t("Bitir ve yenisini başlat"),
-            no: t("Vazgeç"),
-          });
-          if (!replace) return;
-          finishSession(false);
-        }
+        if (!await endRunningSession()) return;
         const { action } = primary;
         startSession({ minutes: action.minutes, strategyId: item.id, silence: action.silence, keepAwake: action.keepAwake });
         haptic();
@@ -396,7 +397,7 @@ export function strategyView(slug, startStep = 1) {
         haptic(state === "shortcut" ? "success" : "light");
       };
       silenceButton?.addEventListener("click", runSilence);
-      root.querySelector("[data-gaze-open]")?.addEventListener("click", () => { haptic(); openGaze(); });
+      root.querySelector("[data-gaze-open]")?.addEventListener("click", startGaze);
 
       // Sound player ("ambient"): keeps playing across in-place re-renders of this screen.
       holdAmbient(item.slug);
@@ -440,16 +441,11 @@ export function strategyView(slug, startStep = 1) {
         haptic();
       }));
 
-      // Kaset Kilit Modu for a sound: full screen, only the sound's name and how long it has played.
+      // Kaset Kilit Modu for a sound: full screen, only how long it has played.
       const openSoundLock = () => {
         if (!isPlaying(item.slug)) playSound();
         openShield({
-          title: t("{name} kaseti", { name: SOUND_TEXT[soundOf(item, ambientAction)].name }),
-          line: () => {
-            if (!isPlaying(item.slug)) return null;
-            const minutes = Math.floor((Date.now() - soundStartedAt) / 60_000);
-            return minutes < 1 ? t("Süre sınırı yok · yeni başladı") : t("Süre sınırı yok · {n} dk", { n: minutes });
-          },
+          line: () => (isPlaying(item.slug) ? formatElapsed(Date.now() - soundStartedAt) : null),
         });
       };
       ambientBox?.querySelector("[data-ambient-lock]").addEventListener("click", openSoundLock);
@@ -482,7 +478,7 @@ export function strategyView(slug, startStep = 1) {
         } else if (primary.kind === "silence") {
           runSilence();
         } else if (primary.kind === "gaze") {
-          openGaze();
+          startGaze();
         } else if (primary.kind === "ambient") {
           toggleAmbientSound();
         } else if (primary.kind === "calendar") {

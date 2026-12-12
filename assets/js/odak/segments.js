@@ -1,5 +1,5 @@
 // Kopya: app/src/segments.js (web-icerik-aktar.py yazar, elle düzenleme).
-// The seven-segment digits of the "Acil Durum" clock ("00:04:09"): slightly slanted, white on black.
+// The seven-segment digits of the app's clocks ("24:59", "00:04:09"): slightly slanted, white on black.
 // One set of shapes for two uses: live SVG digits (the lock screen) and canvas (the share card).
 // No imports: web-icerik-aktar.py copies this file and card-art.js to the website's focus timer
 // (assets/js/odak/), so the two never drift apart.
@@ -54,6 +54,13 @@ export function segmentClock(text) {
 export function paintSegments(svg, text) {
   const paths = svg.children;
   layout(text).bars.forEach((bar, i) => paths[i]?.classList.toggle("is-on", bar.lit));
+}
+
+/** The digits inside `box`: drawn again when the number of digits changes, else only repainted. */
+export function showSegments(box, text) {
+  const svg = box.firstElementChild;
+  if (svg?.children.length === layout(text).bars.length) paintSegments(svg, text);
+  else box.innerHTML = segmentClock(text);
 }
 
 /** Draws the digits on a canvas, `width` wide with the top left corner at x, y. Returns their height. */

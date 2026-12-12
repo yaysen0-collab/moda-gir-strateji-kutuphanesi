@@ -1,10 +1,12 @@
 // Kaset Kilit Modu and the "you left" card, for the moments a cassette is running
 // (a focus session, or a sound from the Dene step).
 //
-// Shield: a full-screen, nearly black layer with the slowly turning reels, one dim line of time and
-// nothing else to tap. It keeps the screen awake, makes the rest of the app inert and opens in two
-// steps, so a reflex grab of the phone doesn't drop you back into the app:
-//   1. press and hold for HOLD_MS (2.5 s): a lime bar fills while the reels rewind, faster and faster;
+// Shield: a black, full-screen clock without a word on it: a cassette with slowly turning reels and the
+// time in seven-segment digits (over the dimmed photo when the session has a place). It can be turned
+// sideways, keeps the screen awake, makes the rest of the app inert and opens in two steps, so a reflex
+// grab of the phone doesn't drop you back into the app:
+//   1. press and hold the lock for HOLD_MS (2.5 s): it fills while the reels rewind, faster and faster
+//      (a short tap says so);
 //   2. an intention check: "Odakta Kal" (big, lime) returns to the lock, only the small, quiet
 //      "Evet, kilidi aç" really opens it.
 // It does not block other apps (iOS doesn't allow that): its job is to make the phone dull to look at.
@@ -17,65 +19,59 @@
 import { html, raw } from "./html.js";
 import { t } from "./i18n.js";
 import { haptic, keepAwake, keptAwake } from "./device.js";
-import { canRotate, setOrientation } from "./orientation.js";
-import { paintSegments, segmentClock } from "./segments.js";
+import { TURN_ICON, allowTurn, canRotate, turnScreen } from "./orientation.js";
+import { showSegments } from "./segments.js";
 
 const HOLD_MS = 2500;
 const QUIET_MS = 6000;
+const HINT_MS = 2200;
 export const AWAY_MS = 8000;
 export const GRACE_MS = 20_000;
 
-const REELS = raw(`
-<svg class="shield-reels" viewBox="0 0 120 56" aria-hidden="true" focusable="false">
-  <g class="shield-reel"><circle cx="30" cy="28" r="22"/><circle cx="30" cy="28" r="7"/><path d="M30 6v8M30 42v8M8 28h8M44 28h8"/></g>
-  <g class="shield-reel" style="--reel-x:90px"><circle cx="90" cy="28" r="22"/><circle cx="90" cy="28" r="7"/><path d="M90 6v8M90 42v8M68 28h8M104 28h8"/></g>
-  <path d="M30 50h60" opacity=".5"/>
+const CASSETTE = raw(`
+<svg class="shield-cassette" viewBox="0 0 168 106" aria-hidden="true" focusable="false">
+  <rect x="2" y="2" width="164" height="102" rx="9"/>
+  <path d="M14 18h140M34 104l7-19h86l7 19"/>
+  <rect x="26" y="30" width="116" height="42" rx="21"/>
+  <path d="M65 64h38" opacity=".6"/>
+  <g class="shield-reel"><circle cx="49" cy="51" r="14"/><path d="M49 37v7M49 58v7M35 51h7M56 51h7M39.1 41.1l5 5M53.9 55.9l5 5M58.9 41.1l-5 5M44.1 55.9l-5 5"/></g>
+  <g class="shield-reel"><circle cx="119" cy="51" r="14"/><path d="M119 37v7M119 58v7M105 51h7M126 51h7M109.1 41.1l5 5M123.9 55.9l5 5M128.9 41.1l-5 5M114.1 55.9l-5 5"/></g>
 </svg>`);
-
-// "Acil Durum" face: nothing but seven-segment digits (segments.js). The text beside them is for
-// screen readers.
-function emergencyFace(line) {
-  return html`
-    <div class="acil-face">
-      <p class="acil-clock visually-hidden" role="timer" aria-label="${t("Geçen süre")}" data-shield-line>${line}</p>
-      ${raw(segmentClock(line))}
-      <p class="acil-hint">${t("Telefonu bırak, önündeki işe geç.")}</p>
-    </div>`;
-}
+const LOCK = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>');
 
 /** The power-on check of a digital clock, only at the very start: every bar lit, then the time. */
 const SELF_TEST = "88:88:88";
 const SELF_TEST_MS = 650;
 
-let shield = null; // { layer, timer, onKey, release, awakeBefore }
+let shield = null; // { layer, timer, onKey, release, awakeBefore, keepUpright }
 
 /**
  * Opens the lock screen.
- * @param {{ title?: string, line: () => string | null, onClose?: () => void, emergency?: { seconds: () => number } }} options
- *   `line` is read every second (remaining time, or the sound's name); returning null closes it.
- *   `emergency`: the "Acil Durum" face, which may be turned sideways; opening the lock ends the session.
+ * @param {{ line: () => string | null, photo?: string, onClose?: (digits: DOMRect) => void, emergency?: { seconds: () => number } }} options
+ *   `line`: the clock to show ("24:59"), read several times a second; returning null closes the lock.
+ *   `photo`: the place the session runs in. `onClose` gets where the digits were.
+ *   `emergency`: "Acil Durum", where opening the lock ends the session.
  */
-export function openShield({ title, line, onClose, emergency }) {
+export function openShield({ line, photo, onClose, emergency }) {
   if (shield) return;
   const layer = document.createElement("div");
-  layer.className = emergency ? "shield is-acil" : "shield";
+  layer.className = photo ? "shield has-place" : "shield";
   layer.setAttribute("role", "dialog");
   layer.setAttribute("aria-modal", "true");
   layer.setAttribute("aria-label", emergency ? t("Acil odak") : t("Kaset Kilit Modu"));
   layer.innerHTML = String(html`
-    ${emergency ? emergencyFace(line() ?? "") : html`<div class="shield-body">
-      ${REELS}
-      <p class="shield-kicker">${t("Kaset Kilit Modu")}</p>
-      <p class="shield-title">${title}</p>
-      <p class="shield-line" data-shield-line aria-live="off">${line() ?? ""}</p>
-      <p class="shield-hint">${t("Telefonu ekranı aşağı bakacak şekilde bırak. Bildirimler susuk, iş masada seni bekliyor.")}</p>
-    </div>`}
+    ${photo ? html`<img class="shield-photo" src="${photo}" alt="">` : ""}
+    <div class="shield-face">
+      ${CASSETTE}
+      <p class="visually-hidden" role="timer" data-shield-line></p>
+      <div class="shield-digits" data-shield-digits></div>
+    </div>
     <div class="shield-actions">
-    <button type="button" class="shield-unlock" data-shield-unlock>
-      <span class="shield-unlock-fill" aria-hidden="true"></span>
-      <span class="shield-unlock-text">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0"/></svg>')}${emergency ? t("Bitirmek için basılı tut") : t("Kilidi açmak için basılı tut")}</span>
-    </button>
-    ${emergency && canRotate() ? html`<button type="button" class="acil-rotate" data-shield-rotate aria-label="${t("Ekranı yan ya da dik çevir")}">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="11" height="12" rx="2.2"/><path d="M10 5.5h6.5a3 3 0 0 1 3 3V14M16.8 11.6l2.7 2.7 2.7-2.7"/></svg>')}</button>` : ""}
+      <p class="shield-hold-hint" role="status" data-shield-hint></p>
+      <button type="button" class="shield-unlock" data-shield-unlock aria-label="${emergency ? t("Bitirmek için basılı tut") : t("Kilidi açmak için basılı tut")}">
+        <span class="shield-unlock-fill" aria-hidden="true"></span>${LOCK}
+      </button>
+      ${canRotate() ? html`<button type="button" class="shield-turn" data-shield-turn aria-label="${t("Ekranı yan ya da dik çevir")}">${raw(TURN_ICON)}</button>` : ""}
     </div>
     <section class="shield-confirm" data-shield-confirm role="alertdialog" aria-modal="true" aria-labelledby="shield-confirm-title" aria-describedby="shield-confirm-text" hidden>
       <h2 id="shield-confirm-title" class="shield-confirm-title" tabindex="-1">${emergency ? t("Bitiriyor musun?") : t("Sadece ilk 30 saniyeyi aşman yeterli.")}</h2>
@@ -85,9 +81,15 @@ export function openShield({ title, line, onClose, emergency }) {
     </section>`);
 
   const lineEl = layer.querySelector("[data-shield-line]");
+  const digits = layer.querySelector("[data-shield-digits]");
+  const hint = layer.querySelector("[data-shield-hint]");
   const unlock = layer.querySelector("[data-shield-unlock]");
   const confirmCard = layer.querySelector("[data-shield-confirm]");
-  const close = () => { closeShield(); onClose?.(); };
+  const close = () => {
+    const box = digits.getBoundingClientRect();
+    closeShield();
+    onClose?.(box);
+  };
 
   // Step 2: the intention check. The lock stays until "Evet, kilidi aç".
   const confirming = () => !confirmCard.hidden;
@@ -107,14 +109,14 @@ export function openShield({ title, line, onClose, emergency }) {
   confirmCard.querySelector("[data-shield-stay]").addEventListener("click", stay);
   confirmCard.querySelector("[data-shield-leave]").addEventListener("click", close);
 
+  let testing = Boolean(emergency) && emergency.seconds() < 2 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const paint = text => {
     lineEl.textContent = text;
-    if (segments && !testing) paintSegments(segments, text);
+    digits.toggleAttribute("data-long", text.length > 6); // with hours: wider, so it may use more of a sideways screen
+    if (!testing) showSegments(digits, text);
   };
-  const segments = layer.querySelector(".segments");
-  let testing = Boolean(emergency) && emergency.seconds() < 2 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (testing) {
-    paintSegments(segments, SELF_TEST);
+    showSegments(digits, SELF_TEST);
     layer.classList.add("is-testing");
     setTimeout(() => {
       testing = false;
@@ -123,30 +125,33 @@ export function openShield({ title, line, onClose, emergency }) {
     }, SELF_TEST_MS);
   }
   paint(line() ?? "");
-  // Counting up is read more often than once a second, so no second is ever skipped on screen.
+  // Read more often than once a second, so no second is ever skipped on screen.
   const timer = setInterval(() => {
     const text = line();
     if (text == null) close();
     else if (text !== lineEl.textContent) paint(text);
-  }, emergency ? 250 : 1000);
+  }, 250);
 
-  // Emergency: the buttons dim after a few quiet seconds; any touch brings them back.
+  // The buttons dim after a few quiet seconds; any touch brings them back.
   let quiet = null;
-  if (emergency) {
-    const wake = () => {
-      layer.classList.remove("is-quiet");
-      clearTimeout(quiet);
-      quiet = setTimeout(() => layer.classList.add("is-quiet"), QUIET_MS);
-    };
-    layer.addEventListener("pointerdown", wake);
-    layer.addEventListener("focusin", wake);
-    wake();
-    setOrientation("free");
-    layer.querySelector("[data-shield-rotate]")?.addEventListener("click", () => {
-      haptic();
-      setOrientation(matchMedia("(orientation: landscape)").matches ? "portrait" : "landscape");
-    });
-  }
+  const wake = () => {
+    layer.classList.remove("is-quiet");
+    clearTimeout(quiet);
+    quiet = setTimeout(() => layer.classList.add("is-quiet"), QUIET_MS);
+  };
+  layer.addEventListener("pointerdown", wake);
+  layer.addEventListener("focusin", wake);
+  wake();
+  const keepUpright = allowTurn();
+  layer.querySelector("[data-shield-turn]")?.addEventListener("click", () => { haptic(); turnScreen(); });
+
+  // A tap that was too short: says what the button wants, then goes quiet again.
+  let hintTimer = null;
+  const showHint = () => {
+    hint.textContent = t("Basılı tut");
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => { hint.textContent = ""; }, HINT_MS);
+  };
 
   // Step 1: press and hold. The fill grows for HOLD_MS (CSS transition) and the reels rewind
   // (CSS, on .shield.is-holding); letting go cancels both.
@@ -164,7 +169,11 @@ export function openShield({ title, line, onClose, emergency }) {
     layer.classList.add("is-holding");
     hold = setTimeout(askToLeave, HOLD_MS);
   });
-  ["pointerup", "pointercancel", "pointerleave"].forEach(type => unlock.addEventListener(type, () => { if (hold) cancelHold(); }));
+  ["pointerup", "pointercancel", "pointerleave"].forEach(type => unlock.addEventListener(type, () => {
+    if (!hold) return;
+    cancelHold();
+    showHint();
+  }));
   // Keyboard and screen readers (a click with no pointer): straight to the intention check.
   unlock.addEventListener("click", event => { if (event.detail === 0 && !confirming()) askToLeave(); });
   unlock.addEventListener("contextmenu", event => event.preventDefault());
@@ -177,7 +186,7 @@ export function openShield({ title, line, onClose, emergency }) {
   const awakeBefore = keptAwake();
   keepAwake(true);
   haptic();
-  shield = { layer, timer, onKey, release: null, awakeBefore, emergency: Boolean(emergency) };
+  shield = { layer, timer, onKey, release: null, awakeBefore, keepUpright };
   requestAnimationFrame(() => unlock.focus({ preventScroll: true }));
 }
 
@@ -185,9 +194,9 @@ export const shieldOpen = () => Boolean(shield);
 
 export function closeShield() {
   if (!shield) return;
-  const { layer, timer, onKey, release, awakeBefore, emergency } = shield;
+  const { layer, timer, onKey, release, awakeBefore, keepUpright } = shield;
   shield = null;
-  if (emergency) setOrientation("portrait");
+  keepUpright();
   clearTimeout(release);
   clearInterval(timer);
   document.removeEventListener("keydown", onKey);

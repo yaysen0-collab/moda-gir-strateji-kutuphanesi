@@ -1,6 +1,6 @@
 // Focus sessions are stored as an absolute end time, not a ticking counter, so
 // they survive the app being backgrounded, the WebView being suspended or a reload.
-import { getState, update } from "./store.js";
+import { getState, markDone, update } from "./store.js";
 import { t } from "./i18n.js";
 import { sessionOrigin } from "./content.js";
 import { cancelFocusEnd, scheduleFocusEnd } from "./device.js";
@@ -32,11 +32,11 @@ export function remainingMs(session = currentSession(), now = Date.now()) {
 
 export const isPaused = (session = currentSession()) => session?.pausedRemaining != null;
 
-export function startSession({ minutes, strategyId = null, articleSlug = null, silence = false, keepAwake = true }) {
+export function startSession({ minutes, strategyId = null, articleSlug = null, silence = false, keepAwake = true, place = null }) {
   const now = Date.now();
   update(s => {
     s.session = {
-      strategyId, articleSlug, minutes, silence, keepAwake,
+      strategyId, articleSlug, minutes, silence, keepAwake, place, // place: the photo behind the clock (places.js)
       startedAt: now, endAt: now + minutes * 60_000, pausedRemaining: null,
       activeSince: now, // last start or resume: the away card ignores the Shortcuts round-trip after it
       silenceState: null, silenceSeen: false,
@@ -97,6 +97,7 @@ export function finishSession(completed) {
     focusedSeconds: Math.floor(focusedMs / 1000),
     open: Boolean(session.open),
     completed,
+    place: session.place ?? null,
     startedAt: session.startedAt,
     // A session that ran out while the app was closed ended back then, not now.
     endedAt: Math.min(Date.now(), session.open ? session.startedAt + focusedMs : completed ? session.endAt ?? Date.now() : Date.now()),
@@ -105,6 +106,7 @@ export function finishSession(completed) {
     s.history.unshift(entry);
     s.session = null;
   });
+  if (completed && entry.strategyId) markDone(entry.strategyId, true); // its session is the strategy's "Dene"
   cancelFocusEnd();
   silenceOff();
   return entry;

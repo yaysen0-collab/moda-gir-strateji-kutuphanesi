@@ -18,6 +18,8 @@ import { strategyView } from "./views/strategy.js";
 import { articlesView } from "./views/articles.js";
 import { articleView } from "./views/article.js";
 import { focusView } from "./views/focus.js";
+import { cornerView } from "./views/corner.js";
+import { doneView } from "./views/done.js";
 import { moveView } from "./views/move.js";
 import { beatView } from "./views/beat.js";
 import { aboutView } from "./views/about.js";
@@ -45,6 +47,9 @@ const ROUTES = [
   [/^\/odak\/sessiz$/, () => (webShowcase ? appOnlyView() : silenceSetupView())],
   [/^\/hareket\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: t("Stratejiye dön") }) : moveView(slug))],
   [/^\/ritim\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/icerik/${slug}`, backLabel: t("Stratejiye dön") }) : beatView(slug))],
+  // "Köşeni seç" before an article's timer, and the card of a strategy marked as tried.
+  [/^\/kose\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/icerik/${slug}`, backLabel: t("İçeriğe dön") }) : cornerView(slug))],
+  [/^\/tamam\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: t("Stratejiye dön") }) : doneView(slug))],
   // Daily reminder and Siri / lock screen shortcut (iPhone); the web shows the app card.
   [/^\/hatirlatici$/, () => (webShowcase ? appOnlyView() : remindersView())],
   // The daily reminder and the "Moda Gir" Siri shortcut land here: today's strategy, at its Dene step.
