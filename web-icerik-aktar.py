@@ -825,7 +825,7 @@ PRIVACY = {
         'controller_title': 'Veri sorumlusu',
         'controller': 'KVKK kapsamında veri sorumlusu Moda Gir’dir. Adres: {place}. E-posta: {email}.',
         'summary_title': 'Kısaca',
-        'summary': 'Moda Gir iOS uygulaması hiçbir kişisel veri toplamaz. modagir.app web sitesinde yalnızca aşağıdaki tabloda yazan sınırlı veriler, yazan amaçlarla işlenir. Sitede çerez kullanılmaz; reklam gösterilmez ve veriler satılmaz.',
+        'summary': 'Moda Gir iOS uygulaması hesap istemez ve kimliğini içeren hiçbir veri toplamaz; yalnızca yeni strateji bildirimlerini açarsan rastgele bir bildirim anahtarı kullanılır. modagir.app web sitesinde yalnızca aşağıdaki tabloda yazan sınırlı veriler, yazan amaçlarla işlenir. Sitede çerez kullanılmaz; reklam gösterilmez ve veriler satılmaz.',
         'web_title': 'Web Sitesi ve Çerez Tercihleri', 'web_id': 'web-ve-cerezler',
         'web_items': [
             ('Umami Analytics (yalnızca onayla)', 'Yalnızca sayfanın altındaki çerez bildiriminde “Kabul Et”e basarsan, siteyi geliştirmek için Umami Analytics ile anonim ziyaret istatistiği tutulur. Umami çerez kullanmaz ve seni tanıyan bir profil oluşturmaz: ziyaret edilen sayfa, yönlendiren site, tarayıcı, işletim sistemi, cihaz türü, ekran boyutu, dil ve ülke gibi toplu bilgiler kaydedilir; IP adresin saklanmaz.'),
@@ -840,6 +840,7 @@ PRIVACY = {
             ('Bülten aboneliği', 'E-posta adresi; aboneliğin geldiği sayfa ve dil', 'Moda Gir bültenini göndermek', 'Açık rıza (KVKK md. 5/1)', 'Google LLC (Google E-Tablolar, ABD)', 'Abonelikten çıkana ya da açık rızanı geri alana kadar'),
             ('Ziyaret istatistiği', 'Kişiyi tanımlamayan toplu kullanım bilgisi (sayfa, yönlendiren site, tarayıcı, cihaz türü, dil, ülke)', 'Siteyi geliştirmek', 'Açık rıza (KVKK md. 5/1)', 'Umami Software, Inc. (Umami Cloud, ABD)', 'Toplu ve anonim olarak tutulur'),
             ('İletişim', 'Ad, e-posta adresi, mesaj içeriği', 'Soru ve talepleri yanıtlamak', 'Bir hakkın tesisi ve meşru menfaat (KVKK md. 5/2-e, f)', 'Porkbun LLC (e-posta yönlendirme, ABD); Google LLC (Gmail, ABD)', 'Talebin sonuçlanmasından itibaren 1 yıl'),
+            ('Yeni strateji bildirimleri (iOS uygulaması, açarsan)', 'Rastgele bildirim anahtarı, seçilen dil', 'Yeni strateji eklendiğinde bildirim göndermek', 'Açık rıza (KVKK md. 5/1)', 'Google LLC (Firebase Cloud Messaging, ABD); Apple Inc. (ABD)', 'Bildirimleri kapatana kadar'),
             ('Siteyi barındırma', 'IP adresi, tarayıcı bilgisi, istek zamanı (sunucu kayıtları)', 'Siteyi güvenli ve kesintisiz sunmak', 'Meşru menfaat (KVKK md. 5/2-f)', 'Google LLC (Firebase Hosting, ABD)', 'Barındırma sağlayıcısının kayıt süreleri boyunca'),
         ],
         'method': 'Veriler; bülten ve iletişim formlarına senin yazmanla ve siteyi ziyaret ettiğinde otomatik yollarla elektronik ortamda toplanır.',
@@ -849,6 +850,7 @@ PRIVACY = {
         'transfer_rows': [
             ('Google LLC', 'ABD', 'Google E-Tablolar · bülten listesi', 'E-posta adresi; aboneliğin geldiği sayfa ve dil', 'Açık rıza (bülten onay kutusu)'),
             ('Umami Software, Inc.', 'ABD', 'Umami Cloud · ziyaret istatistiği', 'Kişiyi tanımlamayan kullanım bilgisi', 'Açık rıza (çerez bildiriminde “Kabul Et”)'),
+            ('Google LLC; Apple Inc.', 'ABD', 'Firebase Cloud Messaging ve Apple bildirim hizmeti · yeni strateji bildirimleri', 'Rastgele bildirim anahtarı, seçilen dil', 'Açık rıza (uygulamada bildirimi açman)'),
             ('Google LLC', 'ABD', 'Firebase Hosting · sitenin barındırılması', 'IP adresi, tarayıcı bilgisi, istek zamanı', 'Hizmetin sunulması'),
             ('Porkbun LLC', 'ABD', 'Alan adı ve iletisim@modagir.app e-posta yönlendirmesi', 'Ad, e-posta adresi, mesaj içeriği', 'Talebin yanıtlanması'),
             ('Google LLC', 'ABD', 'Gmail · iletisim@modagir.app’e gelen e-postaların posta kutusu', 'Ad, e-posta adresi, mesaj içeriği', 'Talebin yanıtlanması'),
@@ -877,7 +879,7 @@ PRIVACY = {
         'controller_title': 'Data controller',
         'controller': 'The data controller is Taped In ({tr_name}). Address: {place}. Email: {email}.',
         'summary_title': 'In short',
-        'summary': 'The Moda Gir iOS app collects no personal data. On the modagir.app website only the limited data in the table below is processed, for the purposes stated. The site sets no cookies, shows no ads and sells no data.',
+        'summary': 'The Moda Gir iOS app needs no account and collects nothing that identifies you; only if you turn on new strategy notifications is a random notification token used. On the modagir.app website only the limited data in the table below is processed, for the purposes stated. The site sets no cookies, shows no ads and sells no data.',
         'web_title': 'Website and Cookie Preferences', 'web_id': 'website-and-cookies',
         'web_items': [
             ('Umami Analytics (only with your consent)', 'Only if you choose “Accept” in the cookie notice at the bottom of the page do we use Umami Analytics to keep anonymous visit statistics and improve the site. Umami uses no cookies and builds no profile of you: it records aggregate information such as the page visited, referring site, browser, operating system, device type, screen size, language and country; your IP address is not stored.'),
@@ -892,6 +894,7 @@ PRIVACY = {
             ('Newsletter', 'Email address; page and language of the sign-up', 'Sending the Moda Gir newsletter', 'Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1)', 'Google LLC (Google Sheets, USA)', 'Until you unsubscribe or withdraw consent'),
             ('Visit statistics', 'Aggregate usage data that does not identify you (page, referrer, browser, device type, language, country)', 'Improving the site', 'Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1)', 'Umami Software, Inc. (Umami Cloud, USA)', 'Kept in aggregate, anonymous form'),
             ('Contact', 'Name, email address, message', 'Answering your questions and requests', 'Legitimate interest (GDPR Art. 6(1)(f); KVKK Art. 5/2-e, f)', 'Porkbun LLC (email forwarding, USA); Google LLC (Gmail, USA)', '1 year after your request is resolved'),
+            ('New strategy notifications (iOS app, if turned on)', 'Random notification token, chosen language', 'Notifying you when a strategy is added', 'Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1)', 'Google LLC (Firebase Cloud Messaging, USA); Apple Inc. (USA)', 'Until you turn the notifications off'),
             ('Hosting', 'IP address, browser information, request time (server logs)', 'Serving the site securely and reliably', 'Legitimate interest (GDPR Art. 6(1)(f); KVKK Art. 5/2-f)', 'Google LLC (Firebase Hosting, USA)', 'For the hosting provider’s log retention period'),
         ],
         'method': 'Data is collected electronically when you fill in the newsletter or contact forms, and automatically when you visit the site.',
@@ -901,6 +904,7 @@ PRIVACY = {
         'transfer_rows': [
             ('Google LLC', 'USA', 'Google Sheets · newsletter list', 'Email address; page and language of the sign-up', 'Consent (newsletter consent box)'),
             ('Umami Software, Inc.', 'USA', 'Umami Cloud · visit statistics', 'Usage data that does not identify you', 'Consent (“Accept” in the cookie notice)'),
+            ('Google LLC; Apple Inc.', 'USA', 'Firebase Cloud Messaging and Apple push service · new strategy notifications', 'Random notification token, chosen language', 'Consent (turning notifications on in the app)'),
             ('Google LLC', 'USA', 'Firebase Hosting · hosting the site', 'IP address, browser information, request time', 'Providing the service'),
             ('Porkbun LLC', 'USA', 'Domain and iletisim@modagir.app email forwarding', 'Name, email address, message', 'Answering your request'),
             ('Google LLC', 'USA', 'Gmail · mailbox receiving iletisim@modagir.app emails', 'Name, email address, message', 'Answering your request'),
@@ -925,9 +929,10 @@ PRIVACY = {
 }
 
 PRIVACY_EN_APP = [
-    ('Summary', 'The Moda Gir iOS app does not ask for an account, login or sign-up. It collects no personal data, shows no ads and uses no analytics or tracking tools.'),
+    ('Summary', 'The Moda Gir iOS app does not ask for an account, login or sign-up. It shows no ads and uses no analytics or tracking tools. The only information that leaves your device is the notification token used if you turn on new strategy notifications; it does not identify you.'),
     ('What stays on your device', 'Your worksheet notes, focus session history and preferences (e.g. sound, Do Not Disturb setting) are stored only on your device. They are never sent to a server or shared with third parties. Deleting the app removes them permanently.'),
-    ('Permissions', 'The notification permission is used only to tell you when a focus session ends. “Add to calendar” opens your device’s own calendar screen or a calendar file; Moda Gir does not read your calendar.'),
+    ('Permissions', 'The notification permission is used only to tell you when a focus session ends and, if you turn them on, to show your daily reminder or new strategy notifications. “Add to calendar” opens your device’s own calendar screen or a calendar file; Moda Gir does not read your calendar.'),
+    ('New strategy notifications', 'These notifications are off by default. If you turn them on, a random notification token created for your device and your chosen language are shared with Google Firebase Cloud Messaging and Apple so the notification can be delivered. Your name, email, notes and focus history are never sent, and the token is not used for ads or tracking. Turning them off deletes the token.'),
     ('Content updates', "To get new strategies and stories without waiting for an App Store update, the app occasionally downloads content files from modagir.app. These requests carry no account, identity or notes from your device; as with any web request, the site's hosting provider (Google Firebase Hosting) keeps the IP address and request time in short-lived server logs."),
     ('Feedback', 'When you send feedback, your message opens ready in your email app; it reaches us only if you tap Send. We use these emails only to reply and to improve the app.'),
     ('Children', 'Moda Gir is not directed at children and does not knowingly collect personal data from anyone.'),

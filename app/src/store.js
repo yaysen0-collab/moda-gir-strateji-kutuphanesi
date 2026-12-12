@@ -20,6 +20,7 @@ const empty = () => ({
     silenceAck: false, // the user confirmed silencing by hand / dismissed the hint: don't ask again
     recentRandom: [], // last random strategies, newest first (content.js randomStrategy)
     reminder: { on: false, time: "09:00" }, // daily focus reminder (views/reminders.js)
+    news: { on: false, asked: false, topic: "" }, // a push when a strategy is added (news.js)
     reminderLang: "", // language the reminder was scheduled in; rescheduled after a language change (main.js)
   },
   filterConsumedAt: 0, // last iOS Focus filter activation that already started a session

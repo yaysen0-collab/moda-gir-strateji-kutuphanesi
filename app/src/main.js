@@ -30,6 +30,7 @@ import { refreshContent, strategyOfDay } from "./content.js";
 import { lang, syncLang } from "./i18n.js";
 import { getState, onChange, setSetting } from "./store.js";
 import { syncWidget } from "./widget.js";
+import { connectNews } from "./news.js";
 import { scheduleDailyReminder } from "./device.js";
 import { feedbackView } from "./views/feedback.js";
 import { notFoundView } from "./views/not-found.js";
@@ -252,6 +253,7 @@ if (await syncLang()) await new Promise(() => {}); // restarting in the saved la
 startDecks();
 applyAmbience(); // restore the cassette in/out look from last time
 connectApp({ navigate, render, currentPath });
+connectNews({ navigate });
 // Reopen a running focus session when the app is launched again.
 if (currentSession() && currentPath() === "/") history.replaceState(null, "", "#/odak");
 render();

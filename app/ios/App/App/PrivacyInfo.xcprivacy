@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
   App privacy manifest (required since May 2024 for "required reason" APIs).
-  Moda Gir collects no data and does not track. Declared APIs:
+  Moda Gir does not track. Collected: the notification token, only if new strategy notifications are turned on. Declared APIs:
     UserDefaults  CA92.1  app-only settings (FocusModePlugin, Capacitor Preferences)
     FileTimestamp C617.1  timestamps of files inside the app container (Capacitor Filesystem: .ics file)
   Must be added to the "App" target in Xcode (see YAYIN-HAZIRLIK.md).
@@ -14,7 +14,20 @@
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
-	<array/>
+	<array>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeDeviceID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
 		<dict>

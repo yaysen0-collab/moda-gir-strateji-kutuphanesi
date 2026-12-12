@@ -11,6 +11,7 @@ import { pick, t } from "../i18n.js";
 import { getState, setSetting } from "../store.js";
 import { cancelDailyReminder, haptic, scheduleDailyReminder } from "../device.js";
 import { lang } from "../i18n.js";
+import { newsOn, turnNewsOff, turnNewsOn } from "../news.js";
 
 export const SIRI_URL = "modagir://basla";
 
@@ -20,6 +21,14 @@ const STATUS = {
   error: () => t("Hatırlatıcı kurulamadı. Birazdan yeniden dene."),
   web: () => t("Hatırlatıcı Moda Gir'in iPhone uygulamasında çalışır."),
   off: () => t("Kapalı. Açınca seçtiğin saatte tek bir bildirim gelir."),
+};
+
+const NEWS_STATUS = {
+  on: () => t("✓ Açık · yeni bir strateji eklenince haber vereceğiz."),
+  off: () => t("Kapalı. Açınca yalnızca yeni strateji eklendiğinde bildirim gelir."),
+  denied: STATUS.denied,
+  error: () => t("Şu an açılamadı. İnternet bağlantını kontrol edip yeniden dene."),
+  web: STATUS.web,
 };
 
 export function remindersView() {
@@ -47,6 +56,16 @@ export function remindersView() {
             <input type="time" value="${reminder.time}" data-reminder-time required>
           </label>
           <p class="save-status" role="status" data-reminder-status>${reminder.on ? STATUS.scheduled(reminder.time) : STATUS.off()}</p>
+        </section>
+
+        <section class="group">
+          <h2>${t("Yeni strateji gelince haber ver")}</h2>
+          <p>${t("Yeni bir strateji eklendiğinde tek bir bildirim gelir; dokununca o strateji açılır. Hesap gerekmez.")}</p>
+          <label class="check">
+            <input type="checkbox" data-news-on ${newsOn() ? html`checked` : ""}>
+            <span>${t("Yeni stratejileri bildir")}</span>
+          </label>
+          <p class="save-status" role="status" data-news-status>${NEWS_STATUS[newsOn() ? "on" : "off"]()}</p>
         </section>
 
         <section class="group siri-card">
@@ -102,6 +121,19 @@ export function remindersView() {
       };
       onBox.addEventListener("change", apply);
       timeBox.addEventListener("change", () => { if (onBox.checked) apply(); else setSetting("reminder", { on: false, time: timeBox.value || "09:00" }); });
+
+      const newsBox = root.querySelector("[data-news-on]");
+      const newsStatus = root.querySelector("[data-news-status]");
+      newsBox.addEventListener("change", async () => {
+        newsBox.disabled = true;
+        newsStatus.textContent = t("Kuruluyor…");
+        let result = "off";
+        if (newsBox.checked) result = await turnNewsOn(); else await turnNewsOff();
+        newsBox.disabled = false;
+        newsBox.checked = result === "on";
+        newsStatus.textContent = NEWS_STATUS[result]();
+        if (result === "on") haptic("success");
+      });
 
       root.querySelector("[data-copy-url]").addEventListener("click", async () => {
         const copyStatus = root.querySelector("[data-copy-status]");

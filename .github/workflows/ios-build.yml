@@ -201,6 +201,20 @@ jobs:
           set -euo pipefail
           python3 ../scripts/ci_signing.py App.xcodeproj/project.pbxproj "$TEAM_ID" "$PROFILE_NAME" "${WIDGET_PROFILE_NAME:-}"
 
+      # New strategy notifications need the Push Notifications capability in the app's profile and Firebase's
+      # GoogleService-Info.plist. Until both are there the build goes on without them (the app then says "couldn't turn on").
+      - name: Push notifications in this build?
+        working-directory: ${{ env.IOS_DIR }}
+        run: |
+          set -euo pipefail
+          if /usr/libexec/PlistBuddy -c "Print :Entitlements:aps-environment" "$SECRETS_DIR/profile.plist" > /dev/null 2>&1; then
+            echo "Bildirimler: profilde açık."
+          else
+            /usr/libexec/PlistBuddy -c "Delete :aps-environment" App/App.entitlements
+            echo "::notice::Profilde Push Notifications yok: yeni strateji bildirimleri bu derlemede çalışmaz."
+          fi
+          test -f App/GoogleService-Info.plist || echo "::notice::GoogleService-Info.plist yok: yeni strateji bildirimleri bu derlemede çalışmaz."
+
       - name: Archive (Release)
         working-directory: ${{ env.IOS_DIR }}
         run: |

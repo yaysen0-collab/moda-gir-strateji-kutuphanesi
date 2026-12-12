@@ -2036,3 +2036,10 @@ a.inset-row:active, .inset-row > summary:active { background: var(--lavender); }
   .station-top .random-button strong { font-size: .94rem; white-space: normal; text-wrap: balance; }
   .hero-question { font-size: 19px; }
 }
+
+/* ---------------------------------------------------------------- "Yeni strateji eklenince haber verelim mi?" (views/strategies.js) */
+.news-ask { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 4px 10px 14px; border-radius: 16px; background: var(--surface, #fff); border: 1px solid var(--line); }
+.news-ask p { flex: 1; min-width: 0; margin: 0; font-size: .95rem; font-weight: 600; line-height: 1.35; }
+.news-ask .button { flex: none; min-height: 44px; padding-inline: 16px; }
+.news-ask-icon { flex: none; width: 22px; height: 22px; color: var(--purple-ink); }
+.news-ask-x { flex: none; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 1.4rem; opacity: .6; }
