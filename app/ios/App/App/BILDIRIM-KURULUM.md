@@ -9,8 +9,8 @@ telefon `yeni-tr` / `yeni-en` / `yeni-es` kanalına abone olur.
 2. **Apple › Identifiers › com.modagir.app**: **Push Notifications**'ı işaretle › Save.
 3. **Apple › Profiles**: `com.modagir.app` profilini Edit › Save ile yenile, indir; base64'ünü GitHub'daki
    `IOS_PROVISION_PROFILE_BASE64` secret'ına yaz (eskisinin yerine).
-4. **Firebase › modagir projesi › Add app › iOS**: Bundle ID `com.modagir.app` › `GoogleService-Info.plist`'i indir ›
-   `app/ios/App/App/` içine koy ve Xcode projesinde App target'ının Resources'ına ekle.
+4. **Firebase › modagir projesi › Add app › iOS**: Bundle ID `com.modagir.app` › `GoogleService-Info.plist`'in
+   base64'ü GitHub'da `FIREBASE_IOS_PLIST_BASE64` secret'ı olur (repoda durmaz; derleme `ios/scripts/firebase_ekle.py` ile ekler).
 5. **Firebase › Project settings › Cloud Messaging › APNs Authentication Key › Upload**: 1. adımdaki `.p8`, Key ID, Team ID.
 6. **Firebase › Project settings › Service accounts › Generate new private key**: dosyanın içeriği GitHub'da
    `FIREBASE_SERVICE_ACCOUNT` secret'ı olur. Bu dosyayı repoya koyma, kimseyle paylaşma.
