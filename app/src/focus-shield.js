@@ -20,6 +20,7 @@ import { html, raw } from "./html.js";
 import { t } from "./i18n.js";
 import { haptic, keepAwake, keptAwake } from "./device.js";
 import { TURN_ICON, allowTurn, canRotate, turnScreen } from "./orientation.js";
+import { playScene, sceneVideo } from "./scenes.js";
 import { showSegments } from "./segments.js";
 
 const HOLD_MS = 2500;
@@ -47,12 +48,12 @@ let shield = null; // { layer, timer, onKey, release, awakeBefore, keepUpright }
 
 /**
  * Opens the lock screen.
- * @param {{ line: () => string | null, photo?: string, onClose?: (digits: DOMRect) => void, emergency?: { seconds: () => number } }} options
+ * @param {{ line: () => string | null, photo?: string, scene?: "rain" | "fire", onClose?: (digits: DOMRect) => void, emergency?: { seconds: () => number } }} options
  *   `line`: the clock to show ("24:59"), read several times a second; returning null closes the lock.
- *   `photo`: the place the session runs in. `onClose` gets where the digits were.
+ *   `photo`: the place the session runs in. `scene`: the moving picture of a focus sound (scenes.js). `onClose` gets where the digits were.
  *   `emergency`: "Acil Durum", where opening the lock ends the session.
  */
-export function openShield({ line, photo, onClose, emergency }) {
+export function openShield({ line, photo, scene, onClose, emergency }) {
   if (shield) return;
   const layer = document.createElement("div");
   layer.className = photo ? "shield has-place" : "shield";
@@ -61,6 +62,7 @@ export function openShield({ line, photo, onClose, emergency }) {
   layer.setAttribute("aria-label", emergency ? t("Acil odak") : t("Kaset Kilit Modu"));
   layer.innerHTML = String(html`
     ${photo ? html`<img class="shield-photo" src="${photo}" alt="">` : ""}
+    ${scene ? sceneVideo(scene, "shield-scene") : ""}
     <div class="shield-face">
       ${CASSETTE}
       <p class="visually-hidden" role="timer" data-shield-line></p>
@@ -182,6 +184,8 @@ export function openShield({ line, photo, onClose, emergency }) {
   const onKey = event => { if (event.key === "Escape") (confirming() ? stay : askToLeave)(); };
   document.addEventListener("keydown", onKey);
   document.body.append(layer);
+  const video = layer.querySelector("[data-scene]");
+  if (video) playScene(video, true);
   document.querySelector(".app")?.setAttribute("inert", "");
   const awakeBefore = keptAwake();
   keepAwake(true);

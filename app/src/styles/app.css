@@ -527,6 +527,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 
 /* Ses oynatıcısı (yağmur, ateş) */
 .try-ambient { flex-direction: column; align-items: stretch; gap: 12px; }
+/* The fire or the rain itself (scenes.js), a window at the top of the card; a tap opens it full screen. */
+.scene { object-fit: cover; pointer-events: none; }
+.scene::-webkit-media-controls { display: none !important; }
+.ambient-scene { position: relative; display: block; overflow: hidden; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; border-radius: 14px; background: #0b0910; cursor: pointer; }
+.ambient-scene .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ambient-scene svg { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; padding: 10px; border-radius: 50%; background: #0b0910a6; color: #fff; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ambient-scene:focus-visible { outline: 3px solid #141c07; outline-offset: 2px; }
 .try-ambient-toggle {
   display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; border: 0;
   background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
@@ -1331,6 +1338,11 @@ body.gaze-open { overflow: hidden; }
   background: #000; color: #d9d3f2; animation: fade-in .3s ease-out both;
 }
 .shield-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .42; }
+.shield-scene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .72; }
+.shield-scene[data-scene="fire"] { object-position: 76% 50%; } /* upright: the tall flame */
+.shield:has(.shield-scene) .shield-cassette { stroke: var(--lime); stroke-width: 2.2; filter: drop-shadow(0 1px 6px #000000cc); }
+.shield:has(.shield-scene) .shield-digits { filter: drop-shadow(0 2px 14px #000000b3); }
+.shield.is-confirming .shield-scene { opacity: .3; }
 .shield-face {
   position: relative; align-self: center; justify-self: center; display: grid; justify-items: center; gap: clamp(20px, 5vh, 44px);
   width: 100%; max-width: min(1100px, 260vh);

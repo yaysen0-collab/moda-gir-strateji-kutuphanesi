@@ -5,7 +5,7 @@
 import AppKit
 import WebKit
 
-let dist = URL(fileURLWithPath: CommandLine.arguments[1])
+let dist = URL(fileURLWithPath: CommandLine.arguments[1]).standardizedFileURL
 let ambient = URL(fileURLWithPath: CommandLine.arguments[2])
 
 let page = """
@@ -38,6 +38,17 @@ try {
     stopAmbient();
     await wait(500);
   }
+  // The silent videos behind the sounds (src/scenes.js), served in ranges like Capacitor does. Only reported:
+  // this page is never on a screen, where WebKit may hold a video back.
+  for (const name of ["ates", "yagmur"]) {
+    const video = document.createElement("video");
+    Object.assign(video, { muted: true, loop: true, playsInline: true, src: `video/${name}.mp4` });
+    document.body.append(video);
+    const result = await Promise.race([video.play().then(() => "oynuyor", error => "oynamadı: " + error), wait(6000).then(() => "başlamadı")]);
+    await wait(700);
+    say(`video ${name}: ${result}, ${video.videoWidth}x${video.videoHeight}, ${video.duration} s, konum ${video.currentTime.toFixed(2)}, hata ${video.error?.message ?? "yok"}`);
+    video.remove();
+  }
   say(good ? "SONUC:ok" : "SONUC:hata");
 } catch (error) { say("hata: " + error); say("SONUC:hata"); }
 </script>
@@ -52,6 +63,19 @@ final class Files: NSObject, WKURLSchemeHandler {
         case "/", "/index.html": (data, type) = (page.data(using: .utf8), "text/html")
         case "/ambient.js": (data, type) = (try? Data(contentsOf: ambient), "text/javascript")
         case "/audio/ates.wav": (data, type) = (try? Data(contentsOf: dist.appendingPathComponent("audio/ates.bin")), "audio/wav")
+        case let path where path.hasPrefix("/video/"):
+            let file = dist.deletingLastPathComponent().appendingPathComponent("assets/sahneler/" + url.lastPathComponent)
+            guard let all = try? Data(contentsOf: file) else { task.didFailWithError(URLError(.fileDoesNotExist)); return }
+            let range = task.request.value(forHTTPHeaderField: "Range")?.components(separatedBy: "=").last?.components(separatedBy: "-") ?? []
+            let from = range.first.flatMap { Int($0) } ?? 0
+            let to = min(range.count > 1 ? Int(range[1]) ?? all.count - 1 : all.count - 1, all.count - 1)
+            let part = all.subdata(in: from..<(to + 1))
+            task.didReceive(HTTPURLResponse(url: url, statusCode: 206, httpVersion: nil, headerFields: [
+                "Content-Type": "video/mp4", "Accept-Ranges": "bytes", "Content-Range": "bytes \(from)-\(to)/\(all.count)", "Content-Length": "\(part.count)",
+            ])!)
+            task.didReceive(part)
+            task.didFinish()
+            return
         default: (data, type) = (try? Data(contentsOf: dist.appendingPathComponent(url.path)), "application/octet-stream")
         }
         guard let data else { task.didFailWithError(URLError(.fileDoesNotExist)); return }

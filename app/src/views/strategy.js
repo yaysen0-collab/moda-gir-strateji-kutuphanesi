@@ -15,7 +15,8 @@ import {
   AMBIENT_SOUNDS, ambientVolume, holdAmbient, isAmbientPaused, isPlaying, onAmbientChange, pauseAmbient,
   releaseAmbient, resumeAmbient, setAmbientVolume, startAmbient, stopAmbient,
 } from "../ambient.js";
-import { AWAY_MS, closeAwayCard, closeShield, openShield, showAwayCard, watchAway } from "../focus-shield.js";
+import { playScene, sceneVideo } from "../scenes.js";
+import { AWAY_MS, closeAwayCard, closeShield, openShield, shieldOpen, showAwayCard, watchAway } from "../focus-shield.js";
 import { appCtaBar, appTryCard, webShowcase } from "../web-funnel.js";
 import { notFoundView } from "./not-found.js";
 import { detailBar } from "../navbar.js";
@@ -182,6 +183,10 @@ function secondaryActions(item, state, primaryKind) {
       const order = [action.sound, ...AMBIENT_SOUNDS.filter(s => s !== action.sound)];
       return html`
         <div class="try-option try-ambient" data-ambient data-sound="${sound}" data-playing="${String(playing)}">
+          <button type="button" class="ambient-scene" data-ambient-lock aria-label="${t("Kaset Kilit Modu · tam ekran")}">
+            ${sceneVideo(sound, "")}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></svg>
+          </button>
           <button type="button" class="try-ambient-toggle" data-ambient-toggle aria-pressed="${String(playing)}">
             <span class="try-focus-play" aria-hidden="true" data-ambient-icon>${playing ? "❚❚" : "▶"}</span>
             <span class="try-ambient-text"><strong data-ambient-label>${ambientLabel(action, playing, sound)}</strong><small data-ambient-hint>${SOUND_HINT[sound]}</small></span>
@@ -406,6 +411,7 @@ export function strategyView(slug, startStep = 1) {
       const showAmbient = playing => {
         if (!ambientBox) return;
         const sound = soundOf(item, ambientAction);
+        playScene(ambientBox.querySelector("[data-scene]"), playing && !isAmbientPaused() && !shieldOpen(), sound);
         ambientBox.dataset.playing = String(playing);
         ambientBox.dataset.sound = sound;
         ambientBox.querySelector("[data-ambient-toggle]").setAttribute("aria-pressed", String(playing));
@@ -445,17 +451,22 @@ export function strategyView(slug, startStep = 1) {
       const openSoundLock = () => {
         if (!isPlaying(item.slug)) playSound();
         openShield({
+          scene: soundOf(item, ambientAction),
+          onClose: () => showAmbient(isPlaying(item.slug)),
           line: () => (isPlaying(item.slug) ? formatElapsed(Date.now() - soundStartedAt) : null),
         });
+        showAmbient(isPlaying(item.slug)); // one video at a time: the player's own one rests
       };
-      ambientBox?.querySelector("[data-ambient-lock]").addEventListener("click", openSoundLock);
+      ambientBox?.querySelectorAll("[data-ambient-lock]").forEach(button => button.addEventListener("click", openSoundLock));
+      showAmbient(isPlaying(item.slug)); // still playing after an in-place redraw: the scene goes on too
       // Left the app with the sound on: it pauses; coming back after a while asks before continuing.
       const stopAway = ambientBox ? watchAway({
         isActive: () => isPlaying(item.slug) && !isAmbientPaused(),
         onLeave: pauseAmbient,
         onReturn: away => {
           if (!isPlaying(item.slug)) return;
-          if (away < AWAY_MS) { resumeAmbient(); return; }
+          // A short trip, or the lock is still on screen: nothing to ask.
+          if (away < AWAY_MS || shieldOpen()) { resumeAmbient(); return; }
           showAwayCard({
             title: t("Kaset duraklatıldı"),
             text: t("Zihnini bölen uygulamayı kapatıp kaldığın yerden devam et."),
