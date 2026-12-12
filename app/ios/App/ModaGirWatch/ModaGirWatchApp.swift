@@ -63,7 +63,9 @@ private struct Backdrop: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(.horizontal, 6)
+            .padding(.bottom, 10)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .ignoresSafeArea(edges: .bottom) // small watches need the height
             .background(LinearGradient(colors: [dimmed ? .black : plum, .black], startPoint: .top, endPoint: .bottom).ignoresSafeArea())
     }
 }
@@ -160,8 +162,7 @@ struct RunningView: View {
         TimelineView(.periodic(from: session.startedAt, by: 1)) { timeline in
             let now = timeline.date
             VStack(spacing: 10) {
-                Reels(turning: !session.isPaused && !dimmed, now: now)
-                    .opacity(dimmed ? 0.45 : 1)
+                Spacer(minLength: 0)
                 SegmentClock(text: text(at: now), color: session.isPaused ? softInk : .white)
                     .frame(maxWidth: dimmed ? 120 : .infinity)
                     .padding(.horizontal, 4)
@@ -171,6 +172,7 @@ struct RunningView: View {
                     ProgressView(value: min(1, session.elapsed(at: now) / Double(max(1, session.minutes * 60))))
                         .tint(lime)
                 }
+                Spacer(minLength: 0)
                 if !dimmed {
                     HStack(spacing: 10) {
                         if !session.open {
@@ -179,6 +181,14 @@ struct RunningView: View {
                         key("stop.fill", copy.finish, lit: session.open) { asking = true }
                     }
                 }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .overlay(alignment: .topLeading) {
+                // Beside the system's clock, where the screen is empty.
+                Reels(turning: !session.isPaused && !dimmed, now: now)
+                    .opacity(dimmed ? 0.45 : 1)
+                    .fixedSize()
+                    .offset(x: 10, y: -25)
             }
             .onChange(of: now) { _, date in store.tick(date) }
         }
@@ -219,12 +229,12 @@ struct Reels: View {
     let now: Date
 
     var body: some View {
-        HStack(spacing: 26) {
+        HStack(spacing: 14) {
             reel
             reel
         }
         .overlay(alignment: .bottom) {
-            Rectangle().fill(lime.opacity(0.55)).frame(height: 2).padding(.horizontal, 14)
+            Rectangle().fill(lime.opacity(0.55)).frame(height: 2).padding(.horizontal, 11)
         }
         .accessibilityHidden(true)
     }
@@ -232,16 +242,16 @@ struct Reels: View {
     private var reel: some View {
         let turn = now.timeIntervalSinceReferenceDate.rounded() * 40
         return ZStack {
-            Circle().stroke(lime, lineWidth: 2.5)
+            Circle().stroke(lime, lineWidth: 2)
             ZStack {
                 ForEach(0..<3, id: \.self) { i in
-                    Capsule().fill(lime).frame(width: 2.5, height: 7).offset(y: -6.5).rotationEffect(.degrees(Double(i) * 120))
+                    Capsule().fill(lime).frame(width: 2, height: 5.5).offset(y: -5).rotationEffect(.degrees(Double(i) * 120))
                 }
             }
             .rotationEffect(.degrees(turning ? turn : 0))
             .animation(turning ? .linear(duration: 1) : nil, value: turn)
         }
-        .frame(width: 28, height: 28)
+        .frame(width: 22, height: 22)
     }
 }
 
@@ -260,6 +270,7 @@ struct DoneView: View {
             Text(result.completed ? copy.threshold : copy.began)
                 .font(.system(size: 15, weight: .semibold, design: .rounded))
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             Button { store.result = nil } label: { MainLabel(text: copy.done) }
                 .buttonStyle(.plain)
