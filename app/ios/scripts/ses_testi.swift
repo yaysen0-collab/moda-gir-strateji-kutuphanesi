@@ -91,10 +91,13 @@ final class Files: NSObject, WKURLSchemeHandler {
     func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
 }
 
+var played = 0 // sounds heard so far
+
 final class Log: NSObject, WKScriptMessageHandler {
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         let text = "\(message.body)"
         print(text)
+        if text.hasPrefix("ÇALDI") { played += 1 }
         if text.hasPrefix("SONUC:") { exit(text == "SONUC:ok" ? 0 : 1) }
     }
 }
@@ -108,5 +111,10 @@ config.setURLSchemeHandler(Files(), forURLScheme: "capacitor")
 config.userContentController.add(Log(), name: "say")
 let view = WKWebView(frame: NSRect(x: 0, y: 0, width: 390, height: 800), configuration: config)
 view.load(URLRequest(url: URL(string: "capacitor://localhost/index.html")!))
-DispatchQueue.main.asyncAfter(deadline: .now() + 90) { print("Zaman aşımı"); exit(1) }
+// macOS may put a page nobody looks at to sleep; by then both sounds may already have played, which is the check.
+let awake = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .latencyCritical], reason: "ses testi")
+DispatchQueue.main.asyncAfter(deadline: .now() + 90) {
+    print("Zaman aşımı: \(played) / 2 ses çaldı")
+    exit(played == 2 ? 0 : 1)
+}
 app.run()
