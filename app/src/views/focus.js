@@ -116,6 +116,7 @@ function resultView(result) {
 
 /** "Acil Durum": the lock screen is the whole screen; opening it ends the session. */
 function emergencyView() {
+  const session = currentSession();
   return {
     immersive: true,
     dark: true,
@@ -127,6 +128,7 @@ function emergencyView() {
         emergency: { seconds: () => elapsedMs() / 1000 },
         line: () => (live() ? formatElapsed(elapsedMs(live())) : null),
         onClose: from => {
+          if (currentSession() && currentSession().startedAt !== session.startedAt) return app.render(); // replaced meanwhile
           const entry = finishSession(true);
           lastResult = entry && { ...entry, from };
           haptic("success");

@@ -102,6 +102,7 @@ public class WatchPlugin: CAPPlugin, CAPBridgedPlugin {
             "open": call.getBool("open") ?? false,
             "minutes": call.getInt("minutes") ?? 0,
             "startedAt": call.getDouble("startedAt") ?? 0,
+            "ended": call.getDouble("ended") ?? 0,
             "endAt": call.getDouble("endAt") ?? 0,
             "pausedMs": call.getDouble("pausedMs") ?? -1,
             "lang": call.getString("lang") ?? "tr",

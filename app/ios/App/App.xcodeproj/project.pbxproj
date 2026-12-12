@@ -29,6 +29,7 @@
 		C7A1C40000000000000000B1 /* ModaGirWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A1C40000000000000000A1 /* ModaGirWatchApp.swift */; };
 		C7A1C40000000000000000B2 /* FocusStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A1C40000000000000000A2 /* FocusStore.swift */; };
 		C7A1C40000000000000000B3 /* Segments.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A1C40000000000000000A3 /* Segments.swift */; };
+		C7A1C40000000000000000B9 /* Cassette.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A1C40000000000000000A9 /* Cassette.swift */; };
 		C7A1C40000000000000000B4 /* Copy.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A1C40000000000000000A4 /* Copy.swift */; };
 		C7A1C40000000000000000B5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C7A1C40000000000000000A5 /* Assets.xcassets */; };
 		C7A1C40000000000000000B6 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C7A1C40000000000000000A6 /* InfoPlist.xcstrings */; };
@@ -110,6 +111,7 @@
 		C7A1C40000000000000000A1 /* ModaGirWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModaGirWatchApp.swift; sourceTree = "<group>"; };
 		C7A1C40000000000000000A2 /* FocusStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusStore.swift; sourceTree = "<group>"; };
 		C7A1C40000000000000000A3 /* Segments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Segments.swift; sourceTree = "<group>"; };
+		C7A1C40000000000000000A9 /* Cassette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cassette.swift; sourceTree = "<group>"; };
 		C7A1C40000000000000000A4 /* Copy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Copy.swift; sourceTree = "<group>"; };
 		C7A1C40000000000000000A5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C7A1C40000000000000000A6 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
@@ -208,6 +210,7 @@
 				C7A1C40000000000000000A2 /* FocusStore.swift */,
 				C7A1C40000000000000000A3 /* Segments.swift */,
 				C7A1C40000000000000000A4 /* Copy.swift */,
+				C7A1C40000000000000000A9 /* Cassette.swift */,
 				C7A1C40000000000000000A5 /* Assets.xcassets */,
 				C7A1C40000000000000000A6 /* InfoPlist.xcstrings */,
 				C7A1C40000000000000000A7 /* Info.plist */,
@@ -390,6 +393,7 @@
 				C7A1C40000000000000000B2 /* FocusStore.swift in Sources */,
 				C7A1C40000000000000000B3 /* Segments.swift in Sources */,
 				C7A1C40000000000000000B4 /* Copy.swift in Sources */,
+				C7A1C40000000000000000B9 /* Cassette.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

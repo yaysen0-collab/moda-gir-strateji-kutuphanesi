@@ -37,6 +37,7 @@ final class FocusStore: NSObject, ObservableObject, WCSessionDelegate {
 
     @Published private(set) var session: FocusSession?
     @Published var result: FocusResult?
+    @Published var asking = false // the lock was held: "pause, finish or stay?"
     @Published private(set) var lang = "en"
     private var changedAt: Double = 0 // ms; tells which device's news is newer
     private let defaults = UserDefaults.standard
@@ -100,6 +101,7 @@ final class FocusStore: NSObject, ObservableObject, WCSessionDelegate {
     private func end(_ live: FocusSession, at date: Date, completed: Bool) {
         result = FocusResult(seconds: Int(live.elapsed(at: date).rounded()), completed: completed)
         session = nil
+        asking = false
         changedAt = Self.ms(Date())
         save()
         cancelReminder()
@@ -113,6 +115,7 @@ final class FocusStore: NSObject, ObservableObject, WCSessionDelegate {
 
     private func change(to new: FocusSession) {
         session = new
+        asking = false
         changedAt = Self.ms(Date())
         save()
         remind(new)
@@ -180,6 +183,11 @@ final class FocusStore: NSObject, ObservableObject, WCSessionDelegate {
             func flag(_ key: String) -> Bool { (news[key] as? NSNumber)?.boolValue ?? false }
             let at = number("at")
             guard at > changedAt else { return }
+            // "Stopped" is about one session: an old one that ran out on the iPhone must not end a newer one here.
+            if !flag("running"), let live = session, Self.ms(live.startedAt) != number("ended") {
+                send(message(for: live), queued: false)
+                return
+            }
             changedAt = at
             if flag("running") {
                 let paused = number("pausedMs"), end = number("endAt")
@@ -216,9 +224,13 @@ final class FocusStore: NSObject, ObservableObject, WCSessionDelegate {
         lang = asked
         session = nil
         result = nil
+        asking = false
         let now = Date()
         switch scene {
         case "sayac": session = FocusSession(startedAt: now.addingTimeInterval(-618), minutes: 25, endsAt: now.addingTimeInterval(882))
+        case "cikis":
+            session = FocusSession(startedAt: now.addingTimeInterval(-618), minutes: 25, endsAt: now.addingTimeInterval(882))
+            asking = true
         case "durakladi": session = FocusSession(startedAt: now, minutes: 45, pausedSeconds: 1904)
         case "acil": session = FocusSession(startedAt: now.addingTimeInterval(-4062), minutes: 0, open: true)
         case "bitti": result = FocusResult(seconds: 1500, completed: true)

@@ -16,10 +16,12 @@ const keyOf = session => (session ? [session.startedAt, session.endAt, session.p
 
 function send() {
   if (taking) return;
-  const { session, watch } = getState();
+  const { session, watch, history } = getState();
   const key = keyOf(session);
   if (key !== watch.key) {
-    update(s => { s.watch = { at: Date.now(), key }; }); // comes back here through onChange
+    // A session that ran out unseen stopped back then, not now: the watch may have started another one since.
+    const at = session ? Date.now() : Math.min(Date.now(), history[0]?.endedAt ?? Infinity);
+    update(s => { s.watch = { at: Math.max(at, watch.at + 1), key }; }); // comes back here through onChange
     return;
   }
   const state = {
@@ -28,6 +30,7 @@ function send() {
     open: Boolean(session?.open),
     minutes: session?.minutes ?? 0,
     startedAt: session?.startedAt ?? 0,
+    ended: session ? 0 : history[0]?.startedAt ?? 0, // which session "not running" is about
     endAt: session?.endAt ?? 0,
     pausedMs: session?.pausedRemaining ?? -1,
     lang,

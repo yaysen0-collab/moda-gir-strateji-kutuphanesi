@@ -31,6 +31,7 @@ import { lang, syncLang } from "./i18n.js";
 import { getState, onChange, setSetting } from "./store.js";
 import { syncWidget } from "./widget.js";
 import { connectWatch } from "./watch.js";
+import { closeShield } from "./focus-shield.js";
 import { scheduleDailyReminder } from "./device.js";
 import { feedbackView } from "./views/feedback.js";
 import { notFoundView } from "./views/not-found.js";
@@ -244,7 +245,10 @@ await connectWatch({
   onChange,
   onNews(result) {
     const onClock = currentPath() === "/odak";
-    if (result === "started") showFocus();
+    if (result === "started") {
+      closeShield(); // a lock left from the session before this one would end it
+      showFocus();
+    }
     else if (onClock) {
       if (result.completed) showResultNext(result);
       render();

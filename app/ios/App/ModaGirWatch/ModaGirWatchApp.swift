@@ -4,7 +4,8 @@ import WatchKit
 // Moda Gir / Taped In on Apple Watch: the focus timer, nothing else.
 //   Home     the Digital Crown turns the minutes like a tape deck's knob; "Başla" starts them,
 //            "Süre seçmeden başla" counts up like the iPhone's "Acil Durum".
-//   Running  turning reels, the app's digits, pause and finish. On the dimmed always-on screen: minutes only.
+//   Running  locked from the start, like the iPhone's lock screen: a cassette, the digits, and a lock to hold.
+//            On the dimmed always-on screen: minutes only.
 //   Done     how long, then back to the start.
 
 private let lime = Color(red: 190 / 255, green: 242 / 255, blue: 100 / 255)    // #bef264
@@ -59,14 +60,13 @@ private struct MainLabel: View {
 }
 
 private struct Backdrop: ViewModifier {
-    var dimmed = false
     func body(content: Content) -> some View {
         content
             .padding(.horizontal, 6)
             .padding(.bottom, 10)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .ignoresSafeArea(edges: .bottom) // small watches need the height
-            .background(LinearGradient(colors: [dimmed ? .black : plum, .black], startPoint: .top, endPoint: .bottom).ignoresSafeArea())
+            .background(LinearGradient(colors: [plum, .black], startPoint: .top, endPoint: .bottom).ignoresSafeArea())
     }
 }
 
@@ -151,52 +151,64 @@ struct KnobScale: View {
 
 // MARK: - Running
 
+/// The iPhone's lock screen on the wrist: a cassette, the time, and a lock that opens only when held.
+/// Behind the lock: pause, finish or stay. A paused session has no lock.
 struct RunningView: View {
     @EnvironmentObject private var store: FocusStore
     @Environment(\.isLuminanceReduced) private var dimmed
     let session: FocusSession
-    @State private var asking = false
+    @State private var holding = false
 
     var body: some View {
         let copy = Copy(lang: store.lang)
         TimelineView(.periodic(from: session.startedAt, by: 1)) { timeline in
             let now = timeline.date
-            VStack(spacing: 10) {
-                Spacer(minLength: 0)
-                SegmentClock(text: text(at: now), color: session.isPaused ? softInk : .white)
+            VStack(spacing: 0) {
+                Cassette(progress: progress(at: now), motion: motion)
+                    .opacity(dimmed ? 0.5 : session.isPaused ? 0.6 : 1)
+                    .padding(.top, 6)
+                SegmentClock(text: text(at: now), color: session.isPaused ? softInk : .white, ghost: !dimmed)
+                    .opacity(holding ? 0.45 : 1)
                     .frame(maxWidth: dimmed ? 120 : .infinity)
-                    .padding(.horizontal, 4)
-                if session.isPaused {
-                    Text(copy.paused).font(.system(size: 13, weight: .semibold)).foregroundStyle(softInk)
-                } else if !session.open {
-                    ProgressView(value: min(1, session.elapsed(at: now) / Double(max(1, session.minutes * 60))))
-                        .tint(lime)
-                }
-                Spacer(minLength: 0)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 9)
+                    .layoutPriority(1)
                 if !dimmed {
-                    HStack(spacing: 10) {
-                        if !session.open {
-                            key(session.isPaused ? "play.fill" : "pause.fill", session.isPaused ? copy.resume : copy.pause, lit: true) { store.togglePause() }
+                    if session.isPaused {
+                        HStack(spacing: 10) {
+                            RoundKey(symbol: "play.fill", label: copy.resume, lit: true) { store.togglePause() }
+                            RoundKey(symbol: "stop.fill", label: copy.finish, lit: false) { store.asking = true }
                         }
-                        key("stop.fill", copy.finish, lit: session.open) { asking = true }
+                    } else {
+                        HoldLock(holding: $holding) { store.asking = true }
                     }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .overlay(alignment: .topLeading) {
-                // Beside the system's clock, where the screen is empty.
-                Reels(turning: !session.isPaused && !dimmed, now: now)
-                    .opacity(dimmed ? 0.45 : 1)
-                    .fixedSize()
-                    .offset(x: 10, y: WKInterfaceDevice.current().screenBounds.height < 196 ? -20 : -25) // Series 3: a lower clock bar
-            }
             .onChange(of: now) { date in store.tick(date) }
         }
-        .modifier(Backdrop(dimmed: dimmed))
-        .confirmationDialog(copy.sure, isPresented: $asking, titleVisibility: .visible) {
-            Button(copy.yes, role: .destructive) { store.finish() }
-            Button(copy.stay, role: .cancel) {}
-        }
+        .padding(.horizontal, 6)
+        .padding(.bottom, 6)
+        .ignoresSafeArea(edges: .bottom)
+        .background(
+            RadialGradient(colors: [dimmed ? .black : plum, .black], center: UnitPoint(x: 0.5, y: 0.3), startRadius: 4, endRadius: 130)
+                .ignoresSafeArea()
+        )
+        .overlay { if store.asking && !dimmed { LeaveCard(session: session) } }
+        .animation(.easeOut(duration: 0.25), value: store.asking)
+        .animation(.easeOut(duration: 0.25), value: holding)
+    }
+
+    private var motion: Cassette.Motion {
+        if dimmed || session.isPaused || store.asking { return .still }
+        return holding ? .rewind : .play
+    }
+
+    /// How much of the tape has gone to the right reel; a session that counts up fills one an hour.
+    private func progress(at now: Date) -> Double {
+        let elapsed = session.elapsed(at: now)
+        if session.open { return (elapsed / 3600).truncatingRemainder(dividingBy: 1) }
+        return min(1, elapsed / Double(max(1, session.minutes * 60)))
     }
 
     /// The always-on screen is redrawn about once a minute, so it shows no seconds.
@@ -209,49 +221,115 @@ struct RunningView: View {
         // Minutes may pass 59 here ("90:00"), as on the iPhone.
         return dimmed ? String(format: "%02d", (left + 59) / 60) : String(format: "%02d:%02d", left / 60, left % 60)
     }
+}
 
-    private func key(_ symbol: String, _ label: String, lit: Bool, action: @escaping () -> Void) -> some View {
+/// Press and hold: it fills while the reels rewind. A short tap only says so.
+private struct HoldLock: View {
+    @EnvironmentObject private var store: FocusStore
+    @Binding var holding: Bool
+    let open: () -> Void
+    static let seconds = 1.6
+    @State private var hint = false
+
+    var body: some View {
+        let copy = Copy(lang: store.lang)
+        ZStack {
+            Capsule().fill(Color.white.opacity(0.1))
+            GeometryReader { box in
+                Rectangle().fill(lime)
+                    .frame(width: holding ? box.size.width : 0)
+                    .animation(holding ? .linear(duration: Self.seconds) : .easeOut(duration: 0.2), value: holding)
+            }
+            .clipShape(Capsule())
+            Capsule().strokeBorder(lime.opacity(0.55), lineWidth: 1.5)
+            HStack(spacing: 6) {
+                Image(systemName: "lock.fill").font(.system(size: 15, weight: .bold))
+                if hint || holding { Text(copy.hold).font(.system(size: 14, weight: .bold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7) }
+            }
+            .foregroundStyle(holding ? Color.white : lime)
+            .shadow(color: holding ? .black : .clear, radius: 2)
+        }
+        .frame(width: hint || holding ? 132 : 76, height: 38)
+        .contentShape(Rectangle())
+        .onLongPressGesture(minimumDuration: Self.seconds, maximumDistance: 60, perform: {
+            holding = false
+            hint = false
+            WKInterfaceDevice.current().play(.notification)
+            open()
+        }, onPressingChanged: { pressing in
+            if pressing { WKInterfaceDevice.current().play(.click) }
+            if !pressing && holding { showHint() }
+            holding = pressing
+        })
+        .animation(.easeOut(duration: 0.2), value: hint)
+        .accessibilityElement()
+        .accessibilityAddTraits(.isButton)
+        .accessibilityLabel(copy.hold)
+        .accessibilityAction { open() }
+    }
+
+    private func showHint() {
+        hint = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) { hint = false }
+    }
+}
+
+/// The question behind the lock. The big, lime answer is to stay.
+private struct LeaveCard: View {
+    @EnvironmentObject private var store: FocusStore
+    let session: FocusSession
+
+    var body: some View {
+        let copy = Copy(lang: store.lang)
+        ScrollView {
+            VStack(spacing: 7) {
+                Text(session.open || session.isPaused ? copy.sure : copy.reflex)
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.vertical, 4)
+                Button { store.asking = false } label: { MainLabel(text: copy.stay) }
+                    .buttonStyle(.plain)
+                if !session.open && !session.isPaused {
+                    quiet(copy.pause) { store.togglePause() }
+                }
+                quiet(copy.yes) { store.finish() }
+            }
+            .padding(.horizontal, 8)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.black.opacity(0.92).ignoresSafeArea())
+        .transition(.opacity)
+    }
+
+    private func quiet(_ text: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(text)
+                .font(.system(size: 15, weight: .semibold, design: .rounded))
+                .foregroundStyle(softInk)
+                .frame(maxWidth: .infinity, minHeight: 36)
+                .background(Capsule().fill(Color.white.opacity(0.12)))
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+private struct RoundKey: View {
+    let symbol: String
+    let label: String
+    let lit: Bool
+    let action: () -> Void
+
+    var body: some View {
         Button(action: action) {
             Image(systemName: symbol)
-                .font(.system(size: 18, weight: .bold))
+                .font(.system(size: 17, weight: .bold))
                 .foregroundStyle(lit ? limeInk : .white)
-                .frame(maxWidth: .infinity, minHeight: 44)
+                .frame(maxWidth: .infinity, minHeight: 40)
                 .background(Capsule().fill(lit ? lime : Color.white.opacity(0.16)))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
-    }
-}
-
-/// Two cassette reels joined by tape; they turn a little every second.
-struct Reels: View {
-    let turning: Bool
-    let now: Date
-
-    var body: some View {
-        HStack(spacing: 14) {
-            reel
-            reel
-        }
-        .overlay(alignment: .bottom) {
-            Rectangle().fill(lime.opacity(0.55)).frame(height: 2).padding(.horizontal, 11)
-        }
-        .accessibilityHidden(true)
-    }
-
-    private var reel: some View {
-        let turn = now.timeIntervalSinceReferenceDate.rounded() * 40
-        return ZStack {
-            Circle().stroke(lime, lineWidth: 2)
-            ZStack {
-                ForEach(0..<3, id: \.self) { i in
-                    Capsule().fill(lime).frame(width: 2, height: 5.5).offset(y: -5).rotationEffect(.degrees(Double(i) * 120))
-                }
-            }
-            .rotationEffect(.degrees(turning ? turn : 0))
-            .animation(turning ? .linear(duration: 1) : nil, value: turn)
-        }
-        .frame(width: 22, height: 22)
     }
 }
 

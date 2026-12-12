@@ -4,6 +4,7 @@ import SwiftUI
 struct SegmentClock: View {
     let text: String
     var color: Color = .white
+    var ghost = false // the unlit bars, faintly, as on a real display
 
     static let w: CGFloat = 70, h: CGFloat = 114, t: CGFloat = 16, gap: CGFloat = 1.8, slant: CGFloat = 0.13
     static let step: CGFloat = 84, colon: CGFloat = 34 // w + 14, t + 18
@@ -35,7 +36,8 @@ struct SegmentClock: View {
             let scale = size.width / Self.width(of: text)
             var x: CGFloat = 0
             var path = Path()
-            func add(_ corners: [CGPoint]) {
+            var unlit = Path()
+            func add(_ corners: [CGPoint], to path: inout Path) {
                 path.addLines(corners.map { corner in
                     let lean = (Self.h - corner.y) * Self.slant
                     return CGPoint(x: (x + corner.x + lean) * scale, y: corner.y * scale)
@@ -45,15 +47,18 @@ struct SegmentClock: View {
             for character in text {
                 if let digit = character.wholeNumberValue {
                     let on = Self.lit[digit]
-                    for (name, corners) in Self.bars where on.contains(name) { add(corners) }
+                    for (name, corners) in Self.bars {
+                        if on.contains(name) { add(corners, to: &path) } else if ghost { add(corners, to: &unlit) }
+                    }
                     x += Self.step
                 } else {
                     for y in [Self.h * 0.24, Self.h * 0.62] {
-                        add(Self.points([(0, y), (Self.t, y), (Self.t, y + Self.t), (0, y + Self.t)]))
+                        add(Self.points([(0, y), (Self.t, y), (Self.t, y + Self.t), (0, y + Self.t)]), to: &path)
                     }
                     x += Self.colon
                 }
             }
+            if ghost { context.fill(unlit, with: .color(color.opacity(0.09))) }
             context.fill(path, with: .color(color))
         }
         .aspectRatio(Self.width(of: text) / Self.h, contentMode: .fit)
