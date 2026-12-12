@@ -1,7 +1,9 @@
 // Full-screen tapping exercise (the "tactile-beat" action of an article, #/ritim/<slug>): a "tik tak"
 // that starts steady and then turns irregular, one big pad to tap when it sounds, and a result.
-// Look: a watch dial with one mark per second around the pad, and a tape underneath on which every
-// sound leaves a mark once it has been heard (never before: the next one must not be predictable).
+// Look: a watch dial that fills up around the pad, and a tape underneath with a mark for every sound.
+// Nothing on the screen moves when a sound plays, and nothing ticks by the second: the eye would take
+// it as the cue to tap. Movement is always an answer to a tap; a mark appears once its sound has been
+// answered or the time to answer is over.
 // Sound, timing and scoring: tactile-beat.js. Only transform / opacity are animated.
 import { html, raw } from "../html.js";
 import { t } from "../i18n.js";
@@ -158,7 +160,7 @@ export function beatView(slug) {
           t("Ses kesildiği ya da uygulamadan çıktığın için ölçüm yarım kaldı. Baştan başlayabilirsin."), t("Tekrar Dene")));
       };
 
-      /** Marks on the tape follow the score: lime once caught, dim once the time to answer is over. */
+      /** Marks on the tape follow the score: lime once caught, short once the time to answer is over, unseen until then. */
       const paintMarks = now => {
         const caught = new Set(score(run.beats, taps, lag).matched.values());
         for (; nextMark < nextBeat && now > run.beats[nextMark] + LATE + lag; nextMark++);
@@ -174,11 +176,8 @@ export function beatView(slug) {
         const label = now < REGULAR ? PHASE_STEADY : PHASE_IRREGULAR;
         if (phase.textContent !== label) phase.textContent = label;
         while (lit < now) seconds[lit++]?.classList.add("on");
-        // At the moment a beat is heard: waves, the bars jump, and a mark on the tape.
         if (now >= run.beats[nextBeat]) {
           for (; now >= run.beats[nextBeat]; nextBeat++) line.insertAdjacentHTML("beforeend", mark(run.beats[nextBeat]));
-          waves.forEach((wave, i) => animate(wave, [{ transform: "scale(1)", opacity: 0.7 - i * 0.3 }, { transform: `scale(${1.16 + i * 0.16})`, opacity: 0 }], { duration: 460 + i * 160 }));
-          [...bars].forEach((bar, i) => animate(bar, [{ transform: "scaleY(1)" }, { transform: `scaleY(${[2, 3.2, 4.2, 2.8, 1.8][i]})`, offset: 0.2 }, { transform: "scaleY(1)" }], { duration: 340 }));
           paintMarks(now);
         } else if (nextMark < nextBeat && now > run.beats[nextMark] + LATE + lag) {
           paintMarks(now);
@@ -225,6 +224,8 @@ export function beatView(slug) {
         if (result === "hit") {
           animate(pad, [{ transform: "scale(.95)" }, { transform: "scale(.95)", offset: 0.35 }, { transform: "scale(1)" }], { duration: 220 });
           animate(glow, [{ opacity: 1 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], { duration: 420 });
+          waves.forEach((wave, i) => animate(wave, [{ transform: "scale(1)", opacity: 0.7 - i * 0.3 }, { transform: `scale(${1.16 + i * 0.16})`, opacity: 0 }], { duration: 460 + i * 160 }));
+          [...bars].forEach((bar, i) => animate(bar, [{ transform: "scaleY(1)" }, { transform: `scaleY(${[2, 3.2, 4.2, 2.8, 1.8][i]})`, offset: 0.2 }, { transform: "scaleY(1)" }], { duration: 340 }));
           haptic();
         } else {
           animate(pad, [{ transform: "scale(.985)" }, { transform: "scale(1)" }], { duration: 120 });

@@ -984,7 +984,8 @@ body.gaze-open { overflow: hidden; }
 
 /* ---------------------------------------------------------------- ritim egzersizi ("tactile-beat")
    Tam ekran dokunma sahnesi (views/beat.js): saat kadranı (her saniyeye bir çizgi), içinde dokunma
-   alanı; altında her sesin iz bıraktığı bant. Yakalanan ses lime, kaçan sönük kalır.
+   alanı; altında her sesin iz bıraktığı bant. Yakalanan ses lime, kaçan kısa ve turuncu.
+   Ses çalınca ekranda hiçbir şey oynamaz; hareket yalnızca dokunuşa yanıttır.
    Yalnızca transform / opacity ile oynar. */
 .reader .flow-try .try-option.try-beat { background: #bef264; border: 2px solid #141c07; color: #141c07; }
 .reader .flow-try .try-beat .try-focus-play { background: #141c07; color: #bef264; }
@@ -1005,7 +1006,7 @@ body.gaze-open { overflow: hidden; }
 .beat-face { position: relative; flex: none; display: grid; place-items: center; width: min(330px, 84vw, 46vh); aspect-ratio: 1; }
 .beat-stage .beat-face { margin-top: auto; }
 .beat-dial { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
-.beat-dial line { stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .2; transition: opacity .3s; }
+.beat-dial line { stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .2; transition: opacity 4s linear, stroke 4s linear; } /* yavaş dolar: saniye saniye yanıp "bas" işareti gibi durmasın */
 .beat-dial line.on { stroke: #bef264; opacity: 1; }
 .beat-pad-wrap { position: relative; display: grid; width: 70%; aspect-ratio: 1; }
 .beat-pad-wrap > * { grid-area: 1 / 1; border-radius: 50%; }
@@ -1030,7 +1031,7 @@ body.gaze-open { overflow: hidden; }
 .beat-tape { width: 100%; }
 .beat-tape-line { position: relative; height: 34px; margin-inline: 3px; border-bottom: 1px solid #ffffff2e; }
 .beat-tape-line::after { content: ""; position: absolute; left: 32.2%; bottom: -5px; height: 10px; border-left: 1px solid #ffffff73; } /* 14,5. saniye: ritim değişiyor */
-.beat-mark { position: absolute; bottom: 4px; width: 3px; height: 26px; margin-left: -1.5px; border-radius: 2px; background: #fff; opacity: .45; transform: scaleY(.45); transform-origin: bottom; transition: transform .18s ease-out; }
+.beat-mark { position: absolute; bottom: 4px; width: 3px; height: 26px; margin-left: -1.5px; border-radius: 2px; opacity: 0; transform: scaleY(.22); transform-origin: bottom; transition: transform .18s ease-out; }
 .beat-mark.is-hit { background: #bef264; opacity: 1; transform: none; }
 .beat-mark.is-miss { background: #fdba74; opacity: .75; transform: scaleY(.22); }
 .beat-tape-names { display: grid; grid-template-columns: 1fr 2fr; margin-top: 8px; color: #cfc8f5; font-size: .8rem; font-weight: 600; text-align: center; }
