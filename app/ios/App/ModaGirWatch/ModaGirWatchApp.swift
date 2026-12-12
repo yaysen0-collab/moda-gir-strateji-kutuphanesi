@@ -37,7 +37,7 @@ struct ModaGirWatchApp: App {
             }
             .environmentObject(store)
         }
-        .onChange(of: phase) { _, now in if now == .active { store.tick() } }
+        .onChange(of: phase) { now in if now == .active { store.tick() } }
     }
 }
 
@@ -121,7 +121,7 @@ struct HomeView: View {
             crown = Double(minutes)
             turning = true
         }
-        .onChange(of: crown) { _, value in minutes = min(90, max(5, Int((value / 5).rounded()) * 5)) }
+        .onChange(of: crown) { value in minutes = min(90, max(5, Int((value / 5).rounded()) * 5)) }
     }
 }
 
@@ -188,9 +188,9 @@ struct RunningView: View {
                 Reels(turning: !session.isPaused && !dimmed, now: now)
                     .opacity(dimmed ? 0.45 : 1)
                     .fixedSize()
-                    .offset(x: 10, y: -25)
+                    .offset(x: 10, y: WKInterfaceDevice.current().screenBounds.height < 196 ? -20 : -25) // Series 3: a lower clock bar
             }
-            .onChange(of: now) { _, date in store.tick(date) }
+            .onChange(of: now) { date in store.tick(date) }
         }
         .modifier(Backdrop(dimmed: dimmed))
         .confirmationDialog(copy.sure, isPresented: $asking, titleVisibility: .visible) {

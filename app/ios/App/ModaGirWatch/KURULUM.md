@@ -1,7 +1,7 @@
 # Apple Watch uygulaması — kurulum
 
 Kod hazır: `ModaGirWatch/` (saat uygulaması), `App/WatchLink.swift` (iPhone tarafı), `src/watch.js` (sayaçla eşleşme).
-Xcode projesindeki `ModaGirWatch` target'ı ana uygulamaya gömülüdür; iPhone uygulamasıyla birlikte yüklenir. watchOS 10 ve üstü.
+Xcode projesindeki `ModaGirWatch` target'ı ana uygulamaya gömülüdür; iPhone uygulamasıyla birlikte yüklenir. watchOS 8 ve üstü (Series 3 dahil).
 
 Aşağıdaki adımlar yapılana kadar GitHub derlemesi saat uygulamasını **otomatik olarak dışarıda bırakır**
 (`app/ios/scripts/ci_signing.py`); TestFlight derlemesi bozulmaz.

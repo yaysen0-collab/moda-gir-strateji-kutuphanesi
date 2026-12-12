@@ -382,6 +382,20 @@ jobs:
           plutil -p "$WATCH_APP/Info.plist"
           echo "WATCH_APP=$WATCH_APP" >> "$GITHUB_ENV"
 
+      # watchOS 8 is the last one for Series 3, whose processor is armv7k: the app must hold code for it.
+      - name: Build for real watches (unsigned) and list the processors
+        working-directory: ${{ env.IOS_DIR }}
+        run: |
+          set -euo pipefail
+          xcodebuild -project App.xcodeproj -scheme ModaGirWatch -configuration Release \
+            -destination "generic/platform=watchOS" -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/xcodebuild-watch-device.log" 2>&1 \
+            || { grep -E "error:|\*\*" "$RUNNER_TEMP/xcodebuild-watch-device.log" | sort -u | head -40; exit 1; }
+          grep -E "DEPLOYMENT_TARGET.*(warning|range)|warning:.*(armv7k|DEPLOYMENT)" "$RUNNER_TEMP/xcodebuild-watch-device.log" | sort -u | head || true
+          ARCHS=$(lipo -archs "$RUNNER_TEMP/dd/Build/Products/Release-watchos/ModaGirWatch.app/ModaGirWatch")
+          echo "ISLEMCILER: $ARCHS"
+          case "$ARCHS" in *armv7k*) ;; *) echo "::warning::armv7k yok: Series 3'te çalışmaz" ;; esac
+
       - name: Screenshots on a simulated Apple Watch
         run: |
           set -euo pipefail
