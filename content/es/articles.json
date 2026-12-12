@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "note": "Spanish text (neutral, \"tú\") for content/articles.json, matched by id. Only text fields; everything else comes from the Turkish file. Sections and actions are matched by position. Missing text falls back to content/en/articles.json.",
+  "articles": {
+    "bager-akbay-rituelsiz-derin-odak": {
+      "title": "Concentración profunda sin rituales: el equilibrio entre la motivación interna y la externa",
+      "role": "Diseñador, artista y educador",
+      "summary": "En lugar de reglas estrictas y rituales mecánicos, una inmersión profunda (hiperconcentración) que se activa sola, impulsada por la curiosidad o por el deseo de hacer feliz al menos a una persona.",
+      "sections": [
+        {
+          "heading": "En sus palabras",
+          "body": "“Normalmente pasa de forma automática. Si lo miro en cámara lenta, hay dos situaciones distintas. Si la motivación está afuera, es importante pensar que resolver el problema hará muy feliz al menos a una persona. Me pone en marcha la sensación de ‘no estoy feliz, no me sale nada, pero si hago esto al menos alguien será feliz’, y sentir que a mi comunidad le gustará lo que encuentre. Si la motivación está adentro, no hago nada especial; simplemente ocurre. Y una cosa más: cuando me sumerjo en un problema, alguien tiene que preguntar ‘no nos vamos a morir, ¿verdad?’. Porque me meto tan a fondo que puedo olvidarme de todo”. — Bager Akbay"
+        },
+        {
+          "heading": "Empezar sin reglas ni rituales",
+          "body": "El diseñador, artista y educador Bager Akbay le da la vuelta a los enfoques clásicos que atan la concentración a rutinas estrictas y reglas mecánicas. Para él, crear y concentrarse se activan solos a partir de lo que lo motiva en ese momento, no de una lista preparada."
+        },
+        {
+          "heading": "El equilibrio entre la motivación interna y la externa",
+          "body": "La concentración que Bager Akbay describe “en cámara lenta” se alimenta de dos canales principales.\nMotivación interna: cuando la curiosidad y las ganas de resolver un problema vienen de dentro, la hiperconcentración empieza sola, sin forzar nada.\nMotivación externa: incluso cuando te faltan fuerzas o sientes que no das la talla, saber que tu solución hará feliz al menos a una persona y querer aportar algo a tu comunidad se convierte en una chispa poderosa.\nPero esta inmersión tiene un efecto secundario importante: meterte tanto en un problema que te olvidas de todo puede hacerte olvidar hasta tus necesidades físicas básicas."
+        },
+        {
+          "heading": "Reconoce tu motivación y cubre lo básico",
+          "body": "Fíjate si la motivación de tu trabajo actual está adentro (curiosidad) o afuera (ayudar a alguien); cuando te atasques, pregúntate: “Si resuelvo esto, ¿a quién le hago la vida más fácil?”.\nY antes de sumergirte, revisa siempre lo básico: ten agua cerca, silencia el teléfono y pon un límite de tiempo."
+        }
+      ],
+      "try": {
+        "title": "¿Qué puedes hacer hoy?",
+        "body": "¿Tienes agua cerca? ¿Está activado No molestar? Con lo básico cubierto, empieza una inmersión de 45 minutos sin interrupciones con esta intención: “Si resuelvo esto, una persona será feliz”.",
+        "actions": [
+          {
+            "label": "Empieza tu inmersión (45 min)"
+          }
+        ]
+      },
+      "source": {
+        "note": "Bager Akbay — Diseñador, artista y educador — de la serie “Tras la pista de la concentración”: historias reales de concentración de personas destacadas y estrategias para la vida diaria. Entrevista exclusiva de Taped In"
+      }
+    },
+    "murat-gulsoy-defter-tutmak": {
+      "title": "Llevar un cuaderno: un ritual para despejar una mente llena",
+      "role": "Escritor y académico",
+      "summary": "Lleva un cuaderno con regularidad para despejar la mente y proteger su disciplina creativa.",
+      "sections": [
+        {
+          "heading": "En sus palabras",
+          "body": "“Llevar un cuaderno”. — Murat Gülsoy"
+        },
+        {
+          "heading": "Vaciar la mente en el papel",
+          "body": "El escritor y académico Murat Gülsoy construye su rutina de concentración y escritura sobre un hábito claro: llevar un cuaderno con regularidad."
+        },
+        {
+          "heading": "Proteger la disciplina creativa",
+          "body": "Volcar en un cuaderno los pensamientos dispersos que se acumulan durante el día, antes de que lleguen a una pantalla, despeja la mente y mantiene viva la disciplina creativa."
+        },
+        {
+          "heading": "La lección de Taped In",
+          "body": "En lugar de ordenar en una pantalla el desorden de tu cabeza, toma un cuaderno; en cuanto tus pensamientos llegan al papel, tu mente hace espacio para el trabajo de verdad."
+        }
+      ],
+      "source": {
+        "note": "Murat Gülsoy — Escritor y académico — Entrevista exclusiva de Taped In"
+      }
+    },
+    "ebru-ataca-istikrar-tekrar-ve-hayal-gucu": {
+      "title": "Constancia para mejorar, imaginación para crecer",
+      "role": "Fundadora de la Asociación de Apoyo Escolar y educadora",
+      "summary": "Se apoya en la constancia y la repetición para profundizar en lo que hace, y en imaginar e investigar sin parar para ser más productiva.",
+      "sections": [
+        {
+          "heading": "En sus palabras",
+          "body": "“Sea cual sea el trabajo que esté haciendo: constancia, repetición y esfuerzo disciplinado para hacerlo mejor; y para hacerlo crecer y ser más productiva, imaginar siempre, investigar y preguntarme ‘¿qué más podría ser esto?’”. — Ebru Ataca"
+        },
+        {
+          "heading": "Constancia y repetición para mejorar",
+          "body": "Ebru Ataca, educadora y fundadora de la Asociación de Apoyo Escolar, basa la profundidad de su trabajo en la constancia, la repetición y el esfuerzo disciplinado."
+        },
+        {
+          "heading": "Imaginar e investigar para crecer",
+          "body": "Para llevar la productividad un paso más allá, procura imaginar e investigar siempre y mantener viva la pregunta “¿qué más podría ser esto?”, sin perderse en la rutina."
+        },
+        {
+          "heading": "La lección de Taped In",
+          "body": "Mantén la repetición disciplinada para dominar el trabajo de hoy; pero al final de la sesión deja siempre espacio para la curiosidad de preguntar “¿qué más podría ser esto?”."
+        }
+      ],
+      "source": {
+        "note": "Ebru Ataca — Fundadora de la Asociación de Apoyo Escolar y educadora — Entrevista exclusiva de Taped In"
+      }
+    },
+    "alper-tolga-akkus-dingin-odak": {
+      "title": "“Estoy muy ocupado” es un invento de la mente: concentración serena en seis años",
+      "role": "Locutor de radio y narrador de historias",
+      "summary": "Lejos de la velocidad y la prisa por llegar a todo, la historia de un narrador que construyó su propio puerto tranquilo soltando lo que no puede cambiar y concentrándose con calma solo en lo que puede hacer.",
+      "sections": [
+        {
+          "heading": "En sus palabras",
+          "body": "“Creo que el pensamiento ‘estoy muy ocupado’ también es un invento de la mente. Intento hacer lo que tengo que hacer, cuando tengo que hacerlo, con calma. ¡Eso es todo!”. — Alper Tolga Akkuş"
+        },
+        {
+          "heading": "Una mente en calma, no velocidad",
+          "body": "La mayoría creemos que concentrarse es correr más y llenar el calendario. Pero Alper Tolga Akkuş, que crea en muchos campos, desde el programa Sakat Muhabbet en Apaçık Radyo hasta talleres de narración, espectáculos y clubes de lectura, no encontró la concentración en la velocidad, sino en la calma mental."
+        },
+        {
+          "heading": "Soltar lo que no puedes cambiar",
+          "body": "Para Alper, esta calma no fue un hábito de un día para otro; es el fruto de un camino de conciencia de 6 o 7 años. Tomó este principio como guía: “Deja de preocuparte por lo que no tienes poder de cambiar; por lo que crees que puedes cambiar, esfuérzate todo lo que puedas”. Cuando la mente suelta las cargas que no controla, queda una atención clara, dedicada solo al trabajo de ese momento."
+        },
+        {
+          "heading": "Crear desde el corazón, no por obligación",
+          "body": "En 2011, cuando pudo jubilarse por su discapacidad física, tomó la decisión que cambió el rumbo de su vida: “A partir de ahora, trabaja por lo que amas y en lo que crees; no tienes que trabajar solo por obligación”. Desde entonces, en el escenario, en la radio y en los talleres, da vida con serena determinación al trabajo en el que cree."
+        },
+        {
+          "heading": "La lección de Taped In",
+          "body": "A veces lo que dispersa nuestra atención no es cuánto tenemos que hacer, sino el ruido de “estoy muy ocupado” que produce la mente. Cuando dejas a un lado lo que no controlas y te concentras con calma en la única tarea que tienes en las manos, encuentras tu verdadero ritmo."
+        }
+      ],
+      "source": {
+        "note": "Alper Tolga Akkuş — Locutor de radio, narrador de historias y coordinador de clubes de literatura. Apaçık Radyo (Sakat Muhabbet) • Espectáculo Sit Down Remedy • Taller de narración, Asociación de Alzheimer, sede de Mersin • Club de lectura de la Asociación de Arte y Literatura Sözyüzü — Entrevista exclusiva de Taped In"
+      }
+    },
+    "sertac-doganay-2-aylik-kapanis": {
+      "title": "El secreto para crear 10 meses sin agotarse: 2 meses de cierre total",
+      "role": "Comunicador de tecnología y sostenibilidad",
+      "summary": "Una filosofía creativa que no consiste en encadenarse a la mesa y forzarse, sino en alimentarse de personas y viajes distintos durante 10 meses al año y apagar todo el ruido digital en julio y agosto.",
+      "sections": [
+        {
+          "heading": "En sus palabras",
+          "body": "“Mi motivación para crear y compartir nunca ha sido el reconocimiento, la popularidad ni ganar dinero. Me motivo cuando transmito lo que sé a la gente y le soy útil”. — Dr. Sertaç Doğanay"
+        },
+        {
+          "heading": "Alimentarse del flujo, no forzarse en la mesa",
+          "body": "La mayoría creemos que concentrarse es mirar una pantalla en blanco y obligarse. Para Sertaç, en cambio, la decisión de escribir algo no nace en la mesa, sino en el flujo natural de la vida. Estar en muchos lugares, conocer gente distinta, leer mucho y viajar a menudo hace que las piezas que se acumulan en su mente se enciendan unas a otras en algún momento."
+        },
+        {
+          "heading": "Un cierre total de 2 meses cada año (la pausa de julio y agosto)",
+          "body": "Es verdad que acumular experiencias nuevas sin parar llena la mente. Para manejar esa saturación, Sertaç traza una línea radical pero clara: en julio y agosto cierra por completo sus redes sociales y pausa su trabajo habitual."
+        },
+        {
+          "heading": "Diez meses de ganas de aprender",
+          "body": "Vaciar y descansar la mente por completo durante dos meses le facilita aprender cosas nuevas con mucho entusiasmo los otros 10 meses del año, y transmitirlas de forma que ayuden a la gente."
+        },
+        {
+          "heading": "La lección de Taped In",
+          "body": "Estar siempre conectado y consumir contenido a cada momento agota tu capacidad mental. Si no abres a propósito “ventanas de cierre” para tu mente, como hace Sertaç, las ganas de crear dejan paso al agotamiento."
+        }
+      ],
+      "source": {
+        "note": "Dr. Sertaç Doğanay (Comunicador de tecnología y sostenibilidad) — Entrevista exclusiva de Taped In"
+      }
+    },
+    "turker-kilic-zorluk-denizlerinden-inci": {
+      "title": "Perlas de los mares de la dificultad: café, música y concentración profunda",
+      "role": "Profesor de Neurocirugía, decano de la Facultad de Medicina de la Universidad de İstinye",
+      "summary": "Un ritual de trabajo que empieza con una taza de café turco con espuma y música; una forma de crear que, en lugar del camino fácil, elige sumergirse en la dificultad y sacar la “perla” de las profundidades.",
+      "sections": [
+        {
+          "heading": "En sus palabras",
+          "body": "“Cuando creo, me veo más cerca del estilo de Beethoven; de quienes se esfuerzan por sacar perlas de las profundidades de los ‘mares de la dificultad’...”. — Türker Kılıç"
+        },
+        {
+          "heading": "Un ritual personal de concentración",
+          "body": "El profesor de Neurocirugía Türker Kılıç une su rutina de trabajo a un ritual claro: una taza de café turco con espuma y música. Suele sonar Pink Floyd, a veces Beethoven y de vez en cuando Max Bruch."
+        },
+        {
+          "heading": "Ir a lo profundo en lugar de a lo fácil",
+          "body": "A diferencia de quienes crean sin esfuerzo (Mozart, por ejemplo), Kılıç compara su forma de crear con la de Beethoven. Para él, la creación verdadera nace de sumergirse en los mares de la dificultad, esforzarse y trabajar duro para sacar esa “perla” de las profundidades."
+        },
+        {
+          "heading": "La lección de Taped In",
+          "body": "No entregues tu mente a las ideas que llegan por el camino fácil. Crea tu propio ritual de “café y música”; concentrarse es sumergirse en la dificultad y sacar de las profundidades esa idea valiosa (la perla). Diseña tu propio modo creativo y empieza a trabajar desde ahí."
+        }
+      ],
+      "source": {
+        "note": "Prof. Dr. Türker Kılıç — Profesor de Neurocirugía; decano de la Facultad de Medicina de la Universidad de İstinye; miembro de la Academia Europea de Ciencias y Artes; miembro y patrono de la Academia Mundial de Arte y Ciencia — Entrevista exclusiva de Taped In"
+      }
+    },
+    "derek-sivers-gunde-23-saat-cevrimdisi-odak": {
+      "title": "Desconectado 23 horas al día: corta las entradas y haz espacio para tus ideas",
+      "role": "Autor, músico y emprendedor",
+      "summary": "Una forma de vencer la distracción: cortar el flujo de mensajes e información del exterior, crear un vacío en la mente y concentrarse solo en las pocas cosas a las que dirías “¡Claro que sí!”.",
+      "sections": [
+        {
+          "heading": "Descubre",
+          "body": "Desde hace años, el autor, músico y emprendedor Derek Sivers practica la misma filosofía para concentrarse a fondo y mantener los pies en la tierra: cortar lo que llega del mundo exterior y dejar espacio solo para las pocas cosas que de verdad le importan.\n“El silencio de los medios crea un vacío, y tus propios pensamientos se expanden para llenarlo. Corta las entradas para crear un vacío y ampliar lo que produces. Di que no a casi todo, no hagas casi nada, pero termina lo poco que hagas con total concentración”. — Derek Sivers"
+        },
+        {
+          "heading": "Comprende",
+          "body": "La regla de cortar las entradas (desconectado 23 horas al día): en lugar de pasar el día atado al correo, las noticias y las notificaciones, Derek Sivers apaga internet y el teléfono para crear un espacio de silencio mental. Según él, una mente que consume información externa sin parar no puede producir ideas propias; pero cuando se cortan las entradas, tu pensamiento profundo llena el vacío que queda.\nSi no es un “¡Claro que sí!”, es un no (Hell Yeah or No): otra razón oculta por la que no logramos concentrarnos es llenar la mente de síes tibios. Al decir “no” a casi todas las ofertas y tareas menores, Sivers guarda su energía para las poquísimas cosas que de verdad lo entusiasman."
+        },
+        {
+          "heading": "Adapta",
+          "body": "Desconéctate al menos 1 o 2 horas al día: aunque no puedas pasar todo el día sin conexión, apaga internet y las notificaciones durante tu bloque de trabajo; revisa correos y mensajes todos juntos, solo en un rato corto que hayas fijado.\nElimina los síes tibios: quita de tu lista de hoy las tareas que no te entusiasman ni aportan valor, y pon toda tu energía en una sola tarea principal."
+        }
+      ],
+      "try": {
+        "title": "Corta las entradas y haz espacio para tus ideas",
+        "body": "Activa No molestar, corta las entradas externas y dedica los próximos 45 minutos solo a tu propio trabajo.",
+        "actions": [
+          {
+            "label": "Empieza a concentrarte (45 min)"
+          }
+        ]
+      },
+      "source": {
+        "note": "Derek Sivers — Fundador de CD Baby, autor de 'Anything You Want' y 'Hell Yeah or No' (sive.rs). Citas compartidas con permiso de Derek Sivers."
+      }
+    },
+    "prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak": {
+      "title": "El ancla del tictac: fija tu atención siguiendo un ritmo que se rompe",
+      "role": "Neurología y Neurociencia, Facultad de Medicina de la Universidad de Üsküdar",
+      "summary": "Desde la neurociencia cognitiva y la neurofisiología: un método que usa un “tictac” mecánico como ancla de la atención y lo acompaña con toques mientras el ritmo pasa de regular a aleatorio.",
+      "sections": [
+        {
+          "heading": "Descubre",
+          "body": "En su propio trabajo, el Prof. Dr. Sultan Tarlacı dice que las personas se concentran con un flujo natural en los temas que van con su temperamento y las motivan. En su práctica clínica de neurología, recomienda una herramienta sencilla a pacientes con dificultades de atención y de ritmo temporal: un “tictac” regular.\n“A mis pacientes con trastornos de atención y de temporización les recomiendo sobre todo el ‘tictac, tictac’ regular de un metrónomo o de un reloj mecánico; este sonido es una buena herramienta para fijar la atención en un solo estímulo auditivo y reducir la dispersión mental. Les sugiero que usen este ritmo como ancla de la atención y que vuelvan al sonido cuando noten que la mente se fue a otros pensamientos. En el ejercicio auditivo-táctil, se toca con el dedo de forma regular al oír el sonido; seguirlo y tocar incluso cuando a veces pasa al azar del orden al desorden mantiene despierta la atención y permite medir cuántos toques se escaparon y cuántos coincidieron”. — Prof. Dr. Sultan Tarlacı"
+        },
+        {
+          "heading": "Comprende",
+          "body": "El flujo de la conciencia y el ancla auditiva: el Prof. Dr. Sultan Tarlacı, cuyo trabajo en neurología y neurociencia cognitiva se centra en la conciencia, la neurofisiología y los mecanismos de temporización, subraya que, cuando la mente se pierde en sus pensamientos, un estímulo claro y rítmico del mundo exterior (el “tictac”) le da al cerebro un punto seguro al que volver.\nCoincidencia auditivo-táctil y ruptura del ritmo: tocar con el dedo en cuanto oyes el sonido, en lugar de solo escucharlo (sincronización motora auditivo-táctil), activa a la vez los circuitos cerebrales de percepción y de movimiento. Atrapar el sonido y tocar incluso cuando un ritmo regular se vuelve de pronto irregular evita que el cerebro pase al piloto automático y permite medir la agudeza de tu atención en ese momento."
+        },
+        {
+          "heading": "Adapta",
+          "body": "Cuando un pensamiento se desvíe, vuelve al sonido: en cuanto notes que tu mente se dispersó, en lugar de luchar contigo, reúne tu atención en un solo estímulo con un ejercicio rítmico de toques de 45 segundos.\nMantente alerta a los cambios de ritmo: cuando el sonido pase de un flujo regular a intervalos aleatorios, nota sin juzgarte los toques que se te escaparon y vuelve a coincidir en el siguiente."
+        }
+      ],
+      "source": {
+        "note": "Prof. Dr. Sultan Tarlacı — Departamento de Neurología y Departamento de Neurociencia, Facultad de Medicina de la Universidad de Üsküdar. Cita compartida con la aprobación del Prof. Dr. Sultan Tarlacı."
+      }
+    }
+  }
+}

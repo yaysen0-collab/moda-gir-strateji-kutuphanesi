@@ -11,7 +11,10 @@
       "summary": "Katı kurallar ve mekanik ritüeller yerine; içten gelen merak ya da en az bir kişiyi mutlu etme arzusuyla kendiliğinden tetiklenen derin dalış (hiper-odak) yaklaşımı.",
       "minutes": 3,
       "accentColor": "#0D9488",
-      "cover": { "src": "kapaklar/hikaye-tasarim-masasi.webp", "alt": "Çizimler ve kırtasiye malzemeleriyle dolu bir tasarım masası" },
+      "cover": {
+        "src": "kapaklar/hikaye-tasarim-masasi.webp",
+        "alt": "Çizimler ve kırtasiye malzemeleriyle dolu bir tasarım masası"
+      },
       "sections": [
         {
           "heading": "Alıntı",
@@ -60,7 +63,10 @@
       "summary": "Zihni dağınıklıktan arındırmak ve üretim disiplinini korumak için düzenli olarak defter tutuyor.",
       "minutes": 2,
       "accentColor": "#047857",
-      "cover": { "src": "kapaklar/hikaye-daktilo.webp", "alt": "Loş ışıkta eski bir daktilo" },
+      "cover": {
+        "src": "kapaklar/hikaye-daktilo.webp",
+        "alt": "Loş ışıkta eski bir daktilo"
+      },
       "sections": [
         {
           "heading": "Alıntı",
@@ -96,7 +102,10 @@
       "summary": "Mevcut işte derinleşmek için istikrar ve tekrarı; üretkenliği artırmak için ise sürekli hayal etmeyi ve araştırmayı esas alıyor.",
       "minutes": 2,
       "accentColor": "#D97706",
-      "cover": { "src": "kapaklar/hikaye-acik-kitap.webp", "alt": "Ahşap masada açık duran bir kitap" },
+      "cover": {
+        "src": "kapaklar/hikaye-acik-kitap.webp",
+        "alt": "Ahşap masada açık duran bir kitap"
+      },
       "sections": [
         {
           "heading": "Alıntı",
@@ -132,7 +141,10 @@
       "summary": "Hız ve sürekli yetişme telaşının yerine; değiştiremeyeceği şeyleri bırakıp yalnızca yapabileceğine sakinlikle odaklanarak kendi dingin limanını kuran bir anlatıcının hikâyesi.",
       "minutes": 3,
       "accentColor": "#4F46E5",
-      "cover": { "src": "kapaklar/hikaye-pikap.webp", "alt": "Dönen bir plağın üzerinde pikap iğnesi" },
+      "cover": {
+        "src": "kapaklar/hikaye-pikap.webp",
+        "alt": "Dönen bir plağın üzerinde pikap iğnesi"
+      },
       "sections": [
         {
           "heading": "Alıntı",
@@ -172,7 +184,10 @@
       "summary": "Üretimi masaya kapanıp kendini zorlamakta değil; yılın 10 ayı farklı insanlardan ve yolculuklardan beslenip, Temmuz-Ağustos aylarında tüm dijital gürültüyü kapatmakta bulan bir üretim felsefesi.",
       "minutes": 3,
       "accentColor": "#0F766E",
-      "cover": { "src": "kapaklar/hikaye-gol-kiyisi.webp", "alt": "Dağların arasındaki göle bakan bir kişi" },
+      "cover": {
+        "src": "kapaklar/hikaye-gol-kiyisi.webp",
+        "alt": "Dağların arasındaki göle bakan bir kişi"
+      },
       "sections": [
         {
           "heading": "Alıntı",
@@ -212,7 +227,10 @@
       "summary": "Bir fincan bol köpüklü Türk kahvesi ve müzikle başlayan çalışma ritüeli; kolay yoldan üretmek yerine zorluğun içine dalıp derinlerden “inciyi” çıkarmayı seçen bir üretim anlayışı.",
       "minutes": 2,
       "accentColor": "#9A3412",
-      "cover": { "src": "kapaklar/hikaye-kahve.webp", "alt": "Ahşap masada bir fincan kahve" },
+      "cover": {
+        "src": "kapaklar/hikaye-kahve.webp",
+        "alt": "Ahşap masada bir fincan kahve"
+      },
       "sections": [
         {
           "heading": "Alıntı",
@@ -248,7 +266,10 @@
       "summary": "Dikkat dağınıklığını yenmek için dış dünyadan gelen mesaj ve bilgi akışını kesip zihinde bir vakum yaratarak yalnızca 'Kesinlikle Evet!' dediğin az sayıda işe odaklanma yaklaşımı.",
       "minutes": 3,
       "accentColor": "#0369A1",
-      "cover": { "src": "kapaklar/hikaye-yalniz-agac.webp", "alt": "Altın renkli bir tarlada tek başına duran ağaç" },
+      "cover": {
+        "src": "kapaklar/hikaye-yalniz-agac.webp",
+        "alt": "Altın renkli bir tarlada tek başına duran ağaç"
+      },
       "sections": [
         {
           "heading": "Keşfet",
@@ -281,6 +302,41 @@
         "url": "https://sive.rs"
       },
       "relatedStrategy": "girdileri-kes-dusuncelerine-bosluk-ac-cevrimdisi-kurali",
+      "sample": false
+    },
+    {
+      "id": "prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak",
+      "slug": "prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak",
+      "kind": "makale",
+      "title": "Tik Tak Çapası: Düzensizleşen Ritmi Yakalayarak Dikkati Sabitlemek",
+      "person": "Prof. Dr. Sultan Tarlacı",
+      "role": "Nöroloji & Nörobilim, Üsküdar Üniversitesi Tıp Fakültesi",
+      "summary": "Bilişsel sinirbilim ve nörofizyoloji perspektifiyle; mekanik bir 'tik tak' sesini dikkat çapası olarak kullanıp düzenli ve rastgele değişen ritimlere dokunuşla eşlik etme yöntemi.",
+      "minutes": 3,
+      "accentColor": "#0E7490",
+      "cover": {
+        "src": "kapaklar/hikaye-tik-tak.webp",
+        "alt": "Analog bir çalar saatin kadranı"
+      },
+      "sections": [
+        {
+          "heading": "Keşfet",
+          "body": "Prof. Dr. Sultan Tarlacı kendi çalışmalarında, kişinin mizaç olarak ilgi duyduğu ve motive olduğu alana doğal bir akışla odaklanabildiğini söylüyor. Klinik nöroloji pratiğinde dikkat ve zamanlama güçlüğü yaşayan hastalarına ise basit bir araç öneriyor: düzenli bir “tik tak” sesi.\n“Dikkat ve zamanlama bozukluğu olan hastalarıma özellikle metronom veya mekanik saatin düzenli ‘tik tak, tik tak’ sesini öneriyorum; bu ses dikkati tek bir işitsel uyarana sabitlemek ve zihinsel dağınıklığı azaltmak için güzel bir araçtır. Bu ritmi bir dikkat çapası olarak kullanıp zihnin başka düşüncelere kaydığını fark ettiklerinde yeniden sese dönmelerini öneriyorum. İşitsel-taktil uygulamada ise sesi duyunca düzenli parmak dokunuşu yapılır; ses bazen düzenden düzensizliğe rastgele geçtiğinde bile takip edip parmağı vurmak dikkati diri tutar ve ne kadarının kaçıp ne kadarının eşleştiğini ölçmeyi sağlar.” — Prof. Dr. Sultan Tarlacı"
+        },
+        {
+          "heading": "Anla",
+          "body": "Bilinç Akışı ve İşitsel Çapa: Nöroloji ve bilişsel sinirbilim alanında özellikle bilinç, nörofizyoloji ve zamanlama mekanizmaları üzerine çalışan Prof. Dr. Sultan Tarlacı, zihnin iç düşüncelere savrulduğu anlarda dış dünyadaki net ve ritmik bir uyaranın (“tik tak” sesi) beyne güvenli bir geri dönüş noktası sunduğunu vurguluyor.\nİşitsel-Taktil Eşleşme ve Ritim Kırılması: Sadece sesi dinlemek yerine sesi duyduğun an parmağınla dokunmak (işitsel-taktil motor senkronizasyon), beynin algı ve hareket devrelerini aynı anda kilitliyor. Ritim düzenli akarken aniden düzensiz aralıklarla gelmeye başladığında bile sesi yakalayıp dokunmak ise beynin otomatik pilota geçmesini engelliyor ve dikkatin o anki keskinliğini ölçülebilir kılıyor."
+        },
+        {
+          "heading": "Kendine Uyarla",
+          "body": "Düşünce kaydığında sese dön: Zihninin dağıldığını fark ettiğin an kendinle savaşmak yerine 45 saniyelik ritmik dokunma egzersiziyle dikkatini tek bir uyaranda topla.\nRitim değişimlerine uyanık kal: Sesin düzenli akıştan rastgele aralıklara geçtiği anlarda kaçırdığın vuruşları yargılamadan fark et ve bir sonraki vuruşta yeniden eşleş."
+        }
+      ],
+      "source": {
+        "note": "Prof. Dr. Sultan Tarlacı — Üsküdar Üniversitesi Tıp Fakültesi Nöroloji Anabilim Dalı & Nörobilim Anabilim Dalı. Alıntı Prof. Dr. Sultan Tarlacı'nın onayıyla paylaşılmıştır.",
+        "url": null
+      },
+      "relatedStrategy": null,
       "sample": false
     }
   ]
