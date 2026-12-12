@@ -7,7 +7,7 @@ import { categoryBadge } from "../cards.js";
 import { clearAnswers, getState, markDone, setAnswer, visit } from "../store.js";
 import { formatElapsed, startSession } from "../timer.js";
 import { CalendarCancelled, googleCalendarUrl, haptic, isNative, platform, saveCalendarEvent } from "../device.js";
-import { deck, isAmbience, toggleAmbience } from "../cassette.js";
+import { deck, deckState, isAmbience, toggleAmbience } from "../cassette.js";
 import { SHORTCUT_NAME, quickSilence, quickSilenceState } from "../silence.js";
 import { closeGaze, openGaze } from "../gaze.js";
 import { SQUAT_FIGURE, moveMeta } from "../move.js";
@@ -277,7 +277,7 @@ export function strategyView(slug, startStep = 1) {
             <p class="summary">${item.summary}</p>
             ${item.person ? html`<p class="person">${t("Kaynak kişi")} · ${item.person}</p>` : ""}
             <div class="deck-button reader-deck" data-ambience-deck data-tape-toggle>
-              ${deck({ state: inserted ? "playing" : "open", controls: true, label: t("Kaset çalar") })}
+              ${deck({ state: inserted ? deckState() : "open", controls: true, label: t("Kaset çalar") })}
               <button type="button" class="deck-hint" aria-pressed="${String(inserted)}" aria-label="${t("Kaseti tak ya da çıkar: Moda Gir ambiyansı")}" data-ambience-label data-on="${t("Kaseti çıkar")}" data-off="${t("Kaseti tak")}">${inserted ? t("Kaseti çıkar") : t("Kaseti tak")}</button>
             </div>
           </header>

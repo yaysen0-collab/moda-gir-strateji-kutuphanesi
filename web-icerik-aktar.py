@@ -719,7 +719,7 @@ def contact_page(lang):
 # ---------------------------------------------------------------- web odak sayacı (odak.html, en/focus.html)
 # Uygulamadaki "Acil Durum"un tarayıcı sürümü: assets/js/odak/sayac.js + assets/css/odak.css. Rakamlar ve
 # paylaşım kartı uygulamayla aynı koddan çizilir; iki dosya her üretimde app/src'den kopyalanır.
-SHARED_JS = ('segments.js', 'card-art.js', 'deck-controls.js')
+SHARED_JS = ('segments.js', 'card-art.js', 'deck-controls.js', 'tape-music.js')
 
 def sync_timer_js():
     dst = ROOT/'assets/js/odak'
@@ -727,6 +727,8 @@ def sync_timer_js():
     for name in SHARED_JS:
         text = (ROOT/'app/src'/name).read_text(encoding='utf-8')
         (dst/name).write_text(f'// Kopya: app/src/{name} (web-icerik-aktar.py yazar, elle düzenleme).\n' + text, encoding='utf-8')
+    for n in (1, 2, 3):  # the cassette's music: tape-music.js
+        shutil.copyfile(ROOT/f'app/public/audio/kaset-{n}.bin', ROOT/f'assets/audio/kaset-{n}.mp3')
     css = (ROOT/'app/src/styles/deck-controls.css').read_text(encoding='utf-8')
     (ROOT/'assets/css/kaset-tuslari.css').write_text('/* Kopya: app/src/styles/deck-controls.css (web-icerik-aktar.py yazar, elle düzenleme). */\n' + css, encoding='utf-8')
 

@@ -11,7 +11,7 @@ import { currentSession, isPaused, sessionClock, startEmergency } from "../timer
 import { haptic, platform } from "../device.js";
 import { PRIVACY_SHORT, WELCOME_COMPARE, WELCOME_NO_LOCK } from "../app-info.js";
 import { dndActive, dndOff } from "../silence.js";
-import { deck, isAmbience, playTapeSound, setAmbience, toggleAmbience } from "../cassette.js";
+import { deck, deckState, isAmbience, playTapeSound, setAmbience, toggleAmbience } from "../cassette.js";
 import { readCard } from "../cards.js";
 import { coverMedia, icon, pattern } from "../art.js";
 import { webShowcase } from "../web-funnel.js";
@@ -115,7 +115,7 @@ export function stationView() {
           ${silenceRow()}
           ${sessionBanner()}
           <div class="deck-button" data-ambience-deck data-tape-toggle>
-            ${deck({ state: inserted ? "playing" : "open", controls: true, label: t("Kaset çalar") })}
+            ${deck({ state: inserted ? deckState() : "open", controls: true, label: t("Kaset çalar") })}
             <button type="button" class="deck-hint" aria-pressed="${String(isAmbience())}" aria-label="${t("Kaseti tak ya da çıkar: Moda Gir ambiyansı")}" data-ambience-label data-on="${t("Kaseti çıkar")}" data-off="${t("Kaseti tak")}">${isAmbience() ? t("Kaseti çıkar") : t("Kaseti tak")}</button>
           </div>
           <div class="hero-cta">

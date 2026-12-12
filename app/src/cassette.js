@@ -4,11 +4,14 @@
 //   data-state="open"     ejected: the door is open, the cassette lies flat on the floor in front
 //   data-state="loaded"   cassette in, reels still
 //   data-state="playing"  LED on, reels turning
-import { clickSound, deckArt, deckHits, wireDecks } from "./deck-controls.js";
+import { clickSound, deckArt, deckHits, muteButton, wireDecks } from "./deck-controls.js";
 import { html, raw } from "./html.js";
 import { t } from "./i18n.js";
+import { musicTransport, syncMusic, toggleSound } from "./music.js";
 import { getState, setSetting } from "./store.js";
 import { haptic } from "./device.js";
+
+export const MUTE_WORDS = { mute: t("Sesi kapat"), unmute: t("Sesi aç") };
 
 /** `controls`: the keys and knobs can be used (home and strategy screens); without it the deck is a picture. */
 export function deck({ state = "loaded", label = t("Kaset çalar"), controls = false } = {}) {
@@ -23,7 +26,7 @@ export function deck({ state = "loaded", label = t("Kaset çalar"), controls = f
       <span class="deck-trim"></span>
       <span class="deck-lid"></span>
       <span class="deck-led"></span>
-      ${controls ? raw(deckHits({ back: t("Başa sar"), stop: t("Durdur"), play: t("Çal"), forward: t("İleri sar"), pause: t("Duraklat"), left: t("Sol ses seviyesi"), right: t("Sağ ses seviyesi") })) : ""}
+      ${controls ? raw(deckHits({ back: t("Başa sar"), stop: t("Durdur"), play: t("Çal"), forward: t("İleri sar"), pause: t("Duraklat"), left: t("Sol ses seviyesi"), right: t("Sağ ses seviyesi") }) + muteButton(MUTE_WORDS, getState().settings.sound === false)) : ""}
     </div>`;
 }
 
@@ -32,6 +35,15 @@ export function startDecks() {
   wireDecks({
     onInsert: () => setAmbience(true),
     onEject: () => setAmbience(false),
+    onTransport: action => {
+      if (action === "back" || action === "forward") { musicTransport[action === "back" ? "back" : "next"](); return; }
+      paused = action !== "play";
+      if (action === "stop") musicTransport.stop();
+      syncMusic();
+    },
+    onLevel: musicTransport.levels,
+    onMute: () => { haptic(); toggleSound(); },
+    meter: musicTransport.meter,
     onClick: deep => {
       haptic();
       if (getState().settings.sound !== false) clickSound(context(), deep);
@@ -123,6 +135,11 @@ export function playTapeSound(kind = "insert") {
 
 export const isAmbience = () => Boolean(getState().settings.tapeMode);
 
+let paused = false; // ❚❚ or ■ was pressed with the tape in
+export const isDeckPaused = () => paused;
+/** data-state of the deck on a screen drawn now. */
+export const deckState = () => (!isAmbience() ? "open" : paused ? "loaded" : "playing");
+
 /** Applies the saved ambience without animation (on launch). */
 export function applyAmbience() {
   document.body.classList.toggle("ambience", isAmbience());
@@ -140,6 +157,7 @@ export function setAmbience(on) {
   switching = true;
   setTimeout(() => { switching = false; }, 650);
   setSetting("tapeMode", on);
+  paused = false;
   playTapeSound(on ? "insert" : "eject");
   haptic(on ? "success" : "light");
   document.querySelectorAll("[data-ambience-deck] .deck").forEach(el => { el.dataset.state = on ? "playing" : "open"; });
@@ -147,6 +165,7 @@ export function setAmbience(on) {
 
   // In place, at once: the deck animates the cassette itself; no full-screen veil or wait.
   document.body.classList.toggle("ambience", on);
+  syncMusic({ delay: 0.8 });
   return true;
 }
 

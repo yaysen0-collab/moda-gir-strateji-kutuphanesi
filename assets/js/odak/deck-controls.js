@@ -30,6 +30,21 @@ export function deckArt() {
   return `<span class="deck-art" aria-hidden="true">${keys}<svg class="deck-dials" viewBox="0 0 ${W} ${H}" focusable="false">${meters}${marks}</svg></span>`;
 }
 
+const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="deck-mute-on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="deck-mute-off" d="m16 9.5 5 5M21 9.5l-5 5"/></svg>';
+
+/** Sound on / off. `words`: { mute, unmute }. Also used outside a deck (the app's timer) with its own `className`. */
+export function muteButton(words, muted, className = "deck-mute") {
+  return `<button type="button" class="${className}" data-deck-mute data-mute="${words.mute}" data-unmute="${words.unmute}" data-muted="${muted}" aria-label="${muted ? words.unmute : words.mute}" title="${muted ? words.unmute : words.mute}">${SPEAKER}</button>`;
+}
+
+export function showMuted(muted) {
+  document.querySelectorAll("[data-deck-mute]").forEach(button => {
+    button.dataset.muted = String(muted);
+    button.title = muted ? button.dataset.unmute : button.dataset.mute;
+    button.setAttribute("aria-label", button.title);
+  });
+}
+
 /** The touchable layer. `words`: { back, stop, play, forward, pause, left, right } */
 export function deckHits(words) {
   const keys = KEYS.map(([name], i) =>
@@ -86,9 +101,10 @@ function setLevel(i, value) {
 /**
  * Connects every deck on the page, now and after redraws (one set of listeners on the document).
  * onInsert(deck) / onEject(deck): the cassette goes in or out, the host then sets data-state itself;
- * onTransport(action, deck): "play" | "pause" | "stop" | "back" | "forward"; onClick(deep): feel and sound; onLevel(): knob moved.
+ * onTransport(action, deck): "play" | "pause" | "stop" | "back" | "forward"; onClick(deep): feel and sound; onLevel(): knob moved;
+ * onMute(): the speaker button; meter(): the music's strength per side for the needles, or null.
  */
-export function wireDecks({ onInsert, onEject, onTransport = () => {}, onClick = () => {}, onLevel = () => {} }) {
+export function wireDecks({ onInsert, onEject, onTransport = () => {}, onClick = () => {}, onLevel = () => {}, onMute = () => {}, meter = () => null }) {
   const deckOf = element => element.closest("[data-deck]");
   const press = (deck, name) => deck.querySelectorAll("[data-key-art]").forEach(art => art.classList.toggle("is-down", art.dataset.keyArt === name));
 
@@ -180,6 +196,11 @@ export function wireDecks({ onInsert, onEject, onTransport = () => {}, onClick =
 
   // The deck around the controls is itself one big "insert / eject" target: their clicks must not reach it.
   document.addEventListener("click", event => {
+    if (event.target.closest?.("[data-deck-mute]")) {
+      event.stopPropagation();
+      onMute();
+      return;
+    }
     const hit = event.target.closest?.(".deck-hit");
     if (!hit) return;
     event.stopPropagation();
@@ -203,18 +224,20 @@ export function wireDecks({ onInsert, onEject, onTransport = () => {}, onClick =
     onLevel();
   });
 
-  // While a tape plays the needles swing around the level their knob is set to; only on a deck in sight.
+  // While a tape plays the needles follow its music around the level their knob is set to (without sound they
+  // swing by themselves); only on a deck in sight.
   const swing = [0.8, 0.8];
   setInterval(() => {
     if (document.hidden || still()) return;
     const now = performance.now() / 1000;
+    const heard = meter();
     decks().forEach(deck => {
       if (deck.dataset.state !== "playing") return;
       const rect = deck.getBoundingClientRect();
       if (!rect.height || rect.bottom < 0 || rect.top > innerHeight) return;
       showLevels(deck, levels.map((level, i) => {
         const beat = Math.max(0, Math.sin(now * 5.2 + i * 0.5)) * 0.26;
-        swing[i] += (0.72 + beat + Math.random() * 0.3 - swing[i]) * 0.6;
+        swing[i] += ((heard ? heard[i] : 0.72 + beat + Math.random() * 0.3) - swing[i]) * 0.6;
         return level * swing[i];
       }));
     });

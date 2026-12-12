@@ -38,6 +38,14 @@ try {
     stopAmbient();
     await wait(500);
   }
+  // The cassette's music (src/tape-music.js): fetched and decoded the same way.
+  for (const n of [1, 2, 3]) {
+    const response = await fetch(`audio/kaset-${n}.bin`);
+    const buffer = await new OfflineAudioContext(2, 1, 44100).decodeAudioData(await response.arrayBuffer());
+    const ok = buffer.duration > 100 && buffer.numberOfChannels === 2;
+    good &&= ok;
+    say(`${ok ? "müzik açıldı" : "müzik açılmadı"} kaset-${n}: ${buffer.duration.toFixed(1)} s`);
+  }
   // The silent videos behind the sounds (src/scenes.js), served in ranges like Capacitor does. Only reported:
   // this page is never on a screen, where WebKit may hold a video back.
   for (const name of ["ates", "yagmur"]) {

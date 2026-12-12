@@ -13,6 +13,7 @@ import { silenceSetupView } from "./views/silence-setup.js";
 import { loadState } from "./store.js";
 import { connectApp, focusHeading, setSystemBars } from "./device.js";
 import { applyAmbience, isAmbience, preloadTapeSound, startDecks } from "./cassette.js";
+import { syncMusic } from "./music.js";
 import { stationView } from "./views/station.js";
 import { strategiesView } from "./views/strategies.js";
 import { strategyView } from "./views/strategy.js";
@@ -139,6 +140,7 @@ export function render({ keepScroll = false, back: goingBack = false } = {}) {
     focusHeading(viewRoot);
   }
   lastPath = path;
+  syncMusic(); // the cassette's music: some screens need quiet
 }
 
 // Screen change: a short (~200 ms) fade with a slight slide; a pushed screen (strategy, reading,

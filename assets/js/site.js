@@ -362,9 +362,9 @@ if (tapeHome || tapeIntro || tapeStory) {
   const english = document.documentElement.lang === "en";
   const words = english
     ? { insert: "Insert the tape", eject: "Eject the tape", back: "Back to the standard view", home: "Turn on reading mode", strategy: "Enter strategy mode", deck: "Tape deck",
-        keys: { back: "Rewind", stop: "Stop", play: "Play", forward: "Fast forward", pause: "Pause", left: "Left volume", right: "Right volume" } }
+        keys: { back: "Rewind", stop: "Stop", play: "Play", forward: "Fast forward", pause: "Pause", left: "Left volume", right: "Right volume", mute: "Mute", unmute: "Unmute" } }
     : { insert: "Kaseti tak", eject: "Kaseti çıkar", back: "Standart görünüme dön", home: "Okuma modunu aç", strategy: "Strateji moduna gir", deck: "Kaset çalar",
-        keys: { back: "Başa sar", stop: "Durdur", play: "Çal", forward: "İleri sar", pause: "Duraklat", left: "Sol ses seviyesi", right: "Sağ ses seviyesi" } };
+        keys: { back: "Başa sar", stop: "Durdur", play: "Çal", forward: "İleri sar", pause: "Duraklat", left: "Sol ses seviyesi", right: "Sağ ses seviyesi", mute: "Sesi kapat", unmute: "Sesi aç" } };
   const modeClass = tapeHome ? "home-strategy-mode" : "strategy-mode";
   const invitation = tapeHome ? words.home : tapeStory?.dataset.invitation || words.strategy;
   const tape = document.createElement("div");
@@ -420,11 +420,20 @@ if (tapeHome || tapeIntro || tapeStory) {
     if (sound && sound.ctx.state !== "running") sound.ctx.resume().catch(() => {});
     return sound?.ctx;
   };
+  // The speaker button silences everything on the deck; the choice is remembered in this browser.
+  const MUTE_KEY = "modagir:ses-kapali";
+  let muted = false;
+  try { muted = localStorage.getItem(MUTE_KEY) === "1"; } catch { /* private mode */ }
+  let music = null; // odak/tape-music.js, once loaded
+  const playMusic = delay => { if (!muted && photo.dataset.state === "playing") music?.play(delay); };
   const THEME_START = 1.51; // before it: silence, as long as the lid takes to close
+  const THEME_END = 3.7;
   const playTheme = from => {
+    if (muted) return;
     openSound();
-    if (from !== undefined) themeSound.currentTime = from;
+    themeSound.currentTime = from;
     themeSound.play().catch(() => {});
+    playMusic(THEME_END - from);
   };
 
   const toggleTape = () => {
@@ -441,6 +450,7 @@ if (tapeHome || tapeIntro || tapeStory) {
       playTheme(matchMedia("(prefers-reduced-motion: reduce)").matches ? THEME_START : 0);
     } else {
       themeSound.pause();
+      music?.stop();
     }
   };
   tape.addEventListener("click", toggleTape);
@@ -449,21 +459,31 @@ if (tapeHome || tapeIntro || tapeStory) {
   const styles = Object.assign(document.createElement("link"), { rel: "stylesheet", href: new URL("../css/kaset-tuslari.css", scriptUrl).href });
   const styled = new Promise(done => { styles.onload = done; });
   document.head.append(styles);
-  Promise.all([import(new URL("odak/deck-controls.js", scriptUrl).href), styled]).then(([controls]) => {
+  Promise.all([import(new URL("odak/deck-controls.js", scriptUrl).href), import(new URL("odak/tape-music.js", scriptUrl).href), styled]).then(([controls, tapeMusic]) => {
     levels = controls.levels;
+    music = tapeMusic.createMusic({ url: n => new URL(`../audio/kaset-${n}.mp3`, scriptUrl).href, levels });
     photo.insertAdjacentHTML("afterbegin", controls.deckArt());
-    photo.insertAdjacentHTML("beforeend", controls.deckHits(words.keys));
+    photo.insertAdjacentHTML("beforeend", controls.deckHits(words.keys) + controls.muteButton(words.keys, muted));
     controls.wireDecks({
       onInsert: toggleTape,
       onEject: toggleTape,
-      onClick: deep => controls.clickSound(openSound(), deep),
-      onLevel: applyLevels,
+      onClick: deep => { if (!muted) controls.clickSound(openSound(), deep); },
+      onLevel: () => { applyLevels(); music.applyLevels(); },
+      onMute: () => {
+        muted = !muted;
+        try { if (muted) localStorage.setItem(MUTE_KEY, "1"); else localStorage.removeItem(MUTE_KEY); } catch { /* private mode */ }
+        controls.showMuted(muted);
+        if (muted) { themeSound.pause(); music.pause(); } else playMusic();
+      },
+      meter: () => music.meter(),
       onTransport: action => {
-        if (action === "play") playTheme(themeSound.ended || themeSound.currentTime === 0 ? THEME_START : undefined);
-        else if (action === "pause") themeSound.pause();
-        else if (action === "stop") { themeSound.pause(); themeSound.currentTime = 0; }
-        else if (action === "back") { if (photo.dataset.state === "playing") playTheme(THEME_START); else themeSound.currentTime = 0; }
-        else if (Number.isFinite(themeSound.duration)) themeSound.currentTime = themeSound.duration;
+        if (action === "play") playMusic();
+        else if (action === "back") music.back();
+        else if (action === "forward") music.next();
+        else {
+          themeSound.pause();
+          if (action === "stop") music.stop(); else music.pause();
+        }
       },
     });
   }).catch(() => {});

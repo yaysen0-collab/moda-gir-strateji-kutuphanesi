@@ -22,6 +22,13 @@
 .deck-hit:focus { outline: none; }
 .deck-hit:focus-visible { outline: 2px solid #e2fc83; outline-offset: -2px; }
 
+/* Sound on / off, in the deck's upper right corner. */
+.deck-mute { position: absolute; right: 12px; top: 12px; z-index: 4; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #0d081a99; color: #e2fc83; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.deck-mute:focus-visible { outline: 2px solid #e2fc83; outline-offset: 2px; }
+[data-deck-mute] svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[data-deck-mute][data-muted="true"] .deck-mute-on, [data-deck-mute][data-muted="false"] .deck-mute-off { display: none; }
+.deck-mute[data-muted="true"] { color: #d9cfe8; }
+
 /* Winding: the reels race while ◀◀ or ▶▶ is held. */
 [data-deck][data-wind] .reel { animation: reel-wind .38s linear infinite; }
 [data-deck][data-wind="back"] .reel { animation-direction: reverse; }

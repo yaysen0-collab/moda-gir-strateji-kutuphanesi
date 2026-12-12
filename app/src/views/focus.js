@@ -8,7 +8,8 @@ import {
 } from "../timer.js";
 import { haptic, keepAwake } from "../device.js";
 import { acknowledgeSilenceForGood, dndActive, dndOff, silenceAcknowledged } from "../silence.js";
-import { deck, playTapeSound } from "../cassette.js";
+import { MUTE_WORDS, deck, playTapeSound } from "../cassette.js";
+import { muteButton } from "../deck-controls.js";
 import { segmentClock, showSegments } from "../segments.js";
 import { CARD_DIGITS } from "../card-art.js";
 import { connectShare, drawCard } from "../share-card.js";
@@ -152,6 +153,7 @@ function runningView(session) {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </a>
           <span class="focus-run-right">
+            ${raw(muteButton(MUTE_WORDS, true, "icon-button"))}
             ${canRotate() ? html`<button type="button" class="icon-button" data-turn aria-label="${t("Ekranı yan ya da dik çevir")}">${raw(TURN_ICON)}</button>` : ""}
             <button type="button" class="icon-button" data-finish aria-label="${t("Kasedi çıkar ve oturumu bitir")}">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
