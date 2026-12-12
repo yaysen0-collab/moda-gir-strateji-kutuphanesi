@@ -22,6 +22,7 @@ const empty = () => ({
     reminder: { on: false, time: "09:00" }, // daily focus reminder (views/reminders.js)
     reminderLang: "", // language the reminder was scheduled in; rescheduled after a language change (main.js)
   },
+  watch: { at: 0, key: "" }, // the timer's last change, shared with the Apple Watch (watch.js)
   filterConsumedAt: 0, // last iOS Focus filter activation that already started a session
 });
 

@@ -84,11 +84,10 @@ export function acknowledgeSilence() {
   update(s => { if (s.session) s.session.silenceSeen = true; });
 }
 
-/** Ends the session and records it. Returns the history entry, or null if none was running. */
-export function finishSession(completed) {
-  const session = currentSession();
-  if (!session) return null;
-  const focusedMs = session.open ? elapsedMs(session) : completed ? session.minutes * 60_000 : session.minutes * 60_000 - remainingMs(session);
+/** Writes a finished session to the history. `how`: what the Apple Watch measured, if it ended there (watch.js). */
+export function recordSession(session, completed, how = {}) {
+  const focusedMs = how.focusedMs
+    ?? (session.open ? elapsedMs(session) : completed ? session.minutes * 60_000 : session.minutes * 60_000 - remainingMs(session));
   const entry = {
     strategyId: session.strategyId,
     articleSlug: session.articleSlug ?? null,
@@ -100,13 +99,22 @@ export function finishSession(completed) {
     place: session.place ?? null,
     startedAt: session.startedAt,
     // A session that ran out while the app was closed ended back then, not now.
-    endedAt: Math.min(Date.now(), session.open ? session.startedAt + focusedMs : completed ? session.endAt ?? Date.now() : Date.now()),
+    endedAt: how.endedAt ?? Math.min(Date.now(), session.open ? session.startedAt + focusedMs : completed ? session.endAt ?? Date.now() : Date.now()),
   };
   update(s => {
     s.history.unshift(entry);
-    s.session = null;
+    if (how.endedAt) s.history.sort((a, b) => b.endedAt - a.endedAt); // news from the watch can be older
+    if (s.session?.startedAt === session.startedAt) s.session = null;
   });
   if (completed && entry.strategyId) markDone(entry.strategyId, true); // its session is the strategy's "Dene"
+  return entry;
+}
+
+/** Ends the running session and records it. Returns the history entry, or null if none was running. */
+export function finishSession(completed, how) {
+  const session = currentSession();
+  if (!session) return null;
+  const entry = recordSession(session, completed, how);
   cancelFocusEnd();
   silenceOff();
   return entry;

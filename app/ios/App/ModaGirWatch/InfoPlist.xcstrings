@@ -1,0 +1,14 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Taped In" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Taped In" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Moda Gir" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

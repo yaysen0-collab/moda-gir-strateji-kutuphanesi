@@ -13,6 +13,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // app looked as if it had no sound. .playback plays them regardless of the switch; .mixWithOthers
         // keeps the user's own music or podcast playing alongside instead of stopping it.
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        WatchLink.shared.activate() // Apple Watch: also when the watch wakes the app in the background
         return true
     }
 

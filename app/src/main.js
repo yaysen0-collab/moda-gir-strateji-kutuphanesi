@@ -19,7 +19,7 @@ import { strategiesView } from "./views/strategies.js";
 import { strategyView } from "./views/strategy.js";
 import { articlesView } from "./views/articles.js";
 import { articleView } from "./views/article.js";
-import { focusView } from "./views/focus.js";
+import { focusView, showResultNext } from "./views/focus.js";
 import { cornerView } from "./views/corner.js";
 import { doneView } from "./views/done.js";
 import { moveView } from "./views/move.js";
@@ -30,6 +30,7 @@ import { refreshContent, strategyOfDay } from "./content.js";
 import { lang, syncLang } from "./i18n.js";
 import { getState, onChange, setSetting } from "./store.js";
 import { syncWidget } from "./widget.js";
+import { connectWatch } from "./watch.js";
 import { scheduleDailyReminder } from "./device.js";
 import { feedbackView } from "./views/feedback.js";
 import { notFoundView } from "./views/not-found.js";
@@ -237,6 +238,19 @@ document.addEventListener("touchend", endSwipe);
 document.addEventListener("touchcancel", endSwipe);
 
 await loadState();
+// Apple Watch: what happened on the wrist meanwhile, then the same timer on both.
+await connectWatch({
+  language: lang,
+  onChange,
+  onNews(result) {
+    const onClock = currentPath() === "/odak";
+    if (result === "started") showFocus();
+    else if (onClock) {
+      if (result.completed) showResultNext(result);
+      render();
+    } else if (LIVE_UPDATE.test(currentPath())) render({ keepScroll: true });
+  },
+});
 // Home screen widget: the running session and the language, kept in step with every change.
 syncWidget(getState().session, lang);
 onChange(state => syncWidget(state.session, lang));

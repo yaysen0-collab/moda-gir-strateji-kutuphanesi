@@ -14,6 +14,9 @@
 #                                 profili, base64. Yoksa ana ekran widget'ı bu derlemeye alınmaz ve uygulama
 #                                 eskisi gibi derlenir. Varsa iki App ID'de de App Group (group.com.modagir.app)
 #                                 açık olmalı ve ana uygulamanın profili de bu App Group ile yeniden üretilmiş olmalı.
+#   IOS_WATCH_PROVISION_PROFILE_BASE64  (isteğe bağlı) com.modagir.app.watchkitapp için App Store dağıtım
+#                                 profili, base64. Yoksa Apple Watch uygulaması bu derlemeye alınmaz
+#                                 (app/ios/App/ModaGirWatch/KURULUM.md).
 #   APPSTORE_API_KEY_P8_BASE64    App Store Connect API anahtarı (AuthKey_XXXX.p8), base64
 #   APPSTORE_API_KEY_ID           API anahtarının Key ID'si (10 karakter)
 #   APPSTORE_API_ISSUER_ID        App Store Connect › Users and Access › Integrations › Issuer ID (UUID)
@@ -31,6 +34,10 @@ on:
         description: "TestFlight'a yükle (kapalıysa yalnızca derleme denenir; repo public olduğu için .ipa artifact olarak saklanmaz)"
         type: boolean
         default: true
+      watch_onizleme:
+        description: "Yalnızca Apple Watch önizlemesi: simülatörde derle, ekran görüntülerini artifact olarak sakla"
+        type: boolean
+        default: false
   push:
     tags:
       - "v*"
@@ -50,6 +57,7 @@ env:
 jobs:
   ios:
     name: Archive, export and upload
+    if: ${{ !inputs.watch_onizleme }}
     # Intel macOS 15 (same Xcode 16 as the arm64 image): the arm64 runners (macos-latest) kept
     # failing with "job was not acquired by Runner of type hosted" during capacity shortages.
     runs-on: macos-15-intel
@@ -119,6 +127,7 @@ jobs:
           CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
           PROFILE_BASE64: ${{ secrets.IOS_PROVISION_PROFILE_BASE64 }}
           WIDGET_PROFILE_BASE64: ${{ secrets.IOS_WIDGET_PROVISION_PROFILE_BASE64 }}
+          WATCH_PROFILE_BASE64: ${{ secrets.IOS_WATCH_PROVISION_PROFILE_BASE64 }}
           API_KEY_P8_BASE64: ${{ secrets.APPSTORE_API_KEY_P8_BASE64 }}
           API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
         run: |
@@ -175,6 +184,23 @@ jobs:
             echo "::notice::IOS_WIDGET_PROVISION_PROFILE_BASE64 yok: ana ekran widget'ı bu derlemeye alınmıyor."
           fi
 
+          # Optional: the Apple Watch app's profile (com.modagir.app.watchkitapp).
+          WATCH_PROFILE_UUID=""
+          WATCH_PROFILE_NAME=""
+          if [ -n "${WATCH_PROFILE_BASE64:-}" ]; then
+            WATCH_PROFILE_PATH="$SECRETS_DIR/watch.mobileprovision"
+            echo "$WATCH_PROFILE_BASE64" | base64 --decode > "$WATCH_PROFILE_PATH"
+            security cms -D -i "$WATCH_PROFILE_PATH" > "$SECRETS_DIR/watch.plist"
+            WATCH_PROFILE_UUID=$(/usr/libexec/PlistBuddy -c "Print :UUID" "$SECRETS_DIR/watch.plist")
+            WATCH_PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print :Name" "$SECRETS_DIR/watch.plist")
+            for dir in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+              cp "$WATCH_PROFILE_PATH" "$dir/$WATCH_PROFILE_UUID.mobileprovision"
+            done
+            echo "Apple Watch profili: $WATCH_PROFILE_NAME"
+          else
+            echo "::notice::IOS_WATCH_PROVISION_PROFILE_BASE64 yok: Apple Watch uygulaması bu derlemeye alınmıyor."
+          fi
+
           # App Store Connect API key, where altool expects it.
           mkdir -p "$HOME/private_keys"
           echo "$API_KEY_P8_BASE64" | base64 --decode > "$HOME/private_keys/AuthKey_${API_KEY_ID}.p8"
@@ -188,6 +214,8 @@ jobs:
             echo "TEAM_ID=$TEAM_ID"
             echo "WIDGET_PROFILE_UUID=$WIDGET_PROFILE_UUID"
             echo "WIDGET_PROFILE_NAME=$WIDGET_PROFILE_NAME"
+            echo "WATCH_PROFILE_UUID=$WATCH_PROFILE_UUID"
+            echo "WATCH_PROFILE_NAME=$WATCH_PROFILE_NAME"
           } >> "$GITHUB_ENV"
           echo "Profil: $PROFILE_NAME · Ekip: $TEAM_ID"
 
@@ -199,7 +227,7 @@ jobs:
         working-directory: ${{ env.IOS_DIR }}
         run: |
           set -euo pipefail
-          python3 ../scripts/ci_signing.py App.xcodeproj/project.pbxproj "$TEAM_ID" "$PROFILE_NAME" "${WIDGET_PROFILE_NAME:-}"
+          python3 ../scripts/ci_signing.py App.xcodeproj/project.pbxproj "$TEAM_ID" "$PROFILE_NAME" "${WIDGET_PROFILE_NAME:-}" "${WATCH_PROFILE_NAME:-}"
 
       - name: Archive (Release)
         working-directory: ${{ env.IOS_DIR }}
@@ -234,6 +262,7 @@ jobs:
             <dict>
               <key>${BUNDLE_ID}</key><string>${PROFILE_NAME}</string>
               ${WIDGET_PROFILE_NAME:+<key>${BUNDLE_ID}.widget</key><string>${WIDGET_PROFILE_NAME}</string>}
+              ${WATCH_PROFILE_NAME:+<key>${BUNDLE_ID}.watchkitapp</key><string>${WATCH_PROFILE_NAME}</string>}
             </dict>
             <key>uploadSymbols</key><true/>
             <key>manageAppVersionAndBuildNumber</key><false/>
@@ -289,7 +318,7 @@ jobs:
             find "$SECRETS_DIR" -type f -exec rm -P {} + 2>/dev/null || true
             rm -rf "$SECRETS_DIR"
           fi
-          for uuid in "${PROFILE_UUID:-}" "${WIDGET_PROFILE_UUID:-}"; do
+          for uuid in "${PROFILE_UUID:-}" "${WIDGET_PROFILE_UUID:-}" "${WATCH_PROFILE_UUID:-}"; do
             [ -n "$uuid" ] || continue
             rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/$uuid.mobileprovision" \
                   "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/$uuid.mobileprovision"
@@ -300,3 +329,87 @@ jobs:
           fi
           rm -f "$RUNNER_TEMP/ExportOptions.plist"
           echo "Geçici imzalama dosyaları silindi."
+
+  # Nothing is signed or uploaded here: the whole app (with the widget and the watch app) is built for the
+  # simulator, then the watch app's screens are photographed on a simulated Apple Watch.
+  watch:
+    name: Apple Watch preview
+    if: ${{ inputs.watch_onizleme == true }}
+    runs-on: macos-15
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 26 or later
+        run: |
+          set -euo pipefail
+          XCODE=$(ls -d /Applications/Xcode_[2-9][0-9]*.app 2>/dev/null | grep -vi beta | sort -V | tail -1 || true)
+          if [ -z "$XCODE" ]; then
+            echo "::error::Bu runner'da Xcode 26+ yok: $(ls -d /Applications/Xcode*.app | tr '\n' ' ')"; exit 1
+          fi
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Build web layer and sync
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build
+          npx cap sync ios
+
+      - name: Build for the simulator
+        working-directory: ${{ env.IOS_DIR }}
+        run: |
+          set -euo pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/xcodebuild-watch.log" 2>&1 \
+            || { grep -E "error:|\*\*" "$RUNNER_TEMP/xcodebuild-watch.log" | sort -u | head -40; exit 1; }
+          grep -E "ModaGirWatch/.*warning:|WatchLink.*warning:" "$RUNNER_TEMP/xcodebuild-watch.log" | sort -u || true
+          WATCH_APP="$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app/Watch/ModaGirWatch.app"
+          test -d "$WATCH_APP" || { echo "::error::Saat uygulaması App.app içine gömülmedi"; exit 1; }
+          plutil -p "$WATCH_APP/Info.plist"
+          echo "WATCH_APP=$WATCH_APP" >> "$GITHUB_ENV"
+
+      - name: Screenshots on a simulated Apple Watch
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ekran"
+          xcrun simctl list runtimes | grep -i watch || true
+          RUNTIME=$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform=="watchOS" and .isAvailable)] | last | .identifier')
+          # The smallest and a large screen: what fits on both fits on every watch.
+          for size in 40mm 46mm; do
+            TYPE=$(xcrun simctl list runtimes -j | jq -r --arg r "$RUNTIME" --arg s "$size" '[.runtimes[] | select(.identifier==$r) | .supportedDeviceTypes[] | select(.name | contains($s))] | last | .identifier')
+            ID=$(xcrun simctl create "saat-$size" "$TYPE" "$RUNTIME")
+            xcrun simctl bootstatus "$ID" -b > /dev/null
+            xcrun simctl install "$ID" "$WATCH_APP"
+            for shot in "ana tr" "ana es" "sayac tr" "durakladi tr" "acil tr" "bitti tr" "bitti en"; do
+              set -- $shot
+              xcrun simctl launch --terminate-running-process "$ID" com.modagir.app.watchkitapp -ekran "$1" "$2"
+              sleep 6
+              xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/ekran/$size-$1-$2.png"
+            done
+            xcrun simctl shutdown "$ID"
+          done
+
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: watch-ekranlari
+          path: |
+            ${{ runner.temp }}/ekran/*.png
+            ${{ runner.temp }}/xcodebuild-watch.log
+          retention-days: 7
+          if-no-files-found: ignore

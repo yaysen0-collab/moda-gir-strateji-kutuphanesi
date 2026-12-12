@@ -7,6 +7,7 @@ class MainViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(FocusModePlugin())
         bridge?.registerPluginInstance(WidgetBridgePlugin())
         bridge?.registerPluginInstance(OrientationPlugin())
+        bridge?.registerPluginInstance(WatchPlugin())
     }
 
     /// iPhone: portrait, except on the "Acil Durum" lock screen (OrientationPlugin). iPad: as in Info.plist.

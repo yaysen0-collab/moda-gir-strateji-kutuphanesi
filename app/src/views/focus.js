@@ -44,6 +44,8 @@ function silencePill(session) {
 
 // The result of the session that just ended, shown once on the finish screen.
 let lastResult = null;
+/** A session finished on the Apple Watch: /odak shows its result next. */
+export const showResultNext = entry => { lastResult = entry; };
 
 /** The lock screen's digits (`from`) shrink into their place on the card. Upright only; sideways the screen is still turning. */
 function flyDigits(root, canvas, clock, from) {
