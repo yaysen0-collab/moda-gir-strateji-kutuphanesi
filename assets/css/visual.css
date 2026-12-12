@@ -378,9 +378,10 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.how su
   background:#1b1427;color:#faf5ff;border:1px solid #3c2d4b;border-radius:25px;overflow:hidden;
   text-align:left;font:inherit;cursor:pointer;transition:border-color .35s;
 }
-.strategy-tape:hover,.strategy-tape:focus-visible{border-color:#8f75ca}
+.strategy-tape:hover,.strategy-tape:has(.tape-copy:focus-visible){border-color:#8f75ca}
 .tape-copy{
-  position:relative;z-index:1;display:flex;flex-direction:column;align-items:start;
+  position:relative;z-index:1;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;
+  display:flex;flex-direction:column;align-items:start;
   justify-content:center;gap:9px;padding:clamp(18px,4vw,53px);
 }
 .tape-copy strong{font:600 clamp(2.1rem,4.55vw,4.55rem)/.99 var(--serif);letter-spacing:-.04em}
@@ -392,7 +393,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.how su
 }
 .tape-photo{
   position:relative;display:block;align-self:center;aspect-ratio:1.5;min-width:0;overflow:hidden;container-type:inline-size;
-  background:#1b1427 url("../images/kaset-deck.jpg") center / 100% 100% no-repeat;
+  background:#1b1427 url("../images/kaset-deck-bos.jpg") center / 100% 100% no-repeat;
 }
 .tape-photo::before{
   content:"";position:absolute;left:34.5%;top:82.5%;width:27%;height:6%;
@@ -404,7 +405,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.how su
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(270deg,#1b1427 0%,transparent 13%);
 }
-.strategy-tape[aria-pressed=true] .tape-photo::before{opacity:0;transition-delay:0s}
+.strategy-tape.is-in .tape-photo::before{opacity:0;transition-delay:0s}
 .tape-cartridge{
   --tape-depth:clamp(6px,2.4cqw,17px);
   position:absolute;left:50.3%;top:45%;width:31%;aspect-ratio:2;
@@ -416,6 +417,13 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.how su
   position:absolute;inset:0;background:url("../images/kaset-serit.png") center / contain no-repeat;
   filter:brightness(.71) saturate(.68);transition:filter 1.15s ease .45s;
 }
+/* Same reels as the app: cut from the cassette, hole centres at 31% and 69%. */
+.tape-cartridge .reel{position:absolute;top:35.3%;width:11.67%;aspect-ratio:1;background:url("../images/kaset-makara.webp") center / 100% 100% no-repeat}
+.tape-cartridge .reel-left{left:25.21%}
+.tape-cartridge .reel-right{left:62.99%}
+[data-deck][data-state=playing] .reel{animation:tape-reel 2.4s linear 1.2s infinite}
+@keyframes tape-reel{to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){[data-deck] .reel{animation:none!important}}
 .tape-edge{
   position:absolute;backface-visibility:hidden;
   background-color:#211b28;
@@ -442,7 +450,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.how su
   background:url("../images/kaset-hazne-kapagi.jpg") 50.47% 64.43% / 280.9% 1639.34% no-repeat;
   opacity:0;transition:opacity .24s ease;
 }
-.strategy-tape[aria-pressed=true] .tape-deck-trim{opacity:1;transition-delay:1.18s}
+.strategy-tape.is-in .tape-deck-trim{opacity:1;transition-delay:1.18s}
 .tape-lid{
   position:absolute;z-index:2;left:32.5%;top:31.8%;width:35.6%;height:29%;
   transform-origin:center bottom;transform:perspective(920px) rotateX(-84deg);
@@ -457,7 +465,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.how su
   clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,8.1% 16%,8.1% 80.5%,91.5% 80.5%,91.5% 16%,8.1% 16%,0 0);
 }
 .tape-lid::after{clip-path:inset(16% 8.5% 19.5% 8.1%);opacity:.56}
-.strategy-tape[aria-pressed=true] .tape-lid{
+.strategy-tape.is-in .tape-lid{
   transform:perspective(920px) rotateX(0deg);opacity:1;transition-delay:1.05s;
 }
 .tape-indicator{
@@ -465,12 +473,12 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.how su
   background:#e5ff82;box-shadow:0 0 10px 2px #e5ff82b0;opacity:0;
   transition:opacity .35s;
 }
-.strategy-tape[aria-pressed=true] .tape-cartridge{
+.strategy-tape.is-in .tape-cartridge{
   transform:translate(-50%,-50%) perspective(650px) rotateX(0deg) rotateY(0deg) rotate(0deg) scale(.94);
   transition-delay:0s;
 }
-.strategy-tape[aria-pressed=true] .tape-face{filter:brightness(.67) saturate(.80);transition-delay:0s}
-.strategy-tape[aria-pressed=true] .tape-indicator{opacity:1;transition-delay:1.46s}
+.strategy-tape.is-in .tape-face{filter:brightness(.67) saturate(.80);transition-delay:0s}
+.strategy-tape.is-in .tape-indicator{opacity:1;transition-delay:1.46s}
 .strategy-mode{background:#141023;color:#f6efff}
 .strategy-mode header,.strategy-mode .footer{background:#18122c;color:#f6efff}
 .strategy-mode .paper{background:radial-gradient(ellipse at 90% 0,#3a2457,transparent 55rem),#211630}
@@ -509,7 +517,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.how su
   grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);
   border-color:#c5afe272;border-radius:22px;
 }
-.hero-tape.strategy-tape:hover,.hero-tape.strategy-tape[aria-pressed=true]{border-color:var(--lime)}
+.hero-tape.strategy-tape:hover,.hero-tape.strategy-tape.is-in{border-color:var(--lime)}
 .hero-tape .tape-photo{grid-column:1;grid-row:1;width:min(100%,640px);justify-self:center}
 .hero-tape .tape-photo::after{
   background:linear-gradient(90deg,#1b1427,transparent 10%,transparent 85%,#1b1427);

@@ -114,11 +114,10 @@ export function stationView() {
           </header>
           ${silenceRow()}
           ${sessionBanner()}
-          <button type="button" class="deck-button" data-ambience-deck data-tape-toggle
-            aria-pressed="${isAmbience()}" aria-label="${t("Kaseti tak ya da çıkar: Moda Gir ambiyansı")}">
-            ${deck({ state: inserted ? "playing" : "open", label: t("Kaset çalar") })}
-            <span class="deck-hint" data-ambience-label data-on="${t("Kaseti çıkar")}" data-off="${t("Kaseti tak")}">${isAmbience() ? t("Kaseti çıkar") : t("Kaseti tak")}</span>
-          </button>
+          <div class="deck-button" data-ambience-deck data-tape-toggle>
+            ${deck({ state: inserted ? "playing" : "open", controls: true, label: t("Kaset çalar") })}
+            <button type="button" class="deck-hint" aria-pressed="${String(isAmbience())}" aria-label="${t("Kaseti tak ya da çıkar: Moda Gir ambiyansı")}" data-ambience-label data-on="${t("Kaseti çıkar")}" data-off="${t("Kaseti tak")}">${isAmbience() ? t("Kaseti çıkar") : t("Kaseti tak")}</button>
+          </div>
           <div class="hero-cta">
             <p class="hero-question">${t("Bugün hangi moda giriyorsun?")}</p>
             <button type="button" class="random-button" data-random>
@@ -187,10 +186,7 @@ export function stationView() {
       // (shown in, then slides out onto the floor) and the page returns to the paper look.
       if (app.arrived && isAmbience()) {
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        timers.push(setTimeout(() => {
-          setAmbience(false);
-          root.querySelector("[data-tape-toggle]")?.setAttribute("aria-pressed", "false");
-        }, reduce ? 0 : 350));
+        timers.push(setTimeout(() => setAmbience(false), reduce ? 0 : 350));
       }
 
       const goRandom = () => {
@@ -211,11 +207,7 @@ export function stationView() {
         }
       };
       root.querySelectorAll("[data-random]").forEach(button => button.addEventListener("click", goRandom));
-      const tapeButton = root.querySelector("[data-tape-toggle]");
-      tapeButton.addEventListener("click", () => {
-        toggleAmbience();
-        tapeButton.setAttribute("aria-pressed", String(isAmbience()));
-      });
+      root.querySelector("[data-tape-toggle]").addEventListener("click", toggleAmbience);
 
       root.querySelector("[data-emergency]")?.addEventListener("click", () => {
         if (leaving) return;

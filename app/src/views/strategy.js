@@ -276,11 +276,10 @@ export function strategyView(slug, startStep = 1) {
             <h1 tabindex="-1" data-autofocus>${item.title}</h1>
             <p class="summary">${item.summary}</p>
             ${item.person ? html`<p class="person">${t("Kaynak kişi")} · ${item.person}</p>` : ""}
-            <button type="button" class="deck-button reader-deck" data-ambience-deck data-tape-toggle
-              aria-pressed="${inserted}" aria-label="${t("Kaseti tak ya da çıkar: Moda Gir ambiyansı")}">
-              ${deck({ state: inserted ? "playing" : "open", label: t("Kaset çalar") })}
-              <span class="deck-hint" data-ambience-label data-on="${t("Kaseti çıkar")}" data-off="${t("Kaseti tak")}">${inserted ? t("Kaseti çıkar") : t("Kaseti tak")}</span>
-            </button>
+            <div class="deck-button reader-deck" data-ambience-deck data-tape-toggle>
+              ${deck({ state: inserted ? "playing" : "open", controls: true, label: t("Kaset çalar") })}
+              <button type="button" class="deck-hint" aria-pressed="${String(inserted)}" aria-label="${t("Kaseti tak ya da çıkar: Moda Gir ambiyansı")}" data-ambience-label data-on="${t("Kaseti çıkar")}" data-off="${t("Kaseti tak")}">${inserted ? t("Kaseti çıkar") : t("Kaseti tak")}</button>
+            </div>
           </header>
 
           <ol class="flow flow-sheet" style="${accentStyle(item)}">
@@ -358,11 +357,7 @@ export function strategyView(slug, startStep = 1) {
         history.replaceState(null, "", `#/strateji/${item.slug}`);
       }
 
-      const tapeButton = root.querySelector("[data-tape-toggle]");
-      tapeButton.addEventListener("click", () => {
-        toggleAmbience();
-        tapeButton.setAttribute("aria-pressed", String(isAmbience()));
-      });
+      root.querySelector("[data-tape-toggle]").addEventListener("click", toggleAmbience);
 
       // Done: its card, ready to share (views/done.js); back returns here.
       const showCard = () => app.navigate(`/tamam/${item.slug}`);

@@ -361,52 +361,112 @@ const tapeStory = document.querySelector("[data-tape-story]");
 if (tapeHome || tapeIntro || tapeStory) {
   const english = document.documentElement.lang === "en";
   const words = english
-    ? { insert: "Insert the tape", eject: "Eject the tape", back: "Back to the standard view", home: "Turn on reading mode", strategy: "Enter strategy mode" }
-    : { insert: "Kaseti tak", eject: "Kaseti çıkar", back: "Standart görünüme dön", home: "Okuma modunu aç", strategy: "Strateji moduna gir" };
+    ? { insert: "Insert the tape", eject: "Eject the tape", back: "Back to the standard view", home: "Turn on reading mode", strategy: "Enter strategy mode", deck: "Tape deck",
+        keys: { back: "Rewind", stop: "Stop", play: "Play", forward: "Fast forward", pause: "Pause", left: "Left volume", right: "Right volume" } }
+    : { insert: "Kaseti tak", eject: "Kaseti çıkar", back: "Standart görünüme dön", home: "Okuma modunu aç", strategy: "Strateji moduna gir", deck: "Kaset çalar",
+        keys: { back: "Başa sar", stop: "Durdur", play: "Çal", forward: "İleri sar", pause: "Duraklat", left: "Sol ses seviyesi", right: "Sağ ses seviyesi" } };
   const modeClass = tapeHome ? "home-strategy-mode" : "strategy-mode";
   const invitation = tapeHome ? words.home : tapeStory?.dataset.invitation || words.strategy;
-  const tape = document.createElement("button");
-  tape.type = "button";
+  const tape = document.createElement("div");
   tape.className = tapeHome ? "strategy-tape hero-tape" : "strategy-tape";
-  tape.setAttribute("aria-pressed", "false");
   tape.innerHTML = `
-    <span class="tape-photo" aria-hidden="true">
+    <div class="tape-photo" data-deck data-state="open" role="group" aria-label="${words.deck}">
       <span class="tape-cartridge">
         <span class="tape-face"></span>
+        <span class="reel reel-left"></span>
+        <span class="reel reel-right"></span>
         <span class="tape-edge tape-edge--front"></span>
         <span class="tape-edge tape-edge--right"></span>
       </span>
       <span class="tape-deck-trim"></span>
       <span class="tape-lid"></span>
       <span class="tape-indicator"></span>
-    </span>
-    <span class="tape-copy">
+    </div>
+    <button type="button" class="tape-copy" aria-pressed="false">
       <span class="tape-kicker">${english ? "Taped In" : "Moda Gir"}</span>
       <strong>${words.insert}</strong>
       <small>${invitation}</small>
       <span class="tape-play" aria-hidden="true">▶</span>
-    </span>
+    </button>
   `;
   const title = tape.querySelector("strong");
   const description = tape.querySelector("small");
   const play = tape.querySelector(".tape-play");
-  const themeSound = new Audio(new URL("../audio/moda-gir-kaset.wav", document.currentScript.src).href);
+  const photo = tape.querySelector(".tape-photo");
+  const scriptUrl = document.currentScript.src;
+  const themeSound = new Audio(new URL("../audio/moda-gir-kaset.wav", scriptUrl).href);
   themeSound.preload = "none";
-  tape.addEventListener("click", () => {
+
+  // The two knobs are the left and right volume. The sound goes through them from the first play on.
+  let sound = null; // { ctx, gains }
+  let levels = [0.5, 0.5];
+  const applyLevels = () => sound?.gains.forEach((gain, i) => { gain.gain.value = Math.min(1.8, (levels[i] * 2) ** 1.6); });
+  const openSound = () => {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!sound && Context) {
+      const ctx = new Context();
+      const source = ctx.createMediaElementSource(themeSound), merger = ctx.createChannelMerger(2);
+      const gains = [0, 1].map(side => {
+        const gain = ctx.createGain();
+        gain.channelCount = 1;
+        gain.channelCountMode = "explicit";
+        source.connect(gain).connect(merger, 0, side);
+        return gain;
+      });
+      merger.connect(ctx.destination);
+      sound = { ctx, gains };
+      applyLevels();
+    }
+    if (sound && sound.ctx.state !== "running") sound.ctx.resume().catch(() => {});
+    return sound?.ctx;
+  };
+  const THEME_START = 1.51; // before it: silence, as long as the lid takes to close
+  const playTheme = from => {
+    openSound();
+    if (from !== undefined) themeSound.currentTime = from;
+    themeSound.play().catch(() => {});
+  };
+
+  const toggleTape = () => {
     const active = document.body.classList.toggle(modeClass);
-    tape.setAttribute("aria-pressed", String(active));
+    tape.classList.toggle("is-in", active);
+    photo.dataset.state = active ? "playing" : "open";
+    tape.querySelector(".tape-copy").setAttribute("aria-pressed", String(active));
     title.textContent = active ? words.eject : words.insert;
     description.textContent = active ? words.back : invitation;
     play.textContent = active ? "⏏" : "▶";
 
     // The opening silence matches the lid animation. Skip it when motion is reduced.
     if (active) {
-      themeSound.currentTime = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1.51 : 0;
-      themeSound.play().catch(() => {});
+      playTheme(matchMedia("(prefers-reduced-motion: reduce)").matches ? THEME_START : 0);
     } else {
       themeSound.pause();
     }
-  });
+  };
+  tape.addEventListener("click", toggleTape);
+
+  // Keys, knobs and needles (shared with the app). Until they load the deck still works as one big button.
+  const styles = Object.assign(document.createElement("link"), { rel: "stylesheet", href: new URL("../css/kaset-tuslari.css", scriptUrl).href });
+  const styled = new Promise(done => { styles.onload = done; });
+  document.head.append(styles);
+  Promise.all([import(new URL("odak/deck-controls.js", scriptUrl).href), styled]).then(([controls]) => {
+    levels = controls.levels;
+    photo.insertAdjacentHTML("afterbegin", controls.deckArt());
+    photo.insertAdjacentHTML("beforeend", controls.deckHits(words.keys));
+    controls.wireDecks({
+      onInsert: toggleTape,
+      onEject: toggleTape,
+      onClick: deep => controls.clickSound(openSound(), deep),
+      onLevel: applyLevels,
+      onTransport: action => {
+        if (action === "play") playTheme(themeSound.ended || themeSound.currentTime === 0 ? THEME_START : undefined);
+        else if (action === "pause") themeSound.pause();
+        else if (action === "stop") { themeSound.pause(); themeSound.currentTime = 0; }
+        else if (action === "back") { if (photo.dataset.state === "playing") playTheme(THEME_START); else themeSound.currentTime = 0; }
+        else if (Number.isFinite(themeSound.duration)) themeSound.currentTime = themeSound.duration;
+      },
+    });
+  }).catch(() => {});
   if (tapeHome || tapeStory) {
     const slot = tapeHome || tapeStory;
     slot.append(tape);

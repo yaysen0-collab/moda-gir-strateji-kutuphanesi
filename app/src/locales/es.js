@@ -191,7 +191,7 @@ export default {
   "Kaset Kilit Modu: tam ekran odak kalkanı": "Modo Bloqueo: escudo de concentración a pantalla completa",
   "Kilit": "Bloqueo",
   "Devam Et": "Continuar",
-  "Duraklat": "Pausar",
+  "Başa sar": "Rebobinar",  "Durdur": "Detener",  "Çal": "Reproducir",  "İleri sar": "Avanzar",  "Sol ses seviyesi": "Volumen izquierdo",  "Sağ ses seviyesi": "Volumen derecho",  "Duraklat": "Pausar",
   "Kasedi şimdi çıkarmak istiyor musun?": "¿Quieres sacar la cinta ahora?",
   "Kaset seni bekliyor": "Tu cinta te espera",
   "Zihnini bölen uygulamayı kapatıp kaldığın yerden devam et. Sayaç durmadı; telefonu bırakmak hâlâ en doğru hamle.": "Cierra la app que te distrajo y sigue donde lo dejaste. El tiempo no se detuvo; soltar el teléfono sigue siendo la mejor jugada.",

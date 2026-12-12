@@ -719,7 +719,7 @@ def contact_page(lang):
 # ---------------------------------------------------------------- web odak sayacı (odak.html, en/focus.html)
 # Uygulamadaki "Acil Durum"un tarayıcı sürümü: assets/js/odak/sayac.js + assets/css/odak.css. Rakamlar ve
 # paylaşım kartı uygulamayla aynı koddan çizilir; iki dosya her üretimde app/src'den kopyalanır.
-SHARED_JS = ('segments.js', 'card-art.js')
+SHARED_JS = ('segments.js', 'card-art.js', 'deck-controls.js')
 
 def sync_timer_js():
     dst = ROOT/'assets/js/odak'
@@ -727,6 +727,8 @@ def sync_timer_js():
     for name in SHARED_JS:
         text = (ROOT/'app/src'/name).read_text(encoding='utf-8')
         (dst/name).write_text(f'// Kopya: app/src/{name} (web-icerik-aktar.py yazar, elle düzenleme).\n' + text, encoding='utf-8')
+    css = (ROOT/'app/src/styles/deck-controls.css').read_text(encoding='utf-8')
+    (ROOT/'assets/css/kaset-tuslari.css').write_text('/* Kopya: app/src/styles/deck-controls.css (web-icerik-aktar.py yazar, elle düzenleme). */\n' + css, encoding='utf-8')
 
 SIREN = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8v2.4M4.3 4.6 6 6.3M19.7 4.6 18 6.3M1.8 11.6h2.4M19.8 11.6h2.4"/>'
          '<path class="is-solid" d="M6.6 17v-4.6a5.4 5.4 0 0 1 10.8 0V17z"/><path d="M4.6 20.4h14.8"/></svg>')

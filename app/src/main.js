@@ -1,6 +1,7 @@
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/dm-sans";
 import "./styles/app.css";
+import "./styles/deck-controls.css";
 
 import { html, raw } from "./html.js";
 import { back, currentPath, navigate, onHashChange, restoreScroll } from "./nav.js";
@@ -11,7 +12,7 @@ import { connectSilence } from "./silence.js";
 import { silenceSetupView } from "./views/silence-setup.js";
 import { loadState } from "./store.js";
 import { connectApp, focusHeading, setSystemBars } from "./device.js";
-import { applyAmbience, isAmbience, preloadTapeSound } from "./cassette.js";
+import { applyAmbience, isAmbience, preloadTapeSound, startDecks } from "./cassette.js";
 import { stationView } from "./views/station.js";
 import { strategiesView } from "./views/strategies.js";
 import { strategyView } from "./views/strategy.js";
@@ -246,6 +247,7 @@ if (await syncLang()) await new Promise(() => {}); // restarting in the saved la
     scheduleDailyReminder(reminder.time).then(result => { if (result === "scheduled") setSetting("reminderLang", lang); }).catch(() => {});
   }
 }
+startDecks();
 applyAmbience(); // restore the cassette in/out look from last time
 connectApp({ navigate, render, currentPath });
 // Reopen a running focus session when the app is launched again.

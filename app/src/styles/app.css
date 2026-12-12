@@ -338,7 +338,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 
 /* The interactive deck + the random button */
 .deck-button { position: relative; display: block; width: 100%; padding: 0; border: 1px solid #c5afe272; border-radius: var(--radius); overflow: hidden; background: var(--plum); color: #fff; }
+.deck-button { cursor: pointer; }
+.deck-button:has(.deck-hit:active) { transform: none; } /* a key or knob, not the deck, is being pressed */
 .deck-hint {
+  z-index: 4; border: 0; font-family: inherit; line-height: inherit; cursor: pointer;
   position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: 6px;
   padding: 5px 11px; border-radius: 999px; background: #0d081a99; color: var(--lime);
   font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;

@@ -1,0 +1,27 @@
+/* Kaset çaların hareketli parçaları (deck-controls.js): basılan tuşlar, dönen düğmeler, oynayan ibreler.
+   Uygulama ve site ortak kullanır; sitedeki kopyayı (assets/css/kaset-tuslari.css) web-icerik-aktar.py yazar. */
+.deck-art { position: absolute; inset: 0; background-image: inherit; background-size: 0 0; pointer-events: none; }
+[data-deck] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.deck-dials { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; overflow: visible; fill: none; }
+.deck-needle, .deck-mark { fill: none; stroke-linecap: butt; transform-origin: 0 0; }
+.deck-needle { stroke: #ffe9b0; stroke-width: 2.1; transition: transform .24s cubic-bezier(.3, 1.35, .5, 1); }
+.deck-mark { stroke: #17131a; stroke-width: 3; }
+.is-turning .deck-needle { transition-duration: .12s; }
+
+/* A key is the photo's own key, drawn again a little lower, smaller and darker over its dark slot. */
+.deck-art i { position: absolute; display: block; overflow: hidden; border-radius: 3%; background-color: #08060a; background-image: inherit; background-size: 0 0; opacity: 0; }
+.deck-art i::before { content: ""; position: absolute; inset: 0; background-image: inherit; background-repeat: no-repeat; background-size: var(--w) var(--h); background-position: var(--x) var(--y); transform: translateY(3.5%) scale(.93); filter: brightness(.68); }
+.deck-art i.is-down { opacity: 1; }
+[data-deck][data-state="playing"] .deck-art i[data-key-art="play"] { opacity: 1; } /* ▶ stays down while it plays */
+[data-deck][data-state="playing"] .deck-art i[data-key-art="play"]:not(.is-down)::before { transform: translateY(2%) scale(.96); filter: brightness(.82); }
+
+.deck-hit { position: absolute; z-index: 3; display: block; margin: 0; padding: 0; border: 0; border-radius: 8px; background: none; appearance: none; -webkit-appearance: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: pan-y; }
+.deck-knob { border-radius: 50%; cursor: grab; touch-action: none; }
+.deck-knob:active { cursor: grabbing; }
+.deck-hit:focus { outline: none; }
+.deck-hit:focus-visible { outline: 2px solid #e2fc83; outline-offset: -2px; }
+
+/* Winding: the reels race while ◀◀ or ▶▶ is held. */
+[data-deck][data-wind] .reel { animation: reel-wind .38s linear infinite; }
+[data-deck][data-wind="back"] .reel { animation-direction: reverse; }
+@keyframes reel-wind { to { transform: rotate(-360deg); } }

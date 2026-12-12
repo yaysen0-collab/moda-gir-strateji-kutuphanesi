@@ -4,14 +4,17 @@
 //   data-state="open"     ejected: the door is open, the cassette lies flat on the floor in front
 //   data-state="loaded"   cassette in, reels still
 //   data-state="playing"  LED on, reels turning
-import { html } from "./html.js";
+import { clickSound, deckArt, deckHits, wireDecks } from "./deck-controls.js";
+import { html, raw } from "./html.js";
 import { t } from "./i18n.js";
 import { getState, setSetting } from "./store.js";
 import { haptic } from "./device.js";
 
-export function deck({ state = "loaded", label = t("Kaset çalar") } = {}) {
+/** `controls`: the keys and knobs can be used (home and strategy screens); without it the deck is a picture. */
+export function deck({ state = "loaded", label = t("Kaset çalar"), controls = false } = {}) {
   return html`
-    <div class="deck" data-state="${state}" role="img" aria-label="${label}">
+    <div class="deck" data-deck data-state="${state}" role="${controls ? "group" : "img"}" aria-label="${label}">
+      ${raw(deckArt())}
       <span class="deck-floor-shadow"></span>
       <span class="cassette">
         <span class="reel reel-left"></span>
@@ -20,7 +23,20 @@ export function deck({ state = "loaded", label = t("Kaset çalar") } = {}) {
       <span class="deck-trim"></span>
       <span class="deck-lid"></span>
       <span class="deck-led"></span>
+      ${controls ? raw(deckHits({ back: t("Başa sar"), stop: t("Durdur"), play: t("Çal"), forward: t("İleri sar"), pause: t("Duraklat"), left: t("Sol ses seviyesi"), right: t("Sağ ses seviyesi") })) : ""}
     </div>`;
+}
+
+/** Keys, knobs and needles of every deck, once at launch. ▶ puts the tape in, ■ twice takes it out. */
+export function startDecks() {
+  wireDecks({
+    onInsert: () => setAmbience(true),
+    onEject: () => setAmbience(false),
+    onClick: deep => {
+      haptic();
+      if (getState().settings.sound !== false) clickSound(context(), deep);
+    },
+  });
 }
 
 // ---------------------------------------------------------------- kaset sesi (Web Audio sentezi)
@@ -127,7 +143,7 @@ export function setAmbience(on) {
   playTapeSound(on ? "insert" : "eject");
   haptic(on ? "success" : "light");
   document.querySelectorAll("[data-ambience-deck] .deck").forEach(el => { el.dataset.state = on ? "playing" : "open"; });
-  document.querySelectorAll("[data-ambience-label]").forEach(el => { el.textContent = on ? el.dataset.on : el.dataset.off; });
+  document.querySelectorAll("[data-ambience-label]").forEach(el => { el.textContent = on ? el.dataset.on : el.dataset.off; el.setAttribute("aria-pressed", String(on)); });
 
   // In place, at once: the deck animates the cassette itself; no full-screen veil or wait.
   document.body.classList.toggle("ambience", on);
