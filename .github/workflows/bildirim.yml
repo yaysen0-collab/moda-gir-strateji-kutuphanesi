@@ -1,0 +1,46 @@
+# Yeni strateji bildirimi (bildirim-gonder.mjs).
+# main'e yeni bir strateji eklenince kendiliğinden çalışır: strateji modagir.app'te görünene kadar bekler (en çok 40 dk),
+# sonra bildirimi açanlara gönderir. Elle de çalıştırılabilir: Actions › "Yeni strateji bildirimi" › Run workflow.
+# Secret: FIREBASE_SERVICE_ACCOUNT (Firebase › Project settings › Service accounts › Generate new private key, dosyanın içeriği).
+name: Yeni strateji bildirimi
+
+on:
+  push:
+    branches: [main]
+    paths: ["content/strategies.json"]
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Stratejinin adresi (modagir.app/stratejiler/… son bölümü)"
+        required: true
+      gonder:
+        description: "Gerçekten gönder (kapalıysa yalnızca metni gösterir)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency: bildirim
+
+jobs:
+  gonder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gönder
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          BEFORE: ${{ github.event.before }}
+          SLUG: ${{ inputs.slug }}
+          SEND: ${{ inputs.gonder }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then node bildirim-gonder.mjs --yeni "$BEFORE" --gonder
+          elif [ "$SEND" = true ]; then node bildirim-gonder.mjs "$SLUG" --gonder
+          else node bildirim-gonder.mjs "$SLUG"; fi
