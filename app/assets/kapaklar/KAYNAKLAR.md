@@ -15,4 +15,4 @@ Fotoğrafların tümü Unsplash Lisansı ile kullanılır (ücretsiz, ticari kul
 | hikaye-gol-kiyisi.webp | 10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis | doğa | Joshua Earle | https://unsplash.com/photos/YxJ5AfKFgFE |
 | hikaye-kahve.webp | turker-kilic-zorluk-denizlerinden-inci | kahve | Carli Jean | https://unsplash.com/photos/UWRqlJcDCXA |
 | hikaye-yalniz-agac.webp | derek-sivers-gunde-23-saat-cevrimdisi-odak | çevrimdışı sessizlik | Silvestri Matteo | https://unsplash.com/photos/6-C0VRsagUw |
-| hikaye-tik-tak.webp | prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak | analog saat (strateji-10 ile aynı fotoğraf) | Sonja Langford | https://unsplash.com/photos/eIkbSc3SDtI |
+| hikaye-tik-tak.webp | prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak | cep saati | Pexels (Pexels Lisansı) | https://www.pexels.com/photo/close-up-of-watch-against-black-background-325845/ |

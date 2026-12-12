@@ -7,9 +7,16 @@ import { bySlug } from "../content.js";
 import { formatClock } from "../timer.js";
 import { haptic, keepAwake } from "../device.js";
 import { back } from "../nav.js";
-import { REGULAR, TOTAL, dropAudio, findLag, prepareAudio, score, startRun } from "../tactile-beat.js";
+import { REGULAR, TOTAL, dropAudio, findLag, judgeLast, prepareAudio, score, startRun } from "../tactile-beat.js";
 import { notFoundView } from "./not-found.js";
 
+// Under the pad: what the last tap was, so a missing green ring is never a riddle.
+const HINT = t("Yeşil yanarsa sesi yakaladın");
+const FEEDBACK = {
+  hit: t("Yakaladın"),
+  early: t("Erken bastın · önce sesi bekle"),
+  late: t("Geç kaldın · sesi duyar duymaz bas"),
+};
 const PHASE_STEADY = t("1. Aşama · Düzenli Ritim");
 const PHASE_IRREGULAR = t("2. Aşama · Düzensiz Ritim — Sese Bağlı Kal");
 
@@ -41,6 +48,7 @@ export function beatView(slug) {
             <i class="beat-glow" aria-hidden="true" data-glow></i>
             <button type="button" class="beat-pad" data-pad>${t("Sesi Duyunca Dokun")}</button>
           </div>
+          <p class="beat-feedback" data-feedback>${HINT}</p>
         </div>
 
         <section class="beat-panel" data-panel hidden></section>
@@ -49,7 +57,7 @@ export function beatView(slug) {
     mount(root) {
       const $ = name => root.querySelector(`[data-${name}]`);
       const screen = root.querySelector(".beat-screen");
-      const [clock, phase, pad, wave, glow, panel, stage, status] = ["clock", "phase", "pad", "wave", "glow", "panel", "stage", "status"].map($);
+      const [clock, phase, pad, wave, glow, panel, stage, status, feedback] = ["clock", "phase", "pad", "wave", "glow", "panel", "stage", "status", "feedback"].map($);
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
       let gone = false;
       let run = null;
@@ -136,6 +144,8 @@ export function beatView(slug) {
         stage.hidden = status.hidden = false;
         clock.textContent = formatClock(TOTAL * 1000);
         phase.textContent = PHASE_STEADY;
+        feedback.textContent = HINT;
+        delete feedback.dataset.kind;
         screen.dataset.state = "starting";
         const started = await startRun();
         if (gone) { started?.stop(); return; }
@@ -162,8 +172,10 @@ export function beatView(slug) {
         if (at < -0.1) return; // the quiet lead-in
         taps.push(at);
         lag ||= findLag(taps);
-        const hit = score(run.beats, taps, lag).matched.has(taps.length - 1);
-        if (hit) {
+        const result = judgeLast(run.beats, taps, lag);
+        feedback.textContent = FEEDBACK[result];
+        feedback.dataset.kind = result;
+        if (result === "hit") {
           animate(pad, [{ transform: "scale(.95)" }, { transform: "scale(.95)", offset: 0.35 }, { transform: "scale(1)" }], 220);
           animate(glow, [{ opacity: 1 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], 380);
           haptic();

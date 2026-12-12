@@ -125,12 +125,12 @@ const ACTIONS = {
   gaze: () => true,
   ambient: a => ["rain", "fire", ...Object.keys(RETIRED_SOUNDS)].includes(a.sound),
   move: a => num(a.seconds) && a.seconds > 0,
+  "tactile-beat": () => true,
 };
 const action = a => isObject(a) && str(a.label) && Object.hasOwn(ACTIONS, a.type) && ACTIONS[a.type](a);
 
 function validStrategy(s) {
   return isObject(s) && str(s.id) && SLUG.test(s.slug) && str(s.title) && text(s.summary)
-  "tactile-beat": () => true,
     && Object.hasOwn(CATEGORIES, s.category) && num(s.minutes) && optText(s.person) && optColor(s.accentColor)
     && Array.isArray(s.intents) && s.intents.every(text) && source(s.source)
     && (s.cover == null || (isObject(s.cover) && str(s.cover.src)))

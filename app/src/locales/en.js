@@ -140,4 +140,8 @@ export default {
   "Ritim egzersizini başlat": "Start the rhythm exercise",
   "45 sn · sesini aç": "45 sec · sound on",
   "45 sn · tam ekran · sesini aç ya da kulaklık tak": "45 sec · full screen · sound on or headphones",
+  "Yeşil yanarsa sesi yakaladın": "A green ring means you caught the sound",
+  "Yakaladın": "Caught it",
+  "Erken bastın · önce sesi bekle": "Too early · wait for the sound",
+  "Geç kaldın · sesi duyar duymaz bas": "Too late · tap as soon as you hear it",
 };

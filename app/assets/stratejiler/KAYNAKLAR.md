@@ -36,4 +36,4 @@ Fotoğrafların tümü Unsplash Lisansı ile kullanılır (ücretsiz, ticari kul
 | strateji-26-uzaga-bak.webp | gozunu-uzaga-cevirerek-zihinsel-yorgunlugu-sifirla | uzak manzara | Ales Krivec | https://unsplash.com/photos/DgtRKZOOE0w |
 | strateji-27-takvim.webp | gorevi-degil-zamanini-takvime-muhurle-zaman-bloklama | zaman | petradr | https://unsplash.com/photos/8hgm6mKK04U |
 | strateji-28-bekle.webp | yeni-bir-uyaran-geldiginde-bes-dakika-bekle | sakinlik | Ivan Slade | https://unsplash.com/photos/RdyMe8KQAV0 |
-| strateji-29-ritim.webp | isitsel-taktil-ritim-capasi-sese-dokunarak-odaklan | metronom | Moda Gir için çizildi (fotoğraf değil) | — |
+| strateji-29-ritim.webp | isitsel-taktil-ritim-capasi-sese-dokunarak-odaklan | saat çarkları | Pexels (Pexels Lisansı) | https://www.pexels.com/photo/round-clock-mechanism-4760575/ |

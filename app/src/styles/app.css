@@ -973,6 +973,15 @@ body.gaze-open { overflow: hidden; }
 .move-ring { animation-name: move-pulse; animation-timing-function: ease-out; }
 .move-ring-late { animation-delay: 1.5s; }
 /* Ayakta (0%, 100%) → aşağıda kısa bekleme (45–55%): diz öne, kalça geri, gövde öne eğik, kollar ileri. */
+@keyframes move-shin  { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(30deg); } }
+@keyframes move-thigh { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(-108deg); } }
+@keyframes move-torso { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(110deg); } }
+@keyframes move-arm   { 0%, 100% { transform: rotate(-14deg); } 45%, 55% { transform: rotate(-118deg); } }
+@keyframes move-pulse { 0% { transform: scale(.78); opacity: .6; } 100% { transform: scale(1.06); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .move-shin, .move-thigh, .move-torso, .move-arm, .move-ring { animation: none !important; will-change: auto; }
+}
+
 /* ---------------------------------------------------------------- ritim egzersizi ("tactile-beat")
    Tam ekran dokunma sahnesi (views/beat.js): üstte süre ve aşama, ortada tek büyük daire.
    Ses dalgası (.beat-wave) ve lime eşleşme halkası (.beat-glow) yalnızca transform / opacity ile oynar. */
@@ -987,7 +996,7 @@ body.gaze-open { overflow: hidden; }
 .beat-phase { margin-top: 8px; color: #bef264; font-size: .95rem; font-weight: 700; line-height: 1.35; min-height: 2.7em; text-wrap: balance; }
 .beat-stage { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; }
 .beat-reminder { max-width: 32ch; color: #ddd8fb; font-size: 1rem; line-height: 1.5; text-align: center; text-wrap: balance; }
-.beat-pad-wrap { position: relative; display: grid; width: min(230px, 60vw); aspect-ratio: 1; margin: auto; }
+.beat-pad-wrap { position: relative; display: grid; width: min(230px, 60vw); aspect-ratio: 1; margin: auto auto 26px; }
 .beat-pad-wrap > * { grid-area: 1 / 1; border-radius: 50%; }
 .beat-pad {
   width: 100%; height: 100%; padding: 24px; border: 1.5px solid #ffffff3d; background: #281e4b; color: #fff;
@@ -995,6 +1004,9 @@ body.gaze-open { overflow: hidden; }
 }
 .beat-pad:focus { outline: none; }
 .beat-pad:focus-visible { outline: 2px solid #ffffff80; outline-offset: 14px; }
+.beat-feedback { min-height: 3em; margin-bottom: auto; color: #c9c2f2; font-size: 1rem; font-weight: 700; line-height: 1.5; text-align: center; }
+.beat-feedback[data-kind="hit"] { color: #bef264; }
+.beat-feedback[data-kind="early"], .beat-feedback[data-kind="late"] { color: #fdba74; }
 .beat-wave, .beat-glow { pointer-events: none; opacity: 0; will-change: transform, opacity; }
 .beat-wave { border: 2px solid #c3b4ff; }
 .beat-glow { z-index: 1; border: 4px solid #bef264; box-shadow: 0 0 28px 4px #bef26480; }
@@ -1008,15 +1020,6 @@ body.gaze-open { overflow: hidden; }
 .beat-facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-top: 1px solid #ffffff1f; }
 .beat-facts dt { color: #c9c2f2; font-size: .9rem; }
 .beat-facts dd { margin: 0; color: #fff; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
-
-@keyframes move-shin  { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(30deg); } }
-@keyframes move-thigh { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(-108deg); } }
-@keyframes move-torso { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(110deg); } }
-@keyframes move-arm   { 0%, 100% { transform: rotate(-14deg); } 45%, 55% { transform: rotate(-118deg); } }
-@keyframes move-pulse { 0% { transform: scale(.78); opacity: .6; } 100% { transform: scale(1.06); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .move-shin, .move-thigh, .move-torso, .move-arm, .move-ring { animation: none !important; will-change: auto; }
-}
 
 /* ---------------------------------------------------------------- renkli çalışma kartı destesi
    Lime Dene zemininde: önde radyal derin mor kart, üstte stratejinin imza rengiyle başlayan

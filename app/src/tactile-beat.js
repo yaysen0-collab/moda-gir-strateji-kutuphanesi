@@ -11,8 +11,11 @@ const LEAD_IN = 1.4;       // quiet moment before the first beat
 const LAST_BEAT = TOTAL - 0.8; // leaves room to answer the last one
 const MIN_GAP = 0.55;
 const MAX_GAP = 1.65;
-export const WINDOW = 0.32; // a tap this long after the sound still counts
-const EARLY = 0.08;        // people who follow a steady beat land slightly before it; anything earlier is a guess
+// How far from the sound a tap still counts. Hearing, deciding and touching takes 0.2–0.4 s, and
+// people who follow a steady beat naturally land a little before it. While the rhythm is irregular
+// there is nothing to follow, so an early tap there is a guess. Windows of two beats never overlap.
+const LATE = 0.42;
+const earlyFor = beat => (beat <= REGULAR ? 0.25 : 0.12);
 
 /** Beat times: 0, 1 … 15, then short steady runs alternating with irregular ones. */
 export function makeBeats(random = Math.random) {
@@ -39,23 +42,35 @@ export function makeBeats(random = Math.random) {
 
 /**
  * Pairs each beat with the first free tap in its window. `lag`: extra delay of the headphones (see findLag).
- * `matched` holds the indexes of the taps that answered a beat; `extra` = early or empty taps.
+ * `matched`: tap index → beat it answered; `extra` = early or empty taps. Reaction time comes from the
+ * irregular part only: in the steady part people move with the beat instead of reacting to it.
  */
 export function score(beats, taps, lag = 0) {
-  const matched = new Set();
-  let delay = 0;
+  const matched = new Map();
+  const delays = [];
   for (const beat of beats) {
-    const index = taps.findIndex((tap, i) => !matched.has(i) && tap - lag >= beat - EARLY && tap - lag <= beat + WINDOW);
+    const index = taps.findIndex((tap, i) => !matched.has(i) && tap - lag >= beat - earlyFor(beat) && tap - lag <= beat + LATE);
     if (index < 0) continue;
-    matched.add(index);
-    delay += Math.max(0, taps[index] - lag - beat);
+    matched.set(index, beat);
+    if (beat > REGULAR && taps[index] - lag > beat) delays.push(taps[index] - lag - beat);
   }
   const hits = matched.size;
   return {
     matched, hits, total: beats.length, missed: beats.length - hits, extra: taps.length - hits,
     percent: Math.round((hits / beats.length) * 100),
-    reaction: hits ? Math.round((delay / hits) * 1000) : null,
+    reaction: delays.length ? Math.round((delays.reduce((a, b) => a + b, 0) / delays.length) * 1000) : null,
   };
+}
+
+/** What happened to the last tap: "hit", "early" (before the sound, or a second tap) or "late". */
+export function judgeLast(beats, taps, lag = 0) {
+  const { matched } = score(beats, taps, lag);
+  if (matched.has(taps.length - 1)) return "hit";
+  const at = taps.at(-1) - lag;
+  const previous = beats.findLast?.(beat => beat <= at) ?? beats.filter(beat => beat <= at).at(-1);
+  const next = beats.find(beat => beat > at) ?? Infinity;
+  const answered = [...matched.values()].includes(previous);
+  return previous != null && !answered && at - previous < next - at ? "late" : "early";
 }
 
 /**
@@ -67,7 +82,7 @@ export function findLag(taps) {
   const steady = taps.filter(tap => tap > 0 && tap < REGULAR).slice(-4);
   if (steady.length < 4) return 0;
   const late = steady.map(tap => tap % 1).sort((a, b) => a - b);
-  if (late[0] < 0.3 || late[3] > 0.75 || late[3] - late[0] > 0.16) return 0;
+  if (late[0] < 0.34 || late[3] > 0.75 || late[3] - late[0] > 0.16) return 0;
   return (late[1] + late[2]) / 2 - 0.2;
 }
 
