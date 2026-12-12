@@ -2,8 +2,8 @@
 // one short meta line; colour, a line icon and an analogue pattern carry the rest.
 import { html } from "./html.js";
 import { t } from "./i18n.js";
-import { ARTICLE_KINDS, CATEGORIES, STEPS } from "./content.js";
-import { accentStyle, categoryColor, cover, coverMedia, icon, pattern, themeOf } from "./art.js";
+import { CATEGORIES, STEPS } from "./content.js";
+import { accentStyle, categoryColor, cover, coverMedia, icon, themeOf } from "./art.js";
 
 export function progressDots(progress) {
   const reached = progress?.done ? 4 : progress?.step ?? 0;
@@ -44,53 +44,21 @@ export function strategyTile(item, state, variant = "grid") {
     </a>`;
 }
 
-const STORY_BADGE = { hikaye: t("Özgün Söyleşi") };
-
-/**
- * Original-content card: an editorial cover in the person's own colour. Layered deep gradient,
- * a large faint quotation mark and analogue tape lines behind, an "Özgün Söyleşi" badge
- * top left, the person's name and title at the bottom. `variant`: "feature" or "row" (list).
- */
-export function articleCard(item, variant = "feature") {
-  const row = variant === "row";
-  return html`
-    <a class="story story-${variant}" data-kind="${item.kind}" href="#/icerik/${item.slug}">
-      <span class="story-art story-cover" style="${accentStyle(item)}">
-        ${pattern("wave", "pattern story-lines")}
-        <span class="story-quote" aria-hidden="true">“</span>
-        ${row ? "" : html`
-          <span class="story-badge"><i aria-hidden="true"></i>${STORY_BADGE[item.kind] ?? ARTICLE_KINDS[item.kind]}</span>
-          ${item.person ? html`
-            <span class="story-byline">
-              <strong>${item.person}</strong>
-              ${item.role ? html`<small>${item.role}</small>` : ""}
-            </span>` : ""}`}
-      </span>
-      <span class="story-body">
-        <strong class="tile-title">${item.title}</strong>
-        <span class="tile-meta">${row && item.person ? `${item.person} · ` : ""}${t("{n} dk okuma", { n: item.minutes })}</span>
-      </span>
-    </a>`;
-}
-
-
-
 const minutesBadge = item => html`<span class="read-badge">${icon("clock", "read-badge-icon")}${t("{n} dk okuma", { n: item.minutes })}</span>`;
 
 /**
  * Original-content cards for the "Özgün İçerikler" list, editorial-magazine style:
  *   "lead" — the showcase: the whole card is the person's illustrated cover, big title on it.
- *   "line" — a compact magazine row: a square cover on the left; person, title, kind and time.
+ *   "line" — a compact magazine row: a square cover on the left; person, title and time.
  *   "tile" — a large-cover card for the two-column grid.
  *   "spot" — the showcase in small, for the home screen's carousel.
  */
 export function readCard(item, variant = "line") {
   if (variant === "lead" || variant === "spot") {
     return html`
-      <a class="read-card read-lead${variant === "spot" ? " read-spot" : ""}${item.coverUrl ? " has-photo" : ""}" data-kind="${item.kind}" href="#/icerik/${item.slug}" style="${accentStyle(item)}">
+      <a class="read-card read-lead${variant === "spot" ? " read-spot" : ""}${item.coverUrl ? " has-photo" : ""}" href="#/icerik/${item.slug}" style="${accentStyle(item)}">
         ${coverMedia(item, "lead")}
         <span class="read-lead-top">
-          <span class="story-badge"><i aria-hidden="true"></i>${STORY_BADGE[item.kind] ?? ARTICLE_KINDS[item.kind]}</span>
           ${minutesBadge(item)}
         </span>
         <span class="read-lead-body">
@@ -101,12 +69,12 @@ export function readCard(item, variant = "line") {
       </a>`;
   }
   return html`
-    <a class="read-card read-${variant}" data-kind="${item.kind}" href="#/icerik/${item.slug}" style="${accentStyle(item)}">
+    <a class="read-card read-${variant}" href="#/icerik/${item.slug}" style="${accentStyle(item)}">
       <span class="read-cover">${coverMedia(item, variant)}</span>
       <span class="read-body">
         ${item.person ? html`<span class="read-byline">${item.person}</span>` : ""}
         <strong class="tile-title">${item.title}</strong>
-        <span class="read-meta"><em>${ARTICLE_KINDS[item.kind]}</em> · ${t("{n} dk okuma", { n: item.minutes })}</span>
+        <span class="read-meta">${t("{n} dk okuma", { n: item.minutes })}</span>
       </span>
     </a>`;
 }

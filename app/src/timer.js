@@ -14,8 +14,19 @@ function remind(session) {
 
 export const currentSession = () => getState().session;
 
+/** An emergency session ("Acil Durum") counts up, has no length and is never paused. */
+export const isOpen = (session = currentSession()) => Boolean(session?.open);
+
+/** A forgotten emergency session ends by itself here, so it can't record a whole night. */
+const OPEN_MAX_MS = 8 * 60 * 60_000;
+
+export const elapsedMs = (session = currentSession(), now = Date.now()) =>
+  (session ? Math.min(OPEN_MAX_MS, Math.max(0, now - session.startedAt)) : 0);
+
+/** Time left; an emergency session has no end until it reaches OPEN_MAX_MS. */
 export function remainingMs(session = currentSession(), now = Date.now()) {
   if (!session) return 0;
+  if (session.open) return OPEN_MAX_MS - elapsedMs(session, now);
   return session.pausedRemaining ?? Math.max(0, session.endAt - now);
 }
 
@@ -32,6 +43,20 @@ export function startSession({ minutes, strategyId = null, articleSlug = null, s
     };
   });
   remind(currentSession());
+  silenceOn(currentSession());
+}
+
+/** "Acil Durum": starts at once, no minutes to pick; the clock counts up until the user ends it. */
+export function startEmergency() {
+  const now = Date.now();
+  update(s => {
+    s.session = {
+      open: true, strategyId: null, articleSlug: null, minutes: 0, silence: true, keepAwake: true,
+      startedAt: now, endAt: null, pausedRemaining: null, activeSince: now,
+      silenceState: null, silenceSeen: false,
+    };
+  });
+  cancelFocusEnd();
   silenceOn(currentSession());
 }
 
@@ -63,14 +88,18 @@ export function acknowledgeSilence() {
 export function finishSession(completed) {
   const session = currentSession();
   if (!session) return null;
-  const focusedMs = completed ? session.minutes * 60_000 : session.minutes * 60_000 - remainingMs(session);
+  const focusedMs = session.open ? elapsedMs(session) : completed ? session.minutes * 60_000 : session.minutes * 60_000 - remainingMs(session);
   const entry = {
     strategyId: session.strategyId,
     articleSlug: session.articleSlug ?? null,
-    minutes: session.minutes,
-    focusedMinutes: Math.round(focusedMs / 60_000),
+    minutes: session.open ? Math.floor(focusedMs / 60_000) : session.minutes,
+    focusedMinutes: session.open ? Math.floor(focusedMs / 60_000) : Math.round(focusedMs / 60_000),
+    focusedSeconds: Math.floor(focusedMs / 1000),
+    open: Boolean(session.open),
     completed,
-    endedAt: Date.now(),
+    startedAt: session.startedAt,
+    // A session that ran out while the app was closed ended back then, not now.
+    endedAt: Math.min(Date.now(), session.open ? session.startedAt + focusedMs : completed ? session.endAt ?? Date.now() : Date.now()),
   };
   update(s => {
     s.history.unshift(entry);
@@ -86,6 +115,15 @@ export function formatClock(ms) {
   const minutes = Math.floor(total / 60);
   return `${String(minutes).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
 }
+
+/** Time passed, always with hours: "00:04:09". */
+export function formatElapsed(ms) {
+  const total = Math.floor(ms / 1000);
+  return [Math.floor(total / 3600), Math.floor(total / 60) % 60, total % 60].map(n => String(n).padStart(2, "0")).join(":");
+}
+
+/** What a running session's clock shows: time left, or time passed in an emergency session. */
+export const sessionClock = session => (session.open ? formatElapsed(elapsedMs(session)) : formatClock(remainingMs(session)));
 
 export function focusedToday(history = getState().history) {
   const start = new Date();

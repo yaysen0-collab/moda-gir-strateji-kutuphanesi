@@ -8,6 +8,7 @@
     "seo": "node yayin-seo.mjs",
     "build": "python -B icerik-aktar.py --kontrol && python -B web-icerik-aktar.py && node yayin-seo.mjs && python -B web-hazirla.py",
     "build:app": "npm --prefix app run build",
+    "ritim": "node web-ritim/derle.mjs",
     "deploy": "firebase deploy --only hosting",
     "app": "vite app --host"
   },

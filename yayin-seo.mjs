@@ -42,7 +42,7 @@ const absolute = path => new URL(path, base).href;
 const canonical = path => absolute(path === "index.html" ? "./" : path.replace(/\.html$/, ""));
 const isEnglish = path => path === "en.html" || path.startsWith("en/");
 // Aynı sayfanın iki dildeki karşılığı (yalnızca çevirisi olan sayfalar).
-const PAIRS = { "index.html": "en.html", "hakkimizda.html": "en/about.html", "iletisim.html": "en/contact.html", "gizlilik.html": "en/privacy.html", "kullanim-kosullari.html": "en/terms.html" };
+const PAIRS = { "index.html": "en.html", "hakkimizda.html": "en/about.html", "iletisim.html": "en/contact.html", "odak.html": "en/focus.html", "gizlilik.html": "en/privacy.html", "kullanim-kosullari.html": "en/terms.html" };
 // Strategy and story pages pair by slug: stratejiler/x ↔ en/strategies/x, icerikler/x ↔ en/stories/x.
 const SLUG_PAIRS = [["stratejiler/", "en/strategies/"], ["icerikler/", "en/stories/"]];
 const counterpart = path => {
@@ -61,6 +61,8 @@ const HOST_BLOCK = /[ \t]*<!-- yayın-host -->[\s\S]*?<!-- \/yayın-host -->\r?\
 // Görünür tarih (strateji ve hikâye sayfalarının üst satırında). Hash'ten önce silinir: yoksa tarihin
 // kendisi içeriği "değiştirir" ve lastmod her build'de bugüne kayardı.
 const DATE_BLOCK = /<!-- yayın-tarih -->[\s\S]*?<!-- \/yayın-tarih -->/g;
+// Üst menüdeki Acil Durum bağlantısı içerik değildir: sayfanın güncellenme tarihini etkilemez.
+const TIMER_LINK = /<a [^>]*class="header-acil"[\s\S]*?<\/a>/;
 const strip = html => html.replace(SEO_BLOCK, "").replace(LD_JSON, "").replace(HOST_BLOCK, "").replace(DATE_BLOCK, "");
 
 // ---------------------------------------------------------------- Firebase varsayılan adresleri
@@ -205,7 +207,7 @@ const sitemapEntries = [];
 for (const file of pages) {
   const target = new URL(file, root);
   const html = strip(readFileSync(target, "utf8"));
-  const hash = createHash("sha256").update(html).digest("hex").slice(0, 16);
+  const hash = createHash("sha256").update(html.replace(TIMER_LINK, "")).digest("hex").slice(0, 16);
   const entry = lastmod[file];
   const modified = entry?.hash === hash ? entry.date : today;
   lastmod[file] = { hash, date: modified };
@@ -281,7 +283,7 @@ writeFileSync(new URL(FEED, root), [
     `      <link>${xml(url)}</link>`,
     `      <guid isPermaLink="true">${xml(url)}</guid>`,
     `      <pubDate>${rfc822(dates.published)}</pubDate>`,
-    `      <category>${xml(kind === "Strateji" ? (CATEGORY[item.category] || item.category) : "Hikâye")}</category>`,
+    `      <category>${xml(kind === "Strateji" ? (CATEGORY[item.category] || item.category) : "Özgün içerik")}</category>`,
     `      <description>${xml(item.summary)}</description>`,
     "    </item>",
   ].join("\n")),
@@ -330,9 +332,11 @@ writeFileSync(new URL("llms.txt", root), [
   `- [Stratejiler](${canonical("stratejiler.html")}): ${strategies.length} stratejinin tamamı, kategori ve arama ile`,
   `- [Özgün içerikler](${canonical("icerikler.html")}): başarılı isimlerle yapılmış özgün odaklanma röportajları`,
   `- [Kategoriler](${canonical("kategoriler.html")}): stratejilerin konulara göre dağılımı`,
+  `- [Odak Sayacı](${canonical("odak.html")}): süre seçmeden başlayan, ileri sayan ücretsiz tam ekran web sayacı`,
   `- [Hakkımızda](${canonical("hakkimizda.html")}): Moda Gir'in neden kurulduğu`,
   `- [İletişim](${canonical("iletisim.html")}): destek, iş birliği ve röportaj talepleri`,
   `- [English](${canonical("en.html")}): English overview (the app is called Taped In in English)`,
+  `- [Focus Timer](${canonical("en/focus.html")}): free full-screen web timer that counts up, no length to pick`,
   `- [About](${canonical("en/about.html")}): why Taped In (Moda Gir) was built`,
   `- [Contact](${canonical("en/contact.html")}): contact page in English`,
   `- [Gizlilik ve çerezler](${canonical("gizlilik.html")}): uygulamada analiz aracı yok; web sitesinde yalnızca onayla çerezsiz Umami istatistiği`,

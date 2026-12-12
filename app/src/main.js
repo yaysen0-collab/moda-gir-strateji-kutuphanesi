@@ -6,7 +6,7 @@ import { html, raw } from "./html.js";
 import { back, currentPath, navigate, onHashChange, restoreScroll } from "./nav.js";
 import { connectBars } from "./navbar.js";
 import { t } from "./i18n.js";
-import { currentSession, finishSession, startSession } from "./timer.js";
+import { currentSession, finishSession, isPaused, remainingMs, startEmergency, startSession } from "./timer.js";
 import { connectSilence } from "./silence.js";
 import { silenceSetupView } from "./views/silence-setup.js";
 import { loadState } from "./store.js";
@@ -265,14 +265,22 @@ const checkContent = () => refreshContent().then(changed => {
 setTimeout(checkContent, 1500);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkContent(); });
 
+const showFocus = () => (currentPath() === "/odak" ? render() : navigate("/odak"));
 connectSilence({
   navigate,
   render,
+  // Home screen widget: straight to the clock, nothing to choose on the way.
+  startNow() {
+    const session = currentSession();
+    // A session that ran out unseen is saved first; one still running (or paused) is simply shown.
+    if (session && !isPaused(session) && remainingMs(session) <= 0) finishSession(true);
+    if (!currentSession()) startEmergency();
+    showFocus();
+  },
   // iOS Focus filter: a Focus turned on → start a session when the app opens.
   startFocus(minutes) {
     if (currentSession()) finishSession(false);
     startSession({ minutes, silence: false, keepAwake: true });
-    if (currentPath() === "/odak") render();
-    else navigate("/odak");
+    showFocus();
   },
 });

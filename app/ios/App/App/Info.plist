@@ -10,6 +10,7 @@
 	<array>
 		<string>en</string>
 		<string>tr</string>
+		<string>es</string>
 	</array>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
@@ -60,6 +61,8 @@
 	<array>
 		<string>arm64</string>
 	</array>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Odak kartınızı paylaşım menüsünden Fotoğraflar'a kaydedebilmek için ekleme izni gereklidir. Moda Gir fotoğraflarınızı görmez.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Odaklanma bloklarınızı ve çalışma planlarınızı takviminize ekleyebilmek için takvim erişimi gereklidir.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>

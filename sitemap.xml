@@ -2,21 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://modagir.app/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/"/>
   </url>
   <url>
     <loc>https://modagir.app/stratejiler</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/stratejiler"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/strategies"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/stratejiler"/>
   </url>
   <url>
     <loc>https://modagir.app/kategoriler</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://modagir.app/hakkimizda</loc>
@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://modagir.app/en</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/"/>
@@ -278,8 +278,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/icerikler/derek-sivers-gunde-23-saat-cevrimdisi-odak"/>
   </url>
   <url>
+    <loc>https://modagir.app/icerikler/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/icerikler/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/stories/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/icerikler/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak"/>
+  </url>
+  <url>
+    <loc>https://modagir.app/icerikler/ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/icerikler/ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/stories/ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/icerikler/ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec"/>
+  </url>
+  <url>
     <loc>https://modagir.app/icerikler</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://modagir.app/en/about</loc>
@@ -304,14 +318,14 @@
   </url>
   <url>
     <loc>https://modagir.app/gizlilik</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/gizlilik"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/gizlilik"/>
   </url>
   <url>
     <loc>https://modagir.app/en/privacy</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/gizlilik"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/gizlilik"/>
@@ -329,6 +343,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/terms"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/kullanim-kosullari"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/kullanim-kosullari"/>
+  </url>
+  <url>
+    <loc>https://modagir.app/odak</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/odak"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/focus"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/odak"/>
+  </url>
+  <url>
+    <loc>https://modagir.app/en/focus</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/focus"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/odak"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/odak"/>
   </url>
   <url>
     <loc>https://modagir.app/en/strategies/once-malzemeyi-topla-sonra-yola-cik</loc>
@@ -576,8 +604,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/icerikler/derek-sivers-gunde-23-saat-cevrimdisi-odak"/>
   </url>
   <url>
+    <loc>https://modagir.app/en/stories/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/stories/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/icerikler/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/icerikler/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak"/>
+  </url>
+  <url>
+    <loc>https://modagir.app/en/stories/ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/stories/ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/icerikler/ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/icerikler/ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec"/>
+  </url>
+  <url>
     <loc>https://modagir.app/en/strategies</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/strategies"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/stratejiler"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/stratejiler"/>

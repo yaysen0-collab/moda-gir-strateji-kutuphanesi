@@ -106,9 +106,9 @@ Uygulamadaki **Özgün İçerikler** sekmesi bu dosyadan beslenir. Dosya elle d�
 yalnızca metin alanlarını içerir (`title`, `summary`, `source.note`, `intents`, `steps.*.title/body`,
 aksiyonların `label` / `title` / `prompts`'u; içeriklerde `role`, `sections`, `try`). Renk, süre, kategori,
 aksiyon türü ve ayarları her zaman Türkçe dosyadan gelir; listeler (aksiyonlar, sorular, bölümler) sıra ile eşleşir.
-Türkçe bir metni değiştirdiğinde ya da yeni strateji eklediğinde İngilizcesini de ekle: eksik kayıt İngilizce
-uygulamada Türkçe görünür (geliştirme modunda konsolda `[i18n]` uyarısı çıkar). Arayüz metinleri `app/src/locales/en.js`'te.
-Dili denemek için adrese `?lang=en` ya da `?lang=tr` ekle; uygulamada Hakkında › Dil'den değiştirilir.
+Türkçe bir metni değiştirdiğinde ya da yeni strateji eklediğinde İngilizcesini ve İspanyolcasını da
+(`content/es/`, aynı biçim) ekle: biri eksikse site yayını durur (`web-hazirla.py`). Arayüz metinleri
+`app/src/locales/en.js` ve `es.js`'te. Dili denemek için adrese `?lang=en`, `?lang=es` ya da `?lang=tr` ekle; uygulamada Hakkında › Dil'den değiştirilir.
 
 ## Uygulamaya App Store güncellemesi olmadan içerik gönderme
 
@@ -120,6 +120,8 @@ https://modagir.app/content/tr/strategies.json   ← content/strategies.json
 https://modagir.app/content/tr/articles.json     ← content/articles.json
 https://modagir.app/content/en/strategies.json   ← content/en/strategies.json
 https://modagir.app/content/en/articles.json     ← content/en/articles.json
+https://modagir.app/content/es/strategies.json   ← content/es/strategies.json (yalnızca uygulama)
+https://modagir.app/content/es/articles.json     ← content/es/articles.json (yalnızca uygulama)
 ```
 
 Uygulama (`app/src/content.js`, `app/src/remote-content.js`) açılışta önce paketteki ya da son indirdiği

@@ -1,7 +1,7 @@
 {
   "en.html": {
-    "hash": "929e663ea90f6060",
-    "date": "2026-12-07"
+    "hash": "537f7a29df39d475",
+    "date": "2026-12-12"
   },
   "en/about.html": {
     "hash": "07de159ca47c4cde",
@@ -11,41 +11,53 @@
     "hash": "e910fdf5eb90eda1",
     "date": "2026-12-04"
   },
+  "en/focus.html": {
+    "hash": "4725501f9538f483",
+    "date": "2026-12-12"
+  },
   "en/privacy.html": {
-    "hash": "3c6d215aa9b4ba27",
-    "date": "2026-12-04"
+    "hash": "f9f3076b563cfc01",
+    "date": "2026-12-12"
   },
   "en/stories/10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis.html": {
-    "hash": "89918fe3181afd60",
+    "hash": "971c4f208516c0c9",
     "date": "2026-12-04"
   },
+  "en/stories/ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec.html": {
+    "hash": "02d8855db4a647d5",
+    "date": "2026-12-12"
+  },
   "en/stories/bager-akbay-rituelsiz-derin-odak.html": {
-    "hash": "4d38a4bb7d19f822",
+    "hash": "810fc8eadb1e136f",
     "date": "2026-12-04"
   },
   "en/stories/cok-yogunum-dusuncesi-zihnin-bir-uretimi.html": {
-    "hash": "aeca9259eb7d529e",
+    "hash": "877a9da5f1dea7f5",
     "date": "2026-12-04"
   },
   "en/stories/derek-sivers-gunde-23-saat-cevrimdisi-odak.html": {
-    "hash": "888fc977a9587e36",
+    "hash": "7d619ab4632be2e5",
     "date": "2026-12-04"
   },
   "en/stories/ebru-ataca-istikrar-tekrar-ve-hayal-gucu.html": {
-    "hash": "f2918eb96a41d0b3",
+    "hash": "9b3392b8f33f31c6",
     "date": "2026-12-04"
   },
   "en/stories/murat-gulsoy-defter-tutmak.html": {
-    "hash": "b9175bbfad31d3bd",
+    "hash": "9eba1eb57b21088a",
     "date": "2026-12-04"
   },
+  "en/stories/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak.html": {
+    "hash": "cb05f03bfa757259",
+    "date": "2026-12-12"
+  },
   "en/stories/turker-kilic-zorluk-denizlerinden-inci.html": {
-    "hash": "87646b490b3600d9",
+    "hash": "3fa745a3b70031c5",
     "date": "2026-12-04"
   },
   "en/strategies.html": {
-    "hash": "42bedf24208f3c0e",
-    "date": "2026-12-05"
+    "hash": "f0db12b814b236bd",
+    "date": "2026-12-12"
   },
   "en/strategies/90-dakika-calis-20-dakika-dinlendir.html": {
     "hash": "b659e02479ab1ca7",
@@ -164,43 +176,51 @@
     "date": "2026-12-04"
   },
   "gizlilik.html": {
-    "hash": "2b43ba890d8dba16",
-    "date": "2026-12-04"
+    "hash": "3e087ad7b0019483",
+    "date": "2026-12-12"
   },
   "hakkimizda.html": {
     "hash": "9af0663ad37026b0",
     "date": "2026-12-04"
   },
   "icerikler.html": {
-    "hash": "0a33e2c60ade98b9",
-    "date": "2026-12-07"
+    "hash": "5d8a39f24527b016",
+    "date": "2026-12-12"
   },
   "icerikler/10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis.html": {
-    "hash": "cd75983011d5643d",
+    "hash": "843ab5171eccda4e",
     "date": "2026-12-04"
   },
+  "icerikler/ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec.html": {
+    "hash": "7ecc8a9a7efbeba0",
+    "date": "2026-12-12"
+  },
   "icerikler/bager-akbay-rituelsiz-derin-odak.html": {
-    "hash": "62dacbb3dcb05d7f",
+    "hash": "cf5563c6b5779c24",
     "date": "2026-12-04"
   },
   "icerikler/cok-yogunum-dusuncesi-zihnin-bir-uretimi.html": {
-    "hash": "f82a6e6fb60a232c",
+    "hash": "a9a484cc4a6d299e",
     "date": "2026-12-04"
   },
   "icerikler/derek-sivers-gunde-23-saat-cevrimdisi-odak.html": {
-    "hash": "61e58083bfc2b86d",
+    "hash": "de0d45dcd4e8ca9c",
     "date": "2026-12-04"
   },
   "icerikler/ebru-ataca-istikrar-tekrar-ve-hayal-gucu.html": {
-    "hash": "71af9a2c05fbe75a",
+    "hash": "8c81090a2562faed",
     "date": "2026-12-04"
   },
   "icerikler/murat-gulsoy-defter-tutmak.html": {
-    "hash": "e21381fe5a4cebc0",
+    "hash": "ead3ada78c7c2d88",
     "date": "2026-12-04"
   },
+  "icerikler/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak.html": {
+    "hash": "4bdc2408faaf1725",
+    "date": "2026-12-12"
+  },
   "icerikler/turker-kilic-zorluk-denizlerinden-inci.html": {
-    "hash": "ff138279ff7ab29b",
+    "hash": "cd39ac9859653305",
     "date": "2026-12-04"
   },
   "iletisim.html": {
@@ -208,20 +228,24 @@
     "date": "2026-11-21"
   },
   "index.html": {
-    "hash": "067fd214f1b90501",
-    "date": "2026-12-07"
+    "hash": "080b08e4526a2f4e",
+    "date": "2026-12-12"
   },
   "kategoriler.html": {
-    "hash": "1512b77b03787212",
-    "date": "2026-11-21"
+    "hash": "d5f5775140265a87",
+    "date": "2026-12-12"
   },
   "kullanim-kosullari.html": {
     "hash": "475c650dff2568c4",
     "date": "2026-12-03"
   },
+  "odak.html": {
+    "hash": "df9c9132edba10dc",
+    "date": "2026-12-12"
+  },
   "stratejiler.html": {
-    "hash": "5adc0a7e71801f8b",
-    "date": "2026-12-05"
+    "hash": "79daa6afe11e0004",
+    "date": "2026-12-12"
   },
   "stratejiler/90-dakika-calis-20-dakika-dinlendir.html": {
     "hash": "3d908ae99b600939",

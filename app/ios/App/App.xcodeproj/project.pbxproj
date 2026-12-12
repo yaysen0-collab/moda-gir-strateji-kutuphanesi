@@ -23,6 +23,7 @@
 		B2C0DE010000000000000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = B2C0DE010000000000000002 /* InfoPlist.strings */; };
 		B2C0DE010000000000000005 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = B2C0DE010000000000000006 /* Localizable.strings */; };
 		A1D0F0010000000000000007 /* WidgetBridgePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0F0010000000000000008 /* WidgetBridgePlugin.swift */; };
+		A1D0F0010000000000000A07 /* OrientationPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0F0010000000000000A08 /* OrientationPlugin.swift */; };
 		E1D6E70000000000000000B1 /* ModaGirWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1D6E70000000000000000A1 /* ModaGirWidget.swift */; };
 		E1D6E70000000000000000B2 /* ModaGirWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E1D6E70000000000000000A4 /* ModaGirWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
@@ -69,9 +70,12 @@
 		A1D0F0010000000000000006 /* ModaGirFocusFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModaGirFocusFilter.swift; sourceTree = "<group>"; };
 		B2C0DE010000000000000003 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		B2C0DE010000000000000004 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		B2C0DE010000000000000009 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		B2C0DE010000000000000007 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		B2C0DE010000000000000008 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B2C0DE01000000000000000A /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A1D0F0010000000000000008 /* WidgetBridgePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridgePlugin.swift; sourceTree = "<group>"; };
+		A1D0F0010000000000000A08 /* OrientationPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrientationPlugin.swift; sourceTree = "<group>"; };
 		E1D6E70000000000000000A5 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		E1D6E70000000000000000A1 /* ModaGirWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModaGirWidget.swift; sourceTree = "<group>"; };
 		E1D6E70000000000000000A2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -127,6 +131,7 @@
 				A1D0F0010000000000000004 /* FocusModePlugin.swift */,
 				A1D0F0010000000000000002 /* MainViewController.swift */,
 				A1D0F0010000000000000008 /* WidgetBridgePlugin.swift */,
+				A1D0F0010000000000000A08 /* OrientationPlugin.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -219,6 +224,7 @@
 			knownRegions = (
 				en,
 				tr,
+				es,
 				Base,
 			);
 			mainGroup = 504EC2FB1FED79650016851F;
@@ -272,6 +278,7 @@
 				A1D0F0010000000000000003 /* FocusModePlugin.swift in Sources */,
 				A1D0F0010000000000000001 /* MainViewController.swift in Sources */,
 				A1D0F0010000000000000007 /* WidgetBridgePlugin.swift in Sources */,
+				A1D0F0010000000000000A07 /* OrientationPlugin.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -315,6 +322,7 @@
 			children = (
 				B2C0DE010000000000000003 /* en */,
 				B2C0DE010000000000000004 /* tr */,
+				B2C0DE010000000000000009 /* es */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";
@@ -324,6 +332,7 @@
 			children = (
 				B2C0DE010000000000000007 /* en */,
 				B2C0DE010000000000000008 /* tr */,
+				B2C0DE01000000000000000A /* es */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
@@ -454,7 +463,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.3;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				PRODUCT_BUNDLE_IDENTIFIER = com.modagir.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -477,7 +486,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.modagir.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
@@ -500,7 +509,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.modagir.app.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -525,7 +534,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.modagir.app.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;

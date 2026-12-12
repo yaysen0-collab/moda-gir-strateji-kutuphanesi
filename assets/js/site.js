@@ -488,3 +488,8 @@ if (tapeHome || tapeIntro || tapeStory) {
   document.querySelectorAll("[data-cookie-prefs]").forEach(button =>
     button.addEventListener("click", () => open({ focus: true })));
 })();
+
+// Temporary links (data-until="<date>") are in the page hidden; they show only until that moment.
+document.querySelectorAll("[data-until]").forEach(link => {
+  link.hidden = !(Date.now() < Date.parse(link.dataset.until));
+});

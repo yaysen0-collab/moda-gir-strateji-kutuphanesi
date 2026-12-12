@@ -1,4 +1,5 @@
 import { html } from "../html.js";
+import { ask } from "../ask.js";
 import { BRAND, LOCALE, t } from "../i18n.js";
 import { CATEGORIES, STEPS, bySlug, paragraphs, sourceLinkLabel, strategies } from "../content.js";
 import { accentStyle, cover, icon, safeLink, themeOf } from "../art.js";
@@ -365,9 +366,14 @@ export function strategyView(slug, startStep = 1) {
       };
       root.querySelector("[data-done]")?.addEventListener("click", toggleDone);
 
-      const startFocus = () => {
+      const startFocus = async () => {
         if (currentSession()) {
-          if (!confirm(t("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?"))) return;
+          const replace = await ask({
+            title: t("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?"),
+            yes: t("Bitir ve yenisini başlat"),
+            no: t("Vazgeç"),
+          });
+          if (!replace) return;
           finishSession(false);
         }
         const { action } = primary;

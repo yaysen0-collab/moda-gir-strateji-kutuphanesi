@@ -5,9 +5,10 @@ import { detailBar } from "../navbar.js";
 import { BRAND, BRAND_MARK, lang, setLang, t } from "../i18n.js";
 import { APP_VERSION, PRIVACY_POLICY, PRIVACY_URL, SUPPORT_EMAIL, TAGLINE, TERMS_URL } from "../app-info.js";
 import { icon } from "../art.js";
+import { webShowcase } from "../web-funnel.js";
 
 // Each language is named in itself, so it can be found whatever the current language is.
-const LANGUAGES = [["tr", "Türkçe"], ["en", "English"]];
+const LANGUAGES = [["tr", "Türkçe"], ["en", "English"], ["es", "Español"]];
 
 export function aboutView() {
   return {
@@ -31,6 +32,13 @@ export function aboutView() {
           <p>${t("Bir sorunla mı karşılaştın ya da merak ettiğin bir şey mi var? Yaz, en kısa sürede dönelim.")}</p>
           <a class="button ghost about-mail" href="mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(t("[Moda Gir] Destek"))}">${SUPPORT_EMAIL}</a>
         </section>
+
+        ${webShowcase ? "" : html`
+          <nav class="inset-list">
+            <a class="inset-row" href="#/hatirlatici">
+              <span class="inset-icon">${icon("bell")}</span><span class="inset-label">${t("Hatırlatıcı & Kestirmeler")}</span>${icon("arrow", "inset-chevron")}
+            </a>
+          </nav>`}
 
         <section class="group" id="dil">
           <h2>${t("Dil")}</h2>

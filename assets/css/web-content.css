@@ -15,43 +15,36 @@
 .app-try{display:grid;gap:14px;max-width:620px;margin-top:26px;padding:22px 22px 20px;border-radius:24px;background:#1e1633;border:1px solid #ffffff1f;color:#f4f2fb;box-shadow:0 16px 34px #1b142729}.app-try h3{margin:4px 0 0;font:600 clamp(1.3rem,2.4vw,1.6rem)/1.18 var(--serif);letter-spacing:-.03em;color:#fff}.app-try p{margin:0;color:#d7cee7;font-size:.95rem;line-height:1.6}.app-try-list{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}.app-try-list li{padding:6px 11px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff1f;color:#e5dfff;font-size:.78rem;font-weight:600}.app-try-button{display:flex;align-items:center;gap:13px;justify-self:start;min-height:58px;margin-top:4px;padding:6px 22px 6px 6px;border-radius:999px;background:#e2fc83;color:#141c07;text-decoration:none}.app-try-button:hover,.app-try-button:focus-visible{background:#eeffb5}.app-try-button:focus-visible{outline:2px solid #e2fc83;outline-offset:4px}.app-try-play{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#141c07;color:#e2fc83;font-size:.9rem}.app-try-button strong{display:block;font-size:1rem;line-height:1.25}.app-try-button small{display:block;font-size:.78rem;font-weight:600;opacity:.8}
 @media(max-width:700px){.app-try{padding:18px 16px}.app-try-button{justify-self:stretch}}
 .article-content .app-try a.app-try-button,.article-content .app-try a.app-try-button *{text-decoration:none}.article-content .app-try .app-try-list li{margin:0;line-height:1.3}.article-content .app-try h3,.article-content .app-try p{max-width:none}
-/* "Gerçek isimler, gerçek hikâyeler": editorial quote cards in each guest's accent colour. */
-.quote-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,26px);margin-top:clamp(24px,3vw,40px)}
-.quote-card{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(18px,2.4vw,28px);min-height:clamp(340px,34vw,420px);padding:clamp(24px,3.2vw,40px);border-radius:20px;color:var(--q-ink);background:var(--q);box-shadow:0 18px 40px #1b14272b}
-.quote-card:first-child{grid-column:1/-1}
-.quote-card::before{content:"“";position:absolute;z-index:-1;right:clamp(14px,2.4vw,34px);top:clamp(78px,7vw,96px);font:700 clamp(9rem,15vw,13rem)/.72 var(--serif);color:var(--q-ink);opacity:.14;pointer-events:none}
-.quote-card::after{content:"";position:absolute;z-index:-1;left:clamp(24px,3.2vw,40px);right:clamp(24px,3.2vw,40px);bottom:12px;height:9px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 11px);opacity:.32;pointer-events:none}
-.quote-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.quote-person{display:grid;gap:3px;margin:0;min-width:0}.quote-person strong{font:600 clamp(1.05rem,1.4vw,1.2rem)/1.2 var(--serif);letter-spacing:-.01em}.quote-person small{font-size:.8rem;line-height:1.35;opacity:.86}
-.quote-tape{flex:none;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:8px;border:1px solid currentColor;font:500 .76rem/1 var(--sans);letter-spacing:.01em;white-space:nowrap}
-
-.quote-text{margin:0;align-self:center}.quote-text p{margin:0;font:600 clamp(1.55rem,1rem + 1.7vw,2.45rem)/1.14 var(--serif);letter-spacing:-.03em;overflow-wrap:break-word;text-wrap:balance}
-.quote-card.is-short .quote-text p{font-size:clamp(2.4rem,1.4rem + 3.4vw,4.4rem);line-height:1.02}
-.quote-card.is-long .quote-text p{font-size:clamp(1.3rem,.95rem + 1.15vw,1.85rem);line-height:1.22}
-.quote-card:first-child .quote-text p{max-width:30ch}
-.quote-foot{display:grid;gap:14px;padding-bottom:10px}
-.quote-foot p{margin:0;max-width:60ch;font-size:.92rem;line-height:1.55;opacity:.92;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.quote-link{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 20px;border-radius:10px;background:var(--q-ink);color:var(--q-on-ink);font:600 .84rem/1 var(--sans);letter-spacing:0;text-decoration:none;transition:background-color .18s ease-out}
-.quote-link:hover,.quote-link:focus-visible{transform:translateX(3px)}.quote-link:focus-visible{outline:3px solid var(--q-ink);outline-offset:3px}
-@media(max-width:900px){.quote-list{grid-template-columns:1fr}.quote-card{min-height:0}}
-@media(prefers-reduced-motion:reduce){.quote-link{transition:none}}
+/* Özgün içerik kartları: fotoğraf açık ve temiz, yazının tamamı altında. İlk kart geniş, diğerleri üç sütun. */
+.quote-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4.4vw,64px) clamp(20px,2.4vw,34px);margin-top:clamp(28px,3.4vw,48px)}
+.quote-card{position:relative;display:grid;grid-template-rows:auto 1fr;gap:20px;min-width:0}
+.quote-photo{overflow:hidden;aspect-ratio:4/3;border-radius:20px;background:#d9d3ee}
+.quote-photo img,.quote-photo span{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.quote-card:hover .quote-photo img{transform:scale(1.03)}
+.quote-body{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.quote-text{margin:0}
+.quote-text p{margin:0;font:600 clamp(1.2rem,1rem + .55vw,1.45rem)/1.26 var(--serif);letter-spacing:-.02em;overflow-wrap:break-word;text-wrap:pretty}
+.quote-summary{margin:0;max-width:52ch;font-size:1.02rem;line-height:1.6}
+.quote-person{display:grid;gap:2px;margin:0}
+.quote-person strong{font-size:1rem;font-weight:700;line-height:1.35}
+.quote-person small{font-size:.9rem;line-height:1.4;opacity:.8}
+.quote-link{padding-block:10px;margin-top:auto;font:700 1rem/24px var(--sans);color:#4a37b0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.quote-link span{display:inline-block;margin-left:6px}
+.quote-link::after{content:"";position:absolute;inset:0;border-radius:20px} /* kartın tamamı tıklanır */
+.quote-link:focus-visible{outline:none}.quote-link:focus-visible::after{outline:3px solid #6251dc;outline-offset:6px}
+.strategy-mode .quote-link{color:var(--lime)}
+@media(min-width:701px){
+  .quote-card:first-child{grid-column:1/-1;grid-template:auto/minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+  .quote-card:first-child .quote-photo{aspect-ratio:3/2}
+  .quote-card:first-child .quote-body{gap:20px}
+  .quote-card:first-child .quote-text p{font-size:clamp(1.5rem,.9rem + 1.5vw,2.15rem);line-height:1.14;letter-spacing:-.03em}
+  .quote-card:first-child .quote-link{margin-top:0}
+}
+@media(min-width:701px) and (max-width:1000px){.quote-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.quote-list{grid-template-columns:minmax(0,1fr);gap:44px}.quote-card{gap:16px}.quote-photo{aspect-ratio:3/2}.quote-text p{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){.quote-photo img{transition:none}.quote-card:hover .quote-photo img{transform:none}}
 /* Ana sayfa: "Gerçek isimler, gerçek hikâyeler" kompakt ızgara (yalnızca ana sayfadaki bölüm):
    masaüstü (≥1024px) 3 sütun, tablet 2 sütun, mobil 1 sütun; ilk kart da tek hücre. */
-#ozgun-icerikler .quote-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,20px)}
-#ozgun-icerikler .quote-card:first-child{grid-column:auto}
-#ozgun-icerikler .quote-card{min-height:0;gap:14px;padding:clamp(18px,1.7vw,24px);border-radius:16px;box-shadow:0 8px 20px #1b14271a}
-#ozgun-icerikler .quote-card::before{top:52px;right:16px;font-size:clamp(5rem,7vw,6.5rem)}
-#ozgun-icerikler .quote-card::after{left:clamp(18px,1.7vw,24px);right:clamp(18px,1.7vw,24px);bottom:10px;height:7px}
-#ozgun-icerikler .quote-head{gap:10px}
-#ozgun-icerikler .quote-person strong{font-size:.95rem}#ozgun-icerikler .quote-person small{font-size:.72rem}
-#ozgun-icerikler .quote-tape{padding:4px 8px;font-size:.72rem;letter-spacing:.01em}
-#ozgun-icerikler .quote-text p,#ozgun-icerikler .quote-card:first-child .quote-text p{max-width:none;font-size:clamp(1.02rem,.82rem + .45vw,1.22rem);line-height:1.28;letter-spacing:-.015em}
-#ozgun-icerikler .quote-card.is-short .quote-text p{font-size:clamp(1.6rem,1.1rem + 1vw,2rem);line-height:1.05}
-#ozgun-icerikler .quote-card.is-long .quote-text p{font-size:clamp(.95rem,.8rem + .32vw,1.08rem);line-height:1.32}
-#ozgun-icerikler .quote-foot{gap:10px;padding-bottom:6px}#ozgun-icerikler .quote-foot p{font-size:.8rem;line-height:1.5}
-#ozgun-icerikler .quote-link{min-height:36px;padding:8px 12px;font-size:.78rem;gap:8px}
-@media(max-width:1023px){#ozgun-icerikler .quote-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){#ozgun-icerikler .quote-list{grid-template-columns:1fr}}
 /* Strateji sayfaları: geri bağlantısı, başlık bloğu ve dört adım AYNI kapsayıcıda, aynı genişlikte (1080px).
    1) sınıfla (yeni HTML), 2) sayfa yapısıyla (:has; önbellekteki eski HTML). Ayrı bloklar: :has desteklemeyen
    bir tarayıcı yalnızca ikinci bloğu yok sayar. */
@@ -76,8 +69,6 @@
 .app-try-tag .cassette-icon{flex:none;width:22px;height:15px}
 .app-try-tag-dot{color:#7A5CE0}
 .app-try-tag-side{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1A1230;color:#E2FC83;font-size:.6rem;letter-spacing:0}
-/* Hikâye kartları: etiketteki küçük kaset ikonu (strateji kapaklarıyla aynı motif ailesi). */
-.quote-tape .cassette-icon{flex:none;width:18px;height:12px}
 /* Çalışma kartı sayfası: sorular dengeli iç boşluklu editoryal bir kartta. */
 .article-content .ws-sheet{display:grid;gap:clamp(18px,2.4vw,26px);padding:clamp(22px,3.6vw,44px);border-radius:24px;background:#fff;border:1px solid #2f235421;box-shadow:0 12px 30px #28214f0f}
 .ws-sheet-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:clamp(14px,2vw,20px);border-bottom:1px solid #2f235421}
@@ -216,13 +207,28 @@
 .strategy-tape:not(.hero-tape) .tape-copy{min-width:0 !important;max-width:100%;box-sizing:border-box;padding-right:32px !important}
 .strategy-tape:not(.hero-tape) .tape-copy strong{max-width:100%;font-size:clamp(1.5rem,2.5vw,2.2rem) !important;line-height:1.04;white-space:normal !important;overflow-wrap:break-word;text-wrap:balance}
 
-/* Gerçek fotoğraflar (uygulamadakiyle aynı): strateji kartlarında ve hikâye alıntı kartlarında fotoğraf
-   tüm alanı kaplar; üstünde yalnızca koyu mor karartma. Kapakta numara ya da çizim yok. */
+/* Gerçek fotoğraflar (uygulamadakiyle aynı): strateji kartlarında fotoğraf kapak alanını
+   kaplar; üstünde yalnızca hafif koyu mor karartma. Kapakta numara ya da çizim yok. */
 .generated-card-cover{position:relative}
 .card .strategy-photo{aspect-ratio:2/1}
 .photo-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,#120c1f 10%,rgba(18,12,31,.45) 60%,rgba(18,12,31,.25) 100%)}
 .generated-card-cover .photo-shade{background:linear-gradient(to top,rgba(18,12,31,.55) 0%,rgba(18,12,31,.18) 60%,rgba(18,12,31,.08) 100%)}
-.quote-card.has-photo{background:#1c1539}
-.quote-card.has-photo .quote-photo{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover}
-.quote-card.has-photo .photo-shade{z-index:-2}
-.quote-card.has-photo .photo-shade{background:linear-gradient(to top,#120c1f 10%,rgba(18,12,31,.66) 55%,rgba(18,12,31,.58) 100%)}
+
+/* Üst menüdeki Acil Durum: web odak sayacı. Telefonda yalnızca siren simgesi görünür. */
+.header-acil{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:46px;padding:4px 16px 7px 12px;border-radius:12px;background:#ff5a3c;color:#240803;box-shadow:inset 0 -3px 0 #c93a20;font:800 .95rem/1.2 var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.header-acil:hover{background:#ff6d52;text-decoration:none}
+.header-acil:active{transform:translateY(1px);box-shadow:inset 0 -1px 0 #c93a20}
+.header-acil svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.header-acil .is-solid{fill:currentColor}
+@media(max-width:980px){
+  .header-acil{order:1;margin-left:auto;width:44px;min-height:44px;padding:2px 0 5px;justify-content:center}
+  .header-acil span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .header-row:has(.header-acil) .menu{order:2;margin-left:4px}
+  .header-row:has(.header-acil) .language-switch{order:3}
+}
+@media(max-width:385px){.header-acil{display:none}.header-row:has(.header-acil) .menu{margin-left:auto}}
+@media(min-width:981px) and (max-width:1120px){.header-acil{width:46px;padding:2px 0 5px;justify-content:center}.header-acil span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* Geçici bağlantı (site.js data-until): gizliyken .button görünümü onu geri getirmesin. */
+[data-until][hidden]{display:none}
+[data-until]:not([hidden]){display:inline-flex;align-items:center;touch-action:manipulation}

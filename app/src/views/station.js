@@ -1,5 +1,5 @@
 // Ana Sayfa · Karşılama İstasyonu. Not a timer: a station for breaking the moment before you start.
-//   1. "turn off distractions" — set up one-tap Do Not Disturb (compact badge once ready)
+//   1. the red "Acil Durum" button — straight to the running clock
 //   2. the cassette deck + "put me in a random mode" → a random strategy
 //   3. two doors: strategies / original content, and a short intro to the original content
 // The "not a timer" pitch appears only once, as a full-screen card on the very first launch.
@@ -7,11 +7,10 @@ import { html } from "../html.js";
 import { BRAND, BRAND_MARK, LOCALE, t } from "../i18n.js";
 import { articles, randomStrategy, sessionOrigin, strategies } from "../content.js";
 import { getState, setSetting } from "../store.js";
-import { currentSession, formatClock, isPaused, remainingMs } from "../timer.js";
+import { currentSession, isPaused, sessionClock, startEmergency } from "../timer.js";
 import { haptic, platform } from "../device.js";
-import { closeFocusGuide, focusReady, openFocusGuide } from "../focus-guide.js";
 import { PRIVACY_SHORT, WELCOME_COMPARE, WELCOME_NO_LOCK } from "../app-info.js";
-import { dndActive, dndOff, dndOn, refreshSilenceReady } from "../silence.js";
+import { dndActive, dndOff } from "../silence.js";
 import { deck, isAmbience, playTapeSound, setAmbience, toggleAmbience } from "../cassette.js";
 import { readCard } from "../cards.js";
 import { coverMedia, icon, pattern } from "../art.js";
@@ -37,37 +36,13 @@ export const ARTICLES_INTRO =
 const PITCH_TITLE = t("Bu bir kronometre değil; masaya oturamadığın, elinin sürekli telefona gittiği o ilk anı kırma istasyonu.");
 const PITCH_TEXT = t("Kafan mı dağınık? Sana uyan stratejiyi seç, 2 dakikada mantığını çöz ve tek tuşla bildirimleri susturup kasedi tak. Gerisini uygulamaya bırak.");
 
-/** Daily reminder row under Do Not Disturb: "Kur" until set, then the time (views/reminders.js). */
-function reminderRow() {
-  const { reminder } = getState().settings;
+/** Only while the app itself has Do Not Disturb on: one tap switches it off again. Otherwise nothing. */
+function silenceRow() {
+  if (webShowcase || !dndActive()) return "";
   return html`
-    <a class="dnd-pill dnd-guide reminder-pill ${reminder.on ? "is-ready" : ""}" href="#/hatirlatici">
-      <span class="dnd-pill-icon">${icon("bell")}</span>
-      <span class="dnd-pill-text">${reminder.on ? t("Günlük odak hatırlatıcısı · {time}", { time: reminder.time }) : t("Günlük Odak Hatırlatıcısı")}</span>
-      <span class="dnd-state">${reminder.on ? t("Düzenle") : t("Kur →")}</span>
-    </a>`;
-}
-
-/**
- * Do Not Disturb, one line.
- * iPhone without the shortcut → never a dead tap: a one-step guide card opens;
- * after "Açtım, Hazırım" the badge stays "✓ Odak modu hazır" (saved on the device).
- * iPhone with the shortcut → a real on/off toggle.
- */
-function silenceCard(ready, active) {
-  if (!ready) {
-    const done = focusReady();
-    return html`
-      <button type="button" class="dnd-pill dnd-guide ${done ? "is-ready" : ""}" data-focus-guide>
-        <span class="dnd-pill-icon">${icon("moon")}</span>
-        <span class="dnd-pill-text">${done ? t("✓ Odak modu hazır") : t("Rahatsız Etme Modunu Aç")}</span>
-        <span class="dnd-state">${done ? t("Nasıl?") : t("Aç →")}</span>
-      </button>`;
-  }
-  return html`
-    <button type="button" class="dnd-pill dnd-toggle ${active ? "is-on" : ""}" data-dnd-toggle aria-pressed="${String(active)}">
+    <button type="button" class="dnd-pill dnd-toggle is-on" data-dnd-off>
       <span class="dnd-pill-icon">${icon("moon")}</span>
-      <span class="dnd-pill-text">${active ? t("Rahatsız Etme Aktif · Kapat") : t("Rahatsız Etme Modunu Aç")}</span>
+      <span class="dnd-pill-text">${t("Rahatsız Etme Aktif · Kapat")}</span>
       <span class="dnd-switch" aria-hidden="true"><i></i></span>
     </button>`;
 }
@@ -96,16 +71,28 @@ function sessionBanner() {
   return html`
     <a class="session-banner" href="#/odak">
       <span class="tape-kicker">${isPaused(session) ? t("Duraklatıldı") : t("Şerit dönüyor")}</span>
-      <strong>${origin ? origin.title : t("Odak oturumu")}</strong>
-      <span class="session-time"><span data-session-time>${formatClock(remainingMs(session))}</span> ${icon("arrow", "dnd-arrow")}</span>
+      <strong>${session.open ? t("Acil odak") : origin ? origin.title : t("Odak oturumu")}</strong>
+      <span class="session-time"><span data-session-time>${sessionClock(session)}</span> ${icon("arrow", "dnd-arrow")}</span>
     </a>`;
+}
+
+/** "Acil Durum", beside the title: one tap, no choices; the lock screen opens and counts up. Not while a session runs. */
+function emergencyButton() {
+  if (webShowcase || currentSession()) return "";
+  return html`
+    <button type="button" class="acil-button" data-emergency>
+      <svg class="acil-siren" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 1.8v2.4M4.3 4.6 6 6.3M19.7 4.6 18 6.3M1.8 11.6h2.4M19.8 11.6h2.4"/>
+        <path class="is-solid" d="M6.6 17v-4.6a5.4 5.4 0 0 1 10.8 0V17z"/><path d="M4.6 20.4h14.8"/>
+      </svg>
+      <span class="acil-text"><strong>${t("Acil Durum")}</strong><small>${t("Hemen odaklan")}</small></span>
+    </button>`;
 }
 
 // App Store "Privacy Nutrition Label": Data Not Collected. Keep app-info.js in step with it.
 
 export function stationView() {
   const state = getState();
-  const cachedReady = state.settings.dndReady;
   const inserted = isAmbience() || (Boolean(currentSession()) && !isPaused(currentSession()));
   const showWelcome = !state.settings.welcomed;
   // The strategies door shows a strategy photo, like the Originals door below it.
@@ -119,10 +106,13 @@ export function stationView() {
         ${tabBar({ title: BRAND, overlay: true })}
         <section class="station-top">
           <header class="hero-head">
-            ${largeTitle(BRAND)}
-            <p class="hero-greeting">${greeting()}</p>
+            <div class="hero-name">
+              ${largeTitle(BRAND)}
+              <p class="hero-greeting">${greeting()}</p>
+            </div>
+            ${emergencyButton()}
           </header>
-          ${webShowcase ? "" : html`<div class="station-pills"><div data-dnd>${silenceCard(cachedReady, dndActive())}</div>${reminderRow()}</div>`}
+          ${silenceRow()}
           ${sessionBanner()}
           <button type="button" class="deck-button" data-ambience-deck data-tape-toggle
             aria-pressed="${isAmbience()}" aria-label="${t("Kaseti tak ya da çıkar: Moda Gir ambiyansı")}">
@@ -227,6 +217,13 @@ export function stationView() {
         tapeButton.setAttribute("aria-pressed", String(isAmbience()));
       });
 
+      root.querySelector("[data-emergency]")?.addEventListener("click", () => {
+        if (leaving) return;
+        leaving = true;
+        startEmergency();
+        app.navigate("/odak");
+      });
+
       // First launch: the pitch as one full-screen card, dismissed for good.
       const welcome = root.querySelector("[data-welcome]");
       if (welcome) {
@@ -239,52 +236,23 @@ export function stationView() {
         });
       }
 
-
-
-      // Do Not Disturb toggle. The card is repainted once the shortcut setting is read.
-      const dndSlot = root.querySelector("[data-dnd]"); // absent on the web (app pill instead)
-      const paintDnd = () => { if (dndSlot) dndSlot.innerHTML = silenceCard(getState().settings.dndReady, dndActive()).toString(); };
-      if (dndSlot) refreshSilenceReady().then(paintDnd).catch(() => {});
-      dndSlot?.addEventListener("click", async event => {
-        if (event.target.closest("[data-focus-guide]")) {
-          openFocusGuide({
-            onReady: () => {
-              paintDnd();
-              dndSlot.querySelector("[data-focus-guide]")?.focus({ preventScroll: true });
-            },
-          });
-          return;
-        }
-        const toggle = event.target.closest("[data-dnd-toggle]");
-        if (!toggle || toggle.disabled) return;
-        toggle.disabled = true;
-        if (dndActive()) {
-          await dndOff();
-          haptic();
-        } else {
-          const result = await dndOn();
-          if (["ios-setup", "shortcut-error"].includes(result)) {
-            app.navigate("/odak/sessiz"); // permission or shortcut missing: the setup screen explains
-            return;
-          }
-          haptic("success");
-        }
-        paintDnd();
-        dndSlot.querySelector("[data-dnd-toggle]")?.focus();
+      root.querySelector("[data-dnd-off]")?.addEventListener("click", async event => {
+        const row = event.currentTarget;
+        row.disabled = true;
+        await dndOff();
+        haptic();
+        row.remove();
       });
 
       const time = root.querySelector("[data-session-time]");
       if (time) {
         const interval = setInterval(() => {
           const session = currentSession();
-          if (session) time.textContent = formatClock(remainingMs(session));
+          if (session) time.textContent = sessionClock(session);
         }, 1000);
         timers.push(interval);
       }
-      return () => {
-        timers.forEach(id => { clearTimeout(id); clearInterval(id); });
-        closeFocusGuide();
-      };
+      return () => timers.forEach(id => { clearTimeout(id); clearInterval(id); });
     },
   };
 }

@@ -1,6 +1,6 @@
 // One place for what the About screen, the feedback form and the privacy notes say.
 import { version } from "../package.json";
-import { BRAND, isEnglish, t } from "./i18n.js";
+import { BRAND, lang, t } from "./i18n.js";
 
 export const APP_VERSION = version;
 export const SUPPORT_EMAIL = "iletisim@modagir.app";
@@ -19,8 +19,8 @@ export const APP_WAITLIST_URL = "";
 
 // Web'deki tam metinler (App Store Connect'teki gizlilik politikası URL'si de bu adres).
 // English: the site's /en pages (en/privacy.html, en/terms.html).
-export const PRIVACY_URL = isEnglish ? "https://modagir.app/en/privacy" : "https://modagir.app/gizlilik";
-export const TERMS_URL = isEnglish ? "https://modagir.app/en/terms" : "https://modagir.app/kullanim-kosullari";
+export const PRIVACY_URL = lang === "tr" ? "https://modagir.app/gizlilik" : "https://modagir.app/en/privacy";
+export const TERMS_URL = lang === "tr" ? "https://modagir.app/kullanim-kosullari" : "https://modagir.app/en/terms";
 
 export const TAGLINE = t("Odaklanma & Başlama İstasyonu");
 

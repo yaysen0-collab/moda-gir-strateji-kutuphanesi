@@ -17,8 +17,11 @@
 import { html, raw } from "./html.js";
 import { t } from "./i18n.js";
 import { haptic, keepAwake, keptAwake } from "./device.js";
+import { canRotate, setOrientation } from "./orientation.js";
+import { paintSegments, segmentClock } from "./segments.js";
 
 const HOLD_MS = 2500;
+const QUIET_MS = 6000;
 export const AWAY_MS = 8000;
 export const GRACE_MS = 20_000;
 
@@ -29,37 +32,56 @@ const REELS = raw(`
   <path d="M30 50h60" opacity=".5"/>
 </svg>`);
 
+// "Acil Durum" face: nothing but seven-segment digits (segments.js). The text beside them is for
+// screen readers.
+function emergencyFace(line) {
+  return html`
+    <div class="acil-face">
+      <p class="acil-clock visually-hidden" role="timer" aria-label="${t("Geçen süre")}" data-shield-line>${line}</p>
+      ${raw(segmentClock(line))}
+      <p class="acil-hint">${t("Telefonu bırak, önündeki işe geç.")}</p>
+    </div>`;
+}
+
+/** The power-on check of a digital clock, only at the very start: every bar lit, then the time. */
+const SELF_TEST = "88:88:88";
+const SELF_TEST_MS = 650;
+
 let shield = null; // { layer, timer, onKey, release, awakeBefore }
 
 /**
  * Opens the lock screen.
- * @param {{ title: string, line: () => string | null, onClose?: () => void }} options
+ * @param {{ title?: string, line: () => string | null, onClose?: () => void, emergency?: { seconds: () => number } }} options
  *   `line` is read every second (remaining time, or the sound's name); returning null closes it.
+ *   `emergency`: the "Acil Durum" face, which may be turned sideways; opening the lock ends the session.
  */
-export function openShield({ title, line, onClose }) {
+export function openShield({ title, line, onClose, emergency }) {
   if (shield) return;
   const layer = document.createElement("div");
-  layer.className = "shield";
+  layer.className = emergency ? "shield is-acil" : "shield";
   layer.setAttribute("role", "dialog");
   layer.setAttribute("aria-modal", "true");
-  layer.setAttribute("aria-label", t("Kaset Kilit Modu"));
+  layer.setAttribute("aria-label", emergency ? t("Acil odak") : t("Kaset Kilit Modu"));
   layer.innerHTML = String(html`
-    <div class="shield-body">
+    ${emergency ? emergencyFace(line() ?? "") : html`<div class="shield-body">
       ${REELS}
       <p class="shield-kicker">${t("Kaset Kilit Modu")}</p>
       <p class="shield-title">${title}</p>
       <p class="shield-line" data-shield-line aria-live="off">${line() ?? ""}</p>
       <p class="shield-hint">${t("Telefonu ekranı aşağı bakacak şekilde bırak. Bildirimler susuk, iş masada seni bekliyor.")}</p>
-    </div>
+    </div>`}
+    <div class="shield-actions">
     <button type="button" class="shield-unlock" data-shield-unlock>
       <span class="shield-unlock-fill" aria-hidden="true"></span>
-      <span class="shield-unlock-text">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0"/></svg>')}${t("Kilidi açmak için basılı tut")}</span>
+      <span class="shield-unlock-text">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0"/></svg>')}${emergency ? t("Bitirmek için basılı tut") : t("Kilidi açmak için basılı tut")}</span>
     </button>
+    ${emergency && canRotate() ? html`<button type="button" class="acil-rotate" data-shield-rotate aria-label="${t("Ekranı yan ya da dik çevir")}">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="11" height="12" rx="2.2"/><path d="M10 5.5h6.5a3 3 0 0 1 3 3V14M16.8 11.6l2.7 2.7 2.7-2.7"/></svg>')}</button>` : ""}
+    </div>
     <section class="shield-confirm" data-shield-confirm role="alertdialog" aria-modal="true" aria-labelledby="shield-confirm-title" aria-describedby="shield-confirm-text" hidden>
-      <h2 id="shield-confirm-title" class="shield-confirm-title" tabindex="-1">${t("Sadece ilk 30 saniyeyi aşman yeterli.")}</h2>
-      <p id="shield-confirm-text" class="shield-confirm-text">${t("Şu an çıkmak gerçekten gerekli mi, yoksa sadece erteleme refleksi mi?")}</p>
+      <h2 id="shield-confirm-title" class="shield-confirm-title" tabindex="-1">${emergency ? t("Bitiriyor musun?") : t("Sadece ilk 30 saniyeyi aşman yeterli.")}</h2>
+      <p id="shield-confirm-text" class="shield-confirm-text">${emergency ? t("İşin bittiyse harika. Bitmediyse bu yalnızca erteleme refleksi olabilir.") : t("Şu an çıkmak gerçekten gerekli mi, yoksa sadece erteleme refleksi mi?")}</p>
       <button type="button" class="shield-stay" data-shield-stay>${t("Odakta Kal")}</button>
-      <button type="button" class="shield-leave" data-shield-leave>${t("Evet, kilidi aç")}</button>
+      <button type="button" class="shield-leave" data-shield-leave>${emergency ? t("Evet, bitir") : t("Evet, kilidi aç")}</button>
     </section>`);
 
   const lineEl = layer.querySelector("[data-shield-line]");
@@ -85,11 +107,46 @@ export function openShield({ title, line, onClose }) {
   confirmCard.querySelector("[data-shield-stay]").addEventListener("click", stay);
   confirmCard.querySelector("[data-shield-leave]").addEventListener("click", close);
 
+  const paint = text => {
+    lineEl.textContent = text;
+    if (segments && !testing) paintSegments(segments, text);
+  };
+  const segments = layer.querySelector(".segments");
+  let testing = Boolean(emergency) && emergency.seconds() < 2 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (testing) {
+    paintSegments(segments, SELF_TEST);
+    layer.classList.add("is-testing");
+    setTimeout(() => {
+      testing = false;
+      layer.classList.remove("is-testing");
+      paint(line() ?? lineEl.textContent);
+    }, SELF_TEST_MS);
+  }
+  paint(line() ?? "");
+  // Counting up is read more often than once a second, so no second is ever skipped on screen.
   const timer = setInterval(() => {
     const text = line();
     if (text == null) close();
-    else lineEl.textContent = text;
-  }, 1000);
+    else if (text !== lineEl.textContent) paint(text);
+  }, emergency ? 250 : 1000);
+
+  // Emergency: the buttons dim after a few quiet seconds; any touch brings them back.
+  let quiet = null;
+  if (emergency) {
+    const wake = () => {
+      layer.classList.remove("is-quiet");
+      clearTimeout(quiet);
+      quiet = setTimeout(() => layer.classList.add("is-quiet"), QUIET_MS);
+    };
+    layer.addEventListener("pointerdown", wake);
+    layer.addEventListener("focusin", wake);
+    wake();
+    setOrientation("free");
+    layer.querySelector("[data-shield-rotate]")?.addEventListener("click", () => {
+      haptic();
+      setOrientation(matchMedia("(orientation: landscape)").matches ? "portrait" : "landscape");
+    });
+  }
 
   // Step 1: press and hold. The fill grows for HOLD_MS (CSS transition) and the reels rewind
   // (CSS, on .shield.is-holding); letting go cancels both.
@@ -120,7 +177,7 @@ export function openShield({ title, line, onClose }) {
   const awakeBefore = keptAwake();
   keepAwake(true);
   haptic();
-  shield = { layer, timer, onKey, release: null, awakeBefore };
+  shield = { layer, timer, onKey, release: null, awakeBefore, emergency: Boolean(emergency) };
   requestAnimationFrame(() => unlock.focus({ preventScroll: true }));
 }
 
@@ -128,8 +185,9 @@ export const shieldOpen = () => Boolean(shield);
 
 export function closeShield() {
   if (!shield) return;
-  const { layer, timer, onKey, release, awakeBefore } = shield;
+  const { layer, timer, onKey, release, awakeBefore, emergency } = shield;
   shield = null;
+  if (emergency) setOrientation("portrait");
   clearTimeout(release);
   clearInterval(timer);
   document.removeEventListener("keydown", onKey);

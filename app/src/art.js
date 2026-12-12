@@ -1,4 +1,4 @@
-// Minimal vector art for cards: one line icon per category / article kind, and a few
+// Minimal vector art for cards: one line icon per category, and a few
 // analogue patterns (cassette reels, tape waveform, rings, stripes, dot grid).
 // Everything is inline SVG: crisp at any size, no image downloads, painted once.
 import { html, raw } from "./html.js";
@@ -13,7 +13,6 @@ const ICONS = {
   "yaraticilik": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
   // article kinds
   "hikaye": '<path d="M4 5.5h16v10H10l-4.5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
-  "makale": '<path d="M4 6h16M4 10.5h16M4 15h10M4 19.5h7"/>',
   // ui
   "cassette": '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="8.5" cy="11.5" r="2"/><circle cx="15.5" cy="11.5" r="2"/><path d="M10.5 11.5h3M7 18l1.5-3h7L17 18"/>',
   "play": '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',

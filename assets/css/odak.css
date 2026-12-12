@@ -1,0 +1,82 @@
+/* Web odak sayacı (odak.html, en/focus.html). Durumlar body[data-odak-durum]: hazir / calisiyor / bitti.
+   Çalışırken yalnızca siyah ekran ve beyaz dijital rakamlar kalır. Görünüm uygulamadaki Acil Durum ile aynıdır. */
+.odak{position:relative;display:grid;align-content:center;justify-items:center;gap:clamp(28px,5vh,52px);min-height:calc(100dvh - 76px);padding:clamp(28px,6vh,64px) clamp(20px,6vw,96px);background:#000;color:#fff;text-align:center}
+.odak h1{max-width:18ch;font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.04;text-wrap:balance}
+.odak-yuz{width:min(100%,1180px,150vh)}
+.odak .segments{display:block;width:100%;height:auto;overflow:visible;fill:#fff;stroke:none;transition:opacity .25s ease-out}
+.odak .segments path{opacity:0;transition:opacity .22s ease-in}
+.odak .segments path.is-on{opacity:1;transition:opacity .06s linear}
+.odak.is-testing .segments{animation:odak-ac .65s linear both}
+@keyframes odak-ac{0%,18%{opacity:0}24%{opacity:.75}30%{opacity:.25}38%,100%{opacity:1}}
+.odak-gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.odak button{font:600 1rem var(--sans);cursor:pointer}
+.odak :is(button,a):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.odak-basla,.hero-acil{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;background:#ff5a3c;color:#240803;text-align:left;box-shadow:inset 0 -4px 0 #c93a20}
+.odak .odak-basla{min-width:220px;min-height:72px;padding:8px 32px 12px;border-radius:22px;font:800 1.5rem/1.2 var(--serif);letter-spacing:-.02em}
+.odak-basla:active,.hero-acil:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 #c93a20}
+.odak-basla:hover,.hero-acil:hover{background:#ff6d52;text-decoration:none}
+.hero-acil svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-acil svg .is-solid{fill:currentColor}
+.hero-acil strong,.hero-acil small{display:block;line-height:1.2}
+
+/* Telefonda ana sayfanın ilk düğmesi; geniş ekranda aynı düğme üst menüdedir (web-content.css .header-acil) */
+@media(min-width:981px){.hero-acil{display:none!important}}
+.hero-acil{min-height:60px;padding:6px 20px 9px 14px;border-radius:18px}
+.hero-acil svg{width:28px;height:28px}
+.hero-acil strong{font:800 1.08rem/1.2 var(--serif);letter-spacing:-.02em}
+.hero-acil small{font-size:.86rem;font-weight:700}
+.hero-acil:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero-actions:has(.hero-acil){flex-wrap:wrap;align-items:center}
+
+.odak-ipucu{font-size:1.1rem;color:#b3b0bd}
+.odak-alt{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.odak-alt button,.odak-ikincil{min-height:52px;padding:0 24px;border:1px solid #ffffff3d;border-radius:999px;background:#ffffff0f;color:#fff}
+.odak-alt button:hover,.odak-ikincil:hover{background:#ffffff24}
+.odak-ipucu,.odak-alt{transition:opacity .8s ease}
+
+body[data-odak-durum=calisiyor]{overflow:hidden;background:#000}
+body[data-odak-durum=calisiyor] .odak{position:fixed;inset:0;z-index:100;min-height:0}
+body[data-odak-durum=calisiyor] .odak-yuz{animation:odak-kay 240s ease-in-out infinite alternate}
+@keyframes odak-kay{from{transform:translate(-5px,-5px)}to{transform:translate(5px,5px)}}
+.odak.is-quiet{cursor:none}
+.odak.is-quiet .odak-ipucu{opacity:0}
+.odak.is-quiet .odak-alt{opacity:.25}
+.odak.is-confirming .segments{opacity:.16}
+.odak.is-confirming :is(.odak-ipucu,.odak-alt){visibility:hidden}
+
+.odak-onay{position:absolute;top:50%;left:50%;translate:-50% -50%;display:grid;gap:12px;width:min(440px,calc(100% - 40px));padding:28px 24px 16px;border:1px solid #ffffff1f;border-radius:28px;background:#1c1539}
+.odak-onay h2{font-size:1.7rem;text-wrap:balance}
+.odak-onay p{margin-bottom:8px;line-height:1.5;color:#d6d0ef}
+.odak-ana{min-height:56px;padding:0 28px;border:0;border-radius:999px;background:var(--lime);color:#242c11}
+.odak-ana:hover{background:#efffb3}
+.odak-ana:disabled{opacity:.6}
+.odak-cik{justify-self:center;min-height:44px;padding:0 14px;border:0;background:none;color:#b9b0dc;text-decoration:underline;text-underline-offset:3px}
+
+.odak-sonuc{display:grid;grid-template-columns:auto minmax(0,420px);align-items:center;gap:clamp(32px,6vw,88px);text-align:left}
+.odak-sonuc canvas{display:block;aspect-ratio:9/16;height:min(680px,calc(100dvh - 150px));border-radius:24px;outline:1px solid #ffffff2e}
+.odak-sonuc h1{max-width:none}
+.odak-sonuc h1:focus{outline:none}
+.odak-sonuc p{margin:18px 0 28px;font-size:1.1rem;line-height:1.5;color:#d3d0db}
+.odak-sonuc-dugme{display:flex;flex-wrap:wrap;gap:12px}
+.odak-sonuc-link{display:inline-block;margin-top:22px;padding-block:8px;font-weight:600;text-decoration:underline;text-underline-offset:.28em}
+
+body:not([data-odak-durum=hazir]) [data-yalniz=hazir],body:not([data-odak-durum=calisiyor]) [data-yalniz=calisiyor],body:not([data-odak-durum=bitti]) [data-yalniz=bitti],body[data-odak-durum=bitti] .odak-yuz{display:none!important}
+
+.odak-nasil .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,6vw,90px)}
+.odak-nasil h2{font-size:clamp(2rem,3.4vw,3rem)}
+.odak-nasil dl{margin:0}
+.odak-nasil dl div{padding:20px 0;border-top:1px solid var(--line)}
+.odak-nasil dl div:first-child{padding-top:0;border-top:0}
+.odak-nasil dt{font:600 1.25rem/1.3 var(--serif);letter-spacing:-.02em}
+.odak-nasil dd{max-width:62ch;margin:6px 0 0}
+
+@media(max-width:800px){
+  .odak{padding-inline:20px}
+  .odak-sonuc{grid-template-columns:minmax(0,1fr);justify-items:center;gap:24px;text-align:center}
+  .odak-sonuc canvas{height:min(520px,62dvh)}
+  .odak-sonuc p{margin:10px 0 20px}
+  .odak-sonuc-dugme{justify-content:center}
+  .odak-nasil .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:480px){.odak{gap:16px;padding-block:14px}.odak-ipucu{font-size:1rem}.odak-alt button{min-height:46px}.odak-onay{padding-top:18px;gap:8px}}
+@media(prefers-reduced-motion:reduce){.odak-yuz{animation:none!important}.odak .segments,.odak .segments path,.odak .segments path.is-on{transition:none}}

@@ -1,13 +1,17 @@
 import { html, raw } from "../html.js";
 import { t } from "../i18n.js";
+import { ask, closeAsk } from "../ask.js";
 import { sessionOrigin } from "../content.js";
 import {
-  acknowledgeSilence, currentSession, finishSession, formatClock, isPaused,
+  acknowledgeSilence, currentSession, elapsedMs, finishSession, formatClock, formatElapsed, isOpen, isPaused,
   pauseSession, remainingMs, resumeSession,
 } from "../timer.js";
 import { haptic, keepAwake } from "../device.js";
-import { acknowledgeSilenceForGood, silenceAcknowledged } from "../silence.js";
+import { acknowledgeSilenceForGood, dndActive, dndOff, silenceAcknowledged } from "../silence.js";
 import { deck, playTapeSound } from "../cassette.js";
+import { segmentClock } from "../segments.js";
+import { CARD_DIGITS } from "../card-art.js";
+import { drawCard, shareCard } from "../share-card.js";
 import {
   AWAY_MS, GRACE_MS, closeAwayCard, holdShield, openShield, releaseShield, showAwayCard, watchAway,
 } from "../focus-shield.js";
@@ -41,27 +45,103 @@ function silencePill(session) {
 // The result of the session that just ended, shown once on the finish screen.
 let lastResult = null;
 
-/** After a session: a short result, then back to the strategy or home. No tab, no settings. */
+/** The lock screen's digits shrink into their place on the card. Upright only; sideways the screen is still turning. */
+function flyDigits(root, canvas, clock) {
+  if (innerWidth > innerHeight || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const card = canvas.getBoundingClientRect();
+  const layer = document.createElement("div");
+  layer.className = "done-fly";
+  layer.innerHTML = segmentClock(clock);
+  const width = card.width * CARD_DIGITS.width;
+  Object.assign(layer.style, {
+    left: `${card.left + card.width * CARD_DIGITS.left}px`, top: `${card.top + card.height * CARD_DIGITS.top}px`, width: `${width}px`,
+  });
+  root.querySelector(".focus-done").append(layer);
+  const box = layer.getBoundingClientRect();
+  const dx = innerWidth / 2 - (box.left + box.width / 2);
+  const dy = innerHeight * 0.44 - (box.top + box.height / 2);
+  canvas.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: 700, easing: "ease-out" });
+  layer.animate(
+    [{ transform: `translate(${dx}px, ${dy}px) scale(${(innerWidth - 40) / width})` }, { transform: "none" }],
+    { duration: 600, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "both" },
+  ).finished.then(() => setTimeout(() => layer.remove(), 120), () => layer.remove());
+}
+
+/** After a session: its share card, "Paylaş", then back to the strategy or home. No tab, no settings. */
 function resultView(result) {
   const origin = sessionOrigin(result);
+  const clock = formatElapsed(result.focusedSeconds * 1000);
+  const line = result.open ? t("Beklemeden başladın. En zor kısmı buydu.")
+    : result.completed ? t("Eşiği geçtin: masaya oturdun ve işe başladın.")
+    : t("Masaya oturdun, bu da bir başlangıç. Bir dahaki sefere kaseti sonuna kadar dinle.");
   return {
     immersive: true,
     dark: true,
     html: html`
       <div class="focus-screen focus-done">
-        <div class="focus-deck">${deck({ state: "loaded", label: t("Kaset durdu") })}</div>
-        <section class="timer">
-          <p class="label">${result.completed ? t("Kaset sona erdi") : t("Kasedi erken çıkardın")}</p>
-          <h1 class="clock" tabindex="-1" data-autofocus>${result.focusedMinutes ? t("{n} dk", { n: result.focusedMinutes }) : t("<1 dk")}</h1>
-          <p class="clock-state">${result.completed && origin ? t("Eşiği geçtin: {title} için ilk adımı attın.", { title: origin.title }) : result.completed ? t("Eşiği geçtin: masaya oturdun ve işe başladın.") : t("Masaya oturdun, bu da bir başlangıç. Bir dahaki sefere kaseti sonuna kadar dinle.")}</p>
-        </section>
-        <div class="focus-controls">
-          <a class="button ghost" href="#/">${t("Ana sayfa")}</a>
-          ${origin
-            ? html`<a class="button primary big" href="${origin.href}">${origin.kind === "article" ? t("İçeriğe dön") : t("Stratejiye dön")}</a>`
-            : html`<a class="button primary big" href="#/stratejiler">${t("Stratejiler")}</a>`}
+        <h1 class="visually-hidden" tabindex="-1" data-autofocus>${t("{time} odaklandın", { time: clock })}</h1>
+        <canvas class="done-card" data-card aria-hidden="true"></canvas>
+        <p class="done-line">${line}</p>
+        <div class="done-actions">
+          <button type="button" class="button primary big" data-share disabled>${t("Paylaş")}</button>
+          <div class="done-links">
+            <a class="done-link" href="#/">${t("Ana sayfa")}</a>
+            ${result.open && dndActive()
+              ? html`<button type="button" class="done-link" data-dnd-off>${t("Rahatsız Etme'yi kapat")}</button>`
+              : origin
+              ? html`<a class="done-link" href="${origin.href}">${origin.kind === "article" ? t("İçeriğe dön") : t("Stratejiye dön")}</a>`
+              : html`<a class="done-link" href="#/stratejiler">${t("Stratejiler")}</a>`}
+          </div>
+          <p class="done-error" role="status" data-share-status></p>
         </div>
       </div>`,
+    mount(root, app) {
+      const canvas = root.querySelector("[data-card]");
+      const share = root.querySelector("[data-share]");
+      if (result.open) flyDigits(root, canvas, clock);
+      drawCard(canvas, { clock, startedAt: result.startedAt, endedAt: result.endedAt, title: origin?.title })
+        .then(() => { share.disabled = false; });
+      share.addEventListener("click", async () => {
+        const status = root.querySelector("[data-share-status]");
+        share.disabled = true;
+        status.textContent = "";
+        haptic();
+        try {
+          await shareCard(canvas);
+        } catch {
+          status.textContent = t("Paylaşım ekranı açılamadı. Yeniden dene.");
+        }
+        share.disabled = false;
+      });
+      root.querySelector("[data-dnd-off]")?.addEventListener("click", async () => {
+        haptic();
+        await dndOff();
+        app.navigate("/");
+      });
+    },
+  };
+}
+
+/** "Acil Durum": the lock screen is the whole screen; opening it ends the session. */
+function emergencyView() {
+  return {
+    immersive: true,
+    dark: true,
+    html: html`<div class="acil-under"><h1 class="visually-hidden">${t("Acil odak")}</h1></div>`,
+    mount(root, app) {
+      holdShield();
+      const live = () => (isOpen() && remainingMs() > 0 ? currentSession() : null);
+      openShield({
+        emergency: { seconds: () => elapsedMs() / 1000 },
+        line: () => (live() ? formatElapsed(elapsedMs(live())) : null),
+        onClose: () => {
+          lastResult = finishSession(true);
+          haptic("success");
+          app.render();
+        },
+      });
+      return () => releaseShield();
+    },
   };
 }
 
@@ -142,8 +222,10 @@ function runningView(session) {
       // × → confirm → the tape ejects on screen, then straight back to where the session began
       // (the strategy's Dene, or the article); no summary screen in between.
       let ejecting = false;
-      root.querySelector("[data-finish]").addEventListener("click", () => {
-        if (ejecting || !confirm(t("Kasedi şimdi çıkarmak istiyor musun?"))) return;
+      root.querySelector("[data-finish]").addEventListener("click", async () => {
+        if (ejecting) return;
+        const sure = await ask({ title: t("Kasedi şimdi çıkarmak istiyor musun?"), yes: t("Kasedi çıkar"), no: t("Odağa devam et") });
+        if (!sure || ejecting || !currentSession()) return; // the session may have ended meanwhile
         ejecting = true;
         finishSession(false);
         clearInterval(interval);
@@ -195,6 +277,7 @@ function runningView(session) {
       });
 
       return () => {
+        closeAsk();
         stopAway();
         releaseShield();
         setTimeout(() => { if (!running()) closeAwayCard(); }, 0);
@@ -214,6 +297,7 @@ export function focusView() {
     lastResult = finishSession(true);
     haptic("success");
   }
+  if (isOpen()) return emergencyView();
   if (currentSession()) return runningView(currentSession());
   const result = lastResult;
   lastResult = null;

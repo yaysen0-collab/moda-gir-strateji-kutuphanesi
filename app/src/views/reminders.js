@@ -4,10 +4,10 @@
 //      today's strategy at its Dene step (#/gunun-stratejisi). Nothing leaves the device.
 //   2. Kilit Ekranından / Siri ile Başlat — a two-step guide for a "Moda Gir" shortcut that sets
 //      Do Not Disturb and opens modagir://basla (handled in silence.js).
-// Reached from the home screen row and from the Do Not Disturb setup screen. iPhone only.
+// Reached from "Hakkında & Destek" and from the Do Not Disturb setup screen. iPhone only.
 import { html } from "../html.js";
 import { detailBar } from "../navbar.js";
-import { isEnglish, t } from "../i18n.js";
+import { pick, t } from "../i18n.js";
 import { getState, setSetting } from "../store.js";
 import { cancelDailyReminder, haptic, scheduleDailyReminder } from "../device.js";
 import { lang } from "../i18n.js";
@@ -33,10 +33,12 @@ export function remindersView() {
 
         <section class="group">
           <h2>${t("Günlük Odak Hatırlatıcısı")}</h2>
-          <p>${isEnglish
-            ? html`You'll get a single notification at the time you choose. Tap it and today's strategy opens straight at the <strong>Try</strong> step, so you're back at your desk without browsing the app.`
-            : html`Seçtiğin saatte tek bir bildirim gelir. Dokununca günün stratejisi doğrudan <strong>Dene</strong> adımında açılır;
-            uygulamada gezinmeden masaya dönersin.`}</p>
+          <p>${pick({
+            en: html`You'll get a single notification at the time you choose. Tap it and today's strategy opens straight at the <strong>Try</strong> step, so you're back at your desk without browsing the app.`,
+            es: html`Recibirás una sola notificación a la hora que elijas. Tócala y la estrategia del día se abrirá directo en el paso <strong>Prueba</strong>: vuelves a tu mesa sin recorrer la app.`,
+            tr: html`Seçtiğin saatte tek bir bildirim gelir. Dokununca günün stratejisi doğrudan <strong>Dene</strong> adımında açılır;
+            uygulamada gezinmeden masaya dönersin.`,
+          })}</p>
           <label class="check">
             <input type="checkbox" data-reminder-on ${reminder.on ? html`checked` : ""}>
             <span>${t("Her gün hatırlat")}</span>
@@ -50,15 +52,19 @@ export function remindersView() {
         <section class="group siri-card">
           <h2>${t("Kilit Ekranından / Siri ile Başlat")}</h2>
           <p>${t("Uygulamayı aramadan başla: tek dokunuş ya da tek cümle; telefon susar, günün stratejisi açılır.")}</p>
-          <ol class="setup-steps">${isEnglish ? html`
+          <ol class="setup-steps">${pick({ en: html`
             <li>In <strong>Shortcuts</strong>, create a new shortcut, name it <strong>“Taped In”</strong> and add two actions:
               <strong>Set Focus</strong> (Do Not Disturb › On) and <strong>Open URLs</strong> → <code>${SIRI_URL}</code></li>
             <li>Say <em>“Hey Siri, Taped In”</em>. Or add the shortcut to a Lock Screen widget, Control Center or the Action button:
-              it starts with a single tap.</li>` : html`
+              it starts with a single tap.</li>`, es: html`
+            <li>En <strong>Atajos</strong>, crea un atajo nuevo, llámalo <strong>“Taped In”</strong> y añade dos acciones:
+              <strong>Establecer Enfoque</strong> (No molestar › Activar) y <strong>Abrir URL</strong> → <code>${SIRI_URL}</code></li>
+            <li>Di <em>“Oye Siri, Taped In”</em>. O añade el atajo a un widget de la pantalla bloqueada, al Centro de control o al botón de acción:
+              empieza con un solo toque.</li>`, tr: html`
             <li><strong>Kestirmeler</strong>'de yeni bir kestirme oluştur, adını <strong>“Moda Gir”</strong> koy ve iki eylem ekle:
               <strong>Odağı Ayarla</strong> (Rahatsız Etme › Aç) ve <strong>URL'yi Aç</strong> → <code>${SIRI_URL}</code></li>
             <li><em>“Hey Siri, Moda Gir”</em> de. Ya da kestirmeyi kilit ekranı widget'ına, Denetim Merkezi'ne veya Eylem Düğmesi'ne ekle:
-              tek dokunuşta başlar.</li>`}
+              tek dokunuşta başlar.</li>` })}
           </ol>
           <div class="row-actions">
             <button type="button" class="button ghost" data-copy-url>${t("Bağlantıyı kopyala")}</button>

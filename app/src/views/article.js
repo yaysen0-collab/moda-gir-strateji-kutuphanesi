@@ -3,6 +3,7 @@
 // or the tapping exercise (views/beat.js),
 // otherwise a linked strategy's fixed bottom button leads straight to "04 Dene".
 import { html } from "../html.js";
+import { ask } from "../ask.js";
 import { t } from "../i18n.js";
 import { articleBySlug, bySlug, paragraphs } from "../content.js";
 import { accentStyle, coverMedia, icon, safeLink } from "../art.js";
@@ -108,9 +109,14 @@ export function articleView(slug) {
       if (!action || webShowcase) return;
       // The sound is unlocked by this very tap.
       const startBeat = () => { haptic(); prepareAudio(); app.navigate(`/ritim/${item.slug}`); };
-      const startFocus = () => {
+      const startFocus = async () => {
         if (currentSession()) {
-          if (!confirm(t("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?"))) return;
+          const replace = await ask({
+            title: t("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?"),
+            yes: t("Bitir ve yenisini başlat"),
+            no: t("Vazgeç"),
+          });
+          if (!replace) return;
           finishSession(false);
         }
         startSession({ minutes: focus.minutes, articleSlug: item.slug, silence: focus.silence, keepAwake: focus.keepAwake });

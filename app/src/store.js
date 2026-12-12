@@ -13,12 +13,12 @@ const empty = () => ({
   answers: {},    // strategy slug -> worksheet answers, one string per "Kendine sor" prompt
   session: null,  // the running focus session, see timer.js
   settings: {
-    iosShortcut: false, dndReady: false, sound: true, tapeMode: false, // see silence.js, cassette.js
+    iosShortcut: false, sound: true, tapeMode: false, // see silence.js, cassette.js
     shortcutName: "", // the user's own Do Not Disturb shortcut name (silence.js userShortcutName)
-    dnd: { on: false, until: 0 }, // home screen Do Not Disturb toggle (silence.js)
+    dnd: { on: false, until: 0 }, // Do Not Disturb switched on by the app (silence.js)
     welcomed: false, // the first-launch "this is not a timer" card was dismissed
     silenceAck: false, // the user confirmed silencing by hand / dismissed the hint: don't ask again
-    focusReady: false, // iPhone / web: "Açtım, Hazırım" in the Do Not Disturb guide (focus-guide.js)
+    recentRandom: [], // last random strategies, newest first (content.js randomStrategy)
     reminder: { on: false, time: "09:00" }, // daily focus reminder (views/reminders.js)
     reminderLang: "", // language the reminder was scheduled in; rescheduled after a language change (main.js)
   },

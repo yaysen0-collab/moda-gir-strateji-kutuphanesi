@@ -4,6 +4,7 @@ Ortak üst menü ve alt bilgi burada durur; strateji, özgün içerik ve çalı�
 `shell()` ile bu kabuğa yerleştirilir. Kök sayfalar (index.html, stratejiler.html, …) diskteki
 hâlleri okunup `public_page()` ile güncellenir.
 """
+from datetime import datetime
 from html import escape
 import json
 from pathlib import Path
@@ -11,6 +12,13 @@ import re
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
+
+# Web sitesindeki ritim egzersizi bu ana kadar yayında (web-ritim/README.md); aynı tarih web-ritim/main.js'te.
+RITIM_BITIS = datetime.fromisoformat("2027-01-01T00:00:00+03:00")
+
+
+def ritim_acik():
+    return datetime.now(RITIM_BITIS.tzinfo) < RITIM_BITIS
 
 CATEGORIES = {
     "odaklanma": "Odaklanma", "karar-verme": "Karar Verme", "ogrenme": "Öğrenme",

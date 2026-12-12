@@ -2,5 +2,6 @@
 "NSCalendarsUsageDescription" = "Calendar access lets you add your focus blocks and work plans to your calendar.";
 "NSCalendarsFullAccessUsageDescription" = "Calendar access lets you save your focus blocks straight to your calendar.";
 "NSCalendarsWriteOnlyAccessUsageDescription" = "Write access lets you add your focus blocks to your calendar. Taped In never reads the events in your calendar.";
+"NSPhotoLibraryAddUsageDescription" = "Permission to add photos lets you save your focus card to Photos from the share sheet. Taped In never sees your photos.";
 "CFBundleDisplayName" = "Taped In";
 "CFBundleName" = "Taped In";

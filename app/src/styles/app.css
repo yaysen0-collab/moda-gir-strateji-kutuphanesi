@@ -272,16 +272,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 /* Original-content cards */
 .story { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--card-border); text-decoration: none; }
 .story-art { position: relative; display: block; height: 150px; overflow: hidden; }
-.story[data-kind="hikaye"] .story-art { background: var(--tape-bg); color: var(--lime); }
-.story[data-kind="kitap"] .story-art { background: #d8ccff; color: var(--purple); }
-.story[data-kind="makale"] .story-art { background: var(--lime); color: #3d4a17; }
 .story .pattern { opacity: .35; }
-.story[data-kind="hikaye"] .tile-icon { background: #ffffff1c; color: var(--lime); }
 /* Signature colour (accentColor) overrides the kind's default background */
-.story[data-kind] .story-art.accent-cover { background: linear-gradient(105deg, var(--accent-deep) 12%, var(--accent-c) 78%); color: #fff; }
-.reader[data-kind] .reader-hero.accent-cover { background: linear-gradient(160deg, var(--accent-deep) 20%, var(--accent-c)); }
-.reader[data-kind] .reader-hero.accent-cover .hero-icon { color: #fff; }
-.story[data-kind="hikaye"] .tile-tag { background: #ffffff1c; color: #fff; }
+.reader-article .reader-hero.accent-cover { background: linear-gradient(160deg, var(--accent-deep) 20%, var(--accent-c)); }
+.reader-article .reader-hero.accent-cover .hero-icon { color: #fff; }
 .story-body { display: grid; align-content: start; gap: 6px; padding: 14px 16px 16px; }
 .lead-story .story-art { height: 190px; }
 .lead-story .tile-title { font-size: 1.5rem; }
@@ -312,7 +306,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .welcome-card p { color: #d9d3f7; font-size: 1.02rem; line-height: 1.55; }
 .welcome-ok { margin-top: 10px; background: var(--lime); color: var(--lime-ink); }
 
-/* One-line "silence" pill: icon + one sentence + "Kur →" / "Aktif ✓" */
+/* One-line pill: the app link on the web, "Rahatsız Etme Aktif · Kapat" in the app */
 .dnd-pill {
   display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px 6px 6px;
   border-radius: 999px; background: #ffffff12; border: 1px solid #ffffff24; color: #eeeaff;
@@ -322,7 +316,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .dnd-pill-icon .icon { width: 17px; height: 17px; }
 .dnd-pill-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dnd-state { flex: none; padding: 5px 12px; border-radius: 999px; background: var(--lime); color: var(--lime-ink); font-size: .82rem; font-weight: 800; }
-.dnd-pill.is-ready .dnd-state { background: transparent; color: var(--lime); padding-inline: 8px; }
 /* Aç / Kapat: kapalıyken sakin, açıkken canlı lime */
 .dnd-toggle { width: 100%; font: inherit; font-size: .9rem; font-weight: 600; text-align: left; cursor: pointer; transition: background .2s ease, color .2s ease; }
 .dnd-toggle:disabled { opacity: .7; cursor: default; }
@@ -489,8 +482,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .next-body strong { font: 700 1.05rem/1.2 var(--display); letter-spacing: -.02em; }
 .next-body span { font-size: .82rem; font-weight: 600; color: var(--muted); }
 .next-arrow { width: 22px; height: 22px; color: var(--accent-c); }
-.reader[data-kind="hikaye"] .topbar.reader-bar { background: #241a4a; }
-.reader[data-kind="hikaye"] .reader-hero { background: var(--tape-bg); }
+.reader-article .topbar.reader-bar { background: #241a4a; }
+.reader-article .reader-hero { background: var(--tape-bg); }
 .hero-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #ffffff1c; color: var(--lime); }
 .hero-icon .icon { width: 30px; height: 30px; stroke-width: 1.6; }
 
@@ -698,8 +691,6 @@ body.ambience {
   padding: calc(var(--safe-top) + 8px) var(--pad-r) calc(var(--safe-bottom) + 20px) var(--pad-l);
   background: var(--tape-bg); color: #fff;
 }
-.focus-done { justify-content: center; padding-top: calc(var(--safe-top) + 28px); }
-.focus-done .label { color: var(--lime); margin-bottom: 8px; }
 .focus-top { width: 100%; display: grid; grid-template-columns: var(--tap) 1fr var(--tap); align-items: center; text-align: center; }
 .focus-top .label { color: var(--lime); grid-column: 2; }
 .focus-length { grid-column: 2; color: #c9c2f2; font-size: .9rem; }
@@ -1135,13 +1126,7 @@ body.gaze-open { overflow: hidden; }
 /* Tape in: the random chip turns violet with a lime ring and icon (the selected topic is the lime one). */
 .ambience .chip.chip-random { background: #2a2050; border-color: #bef26480; color: var(--lime); box-shadow: 0 6px 14px -8px #00000099; }
 
-/* ---------------------------------------------------------------- Rahatsız Etme rehberi (iPhone / web)
-   Ana ekrandaki rozet hiç tepkisiz kalmaz: alttan kompakt bir kart açılır, tek görsel adım ve
-   "Açtım, Hazırım". Onaydan sonra rozet "✓ Odak modu hazır" olarak kalır. */
-.dnd-guide { width: 100%; font: inherit; font-size: .9rem; font-weight: 600; text-align: left; cursor: pointer; }
-.dnd-guide.is-ready { border-color: #bef26459; color: #ecfccb; }
-.dnd-guide.is-ready .dnd-pill-icon { background: #bef2642e; }
-
+/* ---------------------------------------------------------------- alttan açılan kart ("Uygulamadan çıktın", focus-shield.js) */
 .guide { position: fixed; inset: 0; z-index: 60; display: grid; align-items: end; justify-items: center; }
 .guide-backdrop { position: absolute; inset: 0; background: #0b0716a6; animation: fade-in .18s ease-out both; }
 .guide-card {
@@ -1157,23 +1142,6 @@ body.gaze-open { overflow: hidden; }
   position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; display: grid; place-items: center;
   border: 0; border-radius: 50%; background: none; color: #ffffffa6; font-size: 1.4rem; line-height: 1; cursor: pointer;
 }
-.guide-art { width: min(220px, 70%); height: auto; }
-.guide-art .guide-phone { fill: #ffffff0d; stroke: #ffffff59; stroke-width: 2; }
-.guide-art .guide-notch { fill: #ffffff33; stroke: none; }
-.guide-art .guide-touch { fill: #bef264; stroke: #bef26466; stroke-width: 6; }
-.guide-art .guide-trail, .guide-art .guide-head { fill: none; stroke: #bef264; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.guide-art .guide-trail { stroke-dasharray: 4 5; }
-.guide-art .guide-tile { fill: #bef264; stroke: none; }
-.guide-art .guide-moon { fill: #141c07; stroke: none; }
-.guide-art .guide-label { fill: #141c07; stroke: none; font: 700 13px var(--sans); }
-.guide-steps { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 10px; }
-.guide-steps li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: #ffffff0f; }
-.guide-steps span {
-  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
-  background: #bef264; color: #141c07; font-weight: 800; font-size: .85rem;
-}
-.guide-steps p { margin: 0; font-size: .95rem; line-height: 1.4; color: #e7e3ff; }
-.guide-steps strong { color: #fff; }
 .guide-ok { width: 100%; background: var(--lime); color: var(--lime-ink); }
 .guide-more { min-height: 44px; display: inline-flex; align-items: center; color: #d9f99d; font-size: .88rem; font-weight: 600; text-underline-offset: 3px; }
 
@@ -1287,10 +1255,6 @@ body.gaze-open { overflow: hidden; }
 .screen.app-only { display: grid; align-content: start; gap: 16px; }
 .screen.app-only .app-try { margin-top: 0; }
 
-/* ---------------------------------------------------------------- ana ekran: hatırlatıcı satırı */
-.station-pills { display: grid; gap: 8px; }
-.reminder-pill .dnd-pill-text { font-variant-numeric: tabular-nums; }
-
 /* İlk açılış kartı: sayaçlardan farkı ve neden uygulama kilitlemediğimiz. Uzun içerikte kart
    yukarıdan başlar ve kaydırılır (ortalamada üst kısım kesilmesin diye auto margin). */
 .welcome { align-items: start; }
@@ -1363,11 +1327,17 @@ body.gaze-open { overflow: hidden; }
   .shield, .shield-confirm { animation: none; }
 }
 
-/* "Uygulamadan çıktın" kartı: rehber kartının (.guide) aynısı, ortalanmış metinle. */
+/* "Uygulamadan çıktın" kartı (.guide), ortalanmış metinle. */
 .away-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #bef2642e; color: var(--lime); }
 .away-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .away-text { margin: 0; text-align: center; font-size: .98rem; line-height: 1.5; color: #d9d3f7; }
 .away-lock { padding: 0; border: 0; background: none; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; }
+
+/* Evet / hayır sorusu (ask.js) */
+.ask .guide-card h2 { margin-bottom: 4px; text-align: center; text-wrap: balance; }
+.ask .button { width: 100%; }
+.ask .primary { background: var(--lime); color: var(--lime-ink); }
+.ask .ghost { color: #fff; border-color: #ffffff55; }
 
 /* Odak ekranı: Kilit düğmesi */
 .focus-lock { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
@@ -1584,7 +1554,6 @@ body.gaze-open { overflow: hidden; }
 }
 .story-hero-text { display: grid; gap: 12px; }
 .hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
-.story-hero .story-badge { position: static; }
 .story-hero h1 { text-wrap: balance; }
 .story-hero .summary { color: #ece8fb; }
 
@@ -1623,28 +1592,6 @@ body.gaze-open { overflow: hidden; }
 body:not(.ambience) .pull-quote { border-left-color: var(--accent-c, var(--purple)); }
 .reader .source { position: relative; z-index: 1; }
 
-/* --- list screen: folder-tab kind cards --- */
-.folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
-.folder {
-  --folder-bg: #ffffff14; --folder-ink: #fff; --folder-icon-bg: #ffffff1f; --folder-icon: var(--lime);
-  position: relative; display: grid; align-content: start; justify-items: start; gap: 4px; min-width: 0;
-  margin-top: 12px; padding: 12px 12px 14px; border: 0; border-radius: 18px 6px 18px 18px; text-align: left;
-  background: var(--folder-bg); color: var(--folder-ink);
-  transition: transform .15s ease, background-color .2s ease;
-}
-.folder::before { /* the folder's tab, its top-right corner curved */
-  content: ""; position: absolute; right: 0; top: -11px; width: 56%; height: 11px;
-  border-radius: 14px 18px 0 0; background: var(--folder-bg);
-}
-.folder[data-kind="makale"] { --folder-bg: #f4f2fb1c; --folder-icon: #fff; }
-.folder-icon { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 6px; border-radius: 12px; background: var(--folder-icon-bg); color: var(--folder-icon); }
-.folder-svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.folder strong { max-width: 100%; font: 700 1rem/1.15 var(--display); letter-spacing: -.01em; overflow-wrap: anywhere; }
-.folder small { font-size: .78rem; font-weight: 600; opacity: .8; }
-.folder:active { transform: scale(.97); }
-.folder[aria-pressed="true"] { --folder-bg: var(--lime); --folder-ink: var(--lime-ink); --folder-icon-bg: var(--lime-ink); --folder-icon: var(--lime); }
-.folder[aria-pressed="true"] small { opacity: .75; }
-.folder:disabled { opacity: .5; }
 .articles-hero .kind-legend { display: none; }
 
 /* --- section head: list / grid switch --- */
@@ -1672,7 +1619,6 @@ body:not(.ambience) .pull-quote { border-left-color: var(--accent-c, var(--purpl
   background: linear-gradient(to top, #0b0716f0 0%, #0b071699 40%, #0b071600 70%);
 }
 .read-lead-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.read-lead .story-badge { position: static; }
 .read-lead-body { display: grid; gap: 14px; }
 .read-lead-title { font: 700 clamp(1.7rem, 7.4vw, 2.1rem)/1.08 var(--display); letter-spacing: -.03em; text-wrap: balance; }
 .read-lead:active { transform: scale(.985); }
@@ -1695,14 +1641,10 @@ body:not(.ambience) .pull-quote { border-left-color: var(--accent-c, var(--purpl
 .read-tile .read-body { padding: 0 6px; align-content: start; }
 .read-byline { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: .82rem; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .read-meta { font-size: .82rem; font-weight: 600; color: var(--muted); }
-.read-meta em { font-style: normal; font-weight: 800; color: var(--accent-c, var(--purple-ink)); }
-.ambience .read-meta em { color: var(--lime); }
 .read-line:active, .read-tile:active { transform: scale(.98); }
 
 /* --- iPad --- */
 @media (min-width: 700px) {
-  .folders { gap: 14px; }
-  .folder { padding: 16px 16px 18px; }
   .read-lead { min-height: 400px; padding: 22px 26px 26px; }
   .read-lead-title { font-size: 2.4rem; }
   .read-list.is-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1805,7 +1747,6 @@ a.inset-row:active, .inset-row > summary:active { background: var(--lavender); }
 .door > .cover-media { position: absolute; inset: 0; z-index: -2; }
 .door-articles.has-photo { position: relative; }
 .read-spot .read-lead-top { flex-wrap: nowrap; gap: 6px; }
-.read-spot .story-badge { flex: 0 1 auto; min-width: 0; padding: 4px 9px; font-size: .6rem; letter-spacing: .1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .read-spot .read-badge { flex: none; white-space: nowrap; }
 
 /* ================================================================ Stratejiler, editoryal dil
@@ -1950,3 +1891,90 @@ a.inset-row:active, .inset-row > summary:active { background: var(--lavender); }
 .door-strategies.has-photo small { color: #e7e3ff; }
 .door-strategies.has-photo .door-icon { background: #ffffff1c; color: var(--lime); }
 .door-strategies.has-photo .door-meta { color: var(--lime); }
+
+/* ================================================================ Acil Durum
+   Home: a red siren key beside the title, the only red thing on the screen. One tap starts counting up.
+   Lock (focus-shield.js, emergency face): only white seven-segment digits on black, edge to edge.
+   It starts with every bar lit for a moment; bars light up fast and fade out a little slower. */
+.station-top .hero-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hero-name { display: grid; gap: 4px; min-width: 0; }
+.station-top .hero-name:has(+ .acil-button) .large-title { font-size: clamp(34px, 10vw, 46px); white-space: nowrap; }
+.acil-button {
+  display: flex; align-items: center; gap: 8px; flex: none; min-height: 60px; padding: 8px 14px 8px 10px;
+  border: 0; border-radius: 20px; background: #ff5a3c; color: #240803; text-align: left; cursor: pointer;
+  box-shadow: inset 0 -4px 0 #c93a20, 0 12px 22px -12px rgba(0, 0, 0, .7); transition: transform .12s ease-out, box-shadow .12s ease-out;
+}
+.acil-button:active { transform: translateY(2px); box-shadow: inset 0 -1px 0 #c93a20, 0 6px 12px -8px rgba(0, 0, 0, .7); }
+.acil-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.acil-siren { width: 30px; height: 30px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.acil-siren .is-solid { fill: currentColor; }
+.acil-text { display: grid; gap: 1px; white-space: nowrap; }
+.acil-text strong { font: 800 1.05rem/1.2 var(--display); letter-spacing: -.02em; }
+.acil-text small { font-size: .82rem; font-weight: 700; line-height: 1.25; }
+@media (max-width: 359px) { .acil-button { padding: 8px 12px; } .acil-siren { display: none; } }
+
+.acil-under { min-height: 100%; background: #000; }
+.shield.is-acil { grid-template-columns: minmax(0, 1fr); gap: 16px; overflow: hidden; background: #000; }
+.shield-actions { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; }
+.acil-face {
+  align-self: center; position: relative; width: 100%; max-width: 1100px;
+  animation: acil-drift 240s ease-in-out infinite alternate; /* a few px over minutes: no OLED burn-in */
+}
+@keyframes acil-drift { from { transform: translate(-4px, -5px); } to { transform: translate(4px, 5px); } }
+.segments { display: block; width: 100%; height: auto; overflow: visible; fill: #fff; stroke: none; transition: opacity .25s ease-out; }
+.segments path { opacity: 0; transition: opacity .22s ease-in; }
+.segments path.is-on { opacity: 1; transition: opacity .06s linear; }
+.is-acil.is-testing .segments { animation: acil-power .65s linear both; }
+@keyframes acil-power { 0%, 18% { opacity: 0; } 24% { opacity: .75; } 30% { opacity: .25; } 38%, 100% { opacity: 1; } }
+.acil-hint { position: absolute; inset: 100% 0 auto; margin: 28px 0 0; text-align: center; text-wrap: balance; font-size: 1rem; line-height: 1.4; color: #b3b0bd; }
+.acil-hint, .is-acil .shield-actions { transition: opacity .8s ease; }
+.is-acil.is-quiet .acil-hint { opacity: 0; }
+.is-acil.is-quiet .shield-actions { opacity: .4; }
+.acil-rotate {
+  display: grid; place-items: center; flex: none; width: 56px; height: 56px; padding: 0; border-radius: 50%;
+  border: 1px solid #ffffff26; background: #ffffff0a; color: #cfc8ea; cursor: pointer;
+}
+.acil-rotate svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.shield.is-holding .segments { opacity: .35; transition: opacity 2.5s linear; } /* held: the digits run out of power */
+.shield.is-confirming .segments { opacity: .16; }
+.shield.is-confirming .acil-hint, .shield.is-confirming .acil-rotate { visibility: hidden; }
+
+@media (orientation: landscape) {
+  .shield.is-acil {
+    gap: 8px; padding: calc(var(--safe-top) + 14px) calc(var(--safe-right) + 22px) calc(var(--safe-bottom) + 14px) calc(var(--safe-left) + 22px);
+  }
+  .acil-face { max-width: 260vh; }
+  .acil-hint { margin-top: 18px; }
+  .is-acil .shield-unlock { min-height: 48px; }
+  .acil-rotate { width: 48px; height: 48px; }
+  .is-acil .shield-confirm { top: 50%; bottom: auto; translate: 0 -50%; padding-top: 20px; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acil-face { animation: none; }
+  .segments, .segments path, .segments path.is-on { transition: none; }
+}
+
+/* After a session: the 9:16 share card itself (share-card.js), one line, "Paylaş" and two quiet links. */
+.focus-screen.focus-done {
+  position: relative; gap: 14px; justify-content: flex-end; background: #16141d;
+  padding-top: calc(var(--safe-top) + 16px); padding-bottom: calc(var(--safe-bottom) + 12px);
+}
+.focus-done .done-card { flex: 0 1 auto; min-height: 0; margin: auto; aspect-ratio: 9 / 16; width: min(100%, 380px, calc((100dvh - var(--safe-top) - var(--safe-bottom) - 240px) * .5625)); border-radius: 24px; background: #000; }
+.done-fly { position: fixed; z-index: 2; pointer-events: none; }
+.done-line { margin: 0; max-width: 34ch; text-align: center; text-wrap: balance; font-size: 1rem; line-height: 1.4; color: #d6d2e2; }
+.done-actions { display: grid; gap: 6px; width: 100%; max-width: 440px; }
+.done-actions .primary { background: var(--lime); color: var(--lime-ink); }
+.done-links { display: flex; justify-content: center; gap: 12px; }
+.done-link { min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; border: 0; background: none; color: #fff; font: 600 1rem var(--sans); text-decoration: none; cursor: pointer; }
+.done-error { margin: 0; text-align: center; font-size: .95rem; color: #ffb4a3; }
+.done-error:empty { display: none; }
+
+/* Home on the narrowest phones (320 px: first iPhone SE, zoomed display): nothing runs past the edge. */
+.hero-cta { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 359px) {
+  .station-top .random-button { gap: 10px; padding-right: 14px; }
+  .station-top .random-button .tape-play { width: 40px; height: 40px; }
+  .station-top .random-button strong { font-size: .94rem; white-space: normal; text-wrap: balance; }
+  .hero-question { font-size: 19px; }
+  .is-acil .shield-unlock { text-wrap: balance; }
+}

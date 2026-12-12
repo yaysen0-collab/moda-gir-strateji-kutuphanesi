@@ -1,5 +1,6 @@
 // The strategy library and the original articles (content/*.json), read-only.
-// In English, the text fields come from content/en/*.json (matched by id) over the Turkish file.
+// In English and Spanish, the text fields come from content/{en,es}/*.json (matched by id) over the
+// Turkish file; text missing in Spanish is shown in English.
 // The bundled files are the starting point; a newer copy from the site replaces them without an
 // App Store update (remote-content.js, refreshContent below). Every document from the cache or
 // the network is checked first, item by item, so bad data can never break a screen.
@@ -7,7 +8,10 @@ import trData from "@content/strategies.json";
 import articleData from "@content/articles.json";
 import enStrategies from "@content/en/strategies.json";
 import enArticles from "@content/en/articles.json";
-import { LOCALE, isEnglish, t } from "./i18n.js";
+import esStrategies from "@content/es/strategies.json";
+import esArticles from "@content/es/articles.json";
+import { LOCALE, pick, t } from "./i18n.js";
+import { getState, setSetting } from "./store.js";
 import { fetchContent, fingerprint, readCache, remoteEnabled, writeCache } from "./remote-content.js";
 
 const isObject = value => value && typeof value === "object" && !Array.isArray(value);
@@ -27,17 +31,20 @@ function overlay(base, over) {
 }
 
 /**
- * Items in the app language. A missing English entry keeps the Turkish one (and says so in dev);
- * an English entry that would make the item invalid is ignored.
+ * Items in the app language: each translation file in turn (TEXT_LANGS) is laid over the Turkish item.
+ * A missing entry keeps the layer below (and says so in dev); one that would make the item invalid is ignored.
  */
-function localize(items, texts, valid) {
-  if (!isEnglish) return items;
-  return items.map(item => {
-    if (!texts?.[item.id] && import.meta.env.DEV) console.warn(`[i18n] no English content for ${item.id}`);
-    const merged = overlay(item, texts?.[item.id]);
-    return valid(merged) ? merged : item;
-  });
+function localize(items, files, key, valid) {
+  return TEXT_LANGS.reduce((list, code) => {
+    const texts = files[`${code}/${key}`][key];
+    return list.map(item => {
+      if (!texts?.[item.id] && import.meta.env.DEV) console.warn(`[i18n] no ${code} content for ${item.id}`);
+      const merged = overlay(item, texts?.[item.id]);
+      return valid(merged) ? merged : item;
+    });
+  }, items);
 }
+const TEXT_LANGS = pick({ tr: [], en: ["en"], es: ["en", "es"] });
 
 // Sounds the app no longer has (library, lo-fi): content naming one plays rain instead.
 const RETIRED_SOUNDS = { library: "rain", lofi: "rain" };
@@ -102,8 +109,6 @@ export function normalize(value) {
 }
 
 // Editorial kinds. An older "kitap" (book note) entry in downloaded content is shown as an article.
-export const ARTICLE_KINDS = { hikaye: t("Hikâye"), makale: t("Makale") };
-const LEGACY_KINDS = { kitap: "makale" };
 
 // ---------------------------------------------------------------- checks (bundle, cache and network alike)
 // The same rules as icerik-aktar.py, kept to what the screens rely on. A strategy or article that
@@ -139,7 +144,7 @@ function validStrategy(s) {
 }
 
 function validArticle(a) {
-  return isObject(a) && str(a.id) && SLUG.test(a.slug) && (Object.hasOwn(ARTICLE_KINDS, a.kind) || Object.hasOwn(LEGACY_KINDS, a.kind)) && str(a.title)
+  return isObject(a) && str(a.id) && SLUG.test(a.slug) && str(a.title)
     && text(a.summary) && num(a.minutes) && optText(a.person) && optText(a.role) && optColor(a.accentColor) && source(a.source)
     && optText(a.relatedStrategy) && Array.isArray(a.sections) && a.sections.every(x => isObject(x) && text(x.heading) && text(x.body))
     && (a.try == null || (isObject(a.try) && str(a.try.title) && text(a.try.body) && Array.isArray(a.try.actions) && a.try.actions.every(action)));
@@ -152,8 +157,13 @@ const CHECKS = {
   "tr/articles": listDoc("articles"),
   "en/strategies": textsDoc("strategies"),
   "en/articles": textsDoc("articles"),
+  "es/strategies": textsDoc("strategies"),
+  "es/articles": textsDoc("articles"),
 };
-const BUNDLED = { "tr/strategies": trData, "tr/articles": articleData, "en/strategies": enStrategies, "en/articles": enArticles };
+const BUNDLED = {
+  "tr/strategies": trData, "tr/articles": articleData, "en/strategies": enStrategies, "en/articles": enArticles,
+  "es/strategies": esStrategies, "es/articles": esArticles,
+};
 
 /** Valid items only, the first of any repeated id or slug kept. */
 function usable(items, valid) {
@@ -178,7 +188,7 @@ export let articles = [];
 export let articleBySlug = new Map();
 
 function build(files) {
-  const nextStrategies = localize(usable(files["tr/strategies"].strategies, validStrategy), files["en/strategies"].strategies, validStrategy)
+  const nextStrategies = localize(usable(files["tr/strategies"].strategies, validStrategy), files, "strategies", validStrategy)
     .map(item => ({
       ...item,
       steps: currentSounds(item.steps),
@@ -190,8 +200,8 @@ function build(files) {
     }));
   if (!nextStrategies.length) throw new Error("no strategies");
   // "hidden": true olan içerik gösterilmez (content/articles.json).
-  const nextArticles = localize(usable(files["tr/articles"].articles.filter(item => !item?.hidden), validArticle), files["en/articles"].articles, validArticle)
-    .map(item => ({ ...item, kind: LEGACY_KINDS[item.kind] ?? item.kind, coverUrl: photoUrlOf(item) }));
+  const nextArticles = localize(usable(files["tr/articles"].articles.filter(item => !item?.hidden), validArticle), files, "articles", validArticle)
+    .map(item => ({ ...item, coverUrl: photoUrlOf(item) }));
   strategies = nextStrategies;
   bySlug = new Map(strategies.map(item => [item.slug, item]));
   byId = new Map(strategies.map(item => [item.id, item]));
@@ -222,7 +232,7 @@ export function refreshContent({ force = false } = {}) {
   if (checking) return checking;
   if (!force && Date.now() - checkedAt < RECHECK_MS) return Promise.resolve(false);
   checkedAt = Date.now();
-  const names = isEnglish ? Object.keys(BUNDLED) : ["tr/strategies", "tr/articles"];
+  const names = ["tr", ...TEXT_LANGS].flatMap(code => [`${code}/strategies`, `${code}/articles`]);
   checking = Promise.all(names.map(async name => {
     const data = await fetchContent(name, CHECKS[name]);
     if (!data || fingerprint(data) === fingerprint(current[name])) return null;
@@ -247,9 +257,11 @@ export function refreshContent({ force = false } = {}) {
   return checking;
 }
 
-const FILLER = new Set(isEnglish
-  ? ["a", "an", "the", "to", "for", "how", "what", "i", "want", "me", "my", "do", "can", "more", "and", "but", "is"]
-  : ["bir", "icin", "daha", "nasil", "ne", "istiyorum", "bana", "mi", "ama"]);
+const FILLER = new Set(pick({
+  en: ["a", "an", "the", "to", "for", "how", "what", "i", "want", "me", "my", "do", "can", "more", "and", "but", "is"],
+  es: ["un", "una", "el", "la", "los", "las", "de", "del", "para", "por", "como", "que", "quiero", "me", "mi", "y", "pero", "mas"],
+  tr: ["bir", "icin", "daha", "nasil", "ne", "istiyorum", "bana", "mi", "ama"],
+}));
 
 export function search(query, category) {
   const terms = (normalize(query).match(/[\p{L}\p{N}]+/gu) || []).filter(term => !FILLER.has(term));
@@ -276,13 +288,15 @@ export function strategyOfDay(date = new Date()) {
   return strategies[day % strategies.length];
 }
 
-let lastRandom = null;
-
-/** A random strategy, never the same one twice in a row (when there is a choice). Home and Stratejiler share it. */
+/**
+ * A random strategy that was not among the last picks (half the library), so each tap brings a new one.
+ * The picks are saved: the widget usually starts the app from scratch. Home, Stratejiler and the widget share it.
+ */
 export function randomStrategy() {
-  const pool = strategies.length > 1 ? strategies.filter(s => s.slug !== lastRandom) : strategies;
+  const recent = getState().settings.recentRandom.slice(0, Math.floor(strategies.length / 2));
+  const pool = strategies.filter(s => !recent.includes(s.slug));
   const pick = pool[Math.floor(Math.random() * pool.length)];
-  lastRandom = pick?.slug ?? null;
+  if (pick) setSetting("recentRandom", [pick.slug, ...recent]);
   return pick;
 }
 
