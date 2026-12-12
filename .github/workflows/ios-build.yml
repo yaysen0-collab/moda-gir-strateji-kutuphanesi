@@ -343,8 +343,8 @@ jobs:
   watch:
     name: Apple Watch preview
     if: ${{ inputs.watch_onizleme == true }}
-    runs-on: macos-15
-    timeout-minutes: 45
+    runs-on: macos-15-intel
+    timeout-minutes: 75
 
     steps:
       - name: Checkout
