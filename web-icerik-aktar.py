@@ -225,7 +225,7 @@ def decorate(html, nested=False, current=""):
     html = re.sub(r'<a [^>]*class="header-acil"[\s\S]*?</a>', '', html)
     key = TIMER_COPY['en' if english else 'tr']
     if current not in ('odak.html', 'en/focus.html'):
-        link = f'<a href="{prefix}{key["path"]}" class="header-acil">{SIREN}<span>{key["key"]}</span></a>'
+        link = f'<a href="{prefix}{key["path"]}" class="header-acil">{SIREN}<span>{key["key"]}<small>{key["key_small"]}</small></span></a>'
         html = re.sub(r'(<a class="action header-cta"[\s\S]*?</a>)', lambda m: m.group(1) + link, html, count=1)
     # Alt bilgi, ilk bağlantı sütunu: odak sayacı. Yalnızca ana sayfalarda: strateji ve hikâyelere eklenirse
     # yayin-seo.mjs hepsini "bugün güncellendi" sayar.
