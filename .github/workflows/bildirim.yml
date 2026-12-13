@@ -21,8 +21,6 @@ on:
 permissions:
   contents: read
 
-concurrency: bildirim
-
 jobs:
   gonder:
     runs-on: ubuntu-latest

@@ -8,6 +8,7 @@ import { getState, setSetting, update } from "./store.js";
 import { platform } from "./device.js";
 import { t } from "./i18n.js";
 import { randomStrategy } from "./content.js";
+import { currentPath } from "./nav.js";
 
 const FocusMode = registerPlugin("FocusMode", {
   web: () => ({ getStatus: async () => ({ platform: "web" }) }),
@@ -188,7 +189,9 @@ export async function connectSilence(app) {
   const onForeground = async () => {
     const minutes = await focusFilterRequest();
     if (minutes) app.startFocus(minutes);
-    else app.render({ keepScroll: true });
+    // Only the home screen shows things that may have changed meanwhile (Do Not Disturb, the session). Every other
+    // screen stays as it was left: a redraw would drop a finished session's card, a chosen time, the gaze or the tape.
+    else if (currentPath() === "/") app.render({ keepScroll: true });
   };
   App.addListener("resume", onForeground);
 
