@@ -416,7 +416,10 @@ jobs:
             ID=$(xcrun simctl create "saat-$size" "$TYPE" "$RUNTIME")
             xcrun simctl bootstatus "$ID" -b > /dev/null
             xcrun simctl install "$ID" "$WATCH_APP"
-            for shot in "ana tr" "sayac tr" "acil tr" "durakladi tr" "cikis tr" "cikis es" "bitti tr"; do
+            SHOTS=("ana tr" "sayac tr" "acil tr" "durakladi tr" "cikis tr" "cikis es" "bitti tr")
+            # 46 mm (416 x 496) is also the App Store's size: every screen in every language.
+            if [ "$size" = 46mm ]; then SHOTS=({ana,sayac,acil,durakladi,cikis,bitti}" "{tr,en,es}); fi
+            for shot in "${SHOTS[@]}"; do
               set -- $shot
               xcrun simctl launch --terminate-running-process "$ID" com.modagir.app.watchkitapp -ekran "$1" "$2"
               sleep 6
