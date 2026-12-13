@@ -45,7 +45,7 @@
 1. **"Neden + nasıl + şimdi" tek akışta.** Rakipler ya araç (sayaç, engelleyici, ses) ya içerik (meditasyon) verir; Moda Gir her stratejiyi bilimsel gerekçesiyle anlatıp aynı ekranda uygulatıyor (Keşfet → Anla → Kendine Uyarla → Dene).
 2. **Türkçe, yerli ve kaynaklı içerik.** Türkiye'de odak kategorisinde özgün Türkçe, kaynak gösteren bir kütüphane neredeyse yok.
 3. **Özgün söyleşiler (Özgün İçerikler).** Gerçek isimlerin odak alışkanlıkları; Headspace'in ünlü anlatıcılarına karşı yerel ve samimi bir karşılık, paylaşılabilir içerik.
-4. **Gizlilik.** Hesap yok, veri toplanmıyor; App Store'da "Veri Toplanmıyor" etiketi güven ve dönüşüm avantajı.
+4. **Gizlilik.** Hesap, reklam ve izleme yok. (1.4'ten beri App Store etiketi "Veri Toplanmıyor" değil: bildirim anahtarı bildirilir.)
 5. **Akılda kalan kimlik.** 3B kaset metaforu (kaseti tak / çıkar), ateş-yağmur sesleri; Forest'ın ağacı gibi markaya sahiplik veren bir ritüel.
 
 **Zayıf yanlar / risk:** Engelleme yok (Opal'ın gücü), sosyal/oyunlaştırma yok (Forest'ın tutundurma motoru), iPhone'da Rahatsız Etme tek dokunuş değil (kestirme kurulumu gerekiyor).
@@ -102,13 +102,13 @@ Uygulama veri toplamadığı için bu metrikler **anonim ve isteğe bağlı** yo
 - [ ] **Gizlilik Politikası URL'si:** `https://modagir.app/gizlilik` (KVKK aydınlatma metnini de içerir; yayında, açıldığı doğrulandı).
 - [ ] **Destek URL'si** (zorunlu): `https://modagir.app/iletisim`; e-posta: `iletisim@modagir.app`.
 - [ ] **Kullanım koşulları:** Apple'ın standart EULA'sı yeterli; ek olarak `https://modagir.app/kullanim-kosullari` (uygulamada Hakkında › Yasal metinler).
-- [ ] **App Privacy (gizlilik etiketi):** "Data Not Collected" — uygulama hiçbir veri toplamaz; `PrivacyInfo.xcprivacy` Xcode hedefinde (Resources) ekli.
-- [ ] **Uygulama Gizliliği:** "Veri toplamıyoruz" (Data Not Collected). Geri bildirim kullanıcının kendi e-posta uygulamasından gittiği için toplanan veri sayılmaz. `FEEDBACK_ENDPOINT` açarsan "Kullanıcı İçeriği › Müşteri Desteği" ve "E-posta Adresi" eklemen gerekir.
+- [ ] **App Privacy (gizlilik etiketi), 1.4'ten beri:** Identifiers › **Device ID** (bildirim anahtarı, Firebase Cloud Messaging); amaç App Functionality, kimliğe bağlı değil, tracking yok › **Publish**. `PrivacyInfo.xcprivacy` ile aynı olmalı. (1.3'e kadar "Data Not Collected" idi.)
+- [ ] **Uygulama Gizliliği, diğer veriler:** Geri bildirim kullanıcının kendi e-posta uygulamasından gittiği için toplanan veri sayılmaz. `FEEDBACK_ENDPOINT` açarsan "Kullanıcı İçeriği › Müşteri Desteği" ve "E-posta Adresi" eklemen gerekir.
 - [ ] Yaş derecelendirmesi anketi (beklenen: 4+).
 - [ ] İhracat uyumluluğu: Info.plist'te `ITSAppUsesNonExemptEncryption = NO` olduğu için soru sorulmamalı.
 - [ ] Ekran görüntüleri: 6.9" (1320×2868) ve 6.5" (1284×2778) iPhone; öneri sırası: ana ekran (kaset), bir strateji (başlık + Keşfet), Dene (odak sayacı), hareket kaseti, Özgün İçerikler, göl manzarası odak noktası.
 - [ ] Açıklama, alt başlık (ör. "Odaklanma & Başlama İstasyonu"), anahtar kelimeler (odak, odaklanma, verimlilik, pomodoro, erteleme, çalışma, ders, rahatsız etme).
-- [ ] **İnceleme notu (Review Notes):** Hesap/giriş yok. Rahatsız Etme: iOS buna API sunmadığı için kullanıcı isteğe bağlı bir Kestirme kurar ya da Denetim Merkezi'nden açar; uygulama yalnızca rehberlik eder. Bildirim izni yalnızca odak oturumu bitince haber vermek için.
+- [ ] **İnceleme notu (Review Notes):** Hesap/giriş yok. Rahatsız Etme: iOS buna API sunmadığı için kullanıcı isteğe bağlı bir Kestirme kurar ya da Denetim Merkezi'nden açar; uygulama yalnızca rehberlik eder. Bildirim izni odak oturumu bitince haber vermek, günlük hatırlatıcı ve (kullanıcı açarsa) yeni strateji bildirimleri için.
 - [ ] TestFlight: önce iç test, sonra 405 kişilik dış test grubu (dış test ilk derlemede kısa bir Beta incelemesinden geçer). TestFlight "Test Bilgileri"ne geri bildirim e-postasını yaz.
 
 ### İnceleme kuralları açısından durum

@@ -813,9 +813,9 @@ def add_hero_timer(html, lang):
 # ---------------------------------------------------------------- gizlilik ve çerez politikası (gizlilik.html, en/privacy.html)
 # Uygulama bölümü uygulamanın kendi politikasından (app/src/app-info.js PRIVACY_POLICY) okunur, böylece
 # iki metin ayrışmaz. "Web Sitesi ve Çerez Tercihleri" bölümü yalnızca modagir.app için geçerlidir.
-PRIVACY_UPDATED = {'tr': '12 Aralık 2026', 'en': '12 December 2026'}
+PRIVACY_UPDATED = {'tr': '12 Aralık 2026', 'en': '12 December 2026', 'es': '13 de diciembre de 2026'}
 TERMS_UPDATED = {'tr': '21 Kasım 2026', 'en': '21 November 2026'}  # kullanım koşulları ayrı güncellenir
-CONTROLLER = {'place_tr': 'Adapazarı / Sakarya, Türkiye', 'place_en': 'Adapazarı, Sakarya, Türkiye'}
+CONTROLLER = {'place_tr': 'Adapazarı / Sakarya, Türkiye', 'place_en': 'Adapazarı, Sakarya, Türkiye', 'place_es': 'Adapazarı, Sakarya, Turquía'}
 
 PRIVACY = {
     'tr': {
@@ -948,6 +948,101 @@ def app_privacy_items():
         raise SystemExit('app/src/app-info.js PRIVACY_POLICY okunamadı')
     return [(t, b) for t, b in pairs if not t.startswith('Web sitesi')]
 
+# ---------------------------------------------------------------- İspanyolca (es/privacidad.html, es/contacto.html)
+# App Store'un İspanyolca sayfasındaki ve uygulamadaki gizlilik / destek bağlantıları için; sitenin kendisi İspanyolca
+# değil, bu yüzden menü yok. site.js yüklenmez: bu sayfalarda çerez bildirimi ve ziyaret istatistiği hiç çalışmaz.
+PRIVACY['es'] = {
+    'title': 'Política de privacidad · Taped In', 'h1': 'Política de privacidad',
+    'eyebrow': 'Taped In · Privacidad', 'updated': 'Última actualización',
+    'intro': 'Cómo tratan los datos personales la app Taped In para iOS y el sitio modagir.app, incluida la información que exigen la ley turca de protección de datos personales (KVKK) y el RGPD.',
+    'controller_title': 'Responsable de los datos',
+    'controller': 'El responsable de los datos es Taped In ({tr_name}). Dirección: {place}. Correo: {email}.',
+    'summary_title': 'En resumen',
+    'summary': 'La app Taped In no necesita cuenta y no recopila nada que te identifique; solo si activas los avisos de nuevas estrategias se usa una clave de notificaciones aleatoria. En el sitio modagir.app solo se tratan los datos limitados de la tabla de abajo, con los fines indicados. El sitio no usa cookies, no muestra anuncios y no vende datos.',
+    'web_title': 'Sitio web y preferencias de cookies', 'web_id': 'sitio-web-y-cookies',
+    'web_items': [
+        ('Umami Analytics (solo con tu consentimiento)', 'Solo si eliges “Accept” (Aceptar) en el aviso de cookies de las páginas en inglés o “Kabul Et” en las páginas en turco usamos Umami Analytics para tener estadísticas de visitas anónimas y mejorar el sitio. Umami no usa cookies ni crea un perfil tuyo: registra información agregada, como la página visitada, el sitio de procedencia, el navegador, el sistema operativo, el tipo de dispositivo, el tamaño de pantalla, el idioma y el país; tu dirección IP no se guarda. En las páginas en español no se carga.'),
+        ('Si lo rechazas', 'Si rechazas o no eliges nada, Umami no se carga y no se envía ninguna solicitud de medición. No necesitas dar tu consentimiento para usar el sitio.'),
+        ('Cambiar tu elección', 'Tu elección se guarda solo en este navegador. Puedes cambiarla o retirar tu consentimiento en cualquier momento con el enlace “Cookie preferences” al pie de las páginas en inglés.'),
+        ('Fuentes y enlaces', 'Las fuentes y todos los archivos del sitio se sirven desde modagir.app; abrir una página no envía solicitudes a servidores de terceros. Los iconos de redes sociales son enlaces simples: no se envían datos a Instagram, YouTube ni TikTok si no los tocas.'),
+    ],
+    'data_title': 'Datos personales que tratamos, fines y bases legales', 'data_id': 'datos-personales',
+    'data_head': ('Actividad', 'Datos', 'Fin', 'Base legal', 'Destinatario', 'Conservación'),
+    'data_rows': [
+        ('Boletín', 'Correo electrónico; página e idioma del registro', 'Enviar el boletín de Moda Gir', 'Consentimiento (RGPD art. 6.1.a; KVKK art. 5/1)', 'Google LLC (Google Sheets, EE. UU.)', 'Hasta que te des de baja o retires el consentimiento'),
+        ('Estadísticas de visitas', 'Datos de uso agregados que no te identifican (página, procedencia, navegador, tipo de dispositivo, idioma, país)', 'Mejorar el sitio', 'Consentimiento (RGPD art. 6.1.a; KVKK art. 5/1)', 'Umami Software, Inc. (Umami Cloud, EE. UU.)', 'Se conservan de forma agregada y anónima'),
+        ('Contacto', 'Nombre, correo electrónico, mensaje', 'Responder a tus preguntas y solicitudes', 'Interés legítimo (RGPD art. 6.1.f; KVKK art. 5/2-e, f)', 'Porkbun LLC (reenvío de correo, EE. UU.); Google LLC (Gmail, EE. UU.)', '1 año después de resolver tu solicitud'),
+        ('Avisos de nuevas estrategias (app para iOS, si los activas)', 'Clave de notificaciones aleatoria, idioma elegido', 'Avisarte cuando se añade una estrategia', 'Consentimiento (RGPD art. 6.1.a; KVKK art. 5/1)', 'Google LLC (Firebase Cloud Messaging, EE. UU.); Apple Inc. (EE. UU.)', 'Hasta que desactives los avisos'),
+        ('Alojamiento', 'Dirección IP, información del navegador, hora de la solicitud (registros del servidor)', 'Servir el sitio de forma segura y fiable', 'Interés legítimo (RGPD art. 6.1.f; KVKK art. 5/2-f)', 'Google LLC (Firebase Hosting, EE. UU.)', 'Durante el plazo de conservación de registros del proveedor'),
+    ],
+    'method': 'Los datos se recogen por medios electrónicos cuando rellenas los formularios del boletín o de contacto, y de forma automática cuando visitas el sitio.',
+    'transfer_title': 'Transferencias internacionales', 'transfer_id': 'transferencias-internacionales',
+    'transfer': 'Los servidores de los proveedores de abajo están fuera de Turquía, así que tus datos personales se transfieren al extranjero, limitados a los fines de la tabla. Para el boletín y las estadísticas de visitas, la transferencia se basa en el consentimiento que das en la casilla del boletín y en el aviso de cookies (KVKK art. 9; RGPD art. 49.1.a cuando corresponda); puedes retirarlo en cualquier momento y la transferencia se detiene. Las transferencias para alojar el sitio y para los correos de contacto son necesarias para prestar el servicio y responder a tu solicitud.',
+    'transfer_head': ('Destinatario', 'País', 'Servicio', 'Datos transferidos', 'Base'),
+    'transfer_rows': [
+        ('Google LLC', 'EE. UU.', 'Google Sheets · lista del boletín', 'Correo electrónico; página e idioma del registro', 'Consentimiento (casilla del boletín)'),
+        ('Umami Software, Inc.', 'EE. UU.', 'Umami Cloud · estadísticas de visitas', 'Datos de uso que no te identifican', 'Consentimiento (aceptar el aviso de cookies)'),
+        ('Google LLC; Apple Inc.', 'EE. UU.', 'Firebase Cloud Messaging y servicio de notificaciones de Apple · avisos de nuevas estrategias', 'Clave de notificaciones aleatoria, idioma elegido', 'Consentimiento (activar los avisos en la app)'),
+        ('Google LLC', 'EE. UU.', 'Firebase Hosting · alojamiento del sitio', 'Dirección IP, información del navegador, hora de la solicitud', 'Prestación del servicio'),
+        ('Porkbun LLC', 'EE. UU.', 'Dominio y reenvío de correo de iletisim@modagir.app', 'Nombre, correo electrónico, mensaje', 'Responder a tu solicitud'),
+        ('Google LLC', 'EE. UU.', 'Gmail · buzón que recibe los correos de iletisim@modagir.app', 'Nombre, correo electrónico, mensaje', 'Responder a tu solicitud'),
+    ],
+    'rights_title': 'Tus derechos',
+    'rights': ['Acceder a los datos personales que tenemos sobre ti', 'Pedir que se corrijan los datos inexactos o incompletos', 'Pedir que se eliminen tus datos', 'Limitar el tratamiento u oponerte a él', 'Retirar tu consentimiento en cualquier momento, sin que afecte al tratamiento anterior', 'Recibir tus datos en un formato portátil', 'Saber a quién se han transferido tus datos', 'Presentar una reclamación ante una autoridad de control (en Turquía, la Junta de Protección de Datos Personales; en la UE, la autoridad de protección de datos de tu país)'],
+    'apply': 'Envía tus solicitudes a {email}. Respondemos gratis y en un plazo máximo de 30 días.',
+    'tech_title': 'Tecnologías que usamos (política de cookies)', 'tech_id': 'cookies',
+    'tech_note': 'modagir.app no usa cookies. Estos son los datos de almacenamiento local y los servicios que usa el sitio.',
+    'tech_head': ('Nombre', 'Tipo', 'Fin', 'Duración', 'Proveedor'),
+    'tech_rows': [
+        ('modagir:cerez-izni', 'Almacenamiento local · necesario', 'Recordar tu elección sobre cookies (aceptar / rechazar)', 'Hasta que lo borres', 'Moda Gir'),
+        ('umami.disabled', 'Almacenamiento local · necesario', 'Mantener la medición apagada si la rechazas', 'Hasta que lo borres', 'Moda Gir'),
+        ('modagir:odak', 'Almacenamiento local · necesario', 'Mantener el temporizador en marcha al recargar la página (solo la hora de inicio)', 'Hasta que termines el temporizador', 'Moda Gir'),
+        ('Umami Analytics', 'Estadísticas · solo con consentimiento', 'Estadísticas de visitas anónimas', 'No usa cookies', 'Umami Software'),
+        ('Registros del servidor', 'Alojamiento · necesario', 'Servir el sitio de forma segura', 'Plazo del proveedor', 'Google (Firebase Hosting)'),
+    ],
+    'app_title': 'App móvil (iOS)', 'contact_title': 'Contacto', 'contact_text': 'Para preguntas, solicitudes y eliminación de datos:',
+    'path': 'es/privacidad.html', 'other': 'en/privacy.html',
+    'description': 'Política de privacidad de Taped In: la app no pide cuenta ni usa herramientas de seguimiento; en el sitio web, estadísticas anónimas solo con consentimiento.',
+}
+
+def app_privacy_items_es():
+    """Uygulamadaki gizlilik metninin İspanyolcası: app/src/locales/es.js, tek kaynak."""
+    words = dict(re.findall(r'^  "((?:[^"\\]|\\.)+)": "((?:[^"\\]|\\.)*)",?$', (ROOT/'app/src/locales/es.js').read_text(encoding='utf-8'), re.M))
+    items = app_privacy_items()
+    missing = [x[:40] for pair in items for x in pair if x not in words]
+    if missing:
+        raise SystemExit(f'app/src/locales/es.js: gizlilik metninin çevirisi yok: {missing}')
+    return [(words[a], words[b]) for a, b in items]
+
+def spanish_page(title, description, body, path, other):
+    link = app_link()
+    store = f'<a class="action header-cta" href="{e(link["href"])}" target="_blank" rel="noopener">App Store<span aria-hidden="true">↗</span></a>' if link['external'] else ''
+    return f"""<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(description)}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_LA"><meta property="og:site_name" content="Taped In">
+<link rel="icon" href="../assets/images/moda-gir-icon.png" type="image/png">
+<link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/visual.css"><link rel="stylesheet" href="../assets/css/web-content.css"></head>
+<body class="hero page-es"><a class="skip" href="#icerik">Ir al contenido</a>
+<header id="ust"><div class="wrap header-row"><a class="brand" href="../en.html" aria-label="Taped In, inicio (en inglés)"><span class="brand-mark mode-mark" aria-hidden="true"><span></span><span></span><span></span></span><span><strong>TAPED IN</strong></span></a>
+{store}<div class="language-switch" role="group" aria-label="Idioma"><span aria-current="true" aria-label="Español">ES</span><a href="../{other}" lang="en" hreflang="en" aria-label="English">EN</a></div></div></header>
+<main id="icerik">{body}</main>
+<footer class="footer"><div class="wrap"><div class="footer-bottom"><span>© 2026 Taped In</span><a href="privacidad.html">Privacidad</a><a href="contacto.html">Contacto</a><a href="../en/terms.html" hreflang="en">Términos de uso (en inglés)</a></div></div></footer></body></html>"""
+
+def contact_page_es():
+    email = app_config()[2]
+    item = lambda title, text: f'<div class="policy-block"><h3>{title}</h3><p>{text}</p></div>'
+    body = f"""<section class="about-hero contact-hero" aria-labelledby="contact-title"><div class="wrap page-read">
+<p class="eyebrow">Taped In · Ayuda</p><h1 id="contact-title">Contacto</h1><p>¿Tuviste un problema con la app, tienes una pregunta o quieres sugerir una estrategia? Escríbenos.</p></div></section>
+<section class="section paper policy-section"><div class="wrap page-read">
+<section class="policy-card"><h2>Escríbenos</h2><p>Puedes escribirnos en español, inglés o turco:</p><p><a class="action under" href="mailto:{email}?subject={quote('[Taped In] Ayuda')}">{email}</a></p></section>
+<section class="policy-card"><h2>Para ayudarte mejor</h2>
+{item('Si algo no funciona', 'Cuéntanos qué estabas haciendo, qué modelo de iPhone o iPad usas y la versión de la app (está al final de la pantalla Ayuda e info).')}
+{item('Si quieres eliminar tus datos', 'Tus notas y tu historial están solo en tu dispositivo: al eliminar la app se borran. Para el boletín o los correos que nos enviaste, escríbenos.')}
+</section></div></section>"""
+    return spanish_page('Contacto y ayuda · Taped In', 'Ayuda y contacto de la app Taped In: problemas, preguntas y sugerencias.', body, 'es/contacto.html', 'en/contact.html')
+
 def _table(head, rows, label):
     th = ''.join(f'<th scope="col">{e(h)}</th>' for h in head)
     trs = ''.join('<tr>' + ''.join((f'<th scope="row">{e(c)}</th>' if i == 0 else f'<td data-label="{e(head[i])}">{e(c)}</td>') for i, c in enumerate(r)) + '</tr>' for r in rows)
@@ -957,11 +1052,11 @@ def privacy_page(lang):
     t = PRIVACY[lang]
     prefix = '../' if '/' in t['path'] else ''
     email = app_config()[2]
-    place = CONTROLLER['place_tr' if lang == 'tr' else 'place_en']
+    place = CONTROLLER[f'place_{lang}']
     mail = f'<a href="mailto:{email}">{email}</a>'
     item = lambda title, body: f'<div class="policy-block"><h3>{e(title)}</h3><p>{e(body)}</p></div>'
     card = lambda title, inner, cid='': f'<section class="policy-card"{f" id=\"{cid}\"" if cid else ""}><h2>{title}</h2>{inner}</section>'
-    app_items = app_privacy_items() if lang == 'tr' else PRIVACY_EN_APP
+    app_items = {'tr': app_privacy_items, 'en': lambda: PRIVACY_EN_APP, 'es': app_privacy_items_es}[lang]()
     controller = e(t['controller']).replace('{place}', e(place)).replace('{tr_name}', '<span lang="tr">Moda Gir</span>').replace('{email}', mail)
     apply_text = e(t['apply']).replace('{email}', mail)
     body = f"""<section class="about-hero contact-hero" aria-labelledby="privacy-title"><div class="wrap page-read">
@@ -969,14 +1064,16 @@ def privacy_page(lang):
 <section class="section paper policy-section"><div class="wrap page-read">
 <p class="policy-updated">{t["updated"]}: {PRIVACY_UPDATED[lang]}</p>
 {card(t["controller_title"], f'<p>{controller}</p><div class="policy-block"><h3>{e(t["summary_title"])}</h3><p>{e(t["summary"])}</p></div>')}
-{card(t["web_title"], ''.join(item(a, b) for a, b in t["web_items"]) + f'<button type="button" class="action button policy-cookie-button" data-cookie-prefs>{t["button"]}</button>', t["web_id"])}
+{card(t["web_title"], ''.join(item(a, b) for a, b in t["web_items"]) + (f'<button type="button" class="action button policy-cookie-button" data-cookie-prefs>{t["button"]}</button>' if 'button' in t else ''), t["web_id"])}
 {card(t["data_title"], _table(t["data_head"], t["data_rows"], t["data_title"]) + f'<p>{e(t["method"])}</p>', t["data_id"])}
-{card(t["transfer_title"], f'<p>{e(t["transfer"])}</p>' + _table(t["transfer_head"], t["transfer_rows"], t["transfer_title"]), 'yurt-disi-aktarim' if lang == 'tr' else 'international-transfers')}
+{card(t["transfer_title"], f'<p>{e(t["transfer"])}</p>' + _table(t["transfer_head"], t["transfer_rows"], t["transfer_title"]), t.get('transfer_id') or ('yurt-disi-aktarim' if lang == 'tr' else 'international-transfers'))}
 {card(t["rights_title"], '<ul class="policy-list">' + ''.join(f'<li>{e(r)}</li>' for r in t["rights"]) + f'</ul><p>{apply_text}</p>')}
 {card(t["tech_title"], f'<p>{e(t["tech_note"])}</p>' + _table(t["tech_head"], t["tech_rows"], t["tech_title"]), t["tech_id"])}
 {card(t["app_title"], ''.join(item(a, b) for a, b in app_items))}
 {card(t["contact_title"], f'<p>{t["contact_text"]} {mail}</p>')}
 </div></section>"""
+    if lang == 'es':
+        return spanish_page(t['title'], t['description'], body, t['path'], t['other'])
     return web.page(lang, t['title'], t['description'], body, prefix=prefix, current=t['path'], alternate=t['other'])
 
 # ---------------------------------------------------------------- kullanım koşulları (kullanim-kosullari.html, en/terms.html)
@@ -1183,6 +1280,8 @@ def pages():
     output['en/contact.html']=contact_page('en')
     output['gizlilik.html']=privacy_page('tr')
     output['en/privacy.html']=privacy_page('en')
+    output['es/privacidad.html']=privacy_page('es')
+    output['es/contacto.html']=contact_page_es()
     output['kullanim-kosullari.html']=terms_page('tr')
     output['en/terms.html']=terms_page('en')
     # Ana sayfadaki özgün içerik listesi; id, yeniden üretimde bölümü bulup yenilemek için.
@@ -1236,7 +1335,7 @@ def pages():
                 original=f'<h3><a href="stratejiler/{strategy["slug"]}.html">{e(strategy["title"])}</a></h3>'
                 html=html.replace(original,f'<h3><a href="stratejiler/{strategy["slug"]}.html">{short_titles[strategy["slug"]]}</a></h3>')
         output[path] = html
-    return {p:decorate(h,'/' in p,p) for p,h in output.items()}
+    return {p:h if p.startswith('es/') else decorate(h,'/' in p,p) for p,h in output.items()}
 
 if __name__=='__main__':
     write_covers(load()[0])

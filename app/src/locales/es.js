@@ -28,7 +28,7 @@ export default {
   "Çocuklar": "Menores",
   "Moda Gir çocuklara yönelik değildir ve kimseden bilerek kişisel veri toplamaz.": "Taped In no está dirigida a menores y no recopila a sabiendas datos personales de nadie.",
   "Web sitesi ve çerez tercihleri": "Sitio web y preferencias de cookies",
-  "Bu politika iOS uygulaması içindir; uygulamada hiçbir analiz ya da izleme aracı kullanılmaz. modagir.app web sitesinde ise yalnızca çerez bildiriminde “Kabul Et” dersen Umami Analytics ile anonim, çerezsiz ziyaret istatistiği tutulur. Ayrıntılar ve KVKK aydınlatma metni: modagir.app/gizlilik": "Esta política es para la app de iOS, que no usa herramientas de análisis ni de seguimiento. En el sitio modagir.app se recopilan estadísticas de visitas anónimas y sin cookies con Umami Analytics solo si aceptas el aviso de cookies. Los detalles y el aviso KVKK (protección de datos de Turquía), en inglés: modagir.app/en/privacy",
+  "Bu politika iOS uygulaması içindir; uygulamada hiçbir analiz ya da izleme aracı kullanılmaz. modagir.app web sitesinde ise yalnızca çerez bildiriminde “Kabul Et” dersen Umami Analytics ile anonim, çerezsiz ziyaret istatistiği tutulur. Ayrıntılar ve KVKK aydınlatma metni: modagir.app/gizlilik": "Esta política es para la app de iOS, que no usa herramientas de análisis ni de seguimiento. En el sitio modagir.app se recopilan estadísticas de visitas anónimas y sin cookies con Umami Analytics solo si aceptas el aviso de cookies. Los detalles y el aviso KVKK (protección de datos de Turquía): modagir.app/es/privacidad",
   "İletişim": "Contacto",
   "Veri sorumlusu: Moda Gir, Adapazarı / Sakarya. Sorular ve silme talepleri için: {email}": "Responsable de los datos: Taped In (Moda Gir), Adapazarı / Sakarya, Turquía. Para preguntas y solicitudes de eliminación: {email}",
 
@@ -117,7 +117,7 @@ export default {
   "[Moda Gir] Destek": "[Taped In] Ayuda",
   "Gizlilik Politikası": "Política de privacidad",
   "Yasal metinler": "Textos legales",
-  "Gizlilik politikası, KVKK aydınlatma metni ve kullanım koşullarının güncel tam metinleri web sitemizde.": "Los textos completos y actualizados de la política de privacidad, el aviso KVKK y los términos de uso están en nuestro sitio web (en inglés).",
+  "Gizlilik politikası, KVKK aydınlatma metni ve kullanım koşullarının güncel tam metinleri web sitemizde.": "Los textos completos y actualizados de la política de privacidad, el aviso KVKK y los términos de uso están en nuestro sitio web (los términos, en inglés).",
   "Gizlilik Politikası ve KVKK ↗": "Privacidad y KVKK ↗",
   "Kullanım Koşulları ↗": "Términos de uso ↗",
   "Sürüm {v}": "Versión {v}",

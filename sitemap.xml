@@ -307,6 +307,7 @@
     <lastmod>2026-11-21</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/iletisim"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://modagir.app/es/contacto"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/iletisim"/>
   </url>
   <url>
@@ -314,6 +315,7 @@
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/contact"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/iletisim"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://modagir.app/es/contacto"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/iletisim"/>
   </url>
   <url>
@@ -321,6 +323,7 @@
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/gizlilik"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://modagir.app/es/privacidad"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/gizlilik"/>
   </url>
   <url>
@@ -328,7 +331,24 @@
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/gizlilik"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://modagir.app/es/privacidad"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/gizlilik"/>
+  </url>
+  <url>
+    <loc>https://modagir.app/es/privacidad</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://modagir.app/es/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/gizlilik"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/gizlilik"/>
+  </url>
+  <url>
+    <loc>https://modagir.app/es/contacto</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://modagir.app/es/contacto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/iletisim"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/iletisim"/>
   </url>
   <url>
     <loc>https://modagir.app/kullanim-kosullari</loc>

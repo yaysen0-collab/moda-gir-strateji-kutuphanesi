@@ -44,3 +44,6 @@ app/founder/
 
 # Ritim egzersizi derlemesinin ara dosyaları (web-ritim/derle.mjs)
 web-ritim/.icerik/
+
+# Paylaşım videoları (büyük; yerelde kalır, repoya girmez)
+paylasim-kartlari/video/
