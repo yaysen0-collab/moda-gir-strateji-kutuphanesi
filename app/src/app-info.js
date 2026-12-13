@@ -18,8 +18,8 @@ export const APP_STORE_URL = "https://apps.apple.com/app/id6837970093";
 export const APP_WAITLIST_URL = "";
 
 // Web'deki tam metinler (App Store Connect'teki gizlilik politikası URL'si de bu adres).
-// English: the site's /en pages (en/privacy.html, en/terms.html).
-export const PRIVACY_URL = lang === "tr" ? "https://modagir.app/gizlilik" : "https://modagir.app/en/privacy";
+// English: the site's /en pages (en/privacy.html, en/terms.html). Spanish: es/privacidad.html; the terms are in English.
+export const PRIVACY_URL = `https://modagir.app/${{ tr: "gizlilik", es: "es/privacidad" }[lang] ?? "en/privacy"}`;
 export const TERMS_URL = lang === "tr" ? "https://modagir.app/kullanim-kosullari" : "https://modagir.app/en/terms";
 
 export const TAGLINE = t("Odaklanma & Başlama İstasyonu");

@@ -41,6 +41,9 @@ const absolute = path => new URL(path, base).href;
 // Firebase Hosting cleanUrls: /stratejiler/x (no .html), the address the visitor actually lands on.
 const canonical = path => absolute(path === "index.html" ? "./" : path.replace(/\.html$/, ""));
 const isEnglish = path => path === "en.html" || path.startsWith("en/");
+// Yalnızca iki İspanyolca sayfa var (App Store'un İspanyolca sayfası için): Türkçe karşılıklarıyla.
+const SPANISH = { "es/privacidad.html": "gizlilik.html", "es/contacto.html": "iletisim.html" };
+const langOf = path => SPANISH[path] ? "es" : isEnglish(path) ? "en" : "tr";
 // Aynı sayfanın iki dildeki karşılığı (yalnızca çevirisi olan sayfalar).
 const PAIRS = { "index.html": "en.html", "hakkimizda.html": "en/about.html", "iletisim.html": "en/contact.html", "odak.html": "en/focus.html", "gizlilik.html": "en/privacy.html", "kullanim-kosullari.html": "en/terms.html" };
 // Strategy and story pages pair by slug: stratejiler/x ↔ en/strategies/x, icerikler/x ↔ en/stories/x.
@@ -52,7 +55,7 @@ const counterpart = path => {
     if (path.startsWith(tr)) return en + path.slice(tr.length);
     if (path.startsWith(en)) return tr + path.slice(en.length);
   }
-  return PAIRS[path] || Object.keys(PAIRS).find(tr => PAIRS[tr] === path);
+  return PAIRS[SPANISH[path] ?? path] || Object.keys(PAIRS).find(tr => PAIRS[tr] === path);
 };
 
 const SEO_BLOCK = /[ \t]*<!-- yayın-seo -->[\s\S]*?<!-- \/yayın-seo -->\r?\n?/g;
@@ -125,7 +128,7 @@ const articleBySlug = bySlug(articles);
 
 function structuredData(path, title, description, dates) {
   const url = canonical(path);
-  const page = { url, mainEntityOfPage: { "@type": "WebPage", "@id": url }, inLanguage: isEnglish(path) ? "en" : "tr" };
+  const page = { url, mainEntityOfPage: { "@type": "WebPage", "@id": url }, inLanguage: langOf(path) };
   let match = path.match(/^stratejiler\/(.+)\.html$/);
   if (match && strategyBySlug[match[1]]) {
     const s = strategyBySlug[match[1]];
@@ -219,10 +222,13 @@ for (const file of pages) {
   const description = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
   const self = canonical(file);
   const other = counterpart(file);
-  const trUrl = isEnglish(file) ? canonical(other) : self;
+  const trFile = SPANISH[file] ?? (isEnglish(file) ? other : file);
+  const trUrl = canonical(trFile);
+  const esFile = Object.keys(SPANISH).find(es => SPANISH[es] === trFile);
   const alternates = [
     `  <link rel="alternate" hreflang="tr" href="${escape(trUrl)}">`,
     ...(other || isEnglish(file) ? [`  <link rel="alternate" hreflang="en" href="${escape(isEnglish(file) ? self : canonical(other))}">`] : []),
+    ...(esFile ? [`  <link rel="alternate" hreflang="es" href="${escape(canonical(esFile))}">`] : []),
     `  <link rel="alternate" hreflang="x-default" href="${escape(trUrl)}">`,
   ];
   const image = absolute(OG_IMAGE);
@@ -247,7 +253,7 @@ for (const file of pages) {
   const body = feed ? withDate(html, file, dates) : html;
   writeFileSync(target, body.replace("</head>", tags.join("\n") + hostGuard + "</head>"));
   const alt = other
-    ? [file, other].map(p => `    <xhtml:link rel="alternate" hreflang="${isEnglish(p) ? "en" : "tr"}" href="${escape(canonical(p))}"/>`)
+    ? [...new Set([file, other, trFile, ...(esFile ? [esFile] : [])])].map(p => `    <xhtml:link rel="alternate" hreflang="${langOf(p)}" href="${escape(canonical(p))}"/>`)
       .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${escape(trUrl)}"/>`) : [];
   sitemapEntries.push([`  <url>`, `    <loc>${escape(self)}</loc>`, `    <lastmod>${modified}</lastmod>`, ...alt, `  </url>`].join("\n"));
 }
