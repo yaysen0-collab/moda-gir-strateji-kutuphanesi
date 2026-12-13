@@ -12,6 +12,23 @@
       "insetsHandling": "css",
       "initialViewportFitValueHint": "cover",
       "style": "LIGHT"
+    },
+    "FirebaseMessaging": {
+      "presentationOptions": [
+        "alert",
+        "sound"
+      ]
+    }
+  },
+  "experimental": {
+    "ios": {
+      "spm": {
+        "packageOptions": {
+          "@capacitor-firebase/messaging": {
+            "symlink": true
+          }
+        }
+      }
     }
   }
 }

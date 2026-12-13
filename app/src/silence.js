@@ -76,7 +76,11 @@ export async function silenceOn(session, { resumed = false } = {}) {
     if (resumed) return; // the shortcut already set the Focus for the whole session
     if (!getState().settings.iosShortcut) return report(startedAt, "ios-setup");
     try {
-      await runShortcut(String(session.minutes), RETURN_URL);
+      // An emergency session has no length (and 0 minutes would switch the Focus off): it uses the
+      // long default and shows on the home toggle, so it can be switched off when the session ends.
+      if (session.open && dndActive()) return;
+      await runShortcut(String(session.open ? QUICK_SILENCE_MINUTES : session.minutes), RETURN_URL);
+      if (session.open) markDnd(true);
       report(startedAt, "shortcut");
     } catch {
       report(startedAt, "shortcut-error");
@@ -120,7 +124,7 @@ export async function quickSilence(slug) {
   return state;
 }
 
-// ---------------------------------------------------------------- ana ekrandaki Aç / Kapat düğmesi
+// ---------------------------------------------------------------- uygulamanın açtığı Rahatsız Etme'yi kapatma
 
 /** Saved so the home screen shows the state at once: { on, until } (until 0 = no known end). */
 function markDnd(on) {
@@ -133,26 +137,7 @@ export function dndActive() {
   return Boolean(dnd?.on) && (!dnd.until || dnd.until > Date.now());
 }
 
-/**
- * Toggle "on". Resolves to "shortcut" | "ios-setup" | "shortcut-error" | "manual".
- * Like the strategy button, it switches itself off after QUICK_SILENCE_MINUTES so it is never forgotten.
- */
-export async function dndOn() {
-  let state = "manual";
-  if (platform === "ios") {
-    if (!getState().settings.iosShortcut) return "ios-setup";
-    try {
-      await runShortcut(String(QUICK_SILENCE_MINUTES), "modagir://ana");
-      state = "shortcut";
-    } catch {
-      return "shortcut-error";
-    }
-  }
-  if (state === "shortcut") markDnd(true);
-  return state;
-}
-
-/** Toggle "off", from the same button. */
+/** Switches it off again: the row on the home screen (shown only while it is on) and the result screen. */
 export async function dndOff() {
   if (platform === "ios" && getState().settings.iosShortcut) {
     // The shortcut keeps Do Not Disturb on for "input" minutes: 0 minutes ends it now.
@@ -176,19 +161,6 @@ export function setShortcutInstalled(installed) {
     s.settings.iosShortcut = installed;
     if (installed && !s.settings.shortcutName) s.settings.shortcutName = SHORTCUT_NAME;
   });
-  setSetting("dndReady", installed);
-}
-
-/**
- * Whether one tap can silence the phone on this device:
- * iOS → the user set up the shortcut; web → never.
- * The answer is cached in settings.dndReady so the home screen can render without waiting.
- */
-export async function refreshSilenceReady() {
-  let ready = false;
-  if (platform === "ios") ready = Boolean(getState().settings.iosShortcut);
-  if (getState().settings.dndReady !== ready) setSetting("dndReady", ready);
-  return ready;
 }
 
 /**
@@ -206,8 +178,9 @@ async function focusFilterRequest() {
 }
 
 /**
- * Wires app events. `startFocus(minutes)` starts a session and shows it.
- * @param {{ navigate: Function, render: Function, startFocus: (minutes: number) => void }} app
+ * Wires app events. `startFocus(minutes)` starts a session and shows it; `startNow()` shows the clock,
+ * starting an open session ("Acil Durum") if none is running.
+ * @param {{ navigate: Function, render: Function, startFocus: (minutes: number) => void, startNow: () => void }} app
  */
 export async function connectSilence(app) {
   if (platform === "web") return;
@@ -223,10 +196,10 @@ export async function connectSilence(app) {
   App.addListener("appUrlOpen", ({ url }) => {
     const parsed = new URL(url);
     // The home screen widget (ios/App/ModaGirWidget):
-    //   modagir://focus  → the running cassette, or today's strategy at its Dene step (the cassette);
-    //   modagir://random → a random strategy, like the home screen's "rastgele bir moda sok".
+    //   modagir://focus  → the clock: the session already running, or a new one that starts at once;
+    //   modagir://random → a random strategy, a different one each time, like the home screen's "rastgele bir moda sok".
     if (parsed.host === "focus") {
-      app.navigate(getState().session ? "/odak" : "/gunun-stratejisi");
+      app.startNow();
       return;
     }
     if (parsed.host === "random") {
@@ -257,7 +230,10 @@ export async function connectSilence(app) {
       return;
     }
     const session = getState().session;
-    if (parsed.searchParams.has("errorMessage") && session) report(session.startedAt, "shortcut-error");
+    if (parsed.searchParams.has("errorMessage") && session) {
+      if (session.open) markDnd(false);
+      report(session.startedAt, "shortcut-error");
+    }
     app.navigate(parsed.pathname === "/sessiz" ? "/odak/sessiz" : "/odak");
   });
 

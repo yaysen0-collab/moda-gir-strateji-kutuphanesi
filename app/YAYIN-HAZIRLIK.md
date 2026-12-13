@@ -8,7 +8,7 @@
 
 **Nasıl test edildi:** Tüm rotalar (ana ekran, Stratejiler + her kategori, 27 strateji sayfası, Dene derin bağlantısı, Özgün İçerikler + 5 içerik, Rahatsız Etme kurulumu, hareket kaseti, odak, Hakkında, Geri Bildirim, olmayan bir adres; toplam 46) gerçek bir tarayıcı motorunda (Chromium/Edge, DevTools protokolü) 360px ve 430px genişlikte otomatik açıldı. Her sayfada JS hataları, konsol hataları/uyarıları, başarısız ağ istekleri, HTTP 4xx/5xx ve ekran kenarından taşan öğeler toplandı. `npm run icerik` ile iki JSON dosyası şemaya karşı doğrulandı.
 
-**Sonuç:** İki genişlikte de JS hatası, kırık bağlantı, eksik görsel/ses dosyası, başarısız istek veya yatay taşma yok. Ses dosyaları (`audio/yagmur|ates.wav|mp3`) derlemede mevcut ve göreli yolla yükleniyor.
+**Sonuç:** İki genişlikte de JS hatası, kırık bağlantı, eksik görsel/ses dosyası, başarısız istek veya yatay taşma yok. Ses dosyaları (`audio/yagmur|ates.bin`) derlemede mevcut ve göreli yolla yükleniyor.
 
 | Bulgu | Etki | Düzeltme |
 |---|---|---|

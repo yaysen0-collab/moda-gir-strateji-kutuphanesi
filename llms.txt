@@ -3,7 +3,7 @@
 > Moda Gir, başarılı insanların odaklanma ve başlama yöntemlerini dört adımda (Keşfet • Anla • Kendine Uyarla • Dene) günlük hayatta denenebilir hâle getiren bir odaklanma istasyonudur: modagir.app'te Türkçe bir strateji kütüphanesi ve özgün konuk hikâyeleri, iOS'ta aynı içerikle çalışan bir uygulama.
 
 - Dil: Türkçe (İngilizce tanıtım: https://modagir.app/en)
-- 28 strateji, 7 özgün konuk hikâyesi. Her strateji bir kaynağa (kişi, kitap ya da araştırma) dayanır.
+- 28 strateji, 9 özgün konuk hikâyesi. Her strateji bir kaynağa (kişi, kitap ya da araştırma) dayanır.
 - Her stratejinin dört adımı: Keşfet (yöntemin özü), Anla (neden işe yarar), Kendine Uyarla (kendi hayatına taşı), Dene (bugün atılacak somut adım).
 - iOS uygulaması (iPhone ve iPad, ücretsiz; İngilizce adı Taped In): https://apps.apple.com/app/id6837970093
 - İletişim: iletisim@modagir.app
@@ -14,9 +14,11 @@
 - [Stratejiler](https://modagir.app/stratejiler): 28 stratejinin tamamı, kategori ve arama ile
 - [Özgün içerikler](https://modagir.app/icerikler): başarılı isimlerle yapılmış özgün odaklanma röportajları
 - [Kategoriler](https://modagir.app/kategoriler): stratejilerin konulara göre dağılımı
+- [Odak Sayacı](https://modagir.app/odak): süre seçmeden başlayan, ileri sayan ücretsiz tam ekran web sayacı
 - [Hakkımızda](https://modagir.app/hakkimizda): Moda Gir'in neden kurulduğu
 - [İletişim](https://modagir.app/iletisim): destek, iş birliği ve röportaj talepleri
 - [English](https://modagir.app/en): English overview (the app is called Taped In in English)
+- [Focus Timer](https://modagir.app/en/focus): free full-screen web timer that counts up, no length to pick
 - [About](https://modagir.app/en/about): why Taped In (Moda Gir) was built
 - [Contact](https://modagir.app/en/contact): contact page in English
 - [Gizlilik ve çerezler](https://modagir.app/gizlilik): uygulamada analiz aracı yok; web sitesinde yalnızca onayla çerezsiz Umami istatistiği
@@ -61,6 +63,8 @@
 - [10 Ay Boyunca Tükenmeden Üretmenin Sırrı: 2 Aylık Tam Kapanış](https://modagir.app/icerikler/10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis): Üretimi masaya kapanıp kendini zorlamakta değil; yılın 10 ayı farklı insanlardan ve yolculuklardan beslenip, Temmuz-Ağustos aylarında tüm dijital gürültüyü kapatmakta bulan bir üretim felsefesi. (Dr. Sertaç Doğanay, Teknoloji ve Sürdürülebilirlik İletişimcisi)
 - [Zorluk Denizlerinden İnci Çıkarmak: Kahve, Müzik ve Derin Odak](https://modagir.app/icerikler/turker-kilic-zorluk-denizlerinden-inci): Bir fincan bol köpüklü Türk kahvesi ve müzikle başlayan çalışma ritüeli; kolay yoldan üretmek yerine zorluğun içine dalıp derinlerden “inciyi” çıkarmayı seçen bir üretim anlayışı. (Prof. Dr. Türker Kılıç, Nöroşirürji Profesörü, İstinye Üni. Tıp Fakültesi Dekanı)
 - [Günde 23 Saat Çevrimdışı: Girdileri Kes, Düşüncelerine Yer Aç](https://modagir.app/icerikler/derek-sivers-gunde-23-saat-cevrimdisi-odak): Dikkat dağınıklığını yenmek için dış dünyadan gelen mesaj ve bilgi akışını kesip zihinde bir vakum yaratarak yalnızca 'Kesinlikle Evet!' dediğin az sayıda işe odaklanma yaklaşımı. (Derek Sivers, Yazar, Müzisyen & Girişimci)
+- [Tik Tak Çapası: Düzensizleşen Ritmi Yakalayarak Dikkati Sabitlemek](https://modagir.app/icerikler/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak): Bilişsel sinirbilim ve nörofizyoloji perspektifiyle; mekanik bir 'tik tak' sesini dikkat çapası olarak kullanıp düzenli ve rastgele değişen ritimlere dokunuşla eşlik etme yöntemi. (Prof. Dr. Sultan Tarlacı, Nöroloji & Nörobilim, Üsküdar Üniversitesi Tıp Fakültesi)
+- [Telefonu Kapat, Özel Köşene Çekil: Çevreyi Duymadan Üretmek](https://modagir.app/icerikler/ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec): Kitap yazarken cep telefonunu tamamen kapatıp kafe, kütüphane veya bahçe gibi sevdiği birkaç özel mekâna çekilerek dış dünyayı tamamen susturma ritüeli. (Ahmet Şerif İzgören, Yazar, Eğitmen & Girişimci)
 
 ## Optional
 

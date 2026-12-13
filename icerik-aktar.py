@@ -114,6 +114,9 @@ def validate_action(action, where):
         keys(action, where, ("type", "label", "exercise", "seconds"))
         check(action["exercise"] in MOVE_EXERCISES, f"{where}.exercise", f"{', '.join(sorted(MOVE_EXERCISES))} olmalı.")
         integer(action["seconds"], f"{where}.seconds", 30, 600)
+    elif kind == "tactile-beat":
+        # Tam ekran ritim egzersizi: 45 sn "tik tak", sesi duyunca dokunma, sonunda eşleşme oranı.
+        keys(action, where, ("type", "label"))
     else:
         raise Invalid(f"{where}.type: focus, calendar, reflect, silence, gaze, ambient veya move olmalı.")
     text(action["label"], f"{where}.label", 60)
@@ -178,6 +181,8 @@ def validate_strategy(item, where, content_dir):
     actions = steps["try"]["actions"]
     check(isinstance(actions, list) and len(actions) <= 3, f"{where}.steps.try.actions", "en fazla 3 aksiyonluk bir liste olmalı.")
     for index, action in enumerate(actions):
+        check(not isinstance(action, dict) or action.get("type") != "tactile-beat", f"{where}.steps.try.actions[{index}].type",
+              "tactile-beat yalnızca özgün içeriklerde kullanılır.")
         validate_action(action, f"{where}.steps.try.actions[{index}]")
 
 
@@ -253,8 +258,8 @@ def validate_articles(document, strategy_slugs):
             text(try_step["body"], f"{where}.try.body", 2000)
             actions = try_step["actions"]
             check(isinstance(actions, list) and len(actions) == 1, f"{where}.try.actions", "tek aksiyonluk bir liste olmalı.")
-            check(isinstance(actions[0], dict) and actions[0].get("type") == "focus", f"{where}.try.actions[0].type",
-                  "özgün içeriklerde yalnızca focus desteklenir.")
+            check(isinstance(actions[0], dict) and actions[0].get("type") in ("focus", "tactile-beat"), f"{where}.try.actions[0].type",
+                  "özgün içeriklerde yalnızca focus ve tactile-beat desteklenir.")
             validate_action(actions[0], f"{where}.try.actions[0]")
         related = item["relatedStrategy"]
         check(related is None or related in strategy_slugs, f"{where}.relatedStrategy",

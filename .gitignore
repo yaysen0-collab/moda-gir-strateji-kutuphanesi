@@ -41,3 +41,6 @@ hosting/
 
 # İş planı ve müşteri paneli (yerelde kalır, repoya girmez)
 app/founder/
+
+# Ritim egzersizi derlemesinin ara dosyaları (web-ritim/derle.mjs)
+web-ritim/.icerik/

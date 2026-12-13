@@ -2,12 +2,13 @@ import SwiftUI
 import WidgetKit
 
 // Moda Gir / Taped In home screen widget (WidgetKit extension).
-//   Small:  a lime reel mark, "İlk 30 saniyeyi kır" (or the running session's countdown) and a lime
-//           "Moda Gir ▶" badge; a tap opens modagir://focus.
+//   Small:  a lime reel mark, "İlk 30 saniyeyi kır" (or the running session's time) and a lime
+//           "Moda Gir ▶" badge; a tap opens modagir://focus: the clock starts at once.
 //   Medium: the starting ritual ("30 saniye kuralı: Sadece başla.") on the left, two tap areas on the
-//           right: "Rastgele Kaset" (modagir://random) and "Odak Başlat" (modagir://focus).
+//           right: "Rastgele Odak" (modagir://random, a different strategy each time) and "Odak Başlat"
+//           (modagir://focus). A tap anywhere else is modagir://focus too.
 // The app writes the session and its language into the shared App Group (WidgetBridgePlugin.swift,
-// src/widget.js) and asks WidgetKit to reload; a running countdown is drawn by the system itself
+// src/widget.js) and asks WidgetKit to reload; the running time is drawn by the system itself
 // (Text(timerInterval:)), so the widget needs no refreshes while it counts down.
 
 private let appGroup = "group.com.modagir.app"
@@ -23,37 +24,57 @@ struct WidgetSession {
     let endsAt: Date?
     /// Seconds left in a paused session.
     let pausedSeconds: Int?
-    let english: Bool
+    /// The app's language: "tr", "en" or "es".
+    let lang: String
+    /// Start of a session that counts up ("Acil Durum"; it has no end time), otherwise nil.
+    var startedAt: Date? = nil
+
+    /// The app ends a forgotten counting-up session here (OPEN_MAX_MS in src/timer.js).
+    static let openLimit: TimeInterval = 8 * 60 * 60
+    var isRunning: Bool { startedAt != nil || endsAt != nil || pausedSeconds != nil }
 
     static func read(now: Date = Date()) -> WidgetSession {
         let defaults = UserDefaults(suiteName: appGroup)
         let ends = defaults?.double(forKey: "sessionEndsAt") ?? 0
+        let started = defaults?.double(forKey: "sessionStartedAt") ?? 0
         let paused = defaults?.integer(forKey: "sessionPausedSeconds") ?? 0
-        let deviceTurkish = Locale.preferredLanguages.first?.lowercased().hasPrefix("tr") ?? false
-        let lang = defaults?.string(forKey: "lang") ?? (deviceTurkish ? "tr" : "en")
+        let device = String((Locale.preferredLanguages.first ?? "en").lowercased().prefix(2))
+        let lang = defaults?.string(forKey: "lang") ?? (["tr", "es"].contains(device) ? device : "en")
         let end = ends > 0 ? Date(timeIntervalSince1970: ends) : nil
+        let start = started > 0 ? Date(timeIntervalSince1970: started) : nil
         return WidgetSession(
             endsAt: end.flatMap { $0 > now ? $0 : nil },
             pausedSeconds: paused > 0 ? paused : nil,
-            english: lang == "en"
+            lang: lang,
+            startedAt: start.flatMap { $0.addingTimeInterval(openLimit) > now ? $0 : nil }
         )
     }
 }
 
 /// The widget's texts in the app's language (the app may differ from the device language).
 struct Copy {
-    let english: Bool
-    var brand: String { english ? "Taped In" : "Moda Gir" }
-    var breakFirst: String { english ? "Break the first 30 seconds" : "İlk 30 saniyeyi kır" }
-    var left: String { english ? "left" : "kaldı" }
-    var paused: String { english ? "Paused" : "Duraklatıldı" }
-    var ritual: String { english ? "Today's starting ritual" : "Günün başlangıç ritüeli" }
-    var rule: String { english ? "The 30-second rule:" : "30 saniye kuralı:" }
-    var justStart: String { english ? "Just start." : "Sadece başla." }
-    var randomTape: String { english ? "Random Tape" : "Rastgele Kaset" }
-    var startFocus: String { english ? "Start Focus" : "Odak Başlat" }
-    var inSession: String { english ? "Tape is rolling" : "Kaset dönüyor" }
-    var description: String { english ? "Break the first 30 seconds and get started." : "İlk 30 saniyeyi kır, işe başla." }
+    let lang: String
+
+    private func pick(_ tr: String, _ en: String, _ es: String) -> String {
+        switch lang {
+        case "tr": return tr
+        case "es": return es
+        default: return en
+        }
+    }
+
+    var brand: String { pick("Moda Gir", "Taped In", "Taped In") }
+    var breakFirst: String { pick("İlk 30 saniyeyi kır", "Break the first 30 seconds", "Rompe los primeros 30 segundos") }
+    var left: String { pick("kaldı", "left", "restante") }
+    var focusing: String { pick("odaktasın", "in focus", "de concentración") }
+    var paused: String { pick("Duraklatıldı", "Paused", "En pausa") }
+    var ritual: String { pick("Günün başlangıç ritüeli", "Today's starting ritual", "Ritual de inicio de hoy") }
+    var rule: String { pick("30 saniye kuralı:", "The 30-second rule:", "La regla de los 30 segundos:") }
+    var justStart: String { pick("Sadece başla.", "Just start.", "Solo empieza.") }
+    var randomTape: String { pick("Rastgele Odak", "Random Focus", "Modo al azar") }
+    var startFocus: String { pick("Odak Başlat", "Start Focus", "Empezar") }
+    var inSession: String { pick("Kaset dönüyor", "Tape is rolling", "La cinta gira") }
+    var description: String { pick("İlk 30 saniyeyi kır, işe başla.", "Break the first 30 seconds and get started.", "Rompe los primeros 30 segundos y empieza.") }
 }
 
 // MARK: - Timeline
@@ -65,7 +86,7 @@ struct FocusEntry: TimelineEntry {
 
 struct FocusProvider: TimelineProvider {
     func placeholder(in context: Context) -> FocusEntry {
-        FocusEntry(date: Date(), state: WidgetSession(endsAt: nil, pausedSeconds: nil, english: WidgetSession.read().english))
+        FocusEntry(date: Date(), state: WidgetSession(endsAt: nil, pausedSeconds: nil, lang: WidgetSession.read().lang))
     }
 
     func getSnapshot(in context: Context, completion: @escaping (FocusEntry) -> Void) {
@@ -77,8 +98,8 @@ struct FocusProvider: TimelineProvider {
         let state = WidgetSession.read(now: now)
         var entries = [FocusEntry(date: now, state: state)]
         // When the session ends, fall back to the idle face without waiting for the app.
-        if let end = state.endsAt {
-            entries.append(FocusEntry(date: end, state: WidgetSession(endsAt: nil, pausedSeconds: nil, english: state.english)))
+        if let end = state.endsAt ?? state.startedAt?.addingTimeInterval(WidgetSession.openLimit) {
+            entries.append(FocusEntry(date: end, state: WidgetSession(endsAt: nil, pausedSeconds: nil, lang: state.lang)))
         }
         completion(Timeline(entries: entries, policy: .never))
     }
@@ -119,14 +140,25 @@ struct Badge: View {
     }
 }
 
-/// The running countdown (system-drawn), a paused time, or nothing.
+/// The running time (system-drawn, up or down), a paused time, or nothing.
 struct SessionLine: View {
     let state: WidgetSession
     let copy: Copy
     let size: CGFloat
 
     var body: some View {
-        if let end = state.endsAt {
+        if let start = state.startedAt {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(timerInterval: start...start.addingTimeInterval(WidgetSession.openLimit), countsDown: false)
+                    .font(.system(size: size, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.leading)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                Text(copy.focusing).font(.system(size: 12, weight: .semibold)).foregroundStyle(softInk)
+            }
+        } else if let end = state.endsAt {
             VStack(alignment: .leading, spacing: 0) {
                 Text(timerInterval: min(Date(), end)...end, countsDown: true) // never an inverted range at the very end
                     .font(.system(size: size, weight: .bold, design: .rounded))
@@ -150,11 +182,11 @@ struct SessionLine: View {
 struct SmallView: View {
     let state: WidgetSession
     var body: some View {
-        let copy = Copy(english: state.english)
+        let copy = Copy(lang: state.lang)
         VStack(alignment: .leading, spacing: 0) {
             ReelMark()
             Spacer(minLength: 6)
-            if state.endsAt != nil || state.pausedSeconds != nil {
+            if state.isRunning {
                 SessionLine(state: state, copy: copy, size: 30)
             } else {
                 Text(copy.breakFirst)
@@ -174,12 +206,12 @@ struct SmallView: View {
 struct MediumView: View {
     let state: WidgetSession
     var body: some View {
-        let copy = Copy(english: state.english)
+        let copy = Copy(lang: state.lang)
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
                 ReelMark()
                 Spacer(minLength: 2)
-                if state.endsAt != nil || state.pausedSeconds != nil {
+                if state.isRunning {
                     Text(copy.inSession).font(.system(size: 12, weight: .bold)).foregroundStyle(lime)
                     SessionLine(state: state, copy: copy, size: 28)
                 } else {
@@ -207,6 +239,7 @@ struct MediumView: View {
             .frame(width: 134)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .widgetURL(URL(string: "modagir://focus"))
     }
 
     private func action(_ title: String, symbol: String, filled: Bool) -> some View {
@@ -253,7 +286,7 @@ struct ModaGirWidget: Widget {
     let kind = "ModaGirWidget"
 
     var body: some WidgetConfiguration {
-        let copy = Copy(english: WidgetSession.read().english)
+        let copy = Copy(lang: WidgetSession.read().lang)
         return StaticConfiguration(kind: kind, provider: FocusProvider()) { entry in
             ModaGirWidgetView(entry: entry)
         }

@@ -88,8 +88,15 @@ Uygulamadaki **Özgün İçerikler** sekmesi bu dosyadan beslenir. Dosya elle d�
 | `sections` | `[{heading, body}]` | 1–12 bölüm. `body` içindeki her satır bir paragraftır. |
 | `source` | `{note, url}` veya `null` | |
 | `relatedStrategy` | strateji `slug` değeri veya `null` | Okuma ekranının altında "04 Dene" düğmesi bu stratejiye götürür |
-| `try` | `{title, body, actions}`, isteğe bağlı | Okuma ekranının sonunda lime zeminli "Dene" alanı. `actions` tek bir `focus` aksiyonudur (stratejilerdeki gibi `label`, `minutes`, `silence`, `keepAwake`). Varsa alttaki düğme oturumu doğrudan başlatır ve `relatedStrategy` bağlantısının yerini alır. |
+| `try` | `{title, body, actions}`, isteğe bağlı | Okuma ekranının sonunda lime zeminli "Dene" alanı. `actions` tek bir aksiyondur: `focus` (stratejilerdeki gibi `label`, `minutes`, `silence`, `keepAwake`) ya da `tactile-beat` (aşağıda). Varsa alttaki düğme oturumu doğrudan başlatır ve `relatedStrategy` bağlantısının yerini alır. |
 | `sample` | true/false | |
+
+### Ritim egzersizi (yalnızca özgün içeriklerin `try` alanında)
+
+```json
+{"type": "tactile-beat", "label": "Ritim Egzersizini Başlat"}
+```
+İşitsel-taktil ritim egzersizi. Tam ekran sahne açılır (`#/ritim/<slug>`): 45 saniye boyunca "tik tak" çalar, kullanıcı sesi duyduğu an ortadaki büyük daireye dokunur. İlk 15 saniye saniyede bir vuruş, sonraki 30 saniye 0,55–1,65 sn arası değişen aralıklar (`app/src/tactile-beat.js`). Ses cihazda üretilir, dosya indirmez. Sesten sonraki 450 ms içindeki dokunuş her zaman eşleşme sayılır ve tepki süresine girer; erken pay düzenli bölümde 250 ms, düzensiz bölümde 120 ms'dir. Dairenin altında her dokunuşun sonucu yazar (yakaladın, erken, geç); zaman çizgisinde her ses ayrı işaretlenir. Daha erken ya da boş dokunuşlar ayrı sayılır. Sonunda eşleşme oranı, yakalanan ve kaçan vuruş, ortalama tepki süresi görünür; sonuç hiçbir yere kaydedilmez. "×", ESC ve geri ile kapanır; ekrandan ya da uygulamadan çıkınca ses ve zamanlayıcılar tamamen durur. Süre ve aralıklar sabittir, ek ayar almaz. 1.3 sürümünden eski uygulamalar bu türü tanımaz ve içeriği göstermez.
 
 **Sıralama:** Ana ekran, iki dosyada da ilk 6 kaydı "öne çıkanlar" olarak gösterir. Öne çıkarmak istediğin içeriği dosyanın başına taşı.
 
@@ -99,9 +106,9 @@ Uygulamadaki **Özgün İçerikler** sekmesi bu dosyadan beslenir. Dosya elle d�
 yalnızca metin alanlarını içerir (`title`, `summary`, `source.note`, `intents`, `steps.*.title/body`,
 aksiyonların `label` / `title` / `prompts`'u; içeriklerde `role`, `sections`, `try`). Renk, süre, kategori,
 aksiyon türü ve ayarları her zaman Türkçe dosyadan gelir; listeler (aksiyonlar, sorular, bölümler) sıra ile eşleşir.
-Türkçe bir metni değiştirdiğinde ya da yeni strateji eklediğinde İngilizcesini de ekle: eksik kayıt İngilizce
-uygulamada Türkçe görünür (geliştirme modunda konsolda `[i18n]` uyarısı çıkar). Arayüz metinleri `app/src/locales/en.js`'te.
-Dili denemek için adrese `?lang=en` ya da `?lang=tr` ekle; uygulamada Hakkında › Dil'den değiştirilir.
+Türkçe bir metni değiştirdiğinde ya da yeni strateji eklediğinde İngilizcesini ve İspanyolcasını da
+(`content/es/`, aynı biçim) ekle: biri eksikse site yayını durur (`web-hazirla.py`). Arayüz metinleri
+`app/src/locales/en.js` ve `es.js`'te. Dili denemek için adrese `?lang=en`, `?lang=es` ya da `?lang=tr` ekle; uygulamada Hakkında › Dil'den değiştirilir.
 
 ## Uygulamaya App Store güncellemesi olmadan içerik gönderme
 
@@ -113,6 +120,8 @@ https://modagir.app/content/tr/strategies.json   ← content/strategies.json
 https://modagir.app/content/tr/articles.json     ← content/articles.json
 https://modagir.app/content/en/strategies.json   ← content/en/strategies.json
 https://modagir.app/content/en/articles.json     ← content/en/articles.json
+https://modagir.app/content/es/strategies.json   ← content/es/strategies.json (yalnızca uygulama)
+https://modagir.app/content/es/articles.json     ← content/es/articles.json (yalnızca uygulama)
 ```
 
 Uygulama (`app/src/content.js`, `app/src/remote-content.js`) açılışta önce paketteki ya da son indirdiği

@@ -8,6 +8,7 @@ import { strategyTile } from "../cards.js";
 import { categoryColor, icon } from "../art.js";
 import { haptic } from "../device.js";
 import { largeTitle, tabBar } from "../navbar.js";
+import { dontAskNews, shouldAskNews, turnNewsOn } from "../news.js";
 
 let query = ""; // kept for the launch so coming back restores the search
 const LAYOUT_KEY = "modagir.strategiesLayout";
@@ -48,6 +49,13 @@ export function strategiesView(params) {
           ${chip("", t("Tümü"))}
           ${topics.map(key => chip(key, CATEGORIES[key]))}
         </div>
+        ${shouldAskNews() ? html`
+          <aside class="news-ask" data-news-ask>
+            ${icon("bell", "news-ask-icon")}
+            <p data-news-text role="status">${t("Yeni strateji eklenince haber verelim mi?")}</p>
+            <button type="button" class="button primary" data-news-yes>${t("Haber ver")}</button>
+            <button type="button" class="news-ask-x" data-news-no aria-label="${t("Bir daha gösterme")}">×</button>
+          </aside>` : ""}
         <div class="results-head">
           <p class="results" data-results role="status"></p>
           <div class="view-switch" role="group" aria-label="${t("Görünüm")}">
@@ -70,6 +78,19 @@ export function strategiesView(params) {
         results.textContent = found.length ? t("{n} strateji", { n: found.length }) : t("Bu aramayla eşleşen bir strateji yok.");
         root.querySelectorAll(".chip[data-category]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.category === category)));
       };
+
+      const ask = root.querySelector("[data-news-ask]");
+      ask?.querySelector("[data-news-no]").addEventListener("click", () => { dontAskNews(); ask.remove(); });
+      ask?.querySelector("[data-news-yes]").addEventListener("click", async event => {
+        event.target.disabled = true;
+        const result = await turnNewsOn();
+        dontAskNews();
+        ask.querySelector("[data-news-yes]").remove();
+        ask.querySelector("[data-news-text]").textContent = result === "on" ? t("✓ Açık · yeni bir strateji eklenince haber vereceğiz.")
+          : result === "denied" ? t("Bildirim izni kapalı. Ayarlar › Moda Gir › Bildirimler'den açabilirsin.")
+          : t("Şu an açılamadı. İnternet bağlantını kontrol edip yeniden dene.");
+        if (result === "on") haptic("success");
+      });
 
       input.addEventListener("input", () => { query = input.value; renderGrid(); });
       root.querySelector(".view-switch").addEventListener("click", event => {

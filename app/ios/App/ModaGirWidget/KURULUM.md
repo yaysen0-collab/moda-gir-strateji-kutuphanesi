@@ -1,8 +1,8 @@
 # Ana ekran widget'ı — kurulum
 
 Kod hazır: `ModaGirWidget/` (widget), `App/WidgetBridgePlugin.swift` (uygulama → widget veri köprüsü),
-`src/widget.js` (oturum değişince köprüyü çağırır), `src/silence.js` (`modagir://focus` ve
-`modagir://random` bağlantıları). Xcode projesinde `ModaGirWidgetExtension` target'ı ana uygulamaya gömülü.
+`src/widget.js` (oturum değişince köprüyü çağırır), `src/silence.js` (`modagir://focus`: sayaç hemen
+başlar; `modagir://random`: her seferinde farklı bir strateji). Xcode projesinde `ModaGirWidgetExtension` target'ı ana uygulamaya gömülü.
 
 Widget ile uygulama veriyi **App Group** üzerinden paylaşır: `group.com.modagir.app`.
 App Group ve widget'ın App ID'si yalnızca Apple Developer hesabında açılabilir. Bunlar yapılana kadar

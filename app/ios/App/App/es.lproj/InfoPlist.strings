@@ -1,0 +1,7 @@
+/* Spanish permission prompts (Info.plist keeps the Turkish text as the base). */
+"NSCalendarsUsageDescription" = "El acceso al calendario te permite añadir tus bloques de concentración y planes de trabajo a tu calendario.";
+"NSCalendarsFullAccessUsageDescription" = "El acceso al calendario te permite guardar tus bloques de concentración directamente en tu calendario.";
+"NSCalendarsWriteOnlyAccessUsageDescription" = "El permiso de escritura te permite añadir tus bloques de concentración a tu calendario. Taped In nunca lee los eventos de tu calendario.";
+"NSPhotoLibraryAddUsageDescription" = "El permiso para añadir fotos te permite guardar tu tarjeta de concentración en Fotos desde el menú para compartir. Taped In nunca ve tus fotos.";
+"CFBundleDisplayName" = "Taped In";
+"CFBundleName" = "Taped In";

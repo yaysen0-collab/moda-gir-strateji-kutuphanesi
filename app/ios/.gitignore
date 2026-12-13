@@ -11,3 +11,6 @@ capacitor-cordova-ios-plugins
 # Generated Config files
 App/App/capacitor.config.json
 App/App/config.xml
+
+# Firebase settings: kept as the GitHub secret FIREBASE_IOS_PLIST_BASE64
+App/App/GoogleService-Info.plist

@@ -2,5 +2,6 @@
 "NSCalendarsUsageDescription" = "Odaklanma bloklarınızı ve çalışma planlarınızı takviminize ekleyebilmek için takvim erişimi gereklidir.";
 "NSCalendarsFullAccessUsageDescription" = "Odaklanma bloklarınızı takviminize doğrudan kaydedebilmek için takvim erişimi gereklidir.";
 "NSCalendarsWriteOnlyAccessUsageDescription" = "Odaklanma bloklarınızı takviminize ekleyebilmek için takvime yazma izni gereklidir. Moda Gir takviminizdeki etkinlikleri okumaz.";
+"NSPhotoLibraryAddUsageDescription" = "Odak kartınızı paylaşım menüsünden Fotoğraflar'a kaydedebilmek için ekleme izni gereklidir. Moda Gir fotoğraflarınızı görmez.";
 "CFBundleDisplayName" = "Moda Gir";
 "CFBundleName" = "Moda Gir";

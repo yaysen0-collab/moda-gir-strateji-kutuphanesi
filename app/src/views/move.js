@@ -1,17 +1,19 @@
 // Full-screen movement tape (the "move" action): the same calm cassette scene as a focus
 // session, with the squat figure in place of the deck and a countdown underneath.
-// Reached from a strategy's "Dene"; the countdown starts on arrival. Leaving ejects the tape.
+// Reached from a strategy's "Dene"; the countdown starts on arrival. Leaving ejects the tape;
+// finishing it marks the strategy as tried and shows its card (views/done.js).
 import { html } from "../html.js";
 import { t } from "../i18n.js";
 import { bySlug } from "../content.js";
 import { formatClock } from "../timer.js";
+import { markDone } from "../store.js";
+import { showSegments } from "../segments.js";
 import { haptic, keepAwake } from "../device.js";
 import { SQUAT_FIGURE, currentMove, ejectMove, moveLength, moveRemaining, pauseMove, resumeMove, startMove } from "../move.js";
 import { notFoundView } from "./not-found.js";
 
 const RUNNING_LINE = t("Figürle aynı sakin tempoda çömel ve kalk. Nefesini tutma; sadece ritme eşlik et.");
 const PAUSED_LINE = t("Kaset duraklatıldı. Hazır olduğunda devam et.");
-const DONE_LINE = t("Kanın hızlandı, zihnin uyandı. Şimdi masana dön ve tek bir işe başla.");
 
 export function moveView(slug) {
   const item = bySlug.get(slug);
@@ -36,7 +38,8 @@ export function moveView(slug) {
         <div class="move-scene">${SQUAT_FIGURE}</div>
 
         <div class="timer" role="timer" aria-label="${t("Hareket kasetinin kalan süresi")}">
-          <p class="clock" data-clock tabindex="-1" data-autofocus>${formatClock(moveRemaining(run))}</p>
+          <p class="visually-hidden" data-clock tabindex="-1" data-autofocus></p>
+          <div class="run-digits" data-digits></div>
           <div class="tape-progress" aria-hidden="true"><i data-bar></i></div>
           <p class="ritual-line" data-line>${RUNNING_LINE}</p>
         </div>
@@ -49,6 +52,7 @@ export function moveView(slug) {
     mount(root, app) {
       const screen = root.querySelector(".move-screen");
       const clock = root.querySelector("[data-clock]");
+      const digits = root.querySelector("[data-digits]");
       const bar = root.querySelector("[data-bar]");
       const line = root.querySelector("[data-line]");
       const toggle = root.querySelector("[data-toggle]");
@@ -56,23 +60,28 @@ export function moveView(slug) {
 
       const show = state => {
         screen.dataset.state = state;
-        toggle.textContent = state === "running" ? t("Duraklat") : state === "paused" ? t("Devam Et") : t("Stratejiye dön");
-        line.textContent = state === "running" ? RUNNING_LINE : state === "paused" ? PAUSED_LINE : DONE_LINE;
+        toggle.textContent = state === "running" ? t("Duraklat") : t("Devam Et");
+        line.textContent = state === "running" ? RUNNING_LINE : PAUSED_LINE;
         keepAwake(state === "running");
       };
       const paint = () => {
         const left = moveRemaining(currentMove(slug));
-        clock.textContent = formatClock(left);
+        const text = formatClock(left);
+        if (clock.textContent !== text) {
+          clock.textContent = text;
+          showSegments(digits, text);
+        }
         bar.style.transform = `scaleX(${1 - left / total})`;
         return left;
       };
       const tick = () => {
         const live = currentMove(slug);
-        if (!live || live.pausedRemaining != null || screen.dataset.state === "done") return;
-        if (paint() <= 0) {
-          show("done");
-          haptic("success");
-        }
+        if (!live || live.pausedRemaining != null) return;
+        if (paint() > 0) return;
+        clearInterval(interval);
+        markDone(item.id, true);
+        haptic("success");
+        app.navigate(`/tamam/${item.slug}`, { replace: true });
       };
 
       show(run.pausedRemaining != null ? "paused" : "running");
@@ -82,10 +91,8 @@ export function moveView(slug) {
       document.addEventListener("visibilitychange", onVisible);
 
       toggle.addEventListener("click", () => {
-        const state = screen.dataset.state;
-        if (state === "running") { pauseMove(); show("paused"); }
-        else if (state === "paused") { resumeMove(); show("running"); }
-        else { app.navigate(back.slice(1)); return; } // done: the single button leads back
+        if (screen.dataset.state === "running") { pauseMove(); show("paused"); }
+        else { resumeMove(); show("running"); }
         paint();
         haptic();
       });

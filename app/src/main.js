@@ -1,30 +1,36 @@
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/dm-sans";
 import "./styles/app.css";
+import "./styles/deck-controls.css";
 
 import { html, raw } from "./html.js";
 import { back, currentPath, navigate, onHashChange, restoreScroll } from "./nav.js";
 import { connectBars } from "./navbar.js";
 import { t } from "./i18n.js";
-import { currentSession, finishSession, startSession } from "./timer.js";
+import { currentSession, finishSession, isPaused, remainingMs, startEmergency, startSession } from "./timer.js";
 import { connectSilence } from "./silence.js";
 import { silenceSetupView } from "./views/silence-setup.js";
 import { loadState } from "./store.js";
 import { connectApp, focusHeading, setSystemBars } from "./device.js";
-import { applyAmbience, isAmbience, preloadTapeSound } from "./cassette.js";
+import { applyAmbience, isAmbience, preloadTapeSound, startDecks } from "./cassette.js";
+import { syncMusic } from "./music.js";
 import { stationView } from "./views/station.js";
 import { strategiesView } from "./views/strategies.js";
 import { strategyView } from "./views/strategy.js";
 import { articlesView } from "./views/articles.js";
 import { articleView } from "./views/article.js";
 import { focusView } from "./views/focus.js";
+import { cornerView } from "./views/corner.js";
+import { doneView } from "./views/done.js";
 import { moveView } from "./views/move.js";
+import { beatView } from "./views/beat.js";
 import { aboutView } from "./views/about.js";
 import { remindersView } from "./views/reminders.js";
 import { refreshContent, strategyOfDay } from "./content.js";
 import { lang, syncLang } from "./i18n.js";
 import { getState, onChange, setSetting } from "./store.js";
 import { syncWidget } from "./widget.js";
+import { connectNews } from "./news.js";
 import { scheduleDailyReminder } from "./device.js";
 import { feedbackView } from "./views/feedback.js";
 import { notFoundView } from "./views/not-found.js";
@@ -38,11 +44,15 @@ const ROUTES = [
   [/^\/strateji\/([a-z0-9-]+)(?:\/([1-4]))?$/, (slug, step) => strategyView(slug, Number(step ?? 1))],
   [/^\/icerikler$/, params => articlesView(params)],
   [/^\/icerik\/([a-z0-9-]+)$/, slug => articleView(slug)],
-  // Focus session, Do Not Disturb setup and the movement tape exist only in the iOS app;
+  // Focus session, Do Not Disturb setup, the movement tape and the tapping exercise exist only in the iOS app;
   // in a browser these addresses show the "Moda Gir uygulamasında dene" screen instead.
   [/^\/odak$/, () => (webShowcase ? appOnlyView() : focusView())],
   [/^\/odak\/sessiz$/, () => (webShowcase ? appOnlyView() : silenceSetupView())],
   [/^\/hareket\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: t("Stratejiye dön") }) : moveView(slug))],
+  [/^\/ritim\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/icerik/${slug}`, backLabel: t("Stratejiye dön") }) : beatView(slug))],
+  // "Köşeni seç" before an article's timer, and the card of a strategy marked as tried.
+  [/^\/kose\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/icerik/${slug}`, backLabel: t("İçeriğe dön") }) : cornerView(slug))],
+  [/^\/tamam\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: t("Stratejiye dön") }) : doneView(slug))],
   // Daily reminder and Siri / lock screen shortcut (iPhone); the web shows the app card.
   [/^\/hatirlatici$/, () => (webShowcase ? appOnlyView() : remindersView())],
   // The daily reminder and the "Moda Gir" Siri shortcut land here: today's strategy, at its Dene step.
@@ -131,6 +141,7 @@ export function render({ keepScroll = false, back: goingBack = false } = {}) {
     focusHeading(viewRoot);
   }
   lastPath = path;
+  syncMusic(); // the cassette's music: some screens need quiet
 }
 
 // Screen change: a short (~200 ms) fade with a slight slide; a pushed screen (strategy, reading,
@@ -239,8 +250,10 @@ if (await syncLang()) await new Promise(() => {}); // restarting in the saved la
     scheduleDailyReminder(reminder.time).then(result => { if (result === "scheduled") setSetting("reminderLang", lang); }).catch(() => {});
   }
 }
+startDecks();
 applyAmbience(); // restore the cassette in/out look from last time
 connectApp({ navigate, render, currentPath });
+connectNews({ navigate });
 // Reopen a running focus session when the app is launched again.
 if (currentSession() && currentPath() === "/") history.replaceState(null, "", "#/odak");
 render();
@@ -263,14 +276,22 @@ const checkContent = () => refreshContent().then(changed => {
 setTimeout(checkContent, 1500);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkContent(); });
 
+const showFocus = () => (currentPath() === "/odak" ? render() : navigate("/odak"));
 connectSilence({
   navigate,
   render,
+  // Home screen widget: straight to the clock, nothing to choose on the way.
+  startNow() {
+    const session = currentSession();
+    // A session that ran out unseen is saved first; one still running (or paused) is simply shown.
+    if (session && !isPaused(session) && remainingMs(session) <= 0) finishSession(true);
+    if (!currentSession()) startEmergency();
+    showFocus();
+  },
   // iOS Focus filter: a Focus turned on → start a session when the app opens.
   startFocus(minutes) {
     if (currentSession()) finishSession(false);
     startSession({ minutes, silence: false, keepAwake: true });
-    if (currentPath() === "/odak") render();
-    else navigate("/odak");
+    showFocus();
   },
 });

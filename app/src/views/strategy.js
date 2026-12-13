@@ -1,12 +1,13 @@
 import { html } from "../html.js";
+import { endRunningSession } from "../ask.js";
 import { BRAND, LOCALE, t } from "../i18n.js";
 import { CATEGORIES, STEPS, bySlug, paragraphs, sourceLinkLabel, strategies } from "../content.js";
 import { accentStyle, cover, icon, safeLink, themeOf } from "../art.js";
 import { categoryBadge } from "../cards.js";
 import { clearAnswers, getState, markDone, setAnswer, visit } from "../store.js";
-import { currentSession, finishSession, startSession } from "../timer.js";
+import { formatElapsed, startSession } from "../timer.js";
 import { CalendarCancelled, googleCalendarUrl, haptic, isNative, platform, saveCalendarEvent } from "../device.js";
-import { deck, isAmbience, toggleAmbience } from "../cassette.js";
+import { deck, deckState, isAmbience, toggleAmbience } from "../cassette.js";
 import { SHORTCUT_NAME, quickSilence, quickSilenceState } from "../silence.js";
 import { closeGaze, openGaze } from "../gaze.js";
 import { SQUAT_FIGURE, moveMeta } from "../move.js";
@@ -14,7 +15,8 @@ import {
   AMBIENT_SOUNDS, ambientVolume, holdAmbient, isAmbientPaused, isPlaying, onAmbientChange, pauseAmbient,
   releaseAmbient, resumeAmbient, setAmbientVolume, startAmbient, stopAmbient,
 } from "../ambient.js";
-import { AWAY_MS, closeAwayCard, closeShield, openShield, showAwayCard, watchAway } from "../focus-shield.js";
+import { playScene, sceneVideo } from "../scenes.js";
+import { AWAY_MS, closeAwayCard, closeShield, openShield, shieldOpen, showAwayCard, watchAway } from "../focus-shield.js";
 import { appCtaBar, appTryCard, webShowcase } from "../web-funnel.js";
 import { notFoundView } from "./not-found.js";
 import { detailBar } from "../navbar.js";
@@ -70,7 +72,7 @@ const ambientLabel = (action, playing, sound = action.sound) => {
   if (/^Start\b/.test(action.label)) return action.label.replace(/^Start\b/, "Stop");
   return SOUND_TEXT[action.sound].stop;
 };
-// When the sound started, for the lock screen's quiet "12 dk" line.
+// When the sound started: the lock screen counts up from here.
 let soundStartedAt = 0;
 
 function defaultStart(action) {
@@ -124,7 +126,7 @@ function primaryAction(item, state) {
   const focus = actions.find(a => a.type === "focus");
   if (focus) return { kind: "focus", action: focus, label: t("Odaklanmaya başla"), meta: focusMeta(focus) };
   if (actions.some(a => a.type === "silence")) return { kind: "silence", label: t("Rahatsız Etme'yi aç"), meta: t("Sayaç yok · telefonunu bırak") };
-  if (actions.some(a => a.type === "gaze")) return { kind: "gaze", label: t("Odak noktasını aç"), meta: t("Tam ekran · sayaç yok") };
+  if (actions.some(a => a.type === "gaze")) return { kind: "gaze", label: t("Odak noktasını aç"), meta: t("Tam ekran · 5 dakika") };
   const ambient = actions.find(a => a.type === "ambient");
   if (ambient) {
     const playing = isPlaying(item.slug);
@@ -158,11 +160,11 @@ function secondaryActions(item, state, primaryKind) {
         </button>`;
     }
     if (action.type === "gaze") {
-      // Full screen, nothing but a breathing ring and a still point (gaze.js).
+      // Full screen: a quiet lake, a still point and five minutes (gaze.js).
       return html`
         <button type="button" class="try-option try-focus try-gaze" data-gaze-open>
           <span class="try-focus-play" aria-hidden="true">${icon("odaklanma", "try-icon")}</span>
-          <span><strong>${action.label}</strong><small>${t("Tam ekran · yalnızca ortadaki noktaya bak")}</small></span>
+          <span><strong>${action.label}</strong><small>${t("5 dakika · yalnızca ortadaki noktaya bak")}</small></span>
         </button>`;
     }
     if (action.type === "silence") {
@@ -181,6 +183,10 @@ function secondaryActions(item, state, primaryKind) {
       const order = [action.sound, ...AMBIENT_SOUNDS.filter(s => s !== action.sound)];
       return html`
         <div class="try-option try-ambient" data-ambient data-sound="${sound}" data-playing="${String(playing)}">
+          <button type="button" class="ambient-scene" data-ambient-lock aria-label="${t("Kaset Kilit Modu · tam ekran")}">
+            ${sceneVideo(sound, "")}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></svg>
+          </button>
           <button type="button" class="try-ambient-toggle" data-ambient-toggle aria-pressed="${String(playing)}">
             <span class="try-focus-play" aria-hidden="true" data-ambient-icon>${playing ? "❚❚" : "▶"}</span>
             <span class="try-ambient-text"><strong data-ambient-label>${ambientLabel(action, playing, sound)}</strong><small data-ambient-hint>${SOUND_HINT[sound]}</small></span>
@@ -270,11 +276,10 @@ export function strategyView(slug, startStep = 1) {
             <h1 tabindex="-1" data-autofocus>${item.title}</h1>
             <p class="summary">${item.summary}</p>
             ${item.person ? html`<p class="person">${t("Kaynak kişi")} · ${item.person}</p>` : ""}
-            <button type="button" class="deck-button reader-deck" data-ambience-deck data-tape-toggle
-              aria-pressed="${inserted}" aria-label="${t("Kaseti tak ya da çıkar: Moda Gir ambiyansı")}">
-              ${deck({ state: inserted ? "playing" : "open", label: t("Kaset çalar") })}
-              <span class="deck-hint" data-ambience-label data-on="${t("Kaseti çıkar")}" data-off="${t("Kaseti tak")}">${inserted ? t("Kaseti çıkar") : t("Kaseti tak")}</span>
-            </button>
+            <div class="deck-button reader-deck" data-ambience-deck data-tape-toggle>
+              ${deck({ state: inserted ? deckState() : "open", controls: true, label: t("Kaset çalar") })}
+              <button type="button" class="deck-hint" aria-pressed="${String(inserted)}" aria-label="${t("Kaseti tak ya da çıkar: Moda Gir ambiyansı")}" data-ambience-label data-on="${t("Kaseti çıkar")}" data-off="${t("Kaseti tak")}">${inserted ? t("Kaseti çıkar") : t("Kaseti tak")}</button>
+            </div>
           </header>
 
           <ol class="flow flow-sheet" style="${accentStyle(item)}">
@@ -293,6 +298,7 @@ export function strategyView(slug, startStep = 1) {
                 <button type="button" class="done-toggle" data-done aria-pressed="${Boolean(progress.done)}">
                   ${progress.done ? t("✓ Denendi") : t("Denedim olarak işaretle")}
                 </button>`}
+              ${!webShowcase && progress.done ? html`<a class="done-toggle done-card-link" href="#/tamam/${item.slug}">${t("Kartını paylaş")}</a>` : ""}
             </li>
           </ol>
 
@@ -351,25 +357,26 @@ export function strategyView(slug, startStep = 1) {
         history.replaceState(null, "", `#/strateji/${item.slug}`);
       }
 
-      const tapeButton = root.querySelector("[data-tape-toggle]");
-      tapeButton.addEventListener("click", () => {
-        toggleAmbience();
-        tapeButton.setAttribute("aria-pressed", String(isAmbience()));
-      });
+      root.querySelector("[data-tape-toggle]").addEventListener("click", toggleAmbience);
 
+      // Done: its card, ready to share (views/done.js); back returns here.
+      const showCard = () => app.navigate(`/tamam/${item.slug}`);
+      const startGaze = () => {
+        haptic();
+        openGaze({ onDone: () => { markDone(item.id, true); showCard(); } });
+      };
       const toggleDone = () => {
         const nowDone = !getState().progress[item.id]?.done;
         markDone(item.id, nowDone);
-        if (nowDone) haptic("success");
-        app.render({ keepScroll: true });
+        if (!nowDone) { app.render({ keepScroll: true }); return; }
+        haptic("success");
+        // Leaving the screen would stop the sound; the card is then one tap away, beside "Denendi".
+        if (isPlaying(item.slug)) app.render({ keepScroll: true }); else showCard();
       };
       root.querySelector("[data-done]")?.addEventListener("click", toggleDone);
 
-      const startFocus = () => {
-        if (currentSession()) {
-          if (!confirm(t("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?"))) return;
-          finishSession(false);
-        }
+      const startFocus = async () => {
+        if (!await endRunningSession()) return;
         const { action } = primary;
         startSession({ minutes: action.minutes, strategyId: item.id, silence: action.silence, keepAwake: action.keepAwake });
         haptic();
@@ -390,7 +397,7 @@ export function strategyView(slug, startStep = 1) {
         haptic(state === "shortcut" ? "success" : "light");
       };
       silenceButton?.addEventListener("click", runSilence);
-      root.querySelector("[data-gaze-open]")?.addEventListener("click", () => { haptic(); openGaze(); });
+      root.querySelector("[data-gaze-open]")?.addEventListener("click", startGaze);
 
       // Sound player ("ambient"): keeps playing across in-place re-renders of this screen.
       holdAmbient(item.slug);
@@ -399,6 +406,7 @@ export function strategyView(slug, startStep = 1) {
       const showAmbient = playing => {
         if (!ambientBox) return;
         const sound = soundOf(item, ambientAction);
+        playScene(ambientBox.querySelector("[data-scene]"), playing && !isAmbientPaused() && !shieldOpen(), sound);
         ambientBox.dataset.playing = String(playing);
         ambientBox.dataset.sound = sound;
         ambientBox.querySelector("[data-ambient-toggle]").setAttribute("aria-pressed", String(playing));
@@ -413,8 +421,9 @@ export function strategyView(slug, startStep = 1) {
       };
       const unsubscribeAmbient = onAmbientChange(playing => showAmbient(playing && isPlaying(item.slug)));
       const playSound = () => {
-        if (startAmbient(item.slug, soundOf(item, ambientAction))) soundStartedAt = Date.now();
-        else ambientBox?.querySelector("[data-ambient-hint]")?.replaceChildren(t("Bu cihaz sesi oynatamıyor."));
+        const failed = () => ambientBox?.querySelector("[data-ambient-hint]")?.replaceChildren(t("Bu cihaz sesi oynatamıyor."));
+        if (startAmbient(item.slug, soundOf(item, ambientAction), failed)) soundStartedAt = Date.now();
+        else failed();
       };
       const toggleAmbientSound = () => {
         if (isPlaying(item.slug)) stopAmbient();
@@ -433,26 +442,26 @@ export function strategyView(slug, startStep = 1) {
         haptic();
       }));
 
-      // Kaset Kilit Modu for a sound: full screen, only the sound's name and how long it has played.
+      // Kaset Kilit Modu for a sound: full screen, only how long it has played.
       const openSoundLock = () => {
         if (!isPlaying(item.slug)) playSound();
         openShield({
-          title: t("{name} kaseti", { name: SOUND_TEXT[soundOf(item, ambientAction)].name }),
-          line: () => {
-            if (!isPlaying(item.slug)) return null;
-            const minutes = Math.floor((Date.now() - soundStartedAt) / 60_000);
-            return minutes < 1 ? t("Süre sınırı yok · yeni başladı") : t("Süre sınırı yok · {n} dk", { n: minutes });
-          },
+          scene: soundOf(item, ambientAction),
+          onClose: () => showAmbient(isPlaying(item.slug)),
+          line: () => (isPlaying(item.slug) ? formatElapsed(Date.now() - soundStartedAt) : null),
         });
+        showAmbient(isPlaying(item.slug)); // one video at a time: the player's own one rests
       };
-      ambientBox?.querySelector("[data-ambient-lock]").addEventListener("click", openSoundLock);
+      ambientBox?.querySelectorAll("[data-ambient-lock]").forEach(button => button.addEventListener("click", openSoundLock));
+      showAmbient(isPlaying(item.slug)); // still playing after an in-place redraw: the scene goes on too
       // Left the app with the sound on: it pauses; coming back after a while asks before continuing.
       const stopAway = ambientBox ? watchAway({
         isActive: () => isPlaying(item.slug) && !isAmbientPaused(),
         onLeave: pauseAmbient,
         onReturn: away => {
           if (!isPlaying(item.slug)) return;
-          if (away < AWAY_MS) { resumeAmbient(); return; }
+          // A short trip, or the lock is still on screen: nothing to ask.
+          if (away < AWAY_MS || shieldOpen()) { resumeAmbient(); return; }
           showAwayCard({
             title: t("Kaset duraklatıldı"),
             text: t("Zihnini bölen uygulamayı kapatıp kaldığın yerden devam et."),
@@ -475,7 +484,7 @@ export function strategyView(slug, startStep = 1) {
         } else if (primary.kind === "silence") {
           runSilence();
         } else if (primary.kind === "gaze") {
-          openGaze();
+          startGaze();
         } else if (primary.kind === "ambient") {
           toggleAmbientSound();
         } else if (primary.kind === "calendar") {

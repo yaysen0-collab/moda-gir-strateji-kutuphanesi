@@ -60,11 +60,8 @@ def adapt(s):
 
 # ---------------------------------------------------------------- uygulama kartı (web vitrini)
 # The interactive "04 Dene" tools (timer, notes, calendar file) are not offered on the web.
-# Their place is taken by the same card the app's browser build shows (app/src/web-funnel.js);
+# Their place is taken by one card: this very page in the app (a real screenshot on a phone) and a link to the app;
 # the link settings are read from app/src/app-info.js so both stay in step.
-APP_TRY_TITLE = 'Bu Stratejiyi Moda Gir Uygulamasında Dene'
-APP_TRY_TEXT = 'Tek dokunuşla Rahatsız Etme moduna geçmek, çalışma kartlarını kullanmak ve odak ritüelini başlatmak için iOS uygulamasını indir.'
-
 def app_config():
     text = (ROOT/'app/src/app-info.js').read_text(encoding='utf-8')
     value = lambda name: (re.search(rf'export const {name} = "([^"]*)"', text) or [None, ''])[1]
@@ -83,20 +80,45 @@ def app_link():
 def link_attrs(link):
     return ' target="_blank" rel="noopener"' if link['external'] else ''
 
-# Küçük, sabit (dönmeyen) kaset ikonu: "Uygulamada Dene" rozeti ve hikâye kartlarının etiketi.
-CASSETTE_ICON = ('<svg class="cassette-icon" viewBox="0 0 24 16" aria-hidden="true" focusable="false" fill="none" '
-                 'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
-                 '<rect x="1" y="1" width="22" height="14" rx="2.5"/><path d="M4.5 1.5v3.5h15V1.5" opacity=".55"/>'
-                 '<circle cx="8" cy="9" r="2.2"/><circle cx="16" cy="9" r="2.2"/><path d="M10.2 9h3.6M6 15l1.3-2.6h9.4L18 15"/></svg>')
-
-def app_try_card(title=APP_TRY_TITLE, text=APP_TRY_TEXT):
-    link = app_link()
-    return (f'<div class="app-try" data-app-try><div class="app-try-tag" aria-hidden="true">{CASSETTE_ICON}'
-            '<span class="app-try-tag-text">Kaseti Tak</span><span class="app-try-tag-dot">•</span>'
-            '<span class="app-try-tag-text">Moda Gir</span><span class="app-try-tag-side">A</span></div>'
-            f'<h3>{e(title)}</h3><p>{e(text)}</p><ul class="app-try-list"><li>Tek dokunuşla Rahatsız Etme</li><li>Çalışma kartları &amp; notlar</li><li>Kasetli odak ritüeli</li></ul>'
+def app_card(link, title, prefix, slug, field, lang):
+    """Sayfa sonundaki uygulama kartı: bu sayfanın uygulamadaki gerçek ekranı telefonda, arkada sayfanın kendi fotoğrafı (bulanık).
+    Ekranlar: npm run ekranlar (web-ekranlar/cek.mjs). Yeni içeriğin ekranı henüz çekilmediyse kart telefonsuz çıkar."""
+    photo = photo_path(field, prefix)
+    screen = f'assets/images/uygulama/ekran/{lang}/{slug}.webp'
+    shown = (ROOT/screen).exists()
+    if not shown:
+        print(f'Uygulama ekranı yok: {lang}/{slug} → npm run ekranlar -- {slug}')
+    return (f'<div class="app-try{"" if shown else " app-try--plain"}" data-app-try>'
+            + (f'<img class="app-try-photo" src="{photo}" width="1400" height="1050" alt="" loading="lazy" decoding="async">' if photo else '')
+            + f'<div class="app-try-copy"><h3>{title}</h3>'
             f'<a class="app-try-button" href="{e(link["href"])}"{link_attrs(link)}><span class="app-try-play" aria-hidden="true">▶</span>'
-            f'<span><strong>{e(link["label"])}</strong><small>{e(link["meta"])}</small></span></a></div>')
+            f'<span><strong>{e(link["label"])}</strong><small>{e(link["meta"])}</small></span></a></div>'
+            + (f'<img class="app-try-phone" src="{prefix}{screen}" width="624" height="1350" alt="" loading="lazy" decoding="async">' if shown else '')
+            + '</div>')
+
+def app_try_card(slug, field, prefix='../'):
+    return app_card(app_link(), 'Bunu uygulamada dene', prefix, slug, field, 'tr')
+
+def photo_hero(html, field, prefix, alt=''):
+    """Uygulamadaki gibi: başlık, sayfanın kendi kapak fotoğrafının üstünde. Fotoğraf menünün altındaki bütün sırayı
+    kaplar (okuma sütununun dışında); geri bağlantısı da fotoğrafın üstünde. Fotoğraf yoksa başlık olduğu gibi kalır."""
+    photo = photo_path(field, prefix)
+    if not photo:
+        return html
+    new, count = re.subn(
+        r'(<div class="wrap strategy-read[^"]*">)(<a [^>]*class="action back"[^>]*>[^<]*</a>|<a class="action back"[^>]*>[^<]*</a>)\s*'
+        r'(<div class="article-lead[^"]*">)?\s*<div class="page-intro">([\s\S]*?)</div>(?(3)\s*</div>)', lambda m: (
+        f'<header class="photo-hero"><img src="{photo}" width="1400" height="1050" alt="{e(alt)}" fetchpriority="high" decoding="async">'
+        f'<div class="wrap strategy-read">{m[2]}<div class="page-intro">{m[4]}</div></div></header>{m[1]}'), html, count=1)
+    if not count:
+        raise SystemExit(f'Başlık bulunamadı: {photo}')
+    return new
+
+def strategy_hero(html, strategy, prefix, invitation, alt=''):
+    """Strateji sayfası: fotoğraflı başlık, altında kaset çalar (site.js data-tape-story), hikâye sayfalarıyla aynı düzen."""
+    html = html.replace('class="action back" data-tape-intro', 'class="action back"', 1)
+    html = html.replace('<div class="article-content">', f'<div class="story-tape" data-tape-story data-invitation="{invitation}" hidden></div><div class="article-content">', 1)
+    return photo_hero(html, strategy.get('photo'), prefix, alt)
 
 def worksheet_page(s, item):
     """calisma-kartlari/<slug>.html: sorular editoryal bir kartta (salt okunur), ardından uygulama kartı.
@@ -111,7 +133,7 @@ def worksheet_page(s, item):
 <div class="article-lead article-lead--text"><div class="page-intro"><p class="eyebrow">Moda Gir · Çalışma kartı</p><h1>{e(item["title"])}</h1>
 <p>Bu kartlardaki sorulara Moda Gir uygulamasında yanıt verebilir, notlarını cihazında saklayabilirsin.</p></div></div>
 <div class="article-content"><section class="ws-sheet" aria-labelledby="ws-baslik"><div class="ws-sheet-head"><h2 id="ws-baslik">Kartlardaki sorular</h2>
-<span class="ws-progress" aria-hidden="true">{steps}</span></div><ol class="ws-questions">{rows}</ol></section>{app_try_card()}</div></div></section>""", worksheet=True)
+<span class="ws-progress" aria-hidden="true">{steps}</span></div><ol class="ws-questions">{rows}</ol></section>{app_try_card(s['slug'], s.get('photo'))}</div></div></section>""", worksheet=True)
 
 # ---------------------------------------------------------------- English About (en/about.html)
 # Same sections, classes and order as hakkimizda.html (kept by hand), so both share one design.
@@ -198,6 +220,20 @@ def decorate(html, nested=False, current=""):
     icons = footer_social('en' if '<html lang="en"' in html else 'tr')
     if icons:
         html = re.sub(r'(<div class="footer-brand">[\s\S]*?</p>)', lambda m: m.group(1) + icons, html, count=1)
+    # Üst menü: "Kütüphaneye Git"in yanında kırmızı Acil Durum (sayaç sayfasının kendisi hariç). yayin-seo.mjs
+    # sayfa tarihini hesaplarken bu bağlantıyı saymaz, böylece sayfalar "bugün güncellendi" olmaz.
+    html = re.sub(r'<a [^>]*class="header-acil"[\s\S]*?</a>', '', html)
+    key = TIMER_COPY['en' if english else 'tr']
+    if current not in ('odak.html', 'en/focus.html'):
+        link = f'<a href="{prefix}{key["path"]}" class="header-acil">{SIREN}<span>{key["key"]}</span></a>'
+        html = re.sub(r'(<a class="action header-cta"[\s\S]*?</a>)', lambda m: m.group(1) + link, html, count=1)
+    # Alt bilgi, ilk bağlantı sütunu: odak sayacı. Yalnızca ana sayfalarda: strateji ve hikâyelere eklenirse
+    # yayin-seo.mjs hepsini "bugün güncellendi" sayar.
+    html = re.sub(r'<a class="footer-timer"[^>]*>[^<]*</a>', '', html)
+    timer = TIMER_COPY['en' if english else 'tr']
+    if current in TIMER_FOOTER:
+        html = re.sub(r'(<div class="footer-links">[\s\S]*?)(</div>)',
+                      lambda m: f'{m.group(1)}<a class="footer-timer" href="{prefix}{timer["path"]}">{timer["footer"]}</a>{m.group(2)}', html, count=1)
     if english:
         html = english_brand(html)
     return html
@@ -369,9 +405,10 @@ QUOTES = {
     '10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis': 'Ben bildiklerimi insanlara aktarırken ve onlara faydalı olurken motive oluyorum.',
     'derek-sivers-gunde-23-saat-cevrimdisi-odak': 'Medya sessizliği bir boşluk yaratır ve kendi düşüncelerin o boşluğu doldurmak için genişler.',
     'turker-kilic-zorluk-denizlerinden-inci': 'Ben kendimi üretirken Beethoven’ın stiline yakın görüyorum; uğraşarak derinlerden ‘zorluk denizlerinden’ inci çıkaranlara...',
+    'prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak': 'Bu ritmi bir dikkat çapası olarak kullanıp zihnin başka düşüncelere kaydığını fark ettiklerinde yeniden sese dönmelerini öneriyorum.',
+    'ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec': '…orada yazarım, çevreyi hiç duymam.',
 }
 
-KIND_TR = {'hikaye': 'Hikâye', 'makale': 'Makale', 'kitap': 'Makale'}  # eski 'kitap' türü makale olarak gösterilir
 
 def story_quote(article):
     quote_section = (next((s for s in article['sections'] if s['heading'].strip().lower() == 'alıntı'), None)
@@ -394,35 +431,27 @@ def en_text(kind, item_id):
     return doc[item_id]
 
 def quote_card(article, number, lang='tr'):
-    """Editoryal alıntı kartı. lang='en': EN_ARTICLES çevirisi (Türkçe hikâyeye bağlanır)."""
-    c = palette(article.get('accentColor') or '#4936B9')
+    """Özgün içerik kartı: fotoğraf üstte, üzerinde yazı ya da karartma yok; altında kişinin sözü, adı ve
+    "Stratejiyi Oku". İlk kart geniştir. lang='en': EN_ARTICLES çevirisi."""
     href = f'icerikler/{article["slug"]}.html'
-    ink = '#1A1230' if c['light'] else '#FFFFFF'
-    on_ink = '#FFFFFF' if c['light'] else c['deep']  # "Hikâyeyi Oku" düğmesindeki yazı
     if lang == 'en':
         tr = EN_ARTICLES[article['slug']]
         en = en_text('articles', article['id'])
         quote, role_text, summary = tr['quote'], en.get('role') or tr['role'], en.get('summary') or tr['summary']
-        kind, read, extra = KIND_EN.get(article['kind'], 'Story'), 'Read the story', ' hreflang="tr"'
+        read, extra = 'Read the strategy', ' hreflang="tr"'
     else:
         quote, role_text, summary = story_quote(article), article.get('role'), article['summary']
-        kind, read, extra = KIND_TR.get(article['kind'], 'Hikâye'), 'Hikâyeyi Oku', ''
-    size = 'is-short' if len(quote) < 40 else 'is-long' if len(quote) > 110 else ''
+        read, extra = 'Stratejiyi Oku', ''
     role = f'<small>{e(role_text)}</small>' if role_text else ''
-    # Kişinin gerçek kapak fotoğrafı (uygulamadakiyle aynı), koyu karartmayla; üstünde beyaz yazı.
     photo = photo_path(article.get('cover'))  # kartlar kök dizindeki sayfalarda (index.html, en.html, icerikler.html)
-    media, extra_class = '', ''
-    if photo:
-        # width/height: hikâye fotoğraflarının gerçek boyutu (1400×1050, 4:3). CSS kartı zaten
-        # tamamen kaplatıyor (object-fit: cover); öznitelikler tarayıcıya en-boy oranını önceden bildirir.
-        media = f'<img class="quote-photo" src="{photo}" width="1400" height="1050" alt="" loading="lazy" decoding="async"><span class="photo-shade" aria-hidden="true"></span>'
-        extra_class, ink, on_ink = ' has-photo', '#FFFFFF', c['deep']
-    return (f'<article class="quote-card {size}{extra_class}" style="--q-deep:{c["deep"]};--q:{c["mid"]};--q-bright:{c["bright"]};--q-ink:{ink};--q-on-ink:{on_ink}">{media}'
-            f'<div class="quote-head"><p class="quote-person"><strong>{e(article["person"])}</strong>{role}</p>'
-            f'<span class="quote-tape">{CASSETTE_ICON}{e(kind)}</span></div>'
-            f'<blockquote class="quote-text"><p>“{e(quote)}”</p></blockquote>'
-            f'<div class="quote-foot"><p>{e(summary)}</p>'
-            f'<a class="quote-link" href="{href}"{extra}>{read} <span aria-hidden="true">→</span></a></div></article>')
+    # width/height: fotoğrafların gerçek boyutu (1400×1050, 4:3); tarayıcı yeri önceden ayırır.
+    media = (f'<img src="{photo}" width="1400" height="1050" alt="" loading="lazy" decoding="async">' if photo
+             else f'<span style="background:{palette(article.get("accentColor") or "#4936B9")["mid"]}"></span>')
+    lead = f'<p class="quote-summary">{e(summary)}</p>' if number == 1 else ''
+    return (f'<article class="quote-card"><div class="quote-photo">{media}</div><div class="quote-body">'
+            f'<blockquote class="quote-text"><p>“{e(quote)}”</p></blockquote>{lead}'
+            f'<p class="quote-person"><strong>{e(article["person"])}</strong>{role}</p>'
+            f'<a class="quote-link" href="{href}"{extra} aria-label="{read}: {e(article["person"])}">{read} <span aria-hidden="true">→</span></a></div></article>')
 
 APPLE_LOGO = ('<svg aria-hidden="true" viewBox="0 0 24 28" fill="currentColor"><path d="M17 6c1-1 2-3 2-5-2 0-4 1-5 2-1 1-2 3-2 5 2 0 4-1 5-2ZM21 16c0-3 2-5 3-5-1-2-3-3-5-3-2 0-3 1-5 1s-3-1-5-1c-3 0-6 3-6 7 0 3 1 7 3 10 1 2 2 3 4 3s3-1 5-1 3 1 5 1c2 0 3-2 4-4 1-2 2-4 2-4-3-1-5-2-5-4Z"/></svg>')
 
@@ -505,6 +534,16 @@ EN_ARTICLES = {
         'role': 'Professor of Neurosurgery & Medical School Dean',
         'quote': 'When I produce, I see myself as close to Beethoven’s style; among those who, through effort, bring up pearls from the depths, from ‘seas of difficulty’…',
         'summary': 'A work ritual that starts with a cup of frothy Turkish coffee and music, and a way of producing that chooses to dive into difficulty and bring up the “pearl” rather than take the easy path.',
+    },
+    'prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak': {
+        'role': 'Neurology & Neuroscience, Üsküdar University Faculty of Medicine',
+        'quote': 'I suggest they use this rhythm as an anchor for attention and return to the sound when they notice the mind has drifted to other thoughts.',
+        'summary': 'Using a mechanical “tick-tock” as an anchor for attention and tapping along as the rhythm shifts from regular to random.',
+    },
+    'ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec': {
+        'role': 'Author, Educator & Entrepreneur',
+        'quote': '…I write there without hearing my surroundings at all.',
+        'summary': 'Shutting off the phone completely and retreating to a few favorite spots—a café, library, or garden—to tune out the surrounding world while writing.',
     },
 }
 EN_STEP_NAMES = ['Discover', 'Understand', 'Adapt', 'Try']
@@ -677,10 +716,104 @@ def contact_page(lang):
     return web.page(lang, t['title'], t['description'], body, prefix=prefix, current=t['path'], alternate=t['other'])
 
 
+# ---------------------------------------------------------------- web odak sayacı (odak.html, en/focus.html)
+# Uygulamadaki "Acil Durum"un tarayıcı sürümü: assets/js/odak/sayac.js + assets/css/odak.css. Rakamlar ve
+# paylaşım kartı uygulamayla aynı koddan çizilir; iki dosya her üretimde app/src'den kopyalanır.
+SHARED_JS = ('segments.js', 'card-art.js', 'deck-controls.js', 'tape-music.js')
+
+def sync_timer_js():
+    dst = ROOT/'assets/js/odak'
+    dst.mkdir(parents=True, exist_ok=True)
+    for name in SHARED_JS:
+        text = (ROOT/'app/src'/name).read_text(encoding='utf-8')
+        (dst/name).write_text(f'// Kopya: app/src/{name} (web-icerik-aktar.py yazar, elle düzenleme).\n' + text, encoding='utf-8')
+    for n in (1, 2, 3):  # the cassette's music: tape-music.js
+        shutil.copyfile(ROOT/f'app/public/audio/kaset-{n}.bin', ROOT/f'assets/audio/kaset-{n}.mp3')
+    css = (ROOT/'app/src/styles/deck-controls.css').read_text(encoding='utf-8')
+    (ROOT/'assets/css/kaset-tuslari.css').write_text('/* Kopya: app/src/styles/deck-controls.css (web-icerik-aktar.py yazar, elle düzenleme). */\n' + css, encoding='utf-8')
+
+SIREN = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8v2.4M4.3 4.6 6 6.3M19.7 4.6 18 6.3M1.8 11.6h2.4M19.8 11.6h2.4"/>'
+         '<path class="is-solid" d="M6.6 17v-4.6a5.4 5.4 0 0 1 10.8 0V17z"/><path d="M4.6 20.4h14.8"/></svg>')
+
+TIMER_FOOTER = ('index.html', 'stratejiler.html', 'kategoriler.html', 'odak.html', 'en.html', 'en/strategies.html', 'en/focus.html')
+TIMER_COPY = {
+    'tr': {
+        'path': 'odak.html', 'other': 'en/focus.html', 'title': 'Odak Sayacı: süre seçmeden hemen başla · Moda Gir',
+        'description': 'Süre seçmeden tek dokunuşla başlayan, ileri sayan tam ekran dijital odak sayacı. Ücretsiz, üyeliksiz, tarayıcında çalışır.',
+        'h1': 'Süre seçme. Hemen başla.', 'key': 'Acil Durum', 'key_small': 'Hemen odaklan', 'start': 'Başla', 'elapsed': 'Geçen süre',
+        'hint': 'Telefonu uzağa bırak, önündeki işe geç.', 'finish': 'Bitir', 'full': 'Tam ekran',
+        'ask': 'Bitiriyor musun?', 'ask_text': 'İşin bittiyse harika. Bitmediyse bu yalnızca erteleme refleksi olabilir.',
+        'stay': 'Odakta Kal', 'leave': 'Evet, bitir',
+        'done_text': 'Beklemeden başladın. En zor kısmı buydu.', 'save': 'Görseli indir', 'share': 'Paylaş', 'again': 'Yeniden başlat',
+        'more': 'Sıradaki oturum için bir strateji seç', 'more_href': 'stratejiler.html',
+        'noscript': 'Sayaç için tarayıcında JavaScript açık olmalı.', 'footer': 'Odak Sayacı', 'how': 'Sayaç nasıl çalışır?',
+        'rows': [
+            ('İleri sayar', 'Kaç dakika çalışacağına karar vermen gerekmez. Başlarsın, bitirdiğinde ne kadar sürdüğünü görürsün.'),
+            ('Ekranda yalnızca süre kalır', 'Tam ekran yaptığında sekmeler gözünün önünden kalkar. Klavyede F tam ekranı açar, Esc bitirmeyi sorar.'),
+            ('Sekmeyi kapatsan da sürer', 'Başlangıç saati yalnızca bu tarayıcıda saklanır. Sayfayı yeniden açtığında sayaç kaldığı yerden devam eder, en çok 8 saat sayar.'),
+            ('Bitince kartın hazır', 'Süreni ve günün hangi saatlerinde odaklandığını gösteren görseli indirip paylaşabilirsin. Görsel senin cihazında çizilir, bize gönderilmez.'),
+        ]},
+    'en': {
+        'path': 'en/focus.html', 'other': 'odak.html', 'title': 'Focus Timer: start now, no minutes to pick · Moda Gir',
+        'description': 'A full-screen digital focus timer that counts up and starts in one tap, with no length to choose. Free, no account, runs in your browser.',
+        'h1': 'Don’t pick a time. Just start.', 'key': 'Emergency', 'key_small': 'Focus now', 'start': 'Start', 'elapsed': 'Time passed',
+        'hint': 'Put your phone out of reach and start what’s in front of you.', 'finish': 'Finish', 'full': 'Full screen',
+        'ask': 'Finishing up?', 'ask_text': 'If you’re done, great. If not, this may just be the urge to put it off.',
+        'stay': 'Stay Focused', 'leave': 'Yes, finish',
+        'done_text': 'You started without waiting. That was the hardest part.', 'save': 'Download image', 'share': 'Share', 'again': 'Start again',
+        'more': 'Choose a strategy for your next session', 'more_href': 'en/strategies.html',
+        'noscript': 'The timer needs JavaScript turned on in your browser.', 'footer': 'Focus Timer', 'how': 'How the timer works',
+        'rows': [
+            ('It counts up', 'You don’t have to decide how long to work. Start, then see how long it took when you finish.'),
+            ('Only the time stays on screen', 'In full screen, your tabs are out of sight. On a keyboard, F turns on full screen and Esc asks whether you want to finish.'),
+            ('It keeps going if you close the tab', 'The start time is stored only in this browser. Open the page again and the timer picks up where it was, for up to 8 hours.'),
+            ('Your card is ready at the end', 'Download and share a picture of your time and the hours of the day you focused. It is drawn on your device and never sent to us.'),
+        ]},
+}
+
+def timer_key(c, tag, attrs, css):
+    return f'<{tag} {attrs} class="{css}">{SIREN}<span><strong>{c["key"]}</strong><small>{c["key_small"]}</small></span></{tag}>'
+
+def timer_page(lang):
+    c = TIMER_COPY[lang]
+    prefix = '../' * c['path'].count('/')
+    rows = ''.join(f'<div><dt>{e(name)}</dt><dd>{e(text)}</dd></div>' for name, text in c['rows'])
+    body = f'''
+<section class="odak" data-odak aria-label="{c["footer"]}">
+<h1 data-yalniz="hazir">{c["h1"]}</h1>
+<div class="odak-yuz" data-rakamlar></div><p class="odak-gizli" role="timer" aria-label="{c["elapsed"]}" data-sure>00:00:00</p>
+<div data-yalniz="hazir"><button type="button" class="odak-basla" data-basla disabled>{c["start"]}</button><noscript><p class="odak-ipucu">{c["noscript"]}</p></noscript></div>
+<p class="odak-ipucu" data-yalniz="calisiyor">{c["hint"]}</p>
+<div class="odak-alt" data-yalniz="calisiyor"><button type="button" data-bitir>{c["finish"]}</button><button type="button" data-tam>{c["full"]}</button></div>
+<div class="odak-onay" data-onay role="alertdialog" aria-modal="true" aria-labelledby="odak-onay-baslik" aria-describedby="odak-onay-metin" hidden>
+<h2 id="odak-onay-baslik">{c["ask"]}</h2><p id="odak-onay-metin">{c["ask_text"]}</p>
+<button type="button" class="odak-ana" data-kal>{c["stay"]}</button><button type="button" class="odak-cik" data-cik>{c["leave"]}</button></div>
+<div class="odak-sonuc" data-yalniz="bitti"><canvas width="1080" height="1920" data-kart aria-hidden="true"></canvas>
+<div><h1 tabindex="-1" data-sonuc></h1><p>{c["done_text"]}</p>
+<div class="odak-sonuc-dugme"><button type="button" class="odak-ana" data-indir>{c["save"]}</button><button type="button" class="odak-ikincil" data-paylas hidden>{c["share"]}</button><button type="button" class="odak-ikincil" data-yeniden>{c["again"]}</button></div>
+<a class="odak-sonuc-link" href="{prefix}{c["more_href"]}">{c["more"]}</a></div></div>
+</section>
+<section class="section paper odak-nasil"><div class="wrap"><h2>{c["how"]}</h2><dl>{rows}</dl></div></section>'''
+    html = web.page(lang, c['title'], c['description'], body, prefix=prefix, current=c['path'], alternate=c['other'],
+                    body_class='odak-sayfa')
+    html = html.replace('<body class="odak-sayfa">', '<body class="odak-sayfa" data-odak-durum="hazir">', 1)
+    return html.replace('</head>', f'<link rel="stylesheet" href="{prefix}assets/css/odak.css">'
+                        f'<script type="module" src="{prefix}assets/js/odak/sayac.js"></script></head>', 1)
+
+def add_hero_timer(html, lang):
+    '''Telefonda ana sayfanın ilk düğmesi: kırmızı "Acil Durum" (bilgisayarda üst menüde durur, odak.css gizler).'''
+    c = TIMER_COPY[lang]
+    html = re.sub(r'<a [^>]*class="hero-acil"[\s\S]*?</a>', '', html)
+    key = timer_key(c, 'a', f'href="{c["path"]}"', 'hero-acil')
+    html = html.replace('<div class="hero-actions">', '<div class="hero-actions">' + key, 1)
+    if 'assets/css/odak.css' not in html:
+        html = html.replace('</head>', '<link rel="stylesheet" href="assets/css/odak.css"></head>', 1)
+    return html
+
 # ---------------------------------------------------------------- gizlilik ve çerez politikası (gizlilik.html, en/privacy.html)
 # Uygulama bölümü uygulamanın kendi politikasından (app/src/app-info.js PRIVACY_POLICY) okunur, böylece
 # iki metin ayrışmaz. "Web Sitesi ve Çerez Tercihleri" bölümü yalnızca modagir.app için geçerlidir.
-PRIVACY_UPDATED = {'tr': '4 Aralık 2026', 'en': '4 December 2026'}
+PRIVACY_UPDATED = {'tr': '12 Aralık 2026', 'en': '12 December 2026'}
 TERMS_UPDATED = {'tr': '21 Kasım 2026', 'en': '21 November 2026'}  # kullanım koşulları ayrı güncellenir
 CONTROLLER = {'place_tr': 'Adapazarı / Sakarya, Türkiye', 'place_en': 'Adapazarı, Sakarya, Türkiye'}
 
@@ -692,7 +825,7 @@ PRIVACY = {
         'controller_title': 'Veri sorumlusu',
         'controller': 'KVKK kapsamında veri sorumlusu Moda Gir’dir. Adres: {place}. E-posta: {email}.',
         'summary_title': 'Kısaca',
-        'summary': 'Moda Gir iOS uygulaması hiçbir kişisel veri toplamaz. modagir.app web sitesinde yalnızca aşağıdaki tabloda yazan sınırlı veriler, yazan amaçlarla işlenir. Sitede çerez kullanılmaz; reklam gösterilmez ve veriler satılmaz.',
+        'summary': 'Moda Gir iOS uygulaması hesap istemez ve kimliğini içeren hiçbir veri toplamaz; yalnızca yeni strateji bildirimlerini açarsan rastgele bir bildirim anahtarı kullanılır. modagir.app web sitesinde yalnızca aşağıdaki tabloda yazan sınırlı veriler, yazan amaçlarla işlenir. Sitede çerez kullanılmaz; reklam gösterilmez ve veriler satılmaz.',
         'web_title': 'Web Sitesi ve Çerez Tercihleri', 'web_id': 'web-ve-cerezler',
         'web_items': [
             ('Umami Analytics (yalnızca onayla)', 'Yalnızca sayfanın altındaki çerez bildiriminde “Kabul Et”e basarsan, siteyi geliştirmek için Umami Analytics ile anonim ziyaret istatistiği tutulur. Umami çerez kullanmaz ve seni tanıyan bir profil oluşturmaz: ziyaret edilen sayfa, yönlendiren site, tarayıcı, işletim sistemi, cihaz türü, ekran boyutu, dil ve ülke gibi toplu bilgiler kaydedilir; IP adresin saklanmaz.'),
@@ -707,6 +840,7 @@ PRIVACY = {
             ('Bülten aboneliği', 'E-posta adresi; aboneliğin geldiği sayfa ve dil', 'Moda Gir bültenini göndermek', 'Açık rıza (KVKK md. 5/1)', 'Google LLC (Google E-Tablolar, ABD)', 'Abonelikten çıkana ya da açık rızanı geri alana kadar'),
             ('Ziyaret istatistiği', 'Kişiyi tanımlamayan toplu kullanım bilgisi (sayfa, yönlendiren site, tarayıcı, cihaz türü, dil, ülke)', 'Siteyi geliştirmek', 'Açık rıza (KVKK md. 5/1)', 'Umami Software, Inc. (Umami Cloud, ABD)', 'Toplu ve anonim olarak tutulur'),
             ('İletişim', 'Ad, e-posta adresi, mesaj içeriği', 'Soru ve talepleri yanıtlamak', 'Bir hakkın tesisi ve meşru menfaat (KVKK md. 5/2-e, f)', 'Porkbun LLC (e-posta yönlendirme, ABD); Google LLC (Gmail, ABD)', 'Talebin sonuçlanmasından itibaren 1 yıl'),
+            ('Yeni strateji bildirimleri (iOS uygulaması, açarsan)', 'Rastgele bildirim anahtarı, seçilen dil', 'Yeni strateji eklendiğinde bildirim göndermek', 'Açık rıza (KVKK md. 5/1)', 'Google LLC (Firebase Cloud Messaging, ABD); Apple Inc. (ABD)', 'Bildirimleri kapatana kadar'),
             ('Siteyi barındırma', 'IP adresi, tarayıcı bilgisi, istek zamanı (sunucu kayıtları)', 'Siteyi güvenli ve kesintisiz sunmak', 'Meşru menfaat (KVKK md. 5/2-f)', 'Google LLC (Firebase Hosting, ABD)', 'Barındırma sağlayıcısının kayıt süreleri boyunca'),
         ],
         'method': 'Veriler; bülten ve iletişim formlarına senin yazmanla ve siteyi ziyaret ettiğinde otomatik yollarla elektronik ortamda toplanır.',
@@ -716,6 +850,7 @@ PRIVACY = {
         'transfer_rows': [
             ('Google LLC', 'ABD', 'Google E-Tablolar · bülten listesi', 'E-posta adresi; aboneliğin geldiği sayfa ve dil', 'Açık rıza (bülten onay kutusu)'),
             ('Umami Software, Inc.', 'ABD', 'Umami Cloud · ziyaret istatistiği', 'Kişiyi tanımlamayan kullanım bilgisi', 'Açık rıza (çerez bildiriminde “Kabul Et”)'),
+            ('Google LLC; Apple Inc.', 'ABD', 'Firebase Cloud Messaging ve Apple bildirim hizmeti · yeni strateji bildirimleri', 'Rastgele bildirim anahtarı, seçilen dil', 'Açık rıza (uygulamada bildirimi açman)'),
             ('Google LLC', 'ABD', 'Firebase Hosting · sitenin barındırılması', 'IP adresi, tarayıcı bilgisi, istek zamanı', 'Hizmetin sunulması'),
             ('Porkbun LLC', 'ABD', 'Alan adı ve iletisim@modagir.app e-posta yönlendirmesi', 'Ad, e-posta adresi, mesaj içeriği', 'Talebin yanıtlanması'),
             ('Google LLC', 'ABD', 'Gmail · iletisim@modagir.app’e gelen e-postaların posta kutusu', 'Ad, e-posta adresi, mesaj içeriği', 'Talebin yanıtlanması'),
@@ -729,6 +864,7 @@ PRIVACY = {
         'tech_rows': [
             ('modagir:cerez-izni', 'Yerel depolama · zorunlu', 'Çerez tercihini (kabul / ret) hatırlamak', 'Sen silene kadar', 'Moda Gir'),
             ('umami.disabled', 'Yerel depolama · zorunlu', 'Ret verildiğinde ölçümü kapalı tutmak', 'Sen silene kadar', 'Moda Gir'),
+            ('modagir:odak', 'Yerel depolama · zorunlu', 'Odak sayacını sayfa yenilense de sürdürmek (yalnızca başlangıç saati)', 'Sayacı bitirene kadar', 'Moda Gir'),
             ('Umami Analytics', 'Analiz · yalnızca onayla', 'Anonim ziyaret istatistiği', 'Çerez kullanmaz', 'Umami Software'),
             ('Sunucu kayıtları', 'Barındırma · zorunlu', 'Siteyi güvenle sunmak', 'Sağlayıcı süreleri', 'Google (Firebase Hosting)'),
         ],
@@ -743,7 +879,7 @@ PRIVACY = {
         'controller_title': 'Data controller',
         'controller': 'The data controller is Taped In ({tr_name}). Address: {place}. Email: {email}.',
         'summary_title': 'In short',
-        'summary': 'The Moda Gir iOS app collects no personal data. On the modagir.app website only the limited data in the table below is processed, for the purposes stated. The site sets no cookies, shows no ads and sells no data.',
+        'summary': 'The Moda Gir iOS app needs no account and collects nothing that identifies you; only if you turn on new strategy notifications is a random notification token used. On the modagir.app website only the limited data in the table below is processed, for the purposes stated. The site sets no cookies, shows no ads and sells no data.',
         'web_title': 'Website and Cookie Preferences', 'web_id': 'website-and-cookies',
         'web_items': [
             ('Umami Analytics (only with your consent)', 'Only if you choose “Accept” in the cookie notice at the bottom of the page do we use Umami Analytics to keep anonymous visit statistics and improve the site. Umami uses no cookies and builds no profile of you: it records aggregate information such as the page visited, referring site, browser, operating system, device type, screen size, language and country; your IP address is not stored.'),
@@ -758,6 +894,7 @@ PRIVACY = {
             ('Newsletter', 'Email address; page and language of the sign-up', 'Sending the Moda Gir newsletter', 'Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1)', 'Google LLC (Google Sheets, USA)', 'Until you unsubscribe or withdraw consent'),
             ('Visit statistics', 'Aggregate usage data that does not identify you (page, referrer, browser, device type, language, country)', 'Improving the site', 'Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1)', 'Umami Software, Inc. (Umami Cloud, USA)', 'Kept in aggregate, anonymous form'),
             ('Contact', 'Name, email address, message', 'Answering your questions and requests', 'Legitimate interest (GDPR Art. 6(1)(f); KVKK Art. 5/2-e, f)', 'Porkbun LLC (email forwarding, USA); Google LLC (Gmail, USA)', '1 year after your request is resolved'),
+            ('New strategy notifications (iOS app, if turned on)', 'Random notification token, chosen language', 'Notifying you when a strategy is added', 'Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1)', 'Google LLC (Firebase Cloud Messaging, USA); Apple Inc. (USA)', 'Until you turn the notifications off'),
             ('Hosting', 'IP address, browser information, request time (server logs)', 'Serving the site securely and reliably', 'Legitimate interest (GDPR Art. 6(1)(f); KVKK Art. 5/2-f)', 'Google LLC (Firebase Hosting, USA)', 'For the hosting provider’s log retention period'),
         ],
         'method': 'Data is collected electronically when you fill in the newsletter or contact forms, and automatically when you visit the site.',
@@ -767,6 +904,7 @@ PRIVACY = {
         'transfer_rows': [
             ('Google LLC', 'USA', 'Google Sheets · newsletter list', 'Email address; page and language of the sign-up', 'Consent (newsletter consent box)'),
             ('Umami Software, Inc.', 'USA', 'Umami Cloud · visit statistics', 'Usage data that does not identify you', 'Consent (“Accept” in the cookie notice)'),
+            ('Google LLC; Apple Inc.', 'USA', 'Firebase Cloud Messaging and Apple push service · new strategy notifications', 'Random notification token, chosen language', 'Consent (turning notifications on in the app)'),
             ('Google LLC', 'USA', 'Firebase Hosting · hosting the site', 'IP address, browser information, request time', 'Providing the service'),
             ('Porkbun LLC', 'USA', 'Domain and iletisim@modagir.app email forwarding', 'Name, email address, message', 'Answering your request'),
             ('Google LLC', 'USA', 'Gmail · mailbox receiving iletisim@modagir.app emails', 'Name, email address, message', 'Answering your request'),
@@ -780,6 +918,7 @@ PRIVACY = {
         'tech_rows': [
             ('modagir:cerez-izni', 'Local storage · necessary', 'Remembering your cookie choice (accept / decline)', 'Until you clear it', 'Moda Gir'),
             ('umami.disabled', 'Local storage · necessary', 'Keeping measurement off after you decline', 'Until you clear it', 'Moda Gir'),
+            ('modagir:odak', 'Local storage · necessary', 'Keeping the focus timer running after a reload (start time only)', 'Until you finish the timer', 'Moda Gir'),
             ('Umami Analytics', 'Analytics · consent only', 'Anonymous visit statistics', 'Uses no cookies', 'Umami Software'),
             ('Server logs', 'Hosting · necessary', 'Serving the site securely', 'Provider retention', 'Google (Firebase Hosting)'),
         ],
@@ -790,9 +929,10 @@ PRIVACY = {
 }
 
 PRIVACY_EN_APP = [
-    ('Summary', 'The Moda Gir iOS app does not ask for an account, login or sign-up. It collects no personal data, shows no ads and uses no analytics or tracking tools.'),
+    ('Summary', 'The Moda Gir iOS app does not ask for an account, login or sign-up. It shows no ads and uses no analytics or tracking tools. The only information that leaves your device is the notification token used if you turn on new strategy notifications; it does not identify you.'),
     ('What stays on your device', 'Your worksheet notes, focus session history and preferences (e.g. sound, Do Not Disturb setting) are stored only on your device. They are never sent to a server or shared with third parties. Deleting the app removes them permanently.'),
-    ('Permissions', 'The notification permission is used only to tell you when a focus session ends. “Add to calendar” opens your device’s own calendar screen or a calendar file; Moda Gir does not read your calendar.'),
+    ('Permissions', 'The notification permission is used only to tell you when a focus session ends and, if you turn them on, to show your daily reminder or new strategy notifications. “Add to calendar” opens your device’s own calendar screen or a calendar file; Moda Gir does not read your calendar.'),
+    ('New strategy notifications', 'These notifications are off by default. If you turn them on, a random notification token created for your device and your chosen language are shared with Google Firebase Cloud Messaging and Apple so the notification can be delivered. Your name, email, notes and focus history are never sent, and the token is not used for ads or tracking. Turning them off deletes the token.'),
     ('Content updates', "To get new strategies and stories without waiting for an App Store update, the app occasionally downloads content files from modagir.app. These requests carry no account, identity or notes from your device; as with any web request, the site's hosting provider (Google Firebase Hosting) keeps the IP address and request time in short-lived server logs."),
     ('Feedback', 'When you send feedback, your message opens ready in your email app; it reaches us only if you tap Send. We use these emails only to reply and to improve the app.'),
     ('Children', 'Moda Gir is not directed at children and does not knowingly collect personal data from anyone.'),
@@ -908,20 +1048,13 @@ def load_en(strategies, articles):
         raise SystemExit('İngilizce içerik eksik: ' + ', '.join(missing))
     return [_overlay(s, en_s[s['id']]) for s in strategies], [_overlay(a, en_a[a['id']]) for a in articles]
 
-KIND_EN = {'hikaye': 'Story', 'makale': 'Article', 'kitap': 'Article'}
 EN_SOURCE = lambda url: 'View the research ↗' if web.RESEARCH_HOSTS.search(web.urlsplit(url).hostname or '') else 'View the source ↗'
 
-def app_try_card_en(title='Try This Strategy in the Taped In App'):
+def app_try_card_en(slug, field, prefix='../../'):
     store = app_config()[0]
-    link = ({'href': store, 'label': 'Open in the App Store', 'meta': 'iPhone app', 'external': True} if store
+    link = ({'href': store, 'label': 'Open in the App Store', 'meta': 'iPhone · free', 'external': True} if store
             else {**app_link(), 'label': 'Try it in the app', 'meta': 'iPhone app'})
-    return (f'<div class="app-try" data-app-try><div class="app-try-tag" aria-hidden="true">{CASSETTE_ICON}'
-            '<span class="app-try-tag-text">Insert the tape</span><span class="app-try-tag-dot">•</span>'
-            '<span class="app-try-tag-text">Taped In</span><span class="app-try-tag-side">A</span></div>'
-            f'<h3>{e(title)}</h3><p>Download the iOS app to turn on Do Not Disturb in one tap, use the worksheet cards and start your focus ritual.</p>'
-            '<ul class="app-try-list"><li>One-tap Do Not Disturb</li><li>Worksheet cards &amp; notes</li><li>Cassette focus ritual</li></ul>'
-            f'<a class="app-try-button" href="{e(link["href"])}"{link_attrs(link)}><span class="app-try-play" aria-hidden="true">▶</span>'
-            f'<span><strong>{e(link["label"])}</strong><small>{e(link["meta"])}</small></span></a></div>')
+    return app_card(link, 'Try it in the app', prefix, slug, field, 'en')
 
 def en_strategy_page(s, related):
     p = '../../'
@@ -946,25 +1079,36 @@ def en_strategy_page(s, related):
     body = (f'<section class="section paper"><div class="wrap strategy-read"><a class="action back" data-tape-intro href="{p}en/strategies.html">← Back to the library</a>'
             f'<div class="article-lead article-lead--text"><div class="page-intro"><p class="eyebrow">{CATEGORY_EN[s["category"]]} · {s["minutes"]} min</p>'
             f'<h1>{e(s["title"])}</h1><p>{e(s["summary"])}</p></div></div>'
-            f'<div class="article-content">{content}{app_try_card_en()}</div></div></section>')
+            f'<div class="article-content">{content}{app_try_card_en(s['slug'], s.get('photo'))}</div></div></section>')
+    body = strategy_hero(body, s, p, 'Enter strategy mode')
     return web.page('en', f'{s["title"]} · Taped In', s['summary'], body, prefix=p,
                     current='en/strategies.html', alternate=f'stratejiler/{s["slug"]}.html', body_class='')
+
+def beat_button(a, lang):
+    """Yazının ritim egzersizi (tactile-beat) varsa onu açan düğme: ritim-egzersizi.html (web-ritim/README.md).
+    Geçici: site.js yalnızca data-until anına kadar gösterir; o tarihten sonra üretilen sayfada hiç yer almaz."""
+    action = next((x for x in a['try']['actions'] if x.get('type') == 'tactile-beat'), None)
+    if not action or not web.ritim_acik():
+        return ''
+    query = '?lang=en' if lang == 'en' else ''
+    return f'<a class="button" href="{"../" * (2 if lang == "en" else 1)}ritim-egzersizi.html{query}" data-until="{web.RITIM_BITIS.isoformat()}" hidden>{e(action["label"])}</a>'
 
 def en_story_page(a, strategies_en):
     p = '../../'
     sections = ''.join(f'<section class="strategy-step"><h2>{e(x["heading"])}</h2>{web.paragraphs(x["body"])}</section>' for x in a['sections'])
     if a.get('try'):
-        sections += f'<section class="strategy-step"><h2>{e(a["try"]["title"])}</h2>{web.paragraphs(a["try"]["body"])}</section>'
-    sections += app_try_card_en('Try This Approach in the Taped In App')
+        sections += f'<section class="strategy-step"><h2>{e(a["try"]["title"])}</h2>{web.paragraphs(a["try"]["body"])}{beat_button(a, "en")}</section>'
+    sections += app_try_card_en(a['slug'], a.get('cover'))
     related = next((x for x in strategies_en if x['slug'] == a.get('relatedStrategy')), None)
     cta = f'<a class="action" href="{p}en/strategies/{related["slug"]}.html">Related strategy: {e(related["title"])} →</a>' if related else ''
     src = a.get('source') or {}
     link = f'<p><a class="source-link" href="{e(src["url"])}" target="_blank" rel="noopener">View the source ↗</a></p>' if src.get('url') else ''
     person = f' · {e(a["person"])}' if a.get('person') else ''
     body = (f'<section class="section paper"><div class="wrap strategy-read story-read"><a href="{p}en.html#stories" class="action back">← Original stories</a>'
-            f'<div class="page-intro"><p class="eyebrow">{KIND_EN.get(a["kind"], "Story")} · {a["minutes"]} min{person}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div>'
-            '<div class="story-tape" data-tape-story data-invitation="Enter story mode" hidden></div>'
+            f'<div class="page-intro"><p class="eyebrow">{a["minutes"]} min{person}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div>'
+            '<div class="story-tape" data-tape-story data-invitation="Enter strategy mode" hidden></div>'
             f'<div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Source</h2>{web.paragraphs(src.get("note") or "")}{link}</section>{cta}</div></div></section>')
+    body = photo_hero(body, a.get('cover'), p)
     return web.page('en', f'{a["title"]} · Taped In', a['summary'], body, prefix=p,
                     current='en.html#stories', alternate=f'icerikler/{a["slug"]}.html', body_class='')
 
@@ -1010,7 +1154,8 @@ def pages():
         html = html.replace('<section class="section paper"><div class="wrap"><a class="action back" data-tape-intro',
                             '<section class="section paper"><div class="wrap strategy-read"><a class="action back" data-tape-intro', 1)
         marker = '</section></div>'
-        html = html.replace(marker, app_try_card()+marker,1)
+        html = html.replace(marker, app_try_card(s['slug'], s.get('photo'))+marker,1)
+        html = strategy_hero(html, s, '../', 'Strateji moduna gir', (s.get('photo') or {}).get('alt') or '')
         output[f'stratejiler/{s["slug"]}.html'] = html
         if item['worksheet']:
             output[f'calisma-kartlari/{s["slug"]}.html'] = worksheet_page(s, item)
@@ -1023,9 +1168,10 @@ def pages():
         cta=f'<a class="action" href="../stratejiler/{related["slug"]}.html">İlgili strateji: {e(related["title"])} →</a>' if related else ''
         if a.get('try'):  # an article's own "Dene" (e.g. Bager Akbay): the app card, as in the app
             tr=a['try']
-            sections+=f'<section class="strategy-step"><h2>{e(tr["title"])}</h2>{web.paragraphs(tr["body"])}</section>'
-        sections+=app_try_card('Bu Yaklaşımı Moda Gir Uygulamasında Dene')
-        body=f'<section class="section paper"><div class="wrap strategy-read story-read"><a href="../icerikler.html" class="action back">← Özgün içerikler</a><div class="page-intro"><p class="eyebrow">{KIND_TR.get(a["kind"], "Hikâye")} · {a["minutes"]} dk · {e(a["person"])}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div><div class="story-tape" data-tape-story data-invitation="Hikâye moduna gir" hidden></div><div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Kaynak</h2>{web.paragraphs(a["source"]["note"])}</section>{cta}</div></div></section>'
+            sections+=f'<section class="strategy-step"><h2>{e(tr["title"])}</h2>{web.paragraphs(tr["body"])}{beat_button(a, "tr")}</section>'
+        sections+=app_try_card(a['slug'], a.get('cover'))
+        body=f'<section class="section paper"><div class="wrap strategy-read story-read"><a href="../icerikler.html" class="action back">← Özgün içerikler</a><div class="page-intro"><p class="eyebrow">{a["minutes"]} dk · {e(a["person"])}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div><div class="story-tape" data-tape-story data-invitation="Strateji moduna gir" hidden></div><div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Kaynak</h2>{web.paragraphs(a["source"]["note"])}</section>{cta}</div></div></section>'
+        body=photo_hero(body, a.get('cover'), '../', (a.get('cover') or {}).get('alt') or '')
         output[href]=web.shell(a['title'],a['summary'],body)
     intro='Kurucunun bizzat iletişime geçerek başarılı isimlerden e-posta yoluyla aldığı gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.'
     listing=f'<section class="section paper"><div class="wrap"><div class="page-intro"><p class="eyebrow">Kurucunun seçkisinden · Özgün içerikler</p><h1>Gerçek isimler,<br>gerçek hikâyeler.</h1><p>{intro}</p></div><div class="quote-list">{"".join(cards)}</div></div></section>'
@@ -1056,8 +1202,10 @@ def pages():
     if not featured_end:
         raise SystemExit('Ana sayfada "Öne çıkan stratejiler" bölümü bulunamadı.')
     home=home[:featured_end.end()]+home_listing+home[featured_end.end():]
-    output['index.html']=add_hero_badge(home.replace('</main>',additions+'</main>'), 'tr')
-    output['en.html']=en_links(en_home(strategies, articles))
+    output['index.html']=add_hero_timer(add_hero_badge(home.replace('</main>',additions+'</main>'), 'tr'), 'tr')
+    output['en.html']=add_hero_timer(en_links(en_home(strategies, articles)), 'en')
+    output['odak.html']=timer_page('tr')
+    output['en/focus.html']=timer_page('en')
     strategies_en, articles_en = load_en(strategies, articles)
     for s in strategies_en:
         related = [x for x in strategies_en if x['id'] != s['id'] and x['category'] == s['category']][:3]
@@ -1093,6 +1241,7 @@ def pages():
 if __name__=='__main__':
     write_covers(load()[0])
     sync_photos()
+    sync_timer_js()
     result=pages()
     for path,html in result.items():
         target=ROOT/path

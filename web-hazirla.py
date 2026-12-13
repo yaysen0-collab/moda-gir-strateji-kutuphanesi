@@ -15,6 +15,8 @@ import posixpath
 import re
 import shutil
 
+import web_sablon as web
+
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "hosting"
 # Eski /hakkinda adresini firebase.json'daki 301 yönlendirmesi /hakkimizda'ya taşır (sayfa dosyası yok).
@@ -25,6 +27,8 @@ EXTRA = ("robots.txt", "sitemap.xml", "rss.xml", "llms.txt", "llms-full.txt", "B
 def main():
     pages = json.loads((ROOT / "web-content-manifest.json").read_text(encoding="utf-8"))
     files = [p for p in pages if p not in SKIP] + list(EXTRA)
+    if web.ritim_acik():  # geçici egzersiz sayfası (web-ritim/README.md)
+        files.append("ritim-egzersizi.html")
     missing = [p for p in files if not (ROOT / p).is_file()]
     if missing or not (ROOT / "assets").is_dir():
         raise SystemExit("Eksik dosya: " + ", ".join(missing or ["assets/"]))
@@ -35,7 +39,7 @@ def main():
         target = OUT / path
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / path, target)
-    shutil.copytree(ROOT / "assets", OUT / "assets")
+    shutil.copytree(ROOT / "assets", OUT / "assets", ignore=None if web.ritim_acik() else shutil.ignore_patterns("ritim"))
     published = publish_app_content()
     html_pages = [p for p in files if p.endswith(".html")]
     stamp_assets([OUT / p for p in html_pages])
@@ -51,25 +55,28 @@ def main():
 #   https://modagir.app/content/tr/articles.json     content/articles.json
 #   https://modagir.app/content/en/strategies.json   content/en/strategies.json
 #   https://modagir.app/content/en/articles.json     content/en/articles.json
-# Şema uygulamadakiyle aynı (schemaVersion 1). "hidden": true olan içerik ve İngilizce karşılığı
+#   https://modagir.app/content/es/…                 content/es/… (yalnızca uygulama; sitenin İspanyolcası yok)
+# Şema uygulamadakiyle aynı (schemaVersion 1). "hidden": true olan içerik ve çevirileri
 # yayına girmez. CORS ve önbellek başlıkları firebase.json'da (/content/**).
 APP_CONTENT = {
     "tr/strategies.json": ("content/strategies.json", "strategies"),
     "tr/articles.json": ("content/articles.json", "articles"),
     "en/strategies.json": ("content/en/strategies.json", "strategies"),
     "en/articles.json": ("content/en/articles.json", "articles"),
+    "es/strategies.json": ("content/es/strategies.json", "strategies"),
+    "es/articles.json": ("content/es/articles.json", "articles"),
 }
 
 
-def check_english():
-    """Yayın kapısı: yayındaki her strateji ve içeriğin İngilizcesi tam olmalı, yoksa İngilizce uygulamada Türkçe görünür."""
+def check_translation(lang, name):
+    """Yayın kapısı: yayındaki her strateji ve içeriğin İngilizcesi ve İspanyolcası tam olmalı, yoksa uygulamada başka dil görünür."""
     load = lambda p: json.loads((ROOT / p).read_text(encoding="utf-8"))
     problems = []
-    en_s, en_a = load("content/en/strategies.json")["strategies"], load("content/en/articles.json")["articles"]
+    texts_s, texts_a = load(f"content/{lang}/strategies.json")["strategies"], load(f"content/{lang}/articles.json")["articles"]
     for s in load("content/strategies.json")["strategies"]:
-        o = en_s.get(s["id"])
+        o = texts_s.get(s["id"])
         if not o:
-            problems.append(f"strateji {s['id']}: İngilizcesi yok"); continue
+            problems.append(f"strateji {s['id']}: {name}si yok"); continue
         need = ["title", "summary"] + [f"steps.{k}.{f}" for k in ("discover", "understand", "adapt", "try") for f in ("title", "body")]
         for path in need:
             v = o
@@ -89,19 +96,20 @@ def check_english():
     for a in load("content/articles.json")["articles"]:
         if a.get("hidden"):
             continue
-        o = en_a.get(a["id"])
+        o = texts_a.get(a["id"])
         if not o:
-            problems.append(f"içerik {a['id']}: İngilizcesi yok"); continue
+            problems.append(f"içerik {a['id']}: {name}si yok"); continue
         if not str(o.get("title", "")).strip() or not str(o.get("summary", "")).strip():
             problems.append(f"içerik {a['id']}: başlık/özet eksik")
         if len(o.get("sections", [])) != len(a["sections"]):
             problems.append(f"içerik {a['id']}: bölüm sayısı farklı")
     if problems:
-        raise SystemExit("İngilizce içerik eksik, yayın durdu:\n  " + "\n  ".join(problems))
+        raise SystemExit(f"{name} içerik eksik, yayın durdu:\n  " + "\n  ".join(problems))
 
 
 def publish_app_content():
-    check_english()
+    check_translation("en", "İngilizce")
+    check_translation("es", "İspanyolca")
     hidden = {a["id"] for a in json.loads((ROOT / "content/articles.json").read_text(encoding="utf-8"))["articles"] if a.get("hidden")}
     for target, (source, key) in APP_CONTENT.items():
         doc = json.loads((ROOT / source).read_text(encoding="utf-8"))

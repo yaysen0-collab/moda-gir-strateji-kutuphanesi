@@ -3,7 +3,7 @@
 > Moda Gir, başarılı insanların odaklanma ve başlama yöntemlerini dört adımda (Keşfet • Anla • Kendine Uyarla • Dene) günlük hayatta denenebilir hâle getiren bir odaklanma istasyonudur: modagir.app'te Türkçe bir strateji kütüphanesi ve özgün konuk hikâyeleri, iOS'ta aynı içerikle çalışan bir uygulama.
 
 - Dil: Türkçe (İngilizce tanıtım: https://modagir.app/en)
-- 28 strateji, 7 özgün konuk hikâyesi. Her strateji bir kaynağa (kişi, kitap ya da araştırma) dayanır.
+- 28 strateji, 9 özgün konuk hikâyesi. Her strateji bir kaynağa (kişi, kitap ya da araştırma) dayanır.
 - Her stratejinin dört adımı: Keşfet (yöntemin özü), Anla (neden işe yarar), Kendine Uyarla (kendi hayatına taşı), Dene (bugün atılacak somut adım).
 - iOS uygulaması (iPhone ve iPad, ücretsiz; İngilizce adı Taped In): https://apps.apple.com/app/id6837970093
 - İletişim: iletisim@modagir.app
@@ -1127,3 +1127,60 @@ Günde en az 1–2 saat bağlantıyı kes: Tüm günü çevrimdışı geçiremes
 Telefonunu Rahatsız Etme moduna al, dış girdileri kapat ve önümüzdeki 45 dakikayı yalnızca kendi üretimine ayır.
 
 **Kaynak:** Derek Sivers — CD Baby'nin kurucusu, 'Anything You Want' ve 'Hell Yeah or No' kitaplarının yazarı (sive.rs). Alıntılar Derek Sivers'ın izniyle paylaşılmıştır. (https://sive.rs)
+
+## Tik Tak Çapası: Düzensizleşen Ritmi Yakalayarak Dikkati Sabitlemek
+
+- Adres: https://modagir.app/icerikler/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak
+- Konuk: Prof. Dr. Sultan Tarlacı (Nöroloji & Nörobilim, Üsküdar Üniversitesi Tıp Fakültesi)
+
+**Özet:** Bilişsel sinirbilim ve nörofizyoloji perspektifiyle; mekanik bir 'tik tak' sesini dikkat çapası olarak kullanıp düzenli ve rastgele değişen ritimlere dokunuşla eşlik etme yöntemi.
+
+### Keşfet
+
+Prof. Dr. Sultan Tarlacı kendi çalışmalarında, kişinin mizaç olarak ilgi duyduğu ve motive olduğu alana doğal bir akışla odaklanabildiğini söylüyor. Klinik nöroloji pratiğinde dikkat ve zamanlama güçlüğü yaşayan hastalarına ise basit bir araç öneriyor: düzenli bir “tik tak” sesi.
+“Dikkat ve zamanlama bozukluğu olan hastalarıma özellikle metronom veya mekanik saatin düzenli ‘tik tak, tik tak’ sesini öneriyorum; bu ses dikkati tek bir işitsel uyarana sabitlemek ve zihinsel dağınıklığı azaltmak için güzel bir araçtır. Bu ritmi bir dikkat çapası olarak kullanıp zihnin başka düşüncelere kaydığını fark ettiklerinde yeniden sese dönmelerini öneriyorum. İşitsel-taktil uygulamada ise sesi duyunca düzenli parmak dokunuşu yapılır; ses bazen düzenden düzensizliğe rastgele geçtiğinde bile takip edip parmağı vurmak dikkati diri tutar ve ne kadarının kaçıp ne kadarının eşleştiğini ölçmeyi sağlar.” — Prof. Dr. Sultan Tarlacı
+
+### Anla
+
+Bilinç Akışı ve İşitsel Çapa: Nöroloji ve bilişsel sinirbilim alanında özellikle bilinç, nörofizyoloji ve zamanlama mekanizmaları üzerine çalışan Prof. Dr. Sultan Tarlacı, zihnin iç düşüncelere savrulduğu anlarda dış dünyadaki net ve ritmik bir uyaranın (“tik tak” sesi) beyne güvenli bir geri dönüş noktası sunduğunu vurguluyor.
+İşitsel-Taktil Eşleşme ve Ritim Kırılması: Sadece sesi dinlemek yerine sesi duyduğun an parmağınla dokunmak (işitsel-taktil motor senkronizasyon), beynin algı ve hareket devrelerini aynı anda kilitliyor. Ritim düzenli akarken aniden düzensiz aralıklarla gelmeye başladığında bile sesi yakalayıp dokunmak ise beynin otomatik pilota geçmesini engelliyor ve dikkatin o anki keskinliğini ölçülebilir kılıyor.
+
+### Kendine Uyarla
+
+Düşünce kaydığında sese dön: Zihninin dağıldığını fark ettiğin an kendinle savaşmak yerine 45 saniyelik ritmik dokunma egzersiziyle dikkatini tek bir uyaranda topla.
+Ritim değişimlerine uyanık kal: Sesin düzenli akıştan rastgele aralıklara geçtiği anlarda kaçırdığın vuruşları yargılamadan fark et ve bir sonraki vuruşta yeniden eşleş.
+
+### Bugün ne yapabilirsin?
+
+Birazdan açılacak ekranda ortada büyük bir dokunma alanı göreceksin. Önce düzenli aralıklarla 'tik tak' sesleri duyacaksın; her sesi duyduğun an ortadaki alana dokun.
+Bir süre sonra ses bilerek düzensizleşecek ve rastgele aralıklarla gelmeye başlayacak. Ritmi tahmin etmeye çalışma; sese bağlı kalarak duyduğun her vuruşta dokunmaya devam et. Süre bittiğinde kaç vuruşu yakaladığını ve kaçını kaçırdığını göreceksin.
+
+**Kaynak:** Prof. Dr. Sultan Tarlacı — Üsküdar Üniversitesi Tıp Fakültesi Nöroloji Anabilim Dalı & Nörobilim Anabilim Dalı. Alıntı Prof. Dr. Sultan Tarlacı'nın onayıyla paylaşılmıştır.
+
+## Telefonu Kapat, Özel Köşene Çekil: Çevreyi Duymadan Üretmek
+
+- Adres: https://modagir.app/icerikler/ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec
+- Konuk: Ahmet Şerif İzgören (Yazar, Eğitmen & Girişimci)
+
+**Özet:** Kitap yazarken cep telefonunu tamamen kapatıp kafe, kütüphane veya bahçe gibi sevdiği birkaç özel mekâna çekilerek dış dünyayı tamamen susturma ritüeli.
+
+### Keşfet
+
+Yazar, eğitmen ve girişimci Ahmet Şerif İzgören'in kitap yazma ritüeli iki adımdan oluşuyor: telefonu kapatmak ve çalışmayı sevdiği birkaç özel yerden birine gitmek. Ne karmaşık bir sistem ne de özel bir araç var; dijital dünyayla bağını kesiyor ve yalnızca yazmaya ayırdığı köşesine çekiliyor.
+“Kitap yazacağımda, cep telefonumu kapatıp, bir kafe, kütüphane ya da bahçe, birkaç özel yerim var çalışmayı sevdiğim orada yazarım, çevreyi hiç duymam.” — Ahmet Şerif İzgören
+
+### Anla
+
+Sessize Almak Değil, Tamamen Kapatmak: Telefonu yalnızca titreşime veya sessize almak, zihnin arka planında sürekli “acaba bir arama ya da mesaj düştü mü?” beklentisini canlı tutar. Ahmet Şerif İzgören'in telefonu tamamen kapatma tercihi ise dijital dünyanın zihne uzanan son kapısını da kapatıyor. Merak edecek bir bildirim kalmayınca dikkatin sızacağı yer de kalmıyor.
+Üretime Şartlanmış Özel Mekânlar (Bağlama Bağlı Odak): Her gün aynı dağınık masada odaklanmaya çalışmak yerine kafe, kütüphane veya bahçe gibi yalnızca üretmeye ayrılmış 2–3 özel köşe belirlemek güçlü bir psikolojik eşik yaratır. O köşeye adım attığında zihnin ne için geldiğini bilir. Dışarıdaki sesler ve kalabalık gürültü olmaktan çıkar; zihin içe döner ve çevreyi duymayacak kadar derin bir akışa geçer.
+
+### Kendine Uyarla
+
+Kendi 2–3 “üretim sığınağını” seç: Günlük rutininden ve dinlenme alanlarından ayrı, sadece derin odak ve üretim için gideceğin bir kütüphane masası, sakin bir kafe köşesi veya açık hava noktası belirle.
+Eşikten geçerken telefonu kapat: O mekâna oturduğun an telefonu uçak moduna almakla yetinme; mümkünse tamamen kapatıp çantana kaldır ve dış dünyayla bağını kestiğin bu alanın tadını çıkar.
+
+### Bugün ne yapabilirsin?
+
+Telefonu kapat, özel köşene çekil ve çevreyi duymadan sadece tek bir işe odaklan. Sayacı bu telefonda başlatacaksan onu Rahatsız Etme moduna al, yüzüstü bırak ve 45 dakika boyunca eline alma.
+
+**Kaynak:** Ahmet Şerif İzgören — Yazar, Eğitmen & Girişimci. Alıntı Ahmet Şerif İzgören'in onayıyla paylaşılmıştır.

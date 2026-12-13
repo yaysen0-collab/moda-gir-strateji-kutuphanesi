@@ -1,16 +1,16 @@
 // Background sounds for the "Dene" step: rain and fire, both real recordings, looped without a gap.
 //
-//   public/audio/<name>.wav (16-bit PCM, 44.1 kHz stereo, first choice) or <name>.mp3 → decoded once per
-//   start → AudioBufferSourceNode (loop) → master gain. Looped with Web Audio rather than
-//   <audio loop>, which leaves a short silent gap at the loop point on mobile browsers.
-//   The WAV carries 0.08 s margins copied from the other end of the loop, so playing
-//   [0.08 s, duration − 0.08 s] is exactly one seamless loop with no encoder padding at all.
-//   The MP3 (fallback) has encoder padding; its audible range is detected instead.
+//   public/audio/<name>.bin (a WAV file: 16-bit PCM, 44.1 kHz stereo) → decoded once per start →
+//   AudioBufferSourceNode (loop) → master gain. Looped with Web Audio rather than <audio loop>,
+//   which leaves a short silent gap at the loop point on mobile browsers.
+//   The file carries 0.08 s margins copied from the other end of the loop, so playing
+//   [0.08 s, duration − 0.08 s] is exactly one seamless loop.
 //   AudioContext uses latencyHint "playback": larger buffers, no dropouts on slow CPUs/emulators.
 //
-// If no file can be played, a deep brown-noise hum plays instead: everything above 180 Hz is
-// filtered out (two low-pass stages), so it can never sound like radio hiss.
-// Files are fetched again on every start until one works, so a file dropped into public/audio is picked up.
+// Why ".bin" and not ".wav": on iOS Capacitor (WebViewAssetHandler.swift, isMediaExtension) answers
+// wav/mp3/m4a… without an HTTP status, so fetch() sees status 0 and ok = false, though the file is there.
+// The app then never played the recordings on an iPhone. Checked in real WebKit on every iOS build
+// (ios/scripts/ses_testi.swift). A sound that can't be played says so; nothing stands in for it.
 //
 // Recordings, trimmed, levelled and made into seamless loops:
 //   rain  — "Lo-fi Rain Sounds" by Dragon Studio, Pixabay sound 444804 (Pixabay Content License). 60 s loop;
@@ -18,116 +18,47 @@
 //   fire  — "Christmas Fireplace Loop (original noise)" by king_of_the_christmas, Pixabay sound 178209
 //           (Pixabay Content License: free to use in the app, no attribution required). 60 s loop.
 //   Both keep the recordings' full quality (44.1 kHz stereo: the crackle and the drops live above 11 kHz,
-//   so a 22 kHz mono file sounds muffled). WAV only: a WAV that fails falls back to the hum below.
+//   so a 22 kHz mono file sounds muffled).
 //
 // One engine at a time. The strategy view "holds" it while mounted and "releases" it on
 // cleanup; an in-place re-render (cleanup + mount in the same tick) keeps it playing, while
 // leaving the screen stops it, drops the decoded audio and closes the AudioContext.
 
 const FILES = { rain: "yagmur", fire: "ates" };
-// Tried in order; `margin` = seconds of loop padding at each end (null = detect the MP3 padding).
-const recordingsFor = sound => [
-  { url: new URL(`audio/${FILES[sound]}.wav`, document.baseURI).href, margin: 0.08 },
-  { url: new URL(`audio/${FILES[sound]}.mp3`, document.baseURI).href, margin: null },
-];
+const MARGIN = 0.08; // seconds of loop padding at each end of the file
+const urlOf = sound => new URL(`audio/${FILES[sound]}.bin`, document.baseURI).href;
 export const AMBIENT_SOUNDS = Object.keys(FILES);
 const FADE = 0.3; // seconds, in and out: no click
 export const DEFAULT_VOLUME = 0.55;
 
-let engine = null;           // { ctx, master, nodes, owner, sound, source: "loading" | "wav" | "mp3" | "fallback" }
+let engine = null;           // { ctx, master, nodes, owner, sound, ready }
 let pendingStop = null;
 let volume = DEFAULT_VOLUME; // 0–1, kept for the app session
 let paused = false;          // suspended because the user left the app (see pauseAmbient)
-const encoded = new Map();   // sound -> { bytes, recording } of the first file that decoded; decoded audio is never kept after stop
+const encoded = new Map();   // sound -> the file's bytes; decoded audio is never kept after stop
 
-async function decodeRecording(ctx, recording, bytes) {
+async function loadRecording(ctx, sound) {
+  let bytes = encoded.get(sound);
+  if (!bytes) {
+    const response = await fetch(urlOf(sound));
+    if (!response.ok && response.status !== 0) throw new Error(`${sound}: ${response.status}`); // 0: see ".bin" above
+    bytes = await response.arrayBuffer();
+  }
   // decodeAudioData detaches its input, so give it a copy and keep the original for next time.
   const buffer = await ctx.decodeAudioData(bytes.slice(0));
-  return { buffer, recording };
+  encoded.set(sound, bytes);
+  return buffer;
 }
 
-/** The WAV if it can be fetched and decoded, else the MP3. Throws if neither works. */
-async function loadRecording(ctx, sound) {
-  const cached = encoded.get(sound);
-  if (cached) return decodeRecording(ctx, cached.recording, cached.bytes);
-  for (const recording of recordingsFor(sound)) {
-    try {
-      const response = await fetch(recording.url);
-      if (!response.ok) continue;
-      const bytes = await response.arrayBuffer();
-      const result = await decodeRecording(ctx, recording, bytes);
-      encoded.set(sound, { bytes, recording });
-      return result;
-    } catch {
-      // try the next format
-    }
-  }
-  throw new Error(`no ${sound} recording`);
-}
-
-/** Where the sound really starts and ends: skips the MP3 encoder's silent padding. */
-function audibleRange(buffer) {
-  const data = buffer.getChannelData(0);
-  const rate = buffer.sampleRate;
-  const limit = Math.min(data.length, rate); // look at most 1 s in from each end
-  let first = 0;
-  while (first < limit && Math.abs(data[first]) < 1e-4) first++;
-  let last = data.length - 1;
-  while (last > data.length - limit && Math.abs(data[last]) < 1e-4) last--;
-  return { start: first / rate, end: (last + 1) / rate };
-}
-
-function playRecording(ctx, { buffer, recording }, destination) {
-  const { start, end } = recording.margin != null
-    ? { start: recording.margin, end: buffer.duration - recording.margin }
-    : audibleRange(buffer);
+function playRecording(ctx, buffer, destination) {
   const source = ctx.createBufferSource();
   source.buffer = buffer;
   source.loop = true;
-  source.loopStart = start;
-  source.loopEnd = end;
+  source.loopStart = MARGIN;
+  source.loopEnd = buffer.duration - MARGIN;
   source.connect(destination);
-  source.start(0, start);
+  source.start(0, MARGIN);
   return [source];
-}
-
-/** Fallback: brown noise with nothing above 180 Hz, a deep and soft hum. */
-function playDeepHum(ctx, destination) {
-  const rate = ctx.sampleRate;
-  const length = rate * 6;
-  const buffer = ctx.createBuffer(1, length, rate);
-  const data = buffer.getChannelData(0);
-  let last = 0;
-  for (let i = 0; i < length; i++) {
-    last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; // integrated (brown) noise
-    data[i] = last * 3.5;
-  }
-  const seam = Math.round(rate * 0.05); // blend the end into the start: no click at the loop
-  for (let i = 0; i < seam; i++) {
-    const t = i / seam;
-    data[i] = data[i] * t + data[length - seam + i] * (1 - t);
-  }
-  const source = ctx.createBufferSource();
-  source.buffer = buffer;
-  source.loop = true;
-  source.loopEnd = buffer.duration - 0.05;
-
-  const nodes = [source];
-  let chain = source;
-  for (const [type, frequency] of [["lowpass", 180], ["lowpass", 180], ["highpass", 30]]) {
-    const filter = ctx.createBiquadFilter();
-    filter.type = type;
-    filter.frequency.value = frequency;
-    filter.Q.value = 0.5;
-    chain = chain.connect(filter);
-    nodes.push(filter);
-  }
-  const level = ctx.createGain();
-  level.gain.value = 0.8;
-  chain.connect(level).connect(destination);
-  nodes.push(level);
-  source.start();
-  return nodes;
 }
 
 function fadeIn({ ctx, master }) {
@@ -137,8 +68,9 @@ function fadeIn({ ctx, master }) {
   master.gain.linearRampToValueAtTime(volume, now + FADE);
 }
 
-/** Starts `sound` ("rain" | "fire") for `owner` (a strategy slug). Call from a tap, so the browser allows audio. */
-export function startAmbient(owner, sound) {
+/** Starts `sound` ("rain" | "fire") for `owner` (a strategy slug). Call from a tap, so the browser allows audio.
+ *  `onFail` runs if the recording can't be loaded or decoded; the sound is stopped by then. */
+export function startAmbient(owner, sound, onFail) {
   clearTimeout(pendingStop);
   if (engine?.sound === sound) { engine.owner = owner; if (paused) resumeAmbient(); return true; }
   paused = false;
@@ -153,22 +85,23 @@ export function startAmbient(owner, sound) {
   const master = ctx.createGain();
   master.gain.value = 0;
   master.connect(ctx.destination);
-  const current = { ctx, master, nodes: [], owner, sound, source: "loading" };
+  const current = { ctx, master, nodes: [], owner, sound, ready: false };
   engine = current;
   notify();
 
   loadRecording(ctx, sound)
-    .then(loaded => {
+    .then(buffer => {
       if (engine !== current) return; // stopped while loading
-      current.nodes = playRecording(ctx, loaded, master);
-      current.source = loaded.recording.margin != null ? "wav" : "mp3";
+      current.nodes = playRecording(ctx, buffer, master);
+      current.ready = true;
+      fadeIn(current);
     })
-    .catch(() => {
+    .catch(error => {
+      console.error("[ambient]", error);
       if (engine !== current) return;
-      current.nodes = playDeepHum(ctx, master);
-      current.source = "fallback";
-    })
-    .finally(() => { if (engine === current) fadeIn(current); });
+      stopAmbient();
+      onFail?.();
+    });
   return true;
 }
 
@@ -199,12 +132,10 @@ export function stopAmbient() {
 
 export const isPlaying = owner => Boolean(engine) && (owner == null || engine.owner === owner);
 export const ambientVolume = () => volume;
-/** "wav" / "mp3" (the recording), "fallback" (deep hum), "loading", or null when stopped. */
-export const ambientSource = () => engine?.source ?? null;
 
 export function setAmbientVolume(value) {
   volume = Math.min(1, Math.max(0, value));
-  if (engine && engine.source !== "loading") engine.master.gain.setTargetAtTime(volume, engine.ctx.currentTime, 0.05);
+  if (engine && engine.ready) engine.master.gain.setTargetAtTime(volume, engine.ctx.currentTime, 0.05);
 }
 
 /** A view showing the player for `owner` mounted: keep playing across an in-place re-render. */
