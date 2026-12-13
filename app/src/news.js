@@ -46,11 +46,19 @@ export async function turnNewsOn() {
 }
 
 export async function turnNewsOff() {
+  setSetting("news", { ...getState().settings.news, on: false, asked: true });
+  if (isIos) await leave();
+}
+
+/** Off for good once the token is gone: nothing can reach the phone. Without internet the topic stays noted and the next start tries again. */
+async function leave() {
   const { topic: old } = getState().settings.news;
-  setSetting("news", { on: false, asked: true, topic: "" });
-  if (!isIos) return;
   if (old) await Push.unsubscribeFromTopic({ topic: old }).catch(() => {});
-  await Push.deleteToken().catch(() => {}); // without a token nothing can reach the phone
+  if (newsOn()) return; // turned on again meanwhile
+  try {
+    await Push.deleteToken();
+    if (!newsOn()) setSetting("news", { on: false, asked: true, topic: "" });
+  } catch { /* connectNews tries again */ }
 }
 
 /** The one-time question on the strategies screen (views/strategies.js). */
@@ -71,4 +79,5 @@ export function connectNews({ navigate }) {
   });
   const { on, topic: old } = getState().settings.news;
   if (on && old !== topic) turnNewsOn();
+  else if (!on && old) leave(); // turned off without internet
 }
