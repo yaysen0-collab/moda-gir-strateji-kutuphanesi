@@ -189,7 +189,7 @@ def about_page_en():
     <blockquote>“You can’t live the lives of successful people. But you can try <em>one method</em> from their experience in your own life.”</blockquote>
   </div>
 </section>"""
-    return web.page('en', 'About · Taped In',
+    return web.page('en', 'About Taped In: A Library of Focus Strategies',
                     'Where Taped In comes from, and our approach to trying what we read in our own lives.',
                     body, prefix='../', current='en/about.html', alternate='hakkimizda.html', body_class='')
 
@@ -638,7 +638,7 @@ def en_home(strategies, articles):
 # ---------------------------------------------------------------- iletişim sayfaları (iletisim.html, en/contact.html)
 CONTACT = {
     'tr': {
-        'title': 'İletişim · Moda Gir', 'eyebrow': 'Moda Gir · İletişim', 'h1': 'İletişim',
+        'title': 'İletişim ve Destek · Moda Gir', 'eyebrow': 'Moda Gir · İletişim', 'h1': 'İletişim',
         'intro': 'Moda Gir hakkında soruların, iş birliği önerilerin veya kendi odaklanma hikâyeni paylaşmak için bize ulaşabilirsin.',
         'card_label': 'Destek & röportaj', 'card_title': 'Doğrudan yaz',
         'card_text': 'Soruların, iş birliği önerilerin ve röportaj talepleri için:', 'copy': 'Kopyala', 'copied': 'Kopyalandı ✓',
@@ -656,7 +656,7 @@ CONTACT = {
         'description': 'Moda Gir ile iletişime geç: sorular, iş birliği önerileri ve odaklanma hikâyeleri için.',
     },
     'en': {
-        'title': 'Contact · Moda Gir', 'eyebrow': 'Moda Gir · Contact', 'h1': 'Contact',
+        'title': 'Contact and Support · Moda Gir', 'eyebrow': 'Moda Gir · Contact', 'h1': 'Contact',
         'intro': 'Have a question about Moda Gir, an idea for working together, or a focus story of your own to share? Get in touch.',
         'card_label': 'Support & interviews', 'card_title': 'Write to us directly',
         'card_text': 'For questions, collaboration ideas and interview requests:', 'copy': 'Copy', 'copied': 'Copied ✓',
@@ -789,7 +789,7 @@ def timer_page(lang):
 <h2 id="odak-onay-baslik">{c["ask"]}</h2><p id="odak-onay-metin">{c["ask_text"]}</p>
 <button type="button" class="odak-ana" data-kal>{c["stay"]}</button><button type="button" class="odak-cik" data-cik>{c["leave"]}</button></div>
 <div class="odak-sonuc" data-yalniz="bitti"><canvas width="1080" height="1920" data-kart aria-hidden="true"></canvas>
-<div><h1 tabindex="-1" data-sonuc></h1><p>{c["done_text"]}</p>
+<div><h2 tabindex="-1" data-sonuc></h2><p>{c["done_text"]}</p>
 <div class="odak-sonuc-dugme"><button type="button" class="odak-ana" data-indir>{c["save"]}</button><button type="button" class="odak-ikincil" data-paylas hidden>{c["share"]}</button><button type="button" class="odak-ikincil" data-yeniden>{c["again"]}</button></div>
 <a class="odak-sonuc-link" href="{prefix}{c["more_href"]}">{c["more"]}</a></div></div>
 </section>
@@ -1095,7 +1095,7 @@ TERMS = {
         'description': 'Moda Gir web sitesi kullanım koşulları: bilgilendirme amacı, fikrî mülkiyet, bülten ve bağlantılar.',
     },
     'en': {
-        'title': 'Terms of Use · Moda Gir', 'h1': 'Terms of Use', 'eyebrow': 'Moda Gir · Terms', 'updated': 'Last updated',
+        'title': 'Website Terms of Use · Moda Gir', 'h1': 'Terms of Use', 'eyebrow': 'Moda Gir · Terms', 'updated': 'Last updated',
         'intro': 'The terms that apply when you use the modagir.app website and Moda Gir content.',
         'items': [
             ('Scope', 'These terms apply to the modagir.app website. By using the site you accept them. For the Moda Gir iOS app downloaded from the App Store, Apple’s standard end user licence agreement (EULA) also applies.'),
@@ -1226,7 +1226,7 @@ def en_list_page(strategies_en):
     intro = f'{len(strategies_en)} step-by-step focus strategies. Read one, adapt it to your life and try it today.'
     body = (f'<section class="section paper"><div class="wrap"><div class="page-intro"><p class="eyebrow">Strategy library</p>'
             f'<h1>Explore the strategies</h1><p>{intro}</p></div>{"".join(groups)}</div></section>')
-    return web.page('en', 'Strategies · Taped In', intro, body, prefix=p, current='en/strategies.html',
+    return web.page('en', 'Focus Strategies Library · Taped In', intro, body, prefix=p, current='en/strategies.html',
                     alternate='stratejiler.html', body_class='')
 
 def en_links(html):

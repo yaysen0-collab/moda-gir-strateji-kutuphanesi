@@ -17,6 +17,44 @@ ROOT = Path(__file__).resolve().parent
 RITIM_BITIS = datetime.fromisoformat("2027-01-01T00:00:00+03:00")
 
 
+
+# Arama sonucunda kesilmeyen başlık ve açıklama (yalnızca <title> ve meta description; sayfadaki
+# h1 ve paylaşım kartı (og:) tam metni korur). Google yaklaşık 60-65 karakterden sonra keser.
+TITLE_MAX, DESCRIPTION_MAX = 65, 160
+
+
+def search_title(title, brand):
+    """`Başlık · Marka` sığmıyorsa sırayla: markasız, parantezsiz, iki noktadan öncesi."""
+    no_paren = re.sub(r"\s*\([^)]*\)\s*$", "", title)
+    before_colon = title.split(": ")[0] if ": " in title else title
+    if not brand:
+        return title
+    for option in (f"{title} · {brand}", title, f"{no_paren} · {brand}", no_paren,
+                   f"{before_colon} · {brand}", before_colon):
+        if len(option) <= TITLE_MAX:
+            return option
+    return title
+
+
+def search_description(text):
+    """Uzun açıklamayı cümle sonunda, olmazsa kelime sınırında kısaltır."""
+    text = " ".join(text.split())
+    if len(text) <= DESCRIPTION_MAX:
+        return text
+    cut = text[:DESCRIPTION_MAX]
+    end = cut.rfind(". ")
+    if end >= 90:
+        return cut[:end + 1]
+    return cut[:cut.rfind(" ")].rstrip(",;:–—-") + "…"
+
+
+def _split_brand(title):
+    for brand in ("Moda Gir", "Taped In"):
+        if title.endswith(" · " + brand):
+            return title[:-len(brand) - 3], brand
+    return title, ""
+
+
 def ritim_acik():
     return datetime.now(RITIM_BITIS.tzinfo) < RITIM_BITIS
 
@@ -115,7 +153,7 @@ def page(lang, title, description, body, *, prefix='', current='', alternate='',
     locale = 'tr_TR' if lang == 'tr' else 'en_US'
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)}</title><meta name="description" content="{escape(description)}">
+<title>{escape(search_title(*_split_brand(title)))}</title><meta name="description" content="{escape(search_description(description))}">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="{locale}"><meta property="og:site_name" content="Moda Gir">
 <link rel="icon" href="{prefix}assets/images/moda-gir-icon.png" type="image/png">
@@ -172,7 +210,7 @@ def shell(title, description, body, *, worksheet=False):
     page_class = "worksheet-page" if worksheet else ""
     return f"""<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} · Moda Gir</title><meta name="description" content="{escape(description)}">
+<title>{escape(search_title(title, "Moda Gir"))}</title><meta name="description" content="{escape(search_description(description))}">
 <meta property="og:title" content="{escape(title)} · Moda Gir"><meta property="og:description" content="{escape(description)}">
 <meta property="og:type" content="{'website' if worksheet else 'article'}">{robots}
 <link rel="icon" href="../assets/images/moda-gir-icon.png" type="image/png">
@@ -252,6 +290,25 @@ def how_it_works(item):
     return intro + '<ol class="steps">' + "".join(rows) + "</ol>"
 
 
+def category_index(items):
+    """Kategoriler sayfasının altı: her kategorideki stratejilerin adı, kaynağı ve bağlantısı."""
+    groups = []
+    for key, label in CATEGORIES.items():
+        members = [item for item in items if item["category"] == key]
+        if not members:
+            continue
+        links = "".join(
+            f'<li><a href="stratejiler/{item["slug"]}.html">{escape(item["title"])}</a>'
+            + (f' <span>· {escape(item["person"])}</span>' if item.get("person") else "") + "</li>" for item in members)
+        groups.append(f'<div><h3>{label} <span>{len(members)} strateji</span></h3><ul role="list">{links}</ul></div>')
+    return ('<section class="section paper category-index" aria-labelledby="category-index-title"><div class="wrap">'
+            '<h2 id="category-index-title">Kategorilere göre bütün stratejiler</h2>'
+            '<p>Her strateji bir kişinin deneyimine ya da bir araştırmaya dayanır ve dört adımda anlatılır: '
+            'yöntemin özü, neden işe yaradığı, kendi hayatına nasıl taşıyacağın ve bugün ne yapabileceğin. '
+            'Bir başlığa dokun, stratejiyi oku ve Moda Gir uygulamasında kendi çalışma kartınla dene.</p>'
+            f'<div class="category-index-groups">{"".join(groups)}</div></div></section>')
+
+
 def public_page(path, items):
     html = footer(read(path))
     if path == "stratejiler.html":
@@ -274,6 +331,9 @@ def public_page(path, items):
         html = re.sub(r'<div class="how-intro">[\s\S]*?</ol>', lambda _: how_it_works(first), html, count=1)
         html = re.sub(r'<div class="manifesto-experiment">[\s\S]*?</div></div></section>', '</div></section>', html, count=1)
         html = re.sub(r'<article class="newsletter-issue"[\s\S]*?</article>', '', html, count=1)
+    if path == "kategoriler.html":
+        html = re.sub(r'<section class="section paper category-index"[\s\S]*?</section>\s*', '', html)
+        html = html.replace("</main>", category_index(items) + "\n</main>", 1)
     if path == "hakkimizda.html":
         html = html.replace('href="calisma-karti.html">Çalışma kartını aç', 'href="index.html#nasil-calisir">Nasıl çalışır?')
         # The EN switch leads to the English About page (en/about.html), not the English home page.

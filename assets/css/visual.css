@@ -623,3 +623,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* iOS Safari must not
    klavyeyle odaklanınca koyu zemin üstünde lime (#BEF264 / #141C07, 13:1); üst menüdeki aktif öğe lime (#18122c üstünde 13:1). */
 .strategy-mode .skip,.home-strategy-mode .skip{background:#141c07;color:#bef264;outline:2px solid #bef264;outline-offset:2px}
 .strategy-mode header nav a[aria-current]{color:#bef264;border-color:#bef264} /* yalnızca koyu menülü kaset modu; ana sayfa okuma modunda menü açık zeminli kalır */
+.category-index h2{font-size:clamp(2rem,3.6vw,3rem);margin-bottom:16px}
+.category-index>.wrap>p{max-width:62ch;color:var(--muted);line-height:1.6;margin-bottom:34px}
+.category-index-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px 40px}
+.category-index h3{font-size:1.35rem;margin-bottom:12px}
+.category-index h3 span,.category-index li span{color:var(--muted);font-size:.85rem;font-weight:500}
+.category-index ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.category-index li{line-height:1.4}
