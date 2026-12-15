@@ -1,7 +1,7 @@
 /* Web odak sayacı (odak.html, en/focus.html). Durumlar body[data-odak-durum]: hazir / calisiyor / bitti.
    Çalışırken yalnızca siyah ekran ve beyaz dijital rakamlar kalır. Görünüm uygulamadaki Acil Durum ile aynıdır. */
 .odak{position:relative;display:grid;align-content:center;justify-items:center;gap:clamp(28px,5vh,52px);min-height:calc(100dvh - 76px);padding:clamp(28px,6vh,64px) clamp(20px,6vw,96px);background:#000;color:#fff;text-align:center}
-.odak h1{max-width:18ch;font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.04;text-wrap:balance}
+.odak h1,.odak-sonuc h2{max-width:18ch;font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.04;text-wrap:balance}
 .odak-yuz{width:min(100%,1180px,150vh)}
 .odak .segments{display:block;width:100%;height:auto;overflow:visible;fill:#fff;stroke:none;transition:opacity .25s ease-out}
 .odak .segments path{opacity:0;transition:opacity .22s ease-in}
@@ -54,8 +54,8 @@ body[data-odak-durum=calisiyor] .odak-yuz{animation:odak-kay 240s ease-in-out in
 
 .odak-sonuc{display:grid;grid-template-columns:auto minmax(0,420px);align-items:center;gap:clamp(32px,6vw,88px);text-align:left}
 .odak-sonuc canvas{display:block;aspect-ratio:9/16;height:min(680px,calc(100dvh - 150px));border-radius:24px;outline:1px solid #ffffff2e}
-.odak-sonuc h1{max-width:none}
-.odak-sonuc h1:focus{outline:none}
+.odak-sonuc h2{max-width:none}
+.odak-sonuc h2:focus{outline:none}
 .odak-sonuc p{margin:18px 0 28px;font-size:1.1rem;line-height:1.5;color:#d3d0db}
 .odak-sonuc-dugme{display:flex;flex-wrap:wrap;gap:12px}
 .odak-sonuc-link{display:inline-block;margin-top:22px;padding-block:8px;font-weight:600;text-decoration:underline;text-underline-offset:.28em}

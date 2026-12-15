@@ -126,7 +126,7 @@ const bySlug = list => Object.fromEntries(list.map(item => [item.slug, item]));
 const strategyBySlug = bySlug(strategies);
 const articleBySlug = bySlug(articles);
 
-function structuredData(path, title, description, dates) {
+function structuredData(path, title, description, dates, full) {
   const url = canonical(path);
   const page = { url, mainEntityOfPage: { "@type": "WebPage", "@id": url }, inLanguage: langOf(path) };
   let match = path.match(/^stratejiler\/(.+)\.html$/);
@@ -153,6 +153,20 @@ function structuredData(path, title, description, dates) {
       author: { "@id": publisher["@id"], "@type": "Organization", name: "Moda Gir", url: absolute("./") },
       publisher, genre: "Röportaj",
       about: { "@type": "Person", name: a.person, ...(a.role ? { jobTitle: a.role } : {}) },
+    };
+  }
+  // İngilizce strateji ve hikâyeler: başlık ve özet sayfanın kendisinden (og:), kişi ve kategori Türkçe kaynaktan.
+  match = path.match(/^en\/(strategies|stories)\/(.+)\.html$/);
+  const source = match && (match[1] === "strategies" ? strategyBySlug : articleBySlug)[match[2]];
+  if (source) {
+    return {
+      "@context": "https://schema.org", "@type": "Article", ...page,
+      headline: unescape(full.title).slice(0, 110), description: unescape(full.description),
+      image: match[1] === "strategies" ? [absolute(`assets/images/kapaklar/${source.slug}.svg`), absolute(OG_IMAGE)] : [absolute(OG_IMAGE)],
+      datePublished: dates.published, dateModified: dates.modified,
+      author: { "@id": publisher["@id"], "@type": "Organization", name: "Moda Gir", url: absolute("./") },
+      publisher, ...(match[1] === "strategies" ? { articleSection: source.category } : { genre: "Interview" }),
+      ...(source.person ? { about: { "@type": "Person", name: source.person, ...(source.role ? { jobTitle: source.role } : {}) } } : {}),
     };
   }
   if (path === "index.html" || path === "en.html") {
@@ -184,6 +198,12 @@ const CATEGORY = { "odaklanma": "Odaklanma", "karar-verme": "Karar Verme", "ogre
   "zaman-yonetimi": "Zaman Yönetimi", "disiplin": "Disiplin", "yaraticilik": "Yaratıcılık" };
 const TR_MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 const trDate = iso => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${TR_MONTHS[m - 1]} ${y}`; };
+const enDate = iso => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+// Article JSON-LD alan İngilizce sayfalar (tarih görünür ama RSS'e girmez: besleme Türkçe).
+const isEnglishArticle = path => {
+  const match = path.match(/^en\/(strategies|stories)\/(.+)\.html$/);
+  return Boolean(match && (match[1] === "strategies" ? strategyBySlug : articleBySlug)[match[2]]);
+};
 const rfc822 = iso => new Date(`${iso}T09:00:00+03:00`).toUTCString(); // RSS pubDate (İstanbul sabahı)
 // Article JSON-LD alan sayfalar (yalnızca Türkçe strateji ve hikâyeler): tarih görünür, RSS'e girer.
 const feedEntry = path => {
@@ -197,7 +217,9 @@ const feedEntry = path => {
 const withDate = (html, file, dates) => {
   const updated = dates.modified > dates.published;
   const iso = updated ? dates.modified : dates.published;
-  const stamp = `<!-- yayın-tarih --> · ${updated ? "Güncelleme" : "Yayın"} <time datetime="${iso}">${trDate(iso)}</time><!-- /yayın-tarih -->`;
+  const label = isEnglish(file) ? `${updated ? "Updated" : "Published"} <time datetime="${iso}">${enDate(iso)}</time>`
+    : `${updated ? "Güncelleme" : "Yayın"} <time datetime="${iso}">${trDate(iso)}</time>`;
+  const stamp = `<!-- yayın-tarih --> · ${label}<!-- /yayın-tarih -->`;
   const eyebrow = /(<div class="page-intro">\s*<p class="eyebrow">[^<]*)(<\/p>)/;
   if (!eyebrow.test(html)) throw new Error(`Tarih satırı eklenemedi (page-intro/eyebrow yok): ${file}`);
   return html.replace(eyebrow, `$1${stamp}$2`);
@@ -210,7 +232,8 @@ const sitemapEntries = [];
 for (const file of pages) {
   const target = new URL(file, root);
   const html = strip(readFileSync(target, "utf8"));
-  const hash = createHash("sha256").update(html.replace(TIMER_LINK, "")).digest("hex").slice(0, 16);
+  // Yalnızca görünen içerik (<body>): <title> veya açıklamayı arama için kısaltmak sayfayı "güncellemez".
+  const hash = createHash("sha256").update(html.replace(/<head>[\s\S]*?<\/head>/, "").replace(TIMER_LINK, "")).digest("hex").slice(0, 16);
   const entry = lastmod[file];
   const modified = entry?.hash === hash ? entry.date : today;
   lastmod[file] = { hash, date: modified };
@@ -220,6 +243,11 @@ for (const file of pages) {
 
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "Moda Gir";
   const description = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
+  // Paylaşım kartındaki tam başlık ve özet: arama sonucu için kısaltılmış <title>/description'dan önce.
+  const full = {
+    title: ((html.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || title).replace(/ · (Moda Gir|Taped In)$/, ""),
+    description: (html.match(/<meta property="og:description" content="([^"]*)"/) || [])[1] || description,
+  };
   const self = canonical(file);
   const other = counterpart(file);
   const trFile = SPANISH[file] ?? (isEnglish(file) ? other : file);
@@ -246,11 +274,11 @@ for (const file of pages) {
     `  <meta name="twitter:title" content="${title}">`,
     `  <meta name="twitter:description" content="${description}">`,
     `  <meta name="twitter:image" content="${escape(image)}">`,
-    `  <script type="application/ld+json">${JSON.stringify(structuredData(file, title, description, dates)).replace(/</g, "\\u003c")}</script>`,
+    `  <script type="application/ld+json">${JSON.stringify(structuredData(file, title, description, dates, full)).replace(/</g, "\\u003c")}</script>`,
     "  <!-- /yayın-seo -->",
     "",
   ];
-  const body = feed ? withDate(html, file, dates) : html;
+  const body = feed || isEnglishArticle(file) ? withDate(html, file, dates) : html;
   writeFileSync(target, body.replace("</head>", tags.join("\n") + hostGuard + "</head>"));
   const alt = other
     ? [...new Set([file, other, trFile, ...(esFile ? [esFile] : [])])].map(p => `    <xhtml:link rel="alternate" hreflang="${langOf(p)}" href="${escape(canonical(p))}"/>`)
