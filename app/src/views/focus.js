@@ -15,6 +15,7 @@ import { CARD_DIGITS } from "../card-art.js";
 import { connectShare, drawCard } from "../share-card.js";
 import { TURN_ICON, allowTurn, canRotate, turnScreen } from "../orientation.js";
 import { placeOf } from "../places.js";
+import { setPending } from "../series.js";
 import {
   AWAY_MS, GRACE_MS, closeAwayCard, holdShield, openShield, releaseShield, showAwayCard, watchAway,
 } from "../focus-shield.js";
@@ -302,6 +303,11 @@ export function focusView() {
   if (currentSession()) return runningView(currentSession());
   const result = lastResult;
   lastResult = null;
+  // A day of the 21-day series: straight to "how did your limit feel?" (views/series.js).
+  if (result?.series && result.completed) {
+    setPending(result);
+    return { html: html``, mount: (root, app) => { app.navigate("/seri/sonra", { replace: true }); } };
+  }
   if (result) return resultView(result);
   // Nothing to show: focus is only reached from a strategy's "04 Dene".
   return { html: html``, mount: (root, app) => { app.navigate("/", { replace: true }); } };

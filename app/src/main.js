@@ -2,6 +2,8 @@ import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/dm-sans";
 import "./styles/app.css";
 import "./styles/deck-controls.css";
+import "./styles/series.css";
+import "@fontsource/permanent-marker/400.css";
 
 import { html, raw } from "./html.js";
 import { back, currentPath, navigate, onHashChange, restoreScroll } from "./nav.js";
@@ -33,6 +35,7 @@ import { syncWidget } from "./widget.js";
 import { connectNews } from "./news.js";
 import { scheduleDailyReminder } from "./device.js";
 import { feedbackView } from "./views/feedback.js";
+import { afterView, chooseView, dayView, endView, noteView, seriesView } from "./views/series.js";
 import { notFoundView } from "./views/not-found.js";
 import { appOnlyView, webShowcase } from "./web-funnel.js";
 
@@ -57,6 +60,13 @@ const ROUTES = [
   [/^\/hatirlatici$/, () => (webShowcase ? appOnlyView() : remindersView())],
   // The daily reminder and the "Moda Gir" Siri shortcut land here: today's strategy, at its Dene step.
   [/^\/gunun-stratejisi$/, () => ({ html: "", mount: (root, app) => app.navigate(`/strateji/${strategyOfDay().slug}/4`, { replace: true }) })],
+  // "Sınırlarımı zorluyorum", the 21-day series (views/series.js). Its sessions run in the app only.
+  [/^\/seri$/, () => (webShowcase ? appOnlyView() : seriesView())],
+  [/^\/seri\/sec$/, () => (webShowcase ? appOnlyView() : chooseView())],
+  [/^\/seri\/not\/([1-3])$/, week => (webShowcase ? appOnlyView() : noteView(Number(week)))],
+  [/^\/seri\/gun$/, () => (webShowcase ? appOnlyView() : dayView())],
+  [/^\/seri\/sonra$/, () => (webShowcase ? appOnlyView() : afterView())],
+  [/^\/seri\/bitti$/, () => (webShowcase ? appOnlyView() : endView())],
   [/^\/hakkinda$/, () => aboutView()],
   [/^\/geri-bildirim$/, () => feedbackView()],
 ];

@@ -32,11 +32,12 @@ export function remainingMs(session = currentSession(), now = Date.now()) {
 
 export const isPaused = (session = currentSession()) => session?.pausedRemaining != null;
 
-export function startSession({ minutes, strategyId = null, articleSlug = null, silence = false, keepAwake = true, place = null }) {
+export function startSession({ minutes, strategyId = null, articleSlug = null, silence = false, keepAwake = true, place = null, series = null }) {
   const now = Date.now();
   update(s => {
     s.session = {
       strategyId, articleSlug, minutes, silence, keepAwake, place, // place: the photo behind the clock (places.js)
+      series, // the day of the 21-day series this session belongs to (series.js), or null
       startedAt: now, endAt: now + minutes * 60_000, pausedRemaining: null,
       activeSince: now, // last start or resume: the away card ignores the Shortcuts round-trip after it
       silenceState: null, silenceSeen: false,
@@ -92,6 +93,7 @@ export function finishSession(completed) {
   const entry = {
     strategyId: session.strategyId,
     articleSlug: session.articleSlug ?? null,
+    series: session.series ?? null,
     minutes: session.open ? Math.floor(focusedMs / 60_000) : session.minutes,
     focusedMinutes: session.open ? Math.floor(focusedMs / 60_000) : Math.round(focusedMs / 60_000),
     focusedSeconds: Math.floor(focusedMs / 1000),

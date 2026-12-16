@@ -11,6 +11,7 @@ import enArticles from "@content/en/articles.json";
 import esStrategies from "@content/es/strategies.json";
 import esArticles from "@content/es/articles.json";
 import { LOCALE, pick, t } from "./i18n.js";
+import { TITLE as SERIES_TITLE } from "./series.js";
 import { getState, setSetting } from "./store.js";
 import { fetchContent, fingerprint, readCache, remoteEnabled, writeCache } from "./remote-content.js";
 
@@ -312,5 +313,6 @@ export function sessionOrigin(session) {
   if (strategy) return { kind: "strategy", title: strategy.title, href: `#/strateji/${strategy.slug}/4` };
   const article = session?.articleSlug ? articleBySlug.get(session.articleSlug) : null;
   if (article) return { kind: "article", title: article.title.split(":")[0].trim(), href: `#/icerik/${article.slug}` };
+  if (session?.series) return { kind: "series", title: SERIES_TITLE, href: "#/seri/gun" };
   return null;
 }

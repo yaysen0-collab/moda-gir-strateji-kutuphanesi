@@ -16,6 +16,28 @@ import { readCard } from "../cards.js";
 import { coverMedia, icon, pattern } from "../art.js";
 import { webShowcase } from "../web-funnel.js";
 import { largeTitle, tabBar } from "../navbar.js";
+import { DAYS, KICKER, L, REST_DAYS, TITLE, progressBar, series, tape, todayMinutes } from "../series.js";
+
+/** "Sınırlarımı zorluyorum": the way into the 21-day series, with today's place in it. */
+function seriesDoor() {
+  const st = series();
+  const meta = !st ? L({ tr: "Kolay ya da zor: sınırını her gün biraz öteye taşı", en: "Easy or hard: push your limit a bit further every day", es: "Fácil o difícil: empuja tu límite un poco más cada día" })
+    : st.doneAt ? L({ tr: "21 / 21 tamamlandı", en: "21 / 21 complete", es: "21 / 21 completado" })
+    : REST_DAYS.has(st.day) ? L({ tr: "Gün {d} / {n} · dinlenme", en: "Day {d} / {n} · rest", es: "Día {d} / {n} · descanso" }).replace("{d}", st.day).replace("{n}", DAYS)
+    : L({ tr: "Gün {d} / {n} · bugün {m} dk", en: "Day {d} / {n} · today {m} min", es: "Día {d} / {n} · hoy {m} min" }).replace("{d}", st.day).replace("{n}", DAYS).replace("{m}", todayMinutes(st));
+  return html`
+    <section class="station-section">
+      <a class="series-door" href="#/seri">
+        <span class="series-door-tape">${tape({ top: "21", still: true })}</span>
+        <span class="series-door-text">
+          <small>${KICKER} · ${L({ tr: "21 gün", en: "21 days", es: "21 días" })}</small>
+          <strong>${TITLE}</strong>
+          <span>${meta}</span>
+          ${st && !st.doneAt ? progressBar(st) : ""}
+        </span>
+      </a>
+    </section>`;
+}
 
 /** The hero's small greeting line, by the time of day. */
 export function greeting(hour = new Date().getHours()) {
@@ -126,6 +148,8 @@ export function stationView() {
             </button>
           </div>
         </section>
+
+        ${seriesDoor()}
 
         <section class="station-section">
           <h2>${t("Şu an ne yapmak istiyorsun?")}</h2>
