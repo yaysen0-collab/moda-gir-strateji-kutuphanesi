@@ -36,3 +36,4 @@ Fotoğrafların tümü Unsplash Lisansı ile kullanılır (ücretsiz, ticari kul
 | strateji-26-uzaga-bak.webp | gozunu-uzaga-cevirerek-zihinsel-yorgunlugu-sifirla | uzak manzara | Ales Krivec | https://unsplash.com/photos/DgtRKZOOE0w |
 | strateji-27-takvim.webp | gorevi-degil-zamanini-takvime-muhurle-zaman-bloklama | zaman | petradr | https://unsplash.com/photos/8hgm6mKK04U |
 | strateji-28-bekle.webp | yeni-bir-uyaran-geldiginde-bes-dakika-bekle | sakinlik | Ivan Slade | https://unsplash.com/photos/RdyMe8KQAV0 |
+| strateji-29-sessiz-sabah.webp | dunya-uyanmadan-once-basla-sessiz-sabah-blogu | sessiz sabah | Jao Ji | https://unsplash.com/photos/j55cux9YDP8 |
