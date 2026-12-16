@@ -9,14 +9,14 @@
   </url>
   <url>
     <loc>https://modagir.app/stratejiler</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/stratejiler"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/strategies"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/stratejiler"/>
   </url>
   <url>
     <loc>https://modagir.app/kategoriler</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://modagir.app/hakkimizda</loc>
@@ -227,6 +227,13 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/stratejiler/yeni-bir-uyaran-geldiginde-bes-dakika-bekle"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/strategies/yeni-bir-uyaran-geldiginde-bes-dakika-bekle"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/stratejiler/yeni-bir-uyaran-geldiginde-bes-dakika-bekle"/>
+  </url>
+  <url>
+    <loc>https://modagir.app/stratejiler/dunya-uyanmadan-once-basla-sessiz-sabah-blogu</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/stratejiler/dunya-uyanmadan-once-basla-sessiz-sabah-blogu"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/strategies/dunya-uyanmadan-once-basla-sessiz-sabah-blogu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/stratejiler/dunya-uyanmadan-once-basla-sessiz-sabah-blogu"/>
   </url>
   <url>
     <loc>https://modagir.app/icerikler/bager-akbay-rituelsiz-derin-odak</loc>
@@ -575,6 +582,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/stratejiler/yeni-bir-uyaran-geldiginde-bes-dakika-bekle"/>
   </url>
   <url>
+    <loc>https://modagir.app/en/strategies/dunya-uyanmadan-once-basla-sessiz-sabah-blogu</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/strategies/dunya-uyanmadan-once-basla-sessiz-sabah-blogu"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/stratejiler/dunya-uyanmadan-once-basla-sessiz-sabah-blogu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/stratejiler/dunya-uyanmadan-once-basla-sessiz-sabah-blogu"/>
+  </url>
+  <url>
     <loc>https://modagir.app/en/stories/bager-akbay-rituelsiz-derin-odak</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/stories/bager-akbay-rituelsiz-derin-odak"/>
@@ -639,7 +653,7 @@
   </url>
   <url>
     <loc>https://modagir.app/en/strategies</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/strategies"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/stratejiler"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/stratejiler"/>

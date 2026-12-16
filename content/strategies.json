@@ -1432,6 +1432,63 @@
           ]
         }
       }
+    },
+    {
+      "id": "dunya-uyanmadan-once-basla-sessiz-sabah-blogu",
+      "slug": "dunya-uyanmadan-once-basla-sessiz-sabah-blogu",
+      "title": "Dünya Uyanmadan Önce Başla (Sessiz Sabah Bloğu)",
+      "category": "zaman-yonetimi",
+      "theme": "baslama",
+      "accentColor": "#1D4ED8",
+      "summary": "Kimse senden bir şey istemeden önceki ilk saati kendine ayır. Qi Lu'nun sabah 04:00 rutininden, uykundan kısmadan uygulayabileceğin kesintisiz bir sabah bloğu.",
+      "minutes": 2,
+      "person": "Qi Lu",
+      "source": {
+        "note": "Qi Lu — Bilgisayar bilimci; Yahoo ve Microsoft'ta üst düzey yönetici, Baidu'nun eski COO'su. Sabah rutini: The New York Times profili (2009), Search Engine Land aktarımıyla.",
+        "url": "https://searchengineland.com/microsofts-lu-a-formidable-search-foe-for-google-24812"
+      },
+      "intents": [
+        "sabah erken başlamak",
+        "bölünmeden çalışmak",
+        "güne iyi başlamak"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Gün başlayınca neden derin işe sıra gelmiyor? Mesajlar, toplantılar ve küçük istekler başladığında zihnin sürekli bölünür; en zor iş akşama, yorgun bir zihne kalır.\nSessiz saatin değeri: Kimsenin senden bir şey istemediği ilk saat, günün bölünmeden çalışılabilen tek dilimi olabilir."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Dünya uyanmadan başlamak: Bing'in çıkışını yöneten bilgisayar bilimci Qi Lu, Microsoft yıllarında hafta içi çoğu sabah 04:00 civarında kalkar, e-postalarını bitirir ve koşu bandında yaklaşık 6 kilometre koşardı. Gün başladığında gelen kutusu çoktan temizlenmiş olurdu.\nAz uyku değil, korunan saat: Lu'nun gecede 3–4 saat uyuduğu anlatılır, ama bu çoğu insan için sağlıklı değildir; yetişkinlerin büyük kısmı 7 saat ve üzeri uykuya ihtiyaç duyar. Taşınabilir olan kısım uykudan kısmak değil, başkaları başlamadan önceki sessiz dilimi kendine ayırmaktır."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Sessiz sabah bloğunu aç: Uyku süreni kısaltmadan, çevrendekiler güne başlamadan önceki 60 dakikayı kendine ayır. Erken kalkman gerekiyorsa yatış saatini de aynı kadar öne çek.\nEn ağır taşı ilk saatte kaldır: Lu bu saati gelen kutusuna ayırırdı; senin için en değerli kullanım, günün en derin odak isteyen tek görevi olabilir. Mesajlara blok bittikten sonra bak."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Yarın sabahki sessiz bloğunu şimdi takvimine koy ya da hemen 45 dakikalık kesintisiz bir oturum başlat.",
+          "actions": [
+            {
+              "type": "calendar",
+              "label": "Sessiz Sabah Bloğunu Takvime Ekle",
+              "title": "Sessiz sabah bloğu: günün en zor işi",
+              "minutes": 60,
+              "dayOffset": 1,
+              "time": "06:00"
+            },
+            {
+              "type": "focus",
+              "label": "45 Dakikalık Derin Odağa Başla",
+              "minutes": 45,
+              "silence": true,
+              "keepAwake": true
+            }
+          ]
+        }
+      }
     }
   ]
 }

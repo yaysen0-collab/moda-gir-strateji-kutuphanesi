@@ -1070,6 +1070,45 @@
           ]
         }
       }
+    },
+    "dunya-uyanmadan-once-basla-sessiz-sabah-blogu": {
+      "title": "Empieza antes de que el mundo despierte (el bloque de la mañana tranquila)",
+      "summary": "Reserva para ti la primera hora, antes de que nadie te pida nada. Un bloque matutino sin interrupciones inspirado en la rutina de las 4:00 de Qi Lu, sin recortar tu sueño.",
+      "source": {
+        "note": "Qi Lu — Informático; alto ejecutivo en Yahoo y Microsoft, ex director de operaciones (COO) de Baidu. Rutina matutina: perfil de The New York Times (2009), según Search Engine Land."
+      },
+      "intents": [
+        "empezar temprano",
+        "trabajar sin interrupciones",
+        "empezar bien el día"
+      ],
+      "steps": {
+        "discover": {
+          "title": "La idea central",
+          "body": "¿Por qué el trabajo profundo nunca llega a su turno cuando empieza el día? Cuando arrancan los mensajes, las reuniones y los pequeños pedidos, tu mente se divide una y otra vez, y la tarea más difícil queda para la noche y un cerebro cansado.\nEl valor de la hora tranquila: La primera hora, cuando nadie te pide nada, puede ser el único tramo del día en el que trabajas sin cortes."
+        },
+        "understand": {
+          "title": "Por qué funciona",
+          "body": "Empezar antes de que el mundo despierte: El informático Qi Lu, que dirigió el lanzamiento de Bing, se levantaba hacia las 4:00 la mayoría de los días laborables en sus años en Microsoft, revisaba su correo y corría unos 6 kilómetros en la cinta. Cuando empezaba el día, su bandeja de entrada ya estaba vacía.\nNo menos sueño, sino una hora protegida: Se cuenta que Lu dormía de tres a cuatro horas por noche, pero eso no es sano para la mayoría; casi todos los adultos necesitan siete horas o más. Lo que vale la pena tomar no es dormir menos, sino reservar para ti el tramo tranquilo antes de que empiecen los demás."
+        },
+        "adapt": {
+          "title": "Hazlo tuyo",
+          "body": "Abre un bloque de mañana tranquila: Sin acortar tu sueño, reserva los 60 minutos antes de que la gente a tu alrededor empiece su día. Si para eso tienes que levantarte antes, adelanta también la hora de acostarte.\nLevanta primero la piedra más pesada: Lu dedicaba esa hora al correo; para ti, el mejor uso puede ser la única tarea del día que exige la concentración más profunda. Mira los mensajes cuando termine el bloque."
+        },
+        "try": {
+          "title": "¿Qué puedes hacer hoy?",
+          "body": "Pon ahora en tu calendario el bloque tranquilo de mañana, o empieza ya una sesión de 45 minutos sin interrupciones.",
+          "actions": [
+            {
+              "label": "Añadir el bloque matutino al calendario",
+              "title": "Bloque de mañana tranquila: la tarea más difícil del día"
+            },
+            {
+              "label": "Empezar 45 minutos de concentración"
+            }
+          ]
+        }
+      }
     }
   }
 }
