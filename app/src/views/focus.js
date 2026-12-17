@@ -175,8 +175,8 @@ function runningView(session) {
           <div class="tape-progress" aria-hidden="true"><i data-bar></i></div>
         </div>
 
-        <div class="focus-controls ${watch ? "watch" : paused ? "single" : ""}">
-          ${paused || watch ? "" : html`
+        <div class="focus-controls ${watch ? (paused ? "watch" : "watch has-lock") : paused ? "single" : ""}">
+          ${paused ? "" : html`
             <button type="button" class="button ghost big focus-lock" data-lock aria-label="${t("Kaset Kilit Modu: tam ekran odak kalkanı")}">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>${t("Kilit")}
             </button>`}
