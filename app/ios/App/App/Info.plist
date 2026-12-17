@@ -64,13 +64,13 @@
 		<string>arm64</string>
 	</array>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Odak kartınızı paylaşım menüsünden Fotoğraflar'a kaydedebilmek için ekleme izni gereklidir. Moda Gir fotoğraflarınızı görmez.</string>
+	<string>Permission to add photos lets you save your focus card to Photos from the share sheet. Taped In never sees your photos.</string>
 	<key>NSCalendarsUsageDescription</key>
-	<string>Odaklanma bloklarınızı ve çalışma planlarınızı takviminize ekleyebilmek için takvim erişimi gereklidir.</string>
+	<string>Calendar access lets you add your focus blocks and work plans to your calendar.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>Odaklanma bloklarınızı takviminize doğrudan kaydedebilmek için takvim erişimi gereklidir.</string>
+	<string>Calendar access lets you save your focus blocks straight to your calendar.</string>
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
-	<string>Odaklanma bloklarınızı takviminize ekleyebilmek için takvime yazma izni gereklidir. Moda Gir takviminizdeki etkinlikleri okumaz.</string>
+	<string>Write access lets you add your focus blocks to your calendar. Taped In never reads the events in your calendar.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>CFBundleURLTypes</key>

@@ -1,58 +1,58 @@
-# Moda Gir · iOS uygulaması
+# Moda Gir · iOS app
 
-Vite ile yazılmış sade JS uygulaması, Capacitor 8 ile iOS'a paketlenir; aynı derleme tarayıcıda web vitrini olarak açılır (04 Dene araçları yerine uygulama kartı, `src/web-funnel.js`). İçerik `../content/strategies.json` (stratejiler) ve `../content/articles.json` (özgün içerikler) dosyalarından gelir ve derlemeye gömülür, bu yüzden uygulama çevrimdışı çalışır. Hesap ya da giriş yok.
+A plain JS app built with Vite and packaged for iOS with Capacitor 8; the same build opens in a browser as the web showcase (an app card instead of the 04 Try tools, `src/web-funnel.js`). Content comes from `../content/strategies.json` (strategies) and `../content/articles.json` (originals) and is bundled into the build, so the app works offline. No account or login.
 
 ```text
 npm install
-npm run dev       # http://localhost:5173 · telefondan aynı ağdaki IP adresiyle açılabilir
-npm run build     # dist/ klasörü → Capacitor bu klasörü paketler
-npm run icerik    # content/strategies.json dosyasını doğrular
-npm run ios       # derler, ios/ projesini günceller ve Xcode'da açar (yalnızca Mac)
-npm run sync      # derler ve ios/ projesini günceller (içerik ya da kod değişince)
-npm run ikonlar   # assets/icon-only.png ve splash.png dosyalarından ikon ve açılış ekranı üretir
+npm run dev       # http://localhost:5173 · open it from a phone on the same network by IP address
+npm run build     # the dist/ folder → Capacitor packages this folder
+npm run content   # validates content/strategies.json and content/articles.json
+npm run ios       # builds, updates the ios/ project and opens it in Xcode (Mac only)
+npm run sync      # builds and updates the ios/ project (after content or code changes)
+npm run icons     # makes the icon and splash screen from assets/icon-only.png and splash.png
 ```
 
-## Yerel uygulama
+## Native app
 
-- **Kimlik:** `com.modagir.app`. Mağazaya yüklemeden önce kendi alan adına göre değiştirebilirsin (`capacitor.config.json` + `npx cap sync`).
-- **Ekran yönü:** Yalnızca dikey (`Info.plist`). iOS sürümü yalnızca iPhone için. iPad'de iPhone uygulaması olarak açılır.
-- **Eklentiler:** Preferences (kullanıcı verisi), Local Notifications (odak bitiş bildirimi), Keep Awake (ekranı açık tutma), Haptics (titreşim), App (uygulamaya dönüş, kestirme geri dönüş adresleri), Filesystem + Share (takvim dosyası). Durum çubuğu ve safe-area için Capacitor'ın kendi `SystemBars` bileşeni kullanılıyor.
-- **iOS'u derlemek için:** Xcode yüklü bir Mac gerekir. Projeyi Mac'e kopyala, `npm install` ve `npm run ios` komutlarını çalıştır. **Signing & Capabilities** bölümünde Apple ekibini seç.
-- `ios/` klasörü git'te tutulur. Bu klasörlere kopyalanan web dosyaları ve derleme çıktıları tutulmaz.
+- **Id:** `com.modagir.app`. You can change it to your own domain before uploading to the store (`capacitor.config.json` + `npx cap sync`).
+- **Orientation:** portrait only (`Info.plist`). The iOS version is for iPhone only. On iPad it opens as an iPhone app.
+- **Plugins:** Preferences (user data), Local Notifications (focus end notice), Keep Awake (keeps the screen on), Haptics, App (returning to the app, shortcut callback addresses), Filesystem + Share (calendar file). Capacitor's own `SystemBars` handles the status bar and safe area.
+- **To build for iOS:** you need a Mac with Xcode. Copy the project to the Mac, run `npm install` and `npm run ios`. Pick the Apple team under **Signing & Capabilities**. Release builds normally go through GitHub Actions (`.github/workflows/ios-build.yml`), which needs no Mac.
+- The `ios/` folder is kept in git. The web files copied into it and the build output are not.
 
-Tarayıcıda telefon görünümüyle denemek için geliştirici araçlarında cihaz modunu aç (ör. 390×844).
+To try the phone layout in a browser, turn on device mode in the developer tools (e.g. 390×844).
 
-## Yapı
+## Structure
 
-| Dosya | Görev |
+| File | Role |
 |---|---|
-| `src/main.js` | Hash tabanlı yönlendirme ve üç sekmeli alt çubuk (**Ana Sayfa**, **Stratejiler**, **Özgün İçerikler**). Ekranlar: `#/`, `#/stratejiler[?kategori=…]`, `#/strateji/<slug>`, `#/icerikler`, `#/icerik/<slug>`, `#/odak` (yalnızca 04 Dene'den), `#/odak/sessiz`, `#/kose/<slug>` (“Köşeni seç”: sayaçtan önce dört mekân fotoğrafı, `src/places.js`), `#/tamam/<slug>` (denenen stratejinin paylaşım kartı), `#/hatirlatici` (günlük hatırlatıcı + Siri / kilit ekranı kestirmesi), `#/gunun-stratejisi` (günün stratejisinin Dene adımına yönlendirir; hatırlatıcı bildirimi ve `modagir://basla` buraya açılır) |
-| `src/content.js` | Strateji ve özgün içerik verisi, kategoriler, 4 adım, arama |
-| `src/i18n.js`, `src/locales/` | Dil: Türkçe (kaynak), İngilizce, İspanyolca. Cihazın diline göre açılır, Hakkında & Destek ekranından değişir. Arayüz metinleri `locales/en.js` ve `locales/es.js` (aynı anahtarlar), içerik `content/en` ve `content/es`. Yeni bir strateji üç dilde de tam olmadan site yayınlanmaz (`web-hazirla.py`) |
-| `src/store.js` | Cihazdaki kullanıcı verisi: okuma ilerlemesi, odak oturumu ve geçmişi, ayarlar. Uygulamada Preferences, tarayıcıda localStorage kullanır |
-| `src/timer.js` | Odak oturumu. Bitiş zamanını saklar, uygulama arka plana alınsa da doğru süreyi hesaplar |
-| `src/device.js` | Cihaz özellikleri. Uygulamada Capacitor eklentilerini, tarayıcıda web API'lerini kullanır |
-| `src/focus-shield.js` | **Kaset Kilit Modu** (tam ekran, yazısız siyah odak kalkanı: kaset + dijital rakamlar, yan çevrilebilir; 2,5 sn basılı tutarak açılır, o sırada makaralar geri sarar) ve uygulamadan çıkıp dönünce gösterilen yumuşak uyarı kartı. Diğer uygulamaları kilitlemez (iOS izin vermez); ekran kilidi ile uygulama değiştirme WebView'da ayırt edilemediği için odak sayacını hiç durdurmaz, yalnızca arka plan sesini duraklatır |
-| `src/orientation.js` | **Acil Durum** kilit ekranının yan çevrilmesi (iPhone). Uygulama diktir; yalnızca bu ekran açıkken döner (`ios/App/App/OrientationPlugin.swift`). Acil Durum: ana sayfadaki kırmızı düğme ya da widget (`modagir://focus`) → süre sormadan ileri sayan oturum (`timer.js` `startEmergency`, en çok 8 saat) → `focus-shield.js` içindeki dijital saatli kilit |
-| `src/scenes.js` | Ateş ve yağmur sesinin arkasındaki sessiz videolar (`assets/sahneler/`): ses çalarken kartta, Kaset Kilit Modu'nda tam ekran |
-| `src/segments.js` | Dijital saat rakamları (7 parça): kilit ekranında SVG, paylaşım kartında canvas. `segments.js` ve `card-art.js` web sitesindeki odak sayacına da kopyalanır (`web-icerik-aktar.py`) |
-| `src/card-art.js`, `src/share-card.js` | Oturum sonu kartı (1080×1920) ve paylaşımı; cihazda çizilir, hiçbir yere yüklenmez |
-| `src/synth-sounds.js` | Dosyasız iki odak sesi: kütüphane ortamı ve derin lo-fi / kahverengi gürültü. Her başlatmada 24 kHz mono kısa bir döngü üretilir (~70 ms), `ambient.js` kayıtlar gibi kesintisiz çalar |
-| `src/cassette.js` | Odak ekranındaki kaset çalar ve kaset modu sesi. Açılıştaki 1,5 saniyelik geçiş `index.html` içinde |
-| `src/cards.js`, `src/art.js` | Görsel kartlar (strateji, özgün içerik, konu) ile satır içi SVG ikonlar ve analog desenler (makara, dalga, halka, çizgi, nokta) |
-| `src/views/` | `station` (Ana Sayfa · Karşılama İstasyonu), `reminders` (Hatırlatıcı & Kestirmeler; Hakkında & Destek ekranından açılır), `strategies` (Stratejiler sekmesi), `strategy` (akan okuma + 04 Dene), `articles` / `article` (özgün içerikler), `focus` (sayaç), `corner` (köşe seçimi), `done` (strateji kartı), `silence-setup` |
-| `scripts/kaset-gorselleri.mjs` | Web'deki kaset görsellerinden mobil WebP sürümlerini üretir: `node scripts/kaset-gorselleri.mjs` |
-| `src/html.js` | Ekrana yazılan her değeri HTML'e karşı güvenli hâle getiren şablon yardımcısı |
+| `src/main.js` | Hash-based routing and the three-tab bottom bar (**Home**, **Strategies**, **Originals**). Screens: `#/`, `#/stratejiler[?kategori=…]`, `#/strateji/<slug>`, `#/icerikler`, `#/icerik/<slug>`, `#/odak` (only from 04 Try), `#/odak/sessiz`, `#/kose/<slug>` (“Pick your corner”: four place photos before the timer, `src/places.js`), `#/tamam/<slug>` (the share card of the strategy just tried), `#/hatirlatici` (daily reminder + Siri / Lock Screen shortcut), `#/gunun-stratejisi` (leads to the Try step of the strategy of the day; the reminder notification and `modagir://basla` open here), `#/seri` (the 21-day series). The routes stay Turkish: notifications, shortcuts and widgets already on people's phones open them |
+| `src/content.js` | Strategy and original data, categories, the 4 steps, search |
+| `src/i18n.js`, `src/locales/` | Languages: Turkish, English, Spanish. Opens in the device's language and can be changed from About & Support. Code uses English text keys, `t("Start")`; the Turkish and Spanish texts are in `locales/tr.js` and `locales/es.js`, and `locales/en.js` holds only the few English overrides (context keys and plurals). Content: `content/en` and `content/es`. The site is not published until a new strategy is complete in all three languages (`prepare-hosting.py`) |
+| `src/store.js` | User data on the device: reading progress, focus session and history, settings. Preferences in the app, localStorage in a browser |
+| `src/timer.js` | The focus session. Stores the end time, so the length stays right even when the app goes to the background. Also the stopwatch sessions of the series |
+| `src/device.js` | Device features. Capacitor plugins in the app, web APIs in a browser |
+| `src/focus-shield.js` | **Tape Lock Mode** (a full-screen, text-free black focus shield: cassette + digital numbers, can turn sideways; opens with a 2.5 s press, while the reels rewind) and the gentle notice shown on return after leaving the app. It does not lock other apps (iOS does not allow it); since a WebView cannot tell the screen lock from switching apps, it never stops the focus timer, it only pauses the background sound |
+| `src/orientation.js` | Turning the **Emergency** lock screen sideways (iPhone). The app is portrait; only this screen rotates while open (`ios/App/App/OrientationPlugin.swift`). Emergency: the red button on the home screen or the widget (`modagir://focus`) → a session that counts up without asking for a length (`timer.js` `startEmergency`, at most 8 hours) → the digital clock lock in `focus-shield.js` |
+| `src/scenes.js` | The silent videos behind the fire and rain sounds (`assets/scenes/`): on the card while the sound plays, full screen in Tape Lock Mode |
+| `src/segments.js` | Digital clock digits (7 segments): SVG on the lock screen, canvas on the share card. `segments.js` and `card-art.js` are also copied to the website's focus timer (`build-web-pages.py`) |
+| `src/card-art.js`, `src/share-card.js` | The end-of-session card (1080×1920) and sharing it; drawn on the device, uploaded nowhere |
+| `src/synth-sounds.js` | Two focus sounds with no file: library ambience and deep lo-fi / brown noise. Each start makes a short 24 kHz mono loop (~70 ms) that `ambient.js` plays as seamlessly as the recordings |
+| `src/cassette.js` | The cassette player on the focus screen and the tape mode sound. The 1.5-second opening transition is in `index.html` |
+| `src/cards.js`, `src/art.js` | Visual cards (strategy, original, topic) plus inline SVG icons and analogue patterns (reel, wave, ring, line, dot) |
+| `src/views/` | `station` (Home · Welcome Station), `reminders` (Reminder & Shortcuts; opened from About & Support), `strategies` (Strategies tab), `strategy` (flowing reading + 04 Try), `articles` / `article` (originals), `focus` (timer), `corner` (picking a corner), `done` (strategy card), `series` (21-day series), `silence-setup` |
+| `scripts/deck-images.mjs` | Makes the mobile WebP versions of the website's cassette images: `node scripts/deck-images.mjs` |
+| `src/html.js` | The template helper that makes every value written to the screen safe against HTML |
 
-## Rahatsız Etme (odak oturumunda sessize alma)
+## Do Not Disturb (silencing during a focus session)
 
-`src/silence.js` platforma göre karar verir. Kullanıcı tarafındaki kurulum ekranı: **Odak › Rahatsız Etme** (`#/odak/sessiz`).
+`src/silence.js` decides by platform. The setup screen for the person: **Focus › Do Not Disturb** (`#/odak/sessiz`).
 
-| | Nasıl çalışır | Yerel kod |
+| | How it works | Native code |
 |---|---|---|
-| iOS | Apple, uygulamaların Odak modunu açmasına izin vermiyor. (1) Kullanıcının kurduğu **“Moda Gir Odak”** kestirmesi oturum başında `shortcuts://x-callback-url` ile çalıştırılır. Kestirme bitince `modagir://odak` adresiyle uygulamaya dönülür. (2) **Odak Filtresi** (iOS 16+): Kullanıcı bir Odak açınca uygulama sonraki 15 dakika içinde açılırsa oturum otomatik başlar. | `ios/App/App/FocusModePlugin.swift`, `ModaGirFocusFilter.swift`, `MainViewController.swift` |
-| Web | Sunulmaz; Rahatsız Etme ve odak ekranları yerine uygulama kartı gösterilir. | — |
+| iOS | Apple does not let apps turn on a Focus mode. (1) The **“Moda Gir Odak”** shortcut the person sets up runs at the start of a session through `shortcuts://x-callback-url`. When the shortcut ends, `modagir://odak` brings them back to the app. (2) **Focus Filter** (iOS 16+): when the person turns on a Focus and opens the app within the next 15 minutes, a session starts by itself. | `ios/App/App/FocusModePlugin.swift`, `ModaGirFocusFilter.swift`, `MainViewController.swift` |
+| Web | Not offered; an app card replaces the Do Not Disturb and focus screens. | — |
 
-## Performans kuralları
+## Performance rules
 
-WebView'ı yormamak için `src/styles/app.css` şu kurallara uyar: `backdrop-filter` yok, tam ekran desen ya da maske yok, 3B dönüşüm yok, gölgeler küçük. Animasyonlar yalnızca `transform` ve `opacity` kullanır. Görseller WebP (~69 KB). Ses dosyası yok: kaset klikleri Web Audio ile sentezlenir (gürültü kaynağı olmadığı için cızırtı yok, dokunuşta gecikmesiz).
+To keep the WebView light, `src/styles/app.css` follows these rules: no `backdrop-filter`, no full-screen patterns or masks, no 3D transforms, small shadows. Animations use only `transform` and `opacity`. Images are WebP (~69 KB). The cassette clicks are synthesised with Web Audio (no noise source, so no hiss and no delay on tap).

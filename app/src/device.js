@@ -13,7 +13,7 @@ import { BRAND, lang, t } from "./i18n.js";
 export const isNative = Capacitor.isNativePlatform();
 export const platform = Capacitor.getPlatform(); // "ios" | "web"
 
-// ---------------------------------------------------------------- ekranı açık tutma
+// ---------------------------------------------------------------- keep the screen on
 
 let wakeLock = null;
 let wantAwake = false;
@@ -51,7 +51,7 @@ document.addEventListener("visibilitychange", () => {
   if (!isNative && document.visibilityState === "visible" && wantAwake) requestWebWakeLock();
 });
 
-// ---------------------------------------------------------------- odak
+// ---------------------------------------------------------------- focus
 
 /**
  * Moves focus to a screen's heading (so screen readers announce it), but only when the page
@@ -63,7 +63,7 @@ export function focusHeading(root, selector = "[data-autofocus]") {
   root.querySelector(selector)?.focus({ preventScroll: true });
 }
 
-// ---------------------------------------------------------------- dokunsal geri bildirim
+// ---------------------------------------------------------------- haptics
 
 export function haptic(kind = "light") {
   if (isNative) {
@@ -76,7 +76,7 @@ export function haptic(kind = "light") {
   }
 }
 
-// ---------------------------------------------------------------- sistem çubukları
+// ---------------------------------------------------------------- system bars
 
 /** `dark` = the screen behind the status bar is dark, so its icons must be light. */
 let barsDark = null;
@@ -86,7 +86,7 @@ export function setSystemBars(dark) {
   SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
 }
 
-// ---------------------------------------------------------------- bildirimler
+// ---------------------------------------------------------------- notifications
 
 const FOCUS_NOTIFICATION = 1001;
 // Bumped by every schedule/cancel, so a slow schedule (e.g. waiting on the permission
@@ -112,7 +112,7 @@ export async function scheduleFocusEnd(endAt, body) {
     await LocalNotifications.schedule({
       notifications: [{
         id: FOCUS_NOTIFICATION,
-        title: t("Kaset sona erdi"),
+        title: t("Tape finished"),
         body,
         schedule: { at: new Date(endAt), allowWhileIdle: true },
         extra: { route: "/odak" },
@@ -147,8 +147,8 @@ export async function scheduleDailyReminder(time) {
     await LocalNotifications.schedule({
       notifications: [{
         id: DAILY_NOTIFICATION,
-        title: t("Moda Gir · Günlük odak"),
-        body: t("Bugünün stratejisi hazır. Dokun, doğrudan Dene adımı açılsın; ilk 30 saniyeyi birlikte geçelim."),
+        title: t("Taped In · Daily focus"),
+        body: t("Today's strategy is ready. Tap to jump straight to the Try step, and let's get through the first 30 seconds together."),
         schedule: { on: { hour, minute }, allowWhileIdle: true },
         extra: { route: DAILY_ROUTE },
       }],
@@ -164,7 +164,7 @@ export async function cancelDailyReminder() {
   await LocalNotifications.cancel({ notifications: [{ id: DAILY_NOTIFICATION }] }).catch(() => {});
 }
 
-// "Sınırlarımı zorluyorum", own goal: one reminder at the chosen time if the day isn't closed by then.
+// "Pushing my limits", own goal: one reminder at the chosen time if the day isn't closed by then.
 // series.js replaces it whenever the goal, the time or the day changes, and cancels it once the day is closed.
 const SERIES_NOTIFICATION = 1003;
 let seriesVersion = 0;
@@ -198,7 +198,7 @@ export async function cancelSeriesReminder() {
   await LocalNotifications.cancel({ notifications: [{ id: SERIES_NOTIFICATION }] }).catch(() => {});
 }
 
-// ---------------------------------------------------------------- uygulama yaşam döngüsü
+// ---------------------------------------------------------------- app lifecycle
 
 /**
  * Connects native app events to the router.
@@ -213,7 +213,7 @@ export function connectApp(app) {
   });
 }
 
-// ---------------------------------------------------------------- takvim
+// ---------------------------------------------------------------- calendar
 
 const icsText = value => value.replace(/[\\;,]/g, match => "\\" + match).replace(/\r?\n/g, "\\n");
 const pad = value => String(value).padStart(2, "0");
@@ -272,7 +272,7 @@ async function shareCalendarFile(event, body) {
   const { uri } = await Filesystem.writeFile({
     path: "moda-gir.ics", data: body, directory: Directory.Cache, encoding: Encoding.UTF8,
   });
-  await Share.share({ title: event.title, files: [uri], dialogTitle: t("Takvime ekle") });
+  await Share.share({ title: event.title, files: [uri], dialogTitle: t("Add to calendar") });
   return "shared";
 }
 

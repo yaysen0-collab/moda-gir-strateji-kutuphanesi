@@ -1,2 +1,7 @@
-/* Türkçe: anahtarlar zaten Türkçe kaynak metin (ModaGirFocusFilter.swift); bu dosya yalnızca tr dilini pakete ekler. */
-"%lld dakikalık oturum" = "%lld dakikalık oturum";
+/* Focus filter (ModaGirFocusFilter.swift), shown in Settings › Focus › Focus Filters. Keys are the English text. */
+"Taped In focus session" = "Moda Gir odak oturumu";
+"When this Focus is on, opening Taped In starts a focus session automatically." = "Bu Odak açıldığında Moda Gir'i açtığında bir odak oturumu otomatik olarak başlar.";
+"Start session automatically" = "Oturumu otomatik başlat";
+"Length (minutes)" = "Süre (dakika)";
+"%lld-minute session" = "%lld dakikalık oturum";
+"No session started" = "Oturum başlatılmaz";

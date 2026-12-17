@@ -1,4 +1,4 @@
-// A strategy marked as tried (#/tamam/<slug>): its card, "Paylaş", then back to where the user was.
+// A strategy marked as tried (#/tamam/<slug>): its card, "Share", then back to where the user was.
 // The same layout as the end of a focus session (views/focus.js resultView).
 import { html } from "../html.js";
 import { lang, t } from "../i18n.js";
@@ -21,14 +21,14 @@ export function doneView(slug) {
     dark: true,
     html: html`
       <div class="focus-screen focus-done">
-        <h1 class="visually-hidden" tabindex="-1" data-autofocus>${t("{title}: denendi", { title: item.title })}</h1>
+        <h1 class="visually-hidden" tabindex="-1" data-autofocus>${t("{title}: tried", { title: item.title })}</h1>
         <canvas class="done-card" data-card aria-hidden="true"></canvas>
-        <p class="done-line">${moved ? t("Kanın hızlandı, zihnin uyandı. Şimdi masana dön ve tek bir işe başla.") : t("Okumakla kalmadın, denedin.")}</p>
+        <p class="done-line">${moved ? t("Your blood is pumping and your mind is awake. Now head back to your desk and start one task.") : t("You didn't just read it. You tried it.")}</p>
         <div class="done-actions">
-          <button type="button" class="button primary big" data-share disabled>${t("Paylaş")}</button>
+          <button type="button" class="button primary big" data-share disabled>${t("Share")}</button>
           <div class="done-links">
-            <a class="done-link" href="#/">${t("Ana sayfa")}</a>
-            <a class="done-link" data-nav-back href="${back}">${t("Stratejiye dön")}</a>
+            <a class="done-link" href="#/">${t("Home")}</a>
+            <a class="done-link" data-nav-back href="${back}">${t("Back to Strategy")}</a>
           </div>
           <p class="done-error" role="status" data-share-status></p>
         </div>

@@ -1,4 +1,4 @@
-// "Geri Bildirim & İstek Gönder": type, message (required), optional e-mail.
+// "Send Feedback & Requests": type, message (required), optional e-mail.
 // No server of our own: with FEEDBACK_ENDPOINT set, the message is POSTed there; otherwise the
 // mail app opens with the message ready (mailto) and it is also copied to the clipboard, so it
 // can be pasted anywhere if no mail app is set up. The confirmation says exactly what happened.
@@ -9,9 +9,9 @@ import { APP_VERSION, FEEDBACK_ENDPOINT, SUPPORT_EMAIL } from "../app-info.js";
 import { haptic, platform } from "../device.js";
 
 const TYPES = [
-  { id: "hata", label: t("Hata Bildir") },
-  { id: "oneri", label: t("Strateji / İçerik Öner") },
-  { id: "gorus", label: t("Görüş & Şikayet") },
+  { id: "hata", label: t("Report a Bug") },
+  { id: "oneri", label: t("Suggest a Strategy / Story") },
+  { id: "gorus", label: t("Thoughts & Complaints") },
 ];
 const MAILTO_BODY_LIMIT = 1800; // long mailto links fail in some mail apps; the clipboard has it all
 
@@ -24,12 +24,12 @@ const deviceLine = () =>
 function compose({ type, message, email }) {
   const label = TYPES.find(t => t.id === type)?.label ?? type;
   return [
-    t("Tür: {label}", { label }),
+    t("Type: {label}", { label }),
     "",
     message.trim(),
     "",
-    email.trim() ? t("Dönüş için e-posta: {email}", { email: email.trim() }) : t("Dönüş için e-posta: (yazılmadı)"),
-    t("Cihaz: {device}", { device: deviceLine() }),
+    email.trim() ? t("Reply-to email: {email}", { email: email.trim() }) : t("Reply-to email: (not provided)"),
+    t("Device: {device}", { device: deviceLine() }),
   ].join("\n");
 }
 
@@ -51,7 +51,7 @@ async function copyText(text) {
 }
 
 function mailtoUrl(subject, body) {
-  const short = body.length > MAILTO_BODY_LIMIT ? `${body.slice(0, MAILTO_BODY_LIMIT)}\n${t("…(devamı panoda)")}` : body;
+  const short = body.length > MAILTO_BODY_LIMIT ? `${body.slice(0, MAILTO_BODY_LIMIT)}\n${t("…(the rest is on your clipboard)")}` : body;
   return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(short)}`;
 }
 
@@ -59,14 +59,14 @@ export function feedbackView() {
   return {
     tab: "ana",
     html: html`
-      ${detailBar({ fallback: "/hakkinda", title: t("Geri Bildirim"), always: true })}
+      ${detailBar({ fallback: "/hakkinda", title: t("Feedback (title)"), always: true })}
       <div class="screen setup feedback" data-scroll>
-        <h1 tabindex="-1" data-autofocus>${t("Geri Bildirim & İstek Gönder")}</h1>
-        <p class="hint">${t("İlk kullanıcılarımızdan biri olarak söyleyeceğin her şey uygulamayı doğrudan şekillendirecek.")}</p>
+        <h1 tabindex="-1" data-autofocus>${t("Send Feedback & Requests")}</h1>
+        <p class="hint">${t("As one of our first users, everything you tell us shapes the app directly.")}</p>
 
         <form class="fb-form" data-form novalidate>
           <fieldset class="fb-types">
-            <legend>${t("Ne göndermek istiyorsun?")}</legend>
+            <legend>${t("What would you like to send?")}</legend>
             ${TYPES.map(type => html`
               <label class="fb-type">
                 <input type="radio" name="type" value="${type.id}" ${draft.type === type.id ? html`checked` : ""}>
@@ -74,29 +74,29 @@ export function feedbackView() {
               </label>`)}
           </fieldset>
 
-          <label class="field">${t("Mesajın")} <span class="fb-req">${t("(zorunlu)")}</span>
+          <label class="field">${t("Your message")} <span class="fb-req">${t("(required)")}</span>
             <textarea name="message" rows="6" maxlength="3000" required
-              placeholder="${t("Ne oldu, ne öneriyorsun ya da neyi değiştirmemizi istersin?")}">${draft.message}</textarea>
+              placeholder="${t("What happened, what do you suggest, or what should we change?")}">${draft.message}</textarea>
           </label>
-          <label class="field">${t("E-posta")} <span class="fb-opt">${t("(isteğe bağlı · dönüş istersen)")}</span>
+          <label class="field">${t("Email")} <span class="fb-opt">${t("(optional · if you'd like a reply)")}</span>
             <input type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"
-              placeholder="${t("ornek@posta.com")}" value="${draft.email}">
+              placeholder="${t("you@example.com")}" value="${draft.email}">
           </label>
           <p class="fb-error" role="alert" data-error></p>
-          <button class="button primary big" type="submit" data-submit>${t("Gönder")}</button>
+          <button class="button primary big" type="submit" data-submit>${t("Send")}</button>
           <p class="hint fb-how">${FEEDBACK_ENDPOINT
-            ? t("Mesajın doğrudan bize iletilir.")
-            : html`${t("Gönder'e dokunduğunda e-posta uygulaman mesajınla hazır açılır; mesajın ayrıca panoya kopyalanır. Adresimiz:")} <strong>${SUPPORT_EMAIL}</strong>`}</p>
+            ? t("Your message comes straight to us.")
+            : html`${t("When you tap Send, your mail app opens with your message ready, and it's also copied to your clipboard. Our address:")} <strong>${SUPPORT_EMAIL}</strong>`}</p>
         </form>
 
         <section class="fb-done" data-done hidden>
           <p class="fb-done-mark" aria-hidden="true">✓</p>
-          <h2 tabindex="-1" data-done-title>${t("Teşekkürler!")}</h2>
+          <h2 tabindex="-1" data-done-title>${t("Thank you!")}</h2>
           <p data-done-text></p>
           <div class="fb-done-actions">
-            <a class="button primary" data-reopen hidden>${t("E-posta uygulamasını yeniden aç")}</a>
-            <button type="button" class="button ghost" data-copy>${t("Mesajı panoya kopyala")}</button>
-            <a class="button ghost" href="#/">${t("Ana sayfaya dön")}</a>
+            <a class="button primary" data-reopen hidden>${t("Reopen Mail App")}</a>
+            <button type="button" class="button ghost" data-copy>${t("Copy Message")}</button>
+            <a class="button ghost" href="#/">${t("Back to Home")}</a>
           </div>
           <p class="hint" role="status" data-copy-status></p>
         </section>
@@ -132,12 +132,12 @@ export function feedbackView() {
         const message = form.elements.message.value.trim();
         const email = form.elements.email.value.trim();
         if (message.length < 3) {
-          error.textContent = t("Lütfen kısa da olsa bir mesaj yaz.");
+          error.textContent = t("Please write a message, even a short one.");
           form.elements.message.focus();
           return;
         }
         if (email && !form.elements.email.checkValidity()) {
-          error.textContent = t("E-posta adresi geçerli görünmüyor; boş da bırakabilirsin.");
+          error.textContent = t("That email address doesn't look right. You can also leave it blank.");
           form.elements.email.focus();
           return;
         }
@@ -156,7 +156,7 @@ export function feedbackView() {
             });
             if (!response.ok) throw new Error(String(response.status));
             Object.assign(draft, { message: "", email: "" });
-            showDone(t("Geri bildirimin alındı, teşekkürler!"), t("Mesajın bize ulaştı. E-posta bıraktıysan en kısa sürede dönüş yapacağız."));
+            showDone(t("Feedback received, thank you!"), t("Your message reached us. If you left an email, we'll get back to you soon."));
             return;
           } catch {
             // Offline or the service is down: fall through to the mail app.
@@ -168,15 +168,15 @@ export function feedbackView() {
         location.href = mailto; // opens the mail app (the web view hands mailto: to the system)
         Object.assign(draft, { message: "", email: "" });
         showDone(
-          t("Teşekkürler, mesajın hazır!"),
-          `${t("E-posta uygulaman mesajınla açıldı; göndermek için Gönder'e dokunman yeterli.")} ${copied ? t("Mesajın panoya da kopyalandı; e-posta açılmadıysa {email} adresine yapıştırıp gönderebilirsin.", { email: SUPPORT_EMAIL }) : t("E-posta açılmadıysa mesajını {email} adresine gönderebilirsin.", { email: SUPPORT_EMAIL })}`,
+          t("Thanks, your message is ready!"),
+          `${t("Your mail app opened with your message. Just tap Send.")} ${copied ? t("It's also on your clipboard; if your mail app didn't open, paste it into an email to {email}.", { email: SUPPORT_EMAIL }) : t("If your mail app didn't open, you can send your message to {email}.", { email: SUPPORT_EMAIL })}`,
           mailto,
         );
       });
 
       root.querySelector("[data-copy]").addEventListener("click", async () => {
         const ok = await copyText(sentText);
-        root.querySelector("[data-copy-status]").textContent = ok ? t("Panoya kopyalandı.") : t("Kopyalanamadı; metni elle seçip kopyalayabilirsin.");
+        root.querySelector("[data-copy-status]").textContent = ok ? t("Copied to clipboard.") : t("Couldn't copy. You can select the text and copy it by hand.");
         haptic();
       });
     },

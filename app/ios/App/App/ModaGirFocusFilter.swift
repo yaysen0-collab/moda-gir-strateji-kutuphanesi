@@ -6,20 +6,20 @@ import Foundation
 /// it starts a focus session of the chosen length (see src/silence.js).
 @available(iOS 16.0, *)
 struct ModaGirFocusFilter: SetFocusFilterIntent {
-    static let title: LocalizedStringResource = "Moda Gir odak oturumu"
+    static let title: LocalizedStringResource = "Taped In focus session"
     static let description: IntentDescription? = IntentDescription(
-        "Bu Odak açıldığında Moda Gir'i açtığında bir odak oturumu otomatik olarak başlar."
+        "When this Focus is on, opening Taped In starts a focus session automatically."
     )
 
     // Defaults to off, so a Focus without this filter configured never starts a session.
-    @Parameter(title: "Oturumu otomatik başlat", default: false)
+    @Parameter(title: "Start session automatically", default: false)
     var autoStart: Bool
 
-    @Parameter(title: "Süre (dakika)", default: 25, inclusiveRange: (5, 180))
+    @Parameter(title: "Length (minutes)", default: 25, inclusiveRange: (5, 180))
     var minutes: Int
 
     var displayRepresentation: DisplayRepresentation {
-        DisplayRepresentation(title: autoStart ? "\(minutes) dakikalık oturum" : "Oturum başlatılmaz")
+        DisplayRepresentation(title: autoStart ? "\(minutes)-minute session" : "No session started")
     }
 
     func perform() async throws -> some IntentResult {

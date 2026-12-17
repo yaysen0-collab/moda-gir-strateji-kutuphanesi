@@ -2,12 +2,12 @@
 // Silent, square (it covers an upright and a sideways screen) and cut so the loop has no visible seam.
 // Shown in the sound player while it plays (views/strategy.js) and behind the lock (focus-shield.js).
 // Where a video may not play (Low Power Mode, reduced motion) its first frame stays as a still picture.
-// Sources and licences: assets/sahneler/KAYNAKLAR.md.
+// Sources and licences: assets/scenes/SOURCES.md.
 import { html } from "./html.js";
-import fire from "../assets/sahneler/ates.mp4";
-import fireStill from "../assets/sahneler/ates.webp";
-import rain from "../assets/sahneler/yagmur.mp4";
-import rainStill from "../assets/sahneler/yagmur.webp";
+import fire from "../assets/scenes/fire.mp4";
+import fireStill from "../assets/scenes/fire.webp";
+import rain from "../assets/scenes/rain.mp4";
+import rainStill from "../assets/scenes/rain.webp";
 
 const SCENES = { fire: { src: fire, still: fireStill }, rain: { src: rain, still: rainStill } };
 

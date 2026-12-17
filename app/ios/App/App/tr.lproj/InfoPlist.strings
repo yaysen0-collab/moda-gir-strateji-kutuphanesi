@@ -1,4 +1,4 @@
-/* Türkçe izin metinleri (Info.plist'teki metinlerle aynı). */
+/* Turkish permission prompts (Info.plist keeps the English text as the base). */
 "NSCalendarsUsageDescription" = "Odaklanma bloklarınızı ve çalışma planlarınızı takviminize ekleyebilmek için takvim erişimi gereklidir.";
 "NSCalendarsFullAccessUsageDescription" = "Odaklanma bloklarınızı takviminize doğrudan kaydedebilmek için takvim erişimi gereklidir.";
 "NSCalendarsWriteOnlyAccessUsageDescription" = "Odaklanma bloklarınızı takviminize ekleyebilmek için takvime yazma izni gereklidir. Moda Gir takviminizdeki etkinlikleri okumaz.";

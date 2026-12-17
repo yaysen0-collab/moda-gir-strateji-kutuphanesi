@@ -1,14 +1,14 @@
 // Full-screen focus point (the "gaze" action): a still lake with one lone tree on the far horizon, and a
 // small point in the exact centre to rest the eyes on for five minutes. Nothing moves; besides the point
 // there is only a small countdown and a × (or ESC). The countdown waits while the app is in the background.
-// The photo is cropped so the tree stays in the centre on any screen (source: assets/mekanlar/KAYNAKLAR.md).
+// The photo is cropped so the tree stays in the centre on any screen (source: assets/places/SOURCES.md).
 // The screen is kept awake while it is open and allowed to sleep again when it closes.
 import { html } from "./html.js";
 import { t } from "./i18n.js";
 import { haptic, keepAwake } from "./device.js";
 import { formatClock } from "./timer.js";
 import { showSegments } from "./segments.js";
-import lake from "../assets/mekanlar/gol-tek-agac.webp";
+import lake from "../assets/places/lake-lone-tree.webp";
 
 const GAZE_MS = 5 * 60_000;
 
@@ -23,13 +23,13 @@ export function openGaze({ onDone } = {}) {
   layer.className = "gaze";
   layer.setAttribute("role", "dialog");
   layer.setAttribute("aria-modal", "true");
-  layer.setAttribute("aria-label", t("Odak noktası. Yalnızca ortadaki noktaya bak."));
+  layer.setAttribute("aria-label", t("Focal point. Look only at the point in the middle."));
   layer.innerHTML = String(html`
     <img class="gaze-scene" src="${lake}" alt="">
-    <button type="button" class="gaze-exit" data-gaze-exit aria-label="${t("Odak noktasından çık")}">
+    <button type="button" class="gaze-exit" data-gaze-exit aria-label="${t("Exit the focal point")}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
-    <p class="visually-hidden" role="timer" aria-label="${t("Kalan süre")}" data-gaze-time></p>
+    <p class="visually-hidden" role="timer" aria-label="${t("Time left")}" data-gaze-time></p>
     <div class="gaze-clock" data-gaze-clock></div>
     <svg class="gaze-point" viewBox="0 0 200 200" aria-hidden="true">
       <defs><radialGradient id="gaze-glow"><stop offset="0" stop-color="#ffffff" stop-opacity=".8" /><stop offset="1" stop-color="#ffffff" stop-opacity="0" /></radialGradient></defs>

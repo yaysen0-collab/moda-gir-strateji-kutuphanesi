@@ -1,4 +1,4 @@
-// "Tüm stratejiler": search + topic filter (each topic with its own colour dot) + the strategies as
+// "All strategies": search + topic filter (each topic with its own colour dot) + the strategies as
 // a two-column card grid or a compact list (the user's choice, remembered). Scales to any count.
 import { html } from "../html.js";
 import { t } from "../i18n.js";
@@ -31,36 +31,36 @@ export function strategiesView(params) {
     tab: "stratejiler",
     html: html`
       <div class="screen list-screen has-nav-bar" data-scroll>
-        ${tabBar({ title: t("Stratejiler") })}
+        ${tabBar({ title: t("Strategies") })}
         <header class="list-head">
-          ${largeTitle(t("Stratejiler"))}
-          <p class="hint">${t("Adım adım uygulanabilir odaklanma teknikleri. Okuduktan sonra Dene ile tek dokunuşla başla.")}</p>
+          ${largeTitle(t("Strategies"))}
+          <p class="hint">${t("Step-by-step focus techniques. Once you've read one, start it in a single tap with Try.")}</p>
         </header>
         <div class="search">
-          <label class="visually-hidden" for="arama">${t("Strateji ara")}</label>
+          <label class="visually-hidden" for="arama">${t("Search strategies")}</label>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="arama" type="search" placeholder="${t("Ne istiyorsun? Örn. odaklanmak")}" value="${query}"
+          <input id="arama" type="search" placeholder="${t("What do you need? e.g. focus")}" value="${query}"
             enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false">
         </div>
-        <div class="chips" role="group" aria-label="${t("Konuya göre süz")}">
-          <button type="button" class="chip chip-random" data-random aria-label="${t("Rastgele strateji aç")}">
+        <div class="chips" role="group" aria-label="${t("Filter by topic")}">
+          <button type="button" class="chip chip-random" data-random aria-label="${t("Open a random strategy")}">
             ${icon("shuffle", "chip-random-icon")}
           </button>
-          ${chip("", t("Tümü"))}
+          ${chip("", t("All"))}
           ${topics.map(key => chip(key, CATEGORIES[key]))}
         </div>
         ${shouldAskNews() ? html`
           <aside class="news-ask" data-news-ask>
             ${icon("bell", "news-ask-icon")}
-            <p data-news-text role="status">${t("Yeni strateji eklenince haber verelim mi?")}</p>
-            <button type="button" class="button primary" data-news-yes>${t("Haber ver")}</button>
-            <button type="button" class="news-ask-x" data-news-no aria-label="${t("Bir daha gösterme")}">×</button>
+            <p data-news-text role="status">${t("Want to know when a new strategy is added?")}</p>
+            <button type="button" class="button primary" data-news-yes>${t("Notify me")}</button>
+            <button type="button" class="news-ask-x" data-news-no aria-label="${t("Don't show again")}">×</button>
           </aside>` : ""}
         <div class="results-head">
           <p class="results" data-results role="status"></p>
-          <div class="view-switch" role="group" aria-label="${t("Görünüm")}">
-            <button type="button" data-layout="grid" aria-pressed="${String(layout === "grid")}" aria-label="${t("Izgara görünümü")}">${icon("view-grid", "view-switch-icon")}</button>
-            <button type="button" data-layout="line" aria-pressed="${String(layout === "line")}" aria-label="${t("Liste görünümü")}">${icon("view-list", "view-switch-icon")}</button>
+          <div class="view-switch" role="group" aria-label="${t("View")}">
+            <button type="button" data-layout="grid" aria-pressed="${String(layout === "grid")}" aria-label="${t("Grid view")}">${icon("view-grid", "view-switch-icon")}</button>
+            <button type="button" data-layout="line" aria-pressed="${String(layout === "line")}" aria-label="${t("List view")}">${icon("view-list", "view-switch-icon")}</button>
           </div>
         </div>
         <div class="grid is-${layout}" data-grid></div>
@@ -75,7 +75,7 @@ export function strategiesView(params) {
         const found = search(query, category);
         grid.className = `grid is-${layout}`;
         grid.innerHTML = found.map(item => strategyTile(item, state, layout).toString()).join("");
-        results.textContent = found.length ? t("{n} strateji", { n: found.length }) : t("Bu aramayla eşleşen bir strateji yok.");
+        results.textContent = found.length ? t("{n} strategies", { n: found.length }) : t("No strategies match this search.");
         root.querySelectorAll(".chip[data-category]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.category === category)));
       };
 
@@ -86,9 +86,9 @@ export function strategiesView(params) {
         const result = await turnNewsOn();
         dontAskNews();
         ask.querySelector("[data-news-yes]").remove();
-        ask.querySelector("[data-news-text]").textContent = result === "on" ? t("✓ Açık · yeni bir strateji eklenince haber vereceğiz.")
-          : result === "denied" ? t("Bildirim izni kapalı. Ayarlar › Moda Gir › Bildirimler'den açabilirsin.")
-          : t("Şu an açılamadı. İnternet bağlantını kontrol edip yeniden dene.");
+        ask.querySelector("[data-news-text]").textContent = result === "on" ? t("✓ On · we'll let you know when a new strategy arrives.")
+          : result === "denied" ? t("Notifications are off. You can turn them on in Settings › Taped In › Notifications.")
+          : t("Couldn't turn it on. Check your connection and try again.");
         if (result === "on") haptic("success");
       });
 

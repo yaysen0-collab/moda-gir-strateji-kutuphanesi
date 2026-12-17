@@ -48,19 +48,19 @@ const ROUTES = [
   [/^\/icerikler$/, params => articlesView(params)],
   [/^\/icerik\/([a-z0-9-]+)$/, slug => articleView(slug)],
   // Focus session, Do Not Disturb setup, the movement tape and the tapping exercise exist only in the iOS app;
-  // in a browser these addresses show the "Moda Gir uygulamasında dene" screen instead.
+  // in a browser these addresses show the "Try it in the app" screen instead.
   [/^\/odak$/, () => (webShowcase ? appOnlyView() : focusView())],
   [/^\/odak\/sessiz$/, () => (webShowcase ? appOnlyView() : silenceSetupView())],
-  [/^\/hareket\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: t("Stratejiye dön") }) : moveView(slug))],
-  [/^\/ritim\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/icerik/${slug}`, backLabel: t("Stratejiye dön") }) : beatView(slug))],
-  // "Köşeni seç" before an article's timer, and the card of a strategy marked as tried.
-  [/^\/kose\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/icerik/${slug}`, backLabel: t("İçeriğe dön") }) : cornerView(slug))],
-  [/^\/tamam\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: t("Stratejiye dön") }) : doneView(slug))],
+  [/^\/hareket\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: t("Back to Strategy") }) : moveView(slug))],
+  [/^\/ritim\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/icerik/${slug}`, backLabel: t("Back to Strategy") }) : beatView(slug))],
+  // "Choose your corner" before an article's timer, and the card of a strategy marked as tried.
+  [/^\/kose\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/icerik/${slug}`, backLabel: t("Back to Story") }) : cornerView(slug))],
+  [/^\/tamam\/([a-z0-9-]+)$/, slug => (webShowcase ? appOnlyView({ back: `#/strateji/${slug}`, backLabel: t("Back to Strategy") }) : doneView(slug))],
   // Daily reminder and Siri / lock screen shortcut (iPhone); the web shows the app card.
   [/^\/hatirlatici$/, () => (webShowcase ? appOnlyView() : remindersView())],
   // The daily reminder and the "Moda Gir" Siri shortcut land here: today's strategy, at its Dene step.
   [/^\/gunun-stratejisi$/, () => ({ html: "", mount: (root, app) => app.navigate(`/strateji/${strategyOfDay().slug}/4`, { replace: true }) })],
-  // "Sınırlarımı zorluyorum", the 21-day series (views/series.js). Its sessions run in the app only.
+  // "Pushing my limits", the 21-day series (views/series.js). Its sessions run in the app only.
   [/^\/seri$/, () => (webShowcase ? appOnlyView() : seriesView())],
   [/^\/seri\/sec$/, () => (webShowcase ? appOnlyView() : chooseView())],
   [/^\/seri\/not\/([1-3])$/, week => (webShowcase ? appOnlyView() : noteView(Number(week)))],
@@ -73,17 +73,17 @@ const ROUTES = [
 
 // Home (welcome station), strategies to try, original reading. No accounts, no empty profile screens.
 const TABS = [
-  { id: "ana", href: "#/", label: t("Ana Sayfa"),
+  { id: "ana", href: "#/", label: t("Home (tab)"),
     icon: '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5M10 20v-5.5h4V20"/>' },
-  { id: "stratejiler", href: "#/stratejiler", label: t("Stratejiler"),
+  { id: "stratejiler", href: "#/stratejiler", label: t("Strategies"),
     icon: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="8.5" cy="11.5" r="2"/><circle cx="15.5" cy="11.5" r="2"/><path d="M10.5 11.5h3M7 18l1.5-3h7L17 18"/>' },
-  { id: "icerikler", href: "#/icerikler", label: t("Özgün İçerikler"),
+  { id: "icerikler", href: "#/icerikler", label: t("Originals (title)"),
     icon: '<path d="M3 5.5c3-1.2 6-1 9 1.2 3-2.2 6-2.4 9-1.2v13c-3-1.2-6-1-9 1.2-3-2.2-6-2.4-9-1.2z"/><path d="M12 6.7v13.2"/>' },
 ];
 
 const viewRoot = document.getElementById("view");
 const tabbar = document.getElementById("tabbar");
-tabbar.setAttribute("aria-label", t("Ana sekmeler"));
+tabbar.setAttribute("aria-label", t("Main tabs"));
 let cleanup = null;
 let lastPath = null;
 

@@ -1,4 +1,4 @@
-// Kaset Kilit Modu and the "you left" card, for the moments a cassette is running
+// Tape Lock Mode and the "you left" card, for the moments a cassette is running
 // (a focus session, or a sound from the Dene step).
 //
 // Shield: a black, full-screen clock without a word on it: a cassette with slowly turning reels and the
@@ -8,7 +8,7 @@
 //   1. press and hold the lock for HOLD_MS (2.5 s): it fills while the reels rewind, faster and faster
 //      (a short tap says so);
 //   2. an intention check: "Odakta Kal" (big, lime) returns to the lock, only the small, quiet
-//      "Evet, kilidi aç" really opens it.
+//      "Yes, unlock" really opens it.
 // It does not block other apps (iOS doesn't allow that): its job is to make the phone dull to look at.
 //
 // Away card: iOS can't stop anyone from switching apps, so instead of locking we notice. When the
@@ -59,7 +59,7 @@ export function openShield({ line, photo, scene, onClose, emergency }) {
   layer.className = photo ? "shield has-place" : "shield";
   layer.setAttribute("role", "dialog");
   layer.setAttribute("aria-modal", "true");
-  layer.setAttribute("aria-label", emergency ? t("Acil odak") : t("Kaset Kilit Modu"));
+  layer.setAttribute("aria-label", emergency ? t("Emergency focus") : t("Tape Lock Mode"));
   layer.innerHTML = String(html`
     ${photo ? html`<img class="shield-photo" src="${photo}" alt="">` : ""}
     ${scene ? sceneVideo(scene, "shield-scene") : ""}
@@ -70,16 +70,16 @@ export function openShield({ line, photo, scene, onClose, emergency }) {
     </div>
     <div class="shield-actions">
       <p class="shield-hold-hint" role="status" data-shield-hint></p>
-      <button type="button" class="shield-unlock" data-shield-unlock aria-label="${emergency ? t("Bitirmek için basılı tut") : t("Kilidi açmak için basılı tut")}">
+      <button type="button" class="shield-unlock" data-shield-unlock aria-label="${emergency ? t("Press and hold to finish") : t("Press and hold to unlock")}">
         <span class="shield-unlock-fill" aria-hidden="true"></span>${LOCK}
       </button>
-      ${canRotate() ? html`<button type="button" class="shield-turn" data-shield-turn aria-label="${t("Ekranı yan ya da dik çevir")}">${raw(TURN_ICON)}</button>` : ""}
+      ${canRotate() ? html`<button type="button" class="shield-turn" data-shield-turn aria-label="${t("Turn the screen sideways or upright")}">${raw(TURN_ICON)}</button>` : ""}
     </div>
     <section class="shield-confirm" data-shield-confirm role="alertdialog" aria-modal="true" aria-labelledby="shield-confirm-title" aria-describedby="shield-confirm-text" hidden>
-      <h2 id="shield-confirm-title" class="shield-confirm-title" tabindex="-1">${emergency ? t("Bitiriyor musun?") : t("Sadece ilk 30 saniyeyi aşman yeterli.")}</h2>
-      <p id="shield-confirm-text" class="shield-confirm-text">${emergency ? t("İşin bittiyse harika. Bitmediyse bu yalnızca erteleme refleksi olabilir.") : t("Şu an çıkmak gerçekten gerekli mi, yoksa sadece erteleme refleksi mi?")}</p>
-      <button type="button" class="shield-stay" data-shield-stay>${t("Odakta Kal")}</button>
-      <button type="button" class="shield-leave" data-shield-leave>${emergency ? t("Evet, bitir") : t("Evet, kilidi aç")}</button>
+      <h2 id="shield-confirm-title" class="shield-confirm-title" tabindex="-1">${emergency ? t("Finishing up?") : t("You only need to get past the first 30 seconds.")}</h2>
+      <p id="shield-confirm-text" class="shield-confirm-text">${emergency ? t("If you're done, great. If not, this may just be the urge to put it off.") : t("Do you really need to leave right now, or is it just the urge to put things off?")}</p>
+      <button type="button" class="shield-stay" data-shield-stay>${t("Stay Focused")}</button>
+      <button type="button" class="shield-leave" data-shield-leave>${emergency ? t("Yes, finish") : t("Yes, unlock")}</button>
     </section>`);
 
   const lineEl = layer.querySelector("[data-shield-line]");
@@ -93,7 +93,7 @@ export function openShield({ line, photo, scene, onClose, emergency }) {
     onClose?.(box);
   };
 
-  // Step 2: the intention check. The lock stays until "Evet, kilidi aç".
+  // Step 2: the intention check. The lock stays until "Yes, unlock".
   const confirming = () => !confirmCard.hidden;
   const askToLeave = () => {
     cancelHold();
@@ -150,7 +150,7 @@ export function openShield({ line, photo, scene, onClose, emergency }) {
   // A tap that was too short: says what the button wants, then goes quiet again.
   let hintTimer = null;
   const showHint = () => {
-    hint.textContent = t("Basılı tut");
+    hint.textContent = t("Press and hold");
     clearTimeout(hintTimer);
     hintTimer = setTimeout(() => { hint.textContent = ""; }, HINT_MS);
   };
@@ -221,7 +221,7 @@ export function releaseShield() {
   shield.release = setTimeout(closeShield, 0);
 }
 
-// ---------------------------------------------------------------- "uygulamadan çıktın" kartı
+// ---------------------------------------------------------------- the "you left the app" card
 
 let card = null; // { layer, onKey }
 
@@ -237,12 +237,12 @@ export function showAwayCard({ title, text, ok, onOk, lock }) {
   layer.innerHTML = String(html`
     <div class="guide-backdrop" data-away-close></div>
     <section class="guide-card away-card" role="dialog" aria-modal="true" aria-labelledby="away-title">
-      <button type="button" class="guide-x" data-away-close aria-label="${t("Kapat")}">×</button>
+      <button type="button" class="guide-x" data-away-close aria-label="${t("Close")}">×</button>
       <span class="away-icon" aria-hidden="true">${raw('<svg viewBox="0 0 24 24"><path d="M9 6.5v11M15 6.5v11"/></svg>')}</span>
       <h2 id="away-title" tabindex="-1">${title}</h2>
       <p class="away-text">${text}</p>
       <button type="button" class="button big guide-ok" data-away-ok>${ok}</button>
-      ${lock ? html`<button type="button" class="guide-more away-lock" data-away-lock>${t("Kaset Kilit Modu'na geç ›")}</button>` : ""}
+      ${lock ? html`<button type="button" class="guide-more away-lock" data-away-lock>${t("Switch to Tape Lock Mode ›")}</button>` : ""}
     </section>`);
   const close = () => closeAwayCard();
   const onKey = event => { if (event.key === "Escape") { close(); onOk?.(); } };

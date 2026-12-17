@@ -12,8 +12,8 @@ import { haptic, keepAwake } from "../device.js";
 import { SQUAT_FIGURE, currentMove, ejectMove, moveLength, moveRemaining, pauseMove, resumeMove, startMove } from "../move.js";
 import { notFoundView } from "./not-found.js";
 
-const RUNNING_LINE = t("Figürle aynı sakin tempoda çömel ve kalk. Nefesini tutma; sadece ritme eşlik et.");
-const PAUSED_LINE = t("Kaset duraklatıldı. Hazır olduğunda devam et.");
+const RUNNING_LINE = t("Squat down and stand up at the figure's calm pace. Don't hold your breath; just move with the rhythm.");
+const PAUSED_LINE = t("Tape paused. Continue when you're ready.");
 
 export function moveView(slug) {
   const item = bySlug.get(slug);
@@ -30,14 +30,14 @@ export function moveView(slug) {
         <header class="focus-top">
           <p class="label">${item.title}</p>
           <p class="focus-length">${moveLength(action)}</p>
-          <a class="icon-button focus-close" href="${back}" aria-label="${t("Kasedi çıkar ve stratejiye dön")}">
+          <a class="icon-button focus-close" href="${back}" aria-label="${t("Eject the tape and return to the strategy")}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </a>
         </header>
 
         <div class="move-scene">${SQUAT_FIGURE}</div>
 
-        <div class="timer" role="timer" aria-label="${t("Hareket kasetinin kalan süresi")}">
+        <div class="timer" role="timer" aria-label="${t("Time left on the movement tape")}">
           <p class="visually-hidden" data-clock tabindex="-1" data-autofocus></p>
           <div class="run-digits" data-digits></div>
           <div class="tape-progress" aria-hidden="true"><i data-bar></i></div>
@@ -45,7 +45,7 @@ export function moveView(slug) {
         </div>
 
         <div class="focus-controls single">
-          <button type="button" class="button primary big" data-toggle>${t("Duraklat")}</button>
+          <button type="button" class="button primary big" data-toggle>${t("Pause")}</button>
         </div>
       </div>`,
 
@@ -60,7 +60,7 @@ export function moveView(slug) {
 
       const show = state => {
         screen.dataset.state = state;
-        toggle.textContent = state === "running" ? t("Duraklat") : t("Devam Et");
+        toggle.textContent = state === "running" ? t("Pause") : t("Resume");
         line.textContent = state === "running" ? RUNNING_LINE : PAUSED_LINE;
         keepAwake(state === "running");
       };

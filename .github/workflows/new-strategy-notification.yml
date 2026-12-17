@@ -1,0 +1,44 @@
+# New strategy notification (send-notification.mjs).
+# Runs by itself when a new strategy reaches main: waits until the strategy shows up on modagir.app (at most 40 min),
+# then sends it to everyone who turned notifications on. Can also be run by hand: Actions › "New strategy notification" › Run workflow.
+# Secret: FIREBASE_SERVICE_ACCOUNT (Firebase › Project settings › Service accounts › Generate new private key, the file's contents).
+name: New strategy notification
+
+on:
+  push:
+    branches: [main]
+    paths: ["content/strategies.json"]
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "The strategy's slug (the last part of modagir.app/stratejiler/…)"
+        required: true
+      send:
+        description: "Really send (when off, only shows the text)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Send
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          BEFORE: ${{ github.event.before }}
+          SLUG: ${{ inputs.slug }}
+          SEND: ${{ inputs.send }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then node send-notification.mjs --new "$BEFORE" --send
+          elif [ "$SEND" = true ]; then node send-notification.mjs "$SLUG" --send
+          else node send-notification.mjs "$SLUG"; fi

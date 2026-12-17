@@ -75,14 +75,14 @@ export function restoreScroll(path, root) {
 // What the back button says: the title of the screen it returns to (iOS style), else "Back".
 const TITLES = () => [
   [/^\/$/, BRAND],
-  [/^\/stratejiler(?:\?.*)?$/, t("Stratejiler")],
-  [/^\/icerikler(?:\?.*)?$/, t("Özgün İçerikler")],
-  [/^\/hakkinda$/, t("Hakkında")],
+  [/^\/stratejiler(?:\?.*)?$/, t("Strategies")],
+  [/^\/icerikler(?:\?.*)?$/, t("Originals (title)")],
+  [/^\/hakkinda$/, t("About")],
 ];
 
 export function backLabel(fallback = "/") {
   const here = currentPath();
   const previous = [...stack].reverse().find(path => path !== here) ?? fallback;
   for (const [pattern, title] of TITLES()) if (pattern.test(previous)) return title;
-  return t("Geri");
+  return t("Back");
 }

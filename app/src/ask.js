@@ -50,9 +50,9 @@ export function closeAsk() { open?.settle(false); }
 export async function endRunningSession() {
   if (!currentSession()) return true;
   const replace = await ask({
-    title: t("Süren bir odak oturumu var. Onu bitirip yenisini başlatmak ister misin?"),
-    yes: t("Bitir ve yenisini başlat"),
-    no: t("Vazgeç"),
+    title: t("A focus session is already running. End it and start a new one?"),
+    yes: t("End it and start a new one"),
+    no: t("Cancel"),
   });
   if (replace) finishSession(false);
   return replace;

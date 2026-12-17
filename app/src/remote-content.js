@@ -1,5 +1,5 @@
 // Remote content without an App Store update. The site publishes the same JSON the app bundles
-// (web-hazirla.py → https://modagir.app/content/{tr,en}/{strategies,articles}.json). The app:
+// (prepare-hosting.py → https://modagir.app/content/{tr,en}/{strategies,articles}.json). The app:
 //   1. starts with the bundled files, or the last good download (cache), at once and offline;
 //   2. checks the site in the background (content.js → refreshContent) and keeps a newer copy;
 //   3. on any network error, timeout or bad JSON quietly keeps what it has.

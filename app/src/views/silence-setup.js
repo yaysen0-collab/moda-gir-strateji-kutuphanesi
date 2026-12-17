@@ -14,8 +14,8 @@ function iosSections(status) {
   const filter = status.filter;
   return html`
     <section class="group">
-      <h2>${t("1. Tek dokunuşla Rahatsız Etme")}</h2>
-      <p>${t("iPhone, uygulamaların Odak modunu doğrudan açmasına izin vermiyor. Bunun yerine bir kez kuracağın kestirme, her oturumun başında Rahatsız Etme'yi oturum süresi kadar açar ve seni Moda Gir'e geri getirir.")}</p>
+      <h2>${t("1. One-tap Do Not Disturb")}</h2>
+      <p>${t("iPhone doesn't let apps turn on a Focus directly. Instead, a shortcut you set up once turns on Do Not Disturb for the length of each session and brings you back to Taped In.")}</p>
       <ol class="setup-steps">${pick({ en: html`
         <li>Open the <strong>Shortcuts</strong> app and tap <strong>+</strong> to create a new shortcut.</li>
         <li>Name it exactly <strong>“${SHORTCUT_NAME}”</strong>.</li>
@@ -33,22 +33,22 @@ function iosSections(status) {
         <li><strong>Odağı Ayarla</strong> (Set Focus) eylemini ekle: <em>Rahatsız Etme</em>'yi <em>Aç</em>, kapanma zamanı olarak bir önceki adımdaki <em>Ayarlanmış Tarih</em>'i seç.</li>
         <li>Kaydet ve aşağıdaki <strong>Dene</strong> düğmesiyle kontrol et. Rahatsız Etme 1 dakika açık kalmalı.</li>` })}
       </ol>
-      <p class="hint">${t("Eylem adları iOS sürümüne göre biraz farklı olabilir. Kestirme girdisi, oturumun dakika cinsinden süresidir.")}</p>
-      ${installed && userShortcutName() !== SHORTCUT_NAME ? html`<p class="hint">${t("Daha önce kurduğun “{name}” kestirmesi çalışmaya devam eder; yenisini kurman gerekmez.", { name: userShortcutName() })}</p>` : ""}
+      <p class="hint">${t("Action names may differ slightly between iOS versions. The shortcut input is the session length in minutes.")}</p>
+      ${installed && userShortcutName() !== SHORTCUT_NAME ? html`<p class="hint">${t("The “{name}” shortcut you already set up keeps working; you don't need a new one.", { name: userShortcutName() })}</p>` : ""}
       <div class="row-actions">
-        <button type="button" class="button ghost" data-test>${t("Dene (1 dk)")}</button>
+        <button type="button" class="button ghost" data-test>${t("Try (1 min)")}</button>
       </div>
       <label class="check">
         <input type="checkbox" data-installed ${installed ? html`checked` : ""}>
-        <span>${t("Kestirmeyi kurdum. Odak oturumu başlarken çalıştır.")}</span>
+        <span>${t("I've set up the shortcut. Run it when a focus session starts.")}</span>
       </label>
       <p class="save-status" data-test-status role="status"></p>
     </section>
 
     <section class="group">
-      <h2>${t("2. Odak açılınca oturumu başlat")}</h2>
+      <h2>${t("2. Start a session when a Focus turns on")}</h2>
       ${status.focusFilter ? html`
-        <p>${t("Rahatsız Etme'yi ya da başka bir Odak'ı kendin açtığında, Moda Gir'e geldiğinde oturum hazır başlasın.")}</p>
+        <p>${t("When you turn on Do Not Disturb or another Focus yourself, a session is ready to go when you open Taped In.")}</p>
         <ol class="setup-steps">${pick({ en: html`
           <li>In <strong>Settings › Focus</strong>, pick a Focus (e.g. Do Not Disturb or Work).</li>
           <li>At the bottom, tap <strong>Focus Filters › Add Filter › Taped In</strong>.</li>
@@ -60,19 +60,19 @@ function iosSections(status) {
           <li>En altta <strong>Odak Filtreleri › Filtre Ekle › Moda Gir</strong>'e dokun.</li>
           <li><strong>Oturumu otomatik başlat</strong>'ı aç ve süreyi seç.</li>` })}
         </ol>
-        <p class="hint">${t("Odak açıldıktan sonraki 15 dakika içinde Moda Gir'i açarsan oturum kendiliğinden başlar.")}</p>
-        <a class="setup-link" href="#/hatirlatici">${t("Kilit ekranından ya da “Hey Siri, Moda Gir” ile başlat ›")}</a>
+        <p class="hint">${t("Open Taped In within 15 minutes of the Focus turning on and the session starts by itself.")}</p>
+        <a class="setup-link" href="#/hatirlatici">${t("Start from the Lock Screen or with “Hey Siri, Taped In” ›")}</a>
         <p class="status-line ${filter?.autoStart ? "ok" : ""}">${filter?.changedAt
-          ? `${t("Son Odak değişikliği: {date}", { date: dateFormat.format(filter.changedAt) })} · ${filter.autoStart ? t("{n} dk oturum", { n: filter.minutes }) : t("otomatik başlatma kapalı")}`
-          : t("Odak Filtresi henüz kullanılmadı.")}</p>` : html`
-        <p>${t("Odak Filtreleri iOS 16 ve sonrasında kullanılabilir.")}</p>`}
+          ? `${t("Last Focus change: {date}", { date: dateFormat.format(filter.changedAt) })} · ${filter.autoStart ? t("{n}-min session", { n: filter.minutes }) : t("auto-start off")}`
+          : t("The Focus filter hasn't been used yet.")}</p>` : html`
+        <p>${t("Focus filters are available on iOS 16 and later.")}</p>`}
     </section>`;
 }
 
 function webSection() {
   return html`
     <section class="group">
-      <p>${t("Rahatsız Etme'yi otomatik açma özelliği Moda Gir'in iPhone uygulamasında çalışır. Tarayıcıda oturum başlarken telefonundan elle açmanı hatırlatırız.")}</p>
+      <p>${t("Turning on Do Not Disturb automatically works in the Taped In iPhone app. In a browser, we'll remind you to turn it on by hand when a session starts.")}</p>
     </section>`;
 }
 
@@ -80,10 +80,10 @@ export function silenceSetupView() {
   return {
     tab: "stratejiler",
     html: html`
-      ${detailBar({ fallback: "/", title: t("Rahatsız Etme"), always: true })}
+      ${detailBar({ fallback: "/", title: t("Do Not Disturb"), always: true })}
       <div class="screen setup" data-scroll>
-        <h1 tabindex="-1" data-autofocus>${t("Odaklanırken sessiz kal.")}</h1>
-        <div data-content><p class="hint">${t("Yükleniyor…")}</p></div>
+        <h1 tabindex="-1" data-autofocus>${t("Stay quiet while you focus.")}</h1>
+        <div data-content><p class="hint">${t("Loading…")}</p></div>
       </div>`,
 
     mount(root, app) {
@@ -99,7 +99,7 @@ export function silenceSetupView() {
         });
         content.querySelector("[data-test]")?.addEventListener("click", () => {
           testShortcut().catch(() => {
-            content.querySelector("[data-test-status]").textContent = t("Kestirmeler uygulaması açılamadı.");
+            content.querySelector("[data-test-status]").textContent = t("Couldn't open the Shortcuts app.");
           });
         });
       });

@@ -9,10 +9,10 @@ import { drawCard as draw } from "./card-art.js";
 export const FONTS = { display: '"Bricolage Grotesque Variable", system-ui, sans-serif', sans: '"DM Sans Variable", system-ui, sans-serif' };
 
 export const drawCard = (canvas, session) => draw(canvas, session, {
-  brand: BRAND, line: t("boyunca odaktaydım."), locale: LOCALE, ...FONTS,
+  brand: BRAND, line: t("of pure focus."), locale: LOCALE, ...FONTS,
 });
 
-/** Wires a "Paylaş" button: enabled once the card is drawn (`ready`); a failure is told in `status`. */
+/** Wires a "Share" button: enabled once the card is drawn (`ready`); a failure is told in `status`. */
 export function connectShare({ button, status, canvas, ready, name }) {
   ready.then(() => { button.disabled = false; });
   button.addEventListener("click", async () => {
@@ -22,7 +22,7 @@ export function connectShare({ button, status, canvas, ready, name }) {
     try {
       await shareCard(canvas, name);
     } catch {
-      status.textContent = t("Paylaşım ekranı açılamadı. Yeniden dene.");
+      status.textContent = t("The share sheet didn't open. Try again.");
     }
     button.disabled = false;
   });
@@ -35,7 +35,7 @@ export async function shareCard(canvas, name = lang === "tr" ? "moda-gir-odak.pn
       path: name, data: canvas.toDataURL("image/png").split(",")[1], directory: Directory.Cache,
     });
     try {
-      await Share.share({ files: [uri], dialogTitle: t("Paylaş") });
+      await Share.share({ files: [uri], dialogTitle: t("Share") });
     } catch (error) {
       if (/cancel/i.test(error?.message ?? "")) return false;
       throw error;

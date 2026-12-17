@@ -2,10 +2,10 @@ import SwiftUI
 import WidgetKit
 
 // Moda Gir / Taped In home screen widget (WidgetKit extension).
-//   Small:  a lime reel mark, "İlk 30 saniyeyi kır" (or the running session's time) and a lime
+//   Small:  a lime reel mark, "Break the first 30 seconds" (or the running session's time) and a lime
 //           "Moda Gir ▶" badge; a tap opens modagir://focus: the clock starts at once.
-//   Medium: the starting ritual ("30 saniye kuralı: Sadece başla.") on the left, two tap areas on the
-//           right: "Rastgele Odak" (modagir://random, a different strategy each time) and "Odak Başlat"
+//   Medium: the starting ritual ("The 30-second rule: Just start.") on the left, two tap areas on the
+//           right: "Random Focus" (modagir://random, a different strategy each time) and "Start Focus"
 //           (modagir://focus). A tap anywhere else is modagir://focus too.
 // The app writes the session and its language into the shared App Group (WidgetBridgePlugin.swift,
 // src/widget.js) and asks WidgetKit to reload; the running time is drawn by the system itself

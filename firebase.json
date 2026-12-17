@@ -2,10 +2,10 @@
   "hosting": {
     "public": "hosting",
     "predeploy": [
-      "python -B icerik-aktar.py --kontrol",
-      "python -B web-icerik-aktar.py",
-      "node yayin-seo.mjs",
-      "python -B web-hazirla.py"
+      "python -B check-content.py --check",
+      "python -B build-web-pages.py",
+      "node seo.mjs",
+      "python -B prepare-hosting.py"
     ],
     "cleanUrls": true,
     "trailingSlash": false,

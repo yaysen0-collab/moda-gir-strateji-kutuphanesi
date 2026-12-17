@@ -1,11 +1,11 @@
-# Bağımlılıklar ve derleme çıktıları
+# Dependencies and build output
 node_modules/
 app/dist/
 .vite/
 __pycache__/
 *.py[cod]
 
-# Ortam değişkenleri ve gizli bilgiler
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
@@ -14,13 +14,13 @@ __pycache__/
 *.p12
 *.mobileprovision
 
-# Yerel veri (eski yönetim taslakları)
+# Local data (old admin drafts)
 .moda-gir/
 
-# Editör ve işletim sistemi dosyaları
+# Editor and OS files
 .idea/
 .vscode/
-# Claude Code: yerel önizleme ayarları ve kişisel izinler
+# Claude Code: local preview settings and personal permissions
 **/.claude/launch.json
 **/.claude/settings.local.json
 *.swp
@@ -28,22 +28,22 @@ __pycache__/
 Thumbs.db
 desktop.ini
 
-# Günlük ve geçici dosyalar
+# Logs and temporary files
 *.log
 npm-debug.log*
 *.tmp
 *.temp
 .cache/
 
-# Firebase Hosting (web-hazirla.py çıktısı ve CLI önbelleği)
+# Firebase Hosting (prepare-hosting.py output and CLI cache)
 hosting/
 .firebase/
 
-# İş planı ve müşteri paneli (yerelde kalır, repoya girmez)
+# Business plan and customer panel (stays local, never in the repo)
 app/founder/
 
-# Ritim egzersizi derlemesinin ara dosyaları (web-ritim/derle.mjs)
-web-ritim/.icerik/
+# Intermediate files of the rhythm exercise build (web-rhythm/build.mjs)
+web-rhythm/.content/
 
-# Paylaşım videoları (büyük; yerelde kalır, repoya girmez)
+# Share videos (large; stay local, never in the repo)
 paylasim-kartlari/video/

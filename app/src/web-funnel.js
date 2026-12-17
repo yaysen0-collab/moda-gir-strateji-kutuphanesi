@@ -9,16 +9,16 @@ import { APP_STORE_URL, APP_WAITLIST_URL, SUPPORT_EMAIL } from "./app-info.js";
 
 export const webShowcase = !isNative;
 
-export const APP_TRY_TITLE = t("Bu Stratejiyi Moda Gir Uygulamasında Dene");
+export const APP_TRY_TITLE = t("Try This Strategy in the Taped In App");
 export const APP_TRY_TEXT =
-  t("Tek dokunuşla Rahatsız Etme moduna geçmek, çalışma kartlarını kullanmak ve odak ritüelini başlatmak için iOS uygulamasını indir.");
+  t("Download the iOS app to turn on Do Not Disturb in one tap, use the worksheet cards and start your focus ritual.");
 
 /** Where the button goes and what it says, from app-info.js (store → waiting list → e-mail). */
 export function appLink() {
-  if (APP_STORE_URL) return { href: APP_STORE_URL, label: t("App Store'da Aç"), meta: t("iOS · ücretsiz indir"), external: true };
-  if (APP_WAITLIST_URL) return { href: APP_WAITLIST_URL, label: t("Uygulamada Dene"), meta: t("iOS uygulaması · indirme bağlantısı"), external: true };
-  const subject = encodeURIComponent(t("[Moda Gir] iOS uygulaması çıkınca haber ver"));
-  return { href: `mailto:${SUPPORT_EMAIL}?subject=${subject}`, label: t("Uygulamada Dene"), meta: t("iOS uygulaması yakında · çıkınca haber al"), external: false };
+  if (APP_STORE_URL) return { href: APP_STORE_URL, label: t("Open in the App Store"), meta: t("iOS · free download"), external: true };
+  if (APP_WAITLIST_URL) return { href: APP_WAITLIST_URL, label: t("Get the App"), meta: t("iOS app · download link"), external: true };
+  const subject = encodeURIComponent(t("[Taped In] Let me know when the iOS app is out"));
+  return { href: `mailto:${SUPPORT_EMAIL}?subject=${subject}`, label: t("Get the App"), meta: t("iOS app coming soon · get notified"), external: false };
 }
 
 const linkAttrs = link => (link.external ? html`target="_blank" rel="noopener"` : "");
@@ -35,9 +35,9 @@ export function appTryCard({ title = APP_TRY_TITLE, text = APP_TRY_TEXT } = {}) 
       <h3>${title}</h3>
       <p>${text}</p>
       <ul class="app-try-list">
-        <li>${t("Tek dokunuşla Rahatsız Etme")}</li>
-        <li>${t("Çalışma kartları & notlar")}</li>
-        <li>${t("Kasetli odak ritüeli")}</li>
+        <li>${t("One-tap Do Not Disturb")}</li>
+        <li>${t("Worksheet cards & notes")}</li>
+        <li>${t("Cassette focus ritual")}</li>
       </ul>
       <a class="app-try-button" href="${link.href}" ${linkAttrs(link)}>
         <span class="tape-play" aria-hidden="true">▶</span>
@@ -47,13 +47,13 @@ export function appTryCard({ title = APP_TRY_TITLE, text = APP_TRY_TEXT } = {}) 
 }
 
 /** The fixed bottom button of a strategy / article on the web. */
-export function appCtaBar(meta = t("Moda Gir iOS uygulamasında")) {
+export function appCtaBar(meta = t("In the Taped In iOS app")) {
   const link = appLink();
   return html`
     <footer class="cta-bar">
       <a class="cta" href="${link.href}" ${linkAttrs(link)}>
         <span class="tape-play" aria-hidden="true">▶</span>
-        <span class="cta-text"><strong><span class="cta-step">${t("Dene —")}</span> ${link.label}</strong><small>${meta}</small></span>
+        <span class="cta-text"><strong><span class="cta-step">${t("Try —")}</span> ${link.label}</strong><small>${meta}</small></span>
       </a>
     </footer>`;
 }
@@ -64,13 +64,13 @@ export function appPill() {
   return html`
     <a class="dnd-pill app-pill" href="${link.href}" ${linkAttrs(link)}>
       <span class="dnd-pill-icon" aria-hidden="true">▶</span>
-      <span class="dnd-pill-text">${t("Odak ritüeli iOS uygulamasında")}</span>
+      <span class="dnd-pill-text">${t("Focus ritual in the iOS app")}</span>
       <span class="dnd-state">${link.label}</span>
     </a>`;
 }
 
 /** A whole screen for app-only routes opened in a browser (#/odak, #/odak/sessiz, #/hareket/…). */
-export function appOnlyView({ back = "#/", backLabel = t("Ana sayfaya dön") } = {}) {
+export function appOnlyView({ back = "#/", backLabel = t("Back to Home") } = {}) {
   return {
     tab: "ana",
     dark: true,
@@ -79,13 +79,13 @@ export function appOnlyView({ back = "#/", backLabel = t("Ana sayfaya dön") } =
         <a class="icon-button" href="${back}" aria-label="${backLabel}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </a>
-        <p class="topbar-title">${t("Moda Gir uygulaması")}</p>
+        <p class="topbar-title">${t("Taped In app")}</p>
         <span class="icon-button" aria-hidden="true"></span>
       </header>
       <div class="screen app-only" data-scroll>
-        <h1 class="visually-hidden" tabindex="-1" data-autofocus>${t("Bu bölüm Moda Gir uygulamasında")}</h1>
-        ${appTryCard({ title: t("Odak Ritüeli Moda Gir Uygulamasında") })}
-        <a class="button ghost" href="#/stratejiler">${t("Stratejilere göz at")}</a>
+        <h1 class="visually-hidden" tabindex="-1" data-autofocus>${t("This part lives in the Taped In app")}</h1>
+        ${appTryCard({ title: t("The Focus Ritual Lives in the Taped In App") })}
+        <a class="button ghost" href="#/stratejiler">${t("Browse Strategies")}</a>
       </div>`,
   };
 }

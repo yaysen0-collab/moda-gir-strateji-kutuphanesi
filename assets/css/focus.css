@@ -1,0 +1,82 @@
+/* Web focus timer (odak.html, en/focus.html). States in body[data-focus-state]: ready / running / done.
+   While running only a black screen and white digital numbers stay. It looks like the app's Emergency screen. */
+.focus{position:relative;display:grid;align-content:center;justify-items:center;gap:clamp(28px,5vh,52px);min-height:calc(100dvh - 76px);padding:clamp(28px,6vh,64px) clamp(20px,6vw,96px);background:#000;color:#fff;text-align:center}
+.focus h1,.focus-result h2{max-width:18ch;font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.04;text-wrap:balance}
+.focus-face{width:min(100%,1180px,150vh)}
+.focus .segments{display:block;width:100%;height:auto;overflow:visible;fill:#fff;stroke:none;transition:opacity .25s ease-out}
+.focus .segments path{opacity:0;transition:opacity .22s ease-in}
+.focus .segments path.is-on{opacity:1;transition:opacity .06s linear}
+.focus.is-testing .segments{animation:focus-power-on .65s linear both}
+@keyframes focus-power-on{0%,18%{opacity:0}24%{opacity:.75}30%{opacity:.25}38%,100%{opacity:1}}
+.focus-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.focus button{font:600 1rem var(--sans);cursor:pointer}
+.focus :is(button,a):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.focus-start,.hero-emergency{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;background:#ff5a3c;color:#240803;text-align:left;box-shadow:inset 0 -4px 0 #c93a20}
+.focus .focus-start{min-width:220px;min-height:72px;padding:8px 32px 12px;border-radius:22px;font:800 1.5rem/1.2 var(--serif);letter-spacing:-.02em}
+.focus-start:active,.hero-emergency:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 #c93a20}
+.focus-start:hover,.hero-emergency:hover{background:#ff6d52;text-decoration:none}
+.hero-emergency svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-emergency svg .is-solid{fill:currentColor}
+.hero-emergency strong,.hero-emergency small{display:block;line-height:1.2}
+
+/* The home page's first button on phones; on wide screens the same button sits in the top menu (web-content.css .header-emergency) */
+@media(min-width:981px){.hero-emergency{display:none!important}}
+.hero-emergency{min-height:60px;padding:6px 20px 9px 14px;border-radius:18px}
+.hero-emergency svg{width:28px;height:28px}
+.hero-emergency strong{font:800 1.08rem/1.2 var(--serif);letter-spacing:-.02em}
+.hero-emergency small{font-size:.86rem;font-weight:700}
+.hero-emergency:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero-actions:has(.hero-emergency){flex-wrap:wrap;align-items:center}
+
+.focus-hint{font-size:1.1rem;color:#b3b0bd}
+.focus-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.focus-controls button,.focus-secondary{min-height:52px;padding:0 24px;border:1px solid #ffffff3d;border-radius:999px;background:#ffffff0f;color:#fff}
+.focus-controls button:hover,.focus-secondary:hover{background:#ffffff24}
+.focus-hint,.focus-controls{transition:opacity .8s ease}
+
+body[data-focus-state=running]{overflow:hidden;background:#000}
+body[data-focus-state=running] .focus{position:fixed;inset:0;z-index:100;min-height:0}
+body[data-focus-state=running] .focus-face{animation:focus-drift 240s ease-in-out infinite alternate}
+@keyframes focus-drift{from{transform:translate(-5px,-5px)}to{transform:translate(5px,5px)}}
+.focus.is-quiet{cursor:none}
+.focus.is-quiet .focus-hint{opacity:0}
+.focus.is-quiet .focus-controls{opacity:.25}
+.focus.is-confirming .segments{opacity:.16}
+.focus.is-confirming :is(.focus-hint,.focus-controls){visibility:hidden}
+
+.focus-confirm{position:absolute;top:50%;left:50%;translate:-50% -50%;display:grid;gap:12px;width:min(440px,calc(100% - 40px));padding:28px 24px 16px;border:1px solid #ffffff1f;border-radius:28px;background:#1c1539}
+.focus-confirm h2{font-size:1.7rem;text-wrap:balance}
+.focus-confirm p{margin-bottom:8px;line-height:1.5;color:#d6d0ef}
+.focus-primary{min-height:56px;padding:0 28px;border:0;border-radius:999px;background:var(--lime);color:#242c11}
+.focus-primary:hover{background:#efffb3}
+.focus-primary:disabled{opacity:.6}
+.focus-leave{justify-self:center;min-height:44px;padding:0 14px;border:0;background:none;color:#b9b0dc;text-decoration:underline;text-underline-offset:3px}
+
+.focus-result{display:grid;grid-template-columns:auto minmax(0,420px);align-items:center;gap:clamp(32px,6vw,88px);text-align:left}
+.focus-result canvas{display:block;aspect-ratio:9/16;height:min(680px,calc(100dvh - 150px));border-radius:24px;outline:1px solid #ffffff2e}
+.focus-result h2{max-width:none}
+.focus-result h2:focus{outline:none}
+.focus-result p{margin:18px 0 28px;font-size:1.1rem;line-height:1.5;color:#d3d0db}
+.focus-result-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.focus-result-link{display:inline-block;margin-top:22px;padding-block:8px;font-weight:600;text-decoration:underline;text-underline-offset:.28em}
+
+body:not([data-focus-state=ready]) [data-only=ready],body:not([data-focus-state=running]) [data-only=running],body:not([data-focus-state=done]) [data-only=done],body[data-focus-state=done] .focus-face{display:none!important}
+
+.focus-how .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,6vw,90px)}
+.focus-how h2{font-size:clamp(2rem,3.4vw,3rem)}
+.focus-how dl{margin:0}
+.focus-how dl div{padding:20px 0;border-top:1px solid var(--line)}
+.focus-how dl div:first-child{padding-top:0;border-top:0}
+.focus-how dt{font:600 1.25rem/1.3 var(--serif);letter-spacing:-.02em}
+.focus-how dd{max-width:62ch;margin:6px 0 0}
+
+@media(max-width:800px){
+  .focus{padding-inline:20px}
+  .focus-result{grid-template-columns:minmax(0,1fr);justify-items:center;gap:24px;text-align:center}
+  .focus-result canvas{height:min(520px,62dvh)}
+  .focus-result p{margin:10px 0 20px}
+  .focus-result-buttons{justify-content:center}
+  .focus-how .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:480px){.focus{gap:16px;padding-block:14px}.focus-hint{font-size:1rem}.focus-controls button{min-height:46px}.focus-confirm{padding-top:18px;gap:8px}}
+@media(prefers-reduced-motion:reduce){.focus-face{animation:none!important}.focus .segments,.focus .segments path,.focus .segments path.is-on{transition:none}}

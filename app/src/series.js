@@ -1,8 +1,8 @@
-// "Sınırlarımı zorluyorum" (#/seri): a 21-day series from the founder's notes. Every day has a target
+// "Pushing my limits" (#/seri): a 21-day series from the founder's notes. Every day has a target
 // length, a small push and a strategy; days 7 and 14 are rest days without a timer. The founder wrote four
 // notes (weeks 1-3 and the close); every other day asks one short question instead.
 // Two ways in: the founder's plan (easy 15 → 45 min or hard 25 → 60 min) or the user's own limit: every
-// work day they write their own goal ("15 sayfa kitap okuyacağım") and pick the focus time; we only keep
+// work day they write their own goal ("I'll read 15 pages") and pick the focus time; we only keep
 // track, and remind them of the goal at their chosen hour if the day isn't closed by then. The series
 // follows order, not the calendar: a missed day doesn't break it; at most one day is completed per day.
 // Everything stays on the device (store.js `series`).

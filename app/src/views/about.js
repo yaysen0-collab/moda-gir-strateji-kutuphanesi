@@ -1,4 +1,4 @@
-// "Hakkında & Destek": feedback entry, support contact, the full privacy policy and the version.
+// "About & Support": feedback entry, support contact, the full privacy policy and the version.
 // Reached from the small icon at the top right of the home screen and from its footer.
 import { html } from "../html.js";
 import { detailBar } from "../navbar.js";
@@ -14,7 +14,7 @@ export function aboutView() {
   return {
     tab: "ana",
     html: html`
-      ${detailBar({ fallback: "/", title: t("Hakkında & Destek"), always: true })}
+      ${detailBar({ fallback: "/", title: t("About & Support"), always: true })}
       <div class="screen setup about" data-scroll>
         <header class="about-head">
           <span class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>${BRAND_MARK}</span>
@@ -23,45 +23,45 @@ export function aboutView() {
 
         <a class="about-feedback" href="#/geri-bildirim">
           <span class="about-feedback-icon">${icon("hikaye")}</span>
-          <span><strong>${t("Geri Bildirim & İstek Gönder")}</strong><small>${t("Hata bildir, strateji öner ya da görüşünü yaz.")}</small></span>
+          <span><strong>${t("Send Feedback & Requests")}</strong><small>${t("Report a bug, suggest a strategy or share your thoughts.")}</small></span>
           ${icon("arrow", "dnd-arrow")}
         </a>
 
         <section class="group">
-          <h2>${t("Destek & İletişim")}</h2>
-          <p>${t("Bir sorunla mı karşılaştın ya da merak ettiğin bir şey mi var? Yaz, en kısa sürede dönelim.")}</p>
-          <a class="button ghost about-mail" href="mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(t("[Moda Gir] Destek"))}">${SUPPORT_EMAIL}</a>
+          <h2>${t("Support & Contact")}</h2>
+          <p>${t("Ran into a problem or curious about something? Write to us and we'll get back to you as soon as we can.")}</p>
+          <a class="button ghost about-mail" href="mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(t("[Taped In] Support"))}">${SUPPORT_EMAIL}</a>
         </section>
 
         ${webShowcase ? "" : html`
           <nav class="inset-list">
             <a class="inset-row" href="#/hatirlatici">
-              <span class="inset-icon">${icon("bell")}</span><span class="inset-label">${t("Hatırlatıcı & Kestirmeler")}</span>${icon("arrow", "inset-chevron")}
+              <span class="inset-icon">${icon("bell")}</span><span class="inset-label">${t("Reminder & Shortcuts")}</span>${icon("arrow", "inset-chevron")}
             </a>
           </nav>`}
 
         <section class="group" id="dil">
-          <h2>${t("Dil")}</h2>
-          <p>${t("Uygulamanın dili. Değiştirince uygulama yeniden açılır; notların ve ilerlemen olduğu gibi kalır.")}</p>
-          <div class="chips lang-chips" role="group" aria-label="${t("Dil")}">
+          <h2>${t("Language")}</h2>
+          <p>${t("The app's language. Changing it restarts the app; your notes and progress stay as they are.")}</p>
+          <div class="chips lang-chips" role="group" aria-label="${t("Language")}">
             ${LANGUAGES.map(([code, name]) => html`
               <button type="button" class="chip" lang="${code}" data-lang="${code}" aria-pressed="${String(code === lang)}">${name}</button>`)}
           </div>
         </section>
 
         <section class="group" id="gizlilik">
-          <h2>${t("Gizlilik Politikası")}</h2>
+          <h2>${t("Privacy Policy")}</h2>
           ${PRIVACY_POLICY.map(([title, body]) => html`<div class="policy-item"><h3>${title}</h3><p>${body}</p></div>`)}
         </section>
 
         <section class="group">
-          <h2>${t("Yasal metinler")}</h2>
-          <p>${t("Gizlilik politikası, KVKK aydınlatma metni ve kullanım koşullarının güncel tam metinleri web sitemizde.")}</p>
-          <a class="button ghost" href="${PRIVACY_URL}" target="_blank" rel="noopener">${t("Gizlilik Politikası ve KVKK ↗")}</a>
-          <a class="button ghost" href="${TERMS_URL}" target="_blank" rel="noopener">${t("Kullanım Koşulları ↗")}</a>
+          <h2>${t("Legal")}</h2>
+          <p>${t("The full, current versions of our privacy policy, KVKK notice and terms of use are on our website.")}</p>
+          <a class="button ghost" href="${PRIVACY_URL}" target="_blank" rel="noopener">${t("Privacy Policy & KVKK ↗")}</a>
+          <a class="button ghost" href="${TERMS_URL}" target="_blank" rel="noopener">${t("Terms of Use ↗")}</a>
         </section>
 
-        <p class="about-version">${BRAND} · ${t("Sürüm {v}", { v: APP_VERSION })}</p>
+        <p class="about-version">${BRAND} · ${t("Version {v}", { v: APP_VERSION })}</p>
       </div>`,
 
     mount(root, app) {

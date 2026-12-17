@@ -24,7 +24,7 @@ import {
 // and once the user has confirmed or dismissed it (settings.silenceAck, saved on the device) it is never
 // shown again. Nothing is said while Do Not Disturb is simply on.
 const MOON = '<svg class="silence-pill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
-const DISMISS = html`<button type="button" class="silence-pill-x" data-silence-dismiss aria-label="${t("Bir daha gösterme")}">×</button>`;
+const DISMISS = html`<button type="button" class="silence-pill-x" data-silence-dismiss aria-label="${t("Don't show again")}">×</button>`;
 
 function silencePill(session) {
   if (isPaused(session) || !session.silence || session.silenceSeen) return "";
@@ -33,14 +33,14 @@ function silencePill(session) {
   if (silenceAcknowledged()) return "";
   let action = "";
   if (state === "ios-setup") {
-    action = html`<a class="silence-pill-main" href="#/odak/sessiz">${moon}<span>${t("Odak'ı otomatik aç: kestirmeyi kur ›")}</span></a>`;
+    action = html`<a class="silence-pill-main" href="#/odak/sessiz">${moon}<span>${t("Turn on Focus automatically: set up the Shortcut ›")}</span></a>`;
   } else if (state === "shortcut-error") {
-    action = html`<a class="silence-pill-main" href="#/odak/sessiz">${moon}<span>${t("Kestirme çalışmadı · kontrol et ›")}</span></a>`;
+    action = html`<a class="silence-pill-main" href="#/odak/sessiz">${moon}<span>${t("Shortcut didn't run · check it ›")}</span></a>`;
   } else if (state === "manual") {
-    action = html`<button type="button" class="silence-pill-main" data-silence-ack>${moon}<span>${t("Telefonumu sessize aldım ✓")}</span></button>`;
+    action = html`<button type="button" class="silence-pill-main" data-silence-ack>${moon}<span>${t("I've silenced my phone ✓")}</span></button>`;
   }
   if (!action) return "";
-  return html`<div class="silence-pill" role="group" aria-label="${t("Bildirimleri sessize al")}">${action}${DISMISS}</div>`;
+  return html`<div class="silence-pill" role="group" aria-label="${t("Silence notifications")}">${action}${DISMISS}</div>`;
 }
 
 // The result of the session that just ended, shown once on the finish screen.
@@ -68,30 +68,30 @@ function flyDigits(root, canvas, clock, from) {
   ).finished.then(() => setTimeout(() => layer.remove(), 120), () => layer.remove());
 }
 
-/** After a session: its share card, "Paylaş", then back to the strategy or home. No tab, no settings. */
+/** After a session: its share card, "Share", then back to the strategy or home. No tab, no settings. */
 function resultView(result) {
   const origin = sessionOrigin(result);
   const clock = formatElapsed(result.focusedSeconds * 1000);
-  const line = result.open ? t("Beklemeden başladın. En zor kısmı buydu.")
-    : result.completed ? t("Eşiği geçtin: masaya oturdun ve işe başladın.")
-    : t("Masaya oturdun, bu da bir başlangıç. Bir dahaki sefere kaseti sonuna kadar dinle.");
+  const line = result.open ? t("You started without waiting. That was the hardest part.")
+    : result.completed ? t("You crossed the threshold: you sat down and got started.")
+    : t("You sat down, and that's a start. Next time, let the tape play to the end.");
   return {
     immersive: true,
     dark: true,
     html: html`
       <div class="focus-screen focus-done">
-        <h1 class="visually-hidden" tabindex="-1" data-autofocus>${t("{time} odaklandın", { time: clock })}</h1>
+        <h1 class="visually-hidden" tabindex="-1" data-autofocus>${t("You focused for {time}", { time: clock })}</h1>
         <canvas class="done-card" data-card aria-hidden="true"></canvas>
         <p class="done-line">${line}</p>
         <div class="done-actions">
-          <button type="button" class="button primary big" data-share disabled>${t("Paylaş")}</button>
+          <button type="button" class="button primary big" data-share disabled>${t("Share")}</button>
           <div class="done-links">
-            <a class="done-link" href="#/">${t("Ana sayfa")}</a>
+            <a class="done-link" href="#/">${t("Home")}</a>
             ${result.open && dndActive()
-              ? html`<button type="button" class="done-link" data-dnd-off>${t("Rahatsız Etme'yi kapat")}</button>`
+              ? html`<button type="button" class="done-link" data-dnd-off>${t("Turn Off Do Not Disturb")}</button>`
               : origin
-              ? html`<a class="done-link" href="${origin.href}">${origin.kind === "article" ? t("İçeriğe dön") : t("Stratejiye dön")}</a>`
-              : html`<a class="done-link" href="#/stratejiler">${t("Stratejiler")}</a>`}
+              ? html`<a class="done-link" href="${origin.href}">${origin.kind === "article" ? t("Back to Story") : t("Back to Strategy")}</a>`
+              : html`<a class="done-link" href="#/stratejiler">${t("Strategies")}</a>`}
           </div>
           <p class="done-error" role="status" data-share-status></p>
         </div>
@@ -118,7 +118,7 @@ function emergencyView() {
   return {
     immersive: true,
     dark: true,
-    html: html`<div class="acil-under"><h1 class="visually-hidden">${t("Acil odak")}</h1></div>`,
+    html: html`<div class="emergency-under"><h1 class="visually-hidden">${t("Emergency focus")}</h1></div>`,
     mount(root, app) {
       holdShield();
       const live = () => (isOpen() && remainingMs() > 0 ? currentSession() : null);
@@ -153,13 +153,13 @@ function runningView(session) {
         ${place ? html`<img class="place-photo" src="${place.photo}" alt="">` : ""}
         <header class="focus-run-top">
           <a class="icon-button" href="${origin ? origin.href : "#/"}"
-            aria-label="${t("Oturumu arka planda sürdür ve geri dön")}">
+            aria-label="${t("Keep the session running and go back")}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </a>
           <span class="focus-run-right">
             ${raw(muteButton(MUTE_WORDS, true, "icon-button"))}
-            ${canRotate() ? html`<button type="button" class="icon-button" data-turn aria-label="${t("Ekranı yan ya da dik çevir")}">${raw(TURN_ICON)}</button>` : ""}
-            <button type="button" class="icon-button" data-finish aria-label="${t("Kasedi çıkar ve oturumu bitir")}">
+            ${canRotate() ? html`<button type="button" class="icon-button" data-turn aria-label="${t("Turn the screen sideways or upright")}">${raw(TURN_ICON)}</button>` : ""}
+            <button type="button" class="icon-button" data-finish aria-label="${t("Eject the tape and end the session")}">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
             </button>
           </span>
@@ -167,21 +167,21 @@ function runningView(session) {
 
         ${silencePill(session)}
 
-        ${place ? "" : html`<div class="focus-deck">${deck({ state: paused ? "loaded" : "playing", label: paused ? t("Kaset duraklatıldı") : t("Kaset çalıyor") })}</div>`}
+        ${place ? "" : html`<div class="focus-deck">${deck({ state: paused ? "loaded" : "playing", label: paused ? t("Tape paused") : t("Tape playing") })}</div>`}
 
         <div class="run-clock">
-          <p class="visually-hidden" role="timer" aria-label="${watch ? t("Geçen süre") : t("Kasetin kalan süresi")}" data-clock tabindex="-1" data-autofocus>${shown(session)}</p>
+          <p class="visually-hidden" role="timer" aria-label="${watch ? t("Time passed") : t("Time left on the tape")}" data-clock tabindex="-1" data-autofocus>${shown(session)}</p>
           <div class="run-digits" data-digits></div>
           <div class="tape-progress" aria-hidden="true"><i data-bar></i></div>
         </div>
 
         <div class="focus-controls ${watch ? (paused ? "watch" : "watch has-lock") : paused ? "single" : ""}">
           ${paused ? "" : html`
-            <button type="button" class="button ghost big focus-lock" data-lock aria-label="${t("Kaset Kilit Modu: tam ekran odak kalkanı")}">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>${t("Kilit")}
+            <button type="button" class="button ghost big focus-lock" data-lock aria-label="${t("Tape Lock Mode: full-screen focus shield")}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>${t("Lock")}
             </button>`}
-          <button type="button" class="button ${watch ? "ghost" : "primary"} big" data-toggle>${paused ? t("Devam Et") : t("Duraklat")}</button>
-          ${watch ? html`<button type="button" class="button primary big" data-done>${t("Bitirdim")}</button>` : ""}
+          <button type="button" class="button ${watch ? "ghost" : "primary"} big" data-toggle>${paused ? t("Resume") : t("Pause")}</button>
+          ${watch ? html`<button type="button" class="button primary big" data-done>${t("I'm done")}</button>` : ""}
         </div>
       </div>`,
 
@@ -235,7 +235,7 @@ function runningView(session) {
       let ejecting = false;
       root.querySelector("[data-finish]").addEventListener("click", async () => {
         if (ejecting) return;
-        const sure = await ask({ title: t("Kasedi şimdi çıkarmak istiyor musun?"), yes: t("Kasedi çıkar"), no: t("Odağa devam et") });
+        const sure = await ask({ title: t("Eject the tape now?"), yes: t("Eject the tape"), no: t("Keep focusing") });
         if (!sure || ejecting || !currentSession()) return; // the session may have ended meanwhile
         ejecting = true;
         finishSession(false);
@@ -246,7 +246,7 @@ function runningView(session) {
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
         setTimeout(() => app.navigate(origin ? origin.href.slice(1) : "/", { replace: true }), reduce || place ? 0 : 700);
       });
-      // Silence pill: "sessize aldım" / × are remembered on the device, so the hint never returns.
+      // Silence pill: "I've silenced my phone" / × are remembered on the device, so the hint never returns.
       const forgetHint = () => {
         acknowledgeSilenceForGood();
         acknowledgeSilence();
@@ -258,7 +258,7 @@ function runningView(session) {
       const onSilence = () => app.render({ keepScroll: true });
       window.addEventListener("modagir:silence", onSilence);
 
-      // Kaset Kilit Modu: the full-screen shield, showing only the time left.
+      // Tape Lock Mode: the full-screen shield, showing only the time left.
       holdShield();
       const running = () => {
         const live = currentSession();
@@ -279,9 +279,9 @@ function runningView(session) {
         onReturn: away => {
           if (away < AWAY_MS || !running()) return;
           showAwayCard({
-            title: t("Kaset seni bekliyor"),
-            text: t("Zihnini bölen uygulamayı kapatıp kaldığın yerden devam et. Sayaç durmadı; telefonu bırakmak hâlâ en doğru hamle."),
-            ok: t("Kaldığım yerden devam et"),
+            title: t("Your tape is waiting"),
+            text: t("Close the app that pulled you away and pick up where you left off. The timer kept running; putting the phone down is still the best move."),
+            ok: t("Pick Up Where I Left Off"),
             lock: openLock,
           });
         },

@@ -9,7 +9,7 @@ import { silenceOff, silenceOn } from "./silence.js";
 function remind(session) {
   if (session.stopwatch) return; // a stopwatch has no end to announce
   const title = sessionOrigin(session)?.title;
-  const text = t("{n} dakikalık kaset bitti. Eşiği geçtin.", { n: session.minutes });
+  const text = t("Your {n}-minute tape is done. You crossed the threshold.", { n: session.minutes });
   scheduleFocusEnd(session.endAt, title ? `${title} · ${text}` : text);
 }
 

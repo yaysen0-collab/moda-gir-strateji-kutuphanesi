@@ -10,42 +10,42 @@ export const SUPPORT_EMAIL = "iletisim@modagir.app";
 // privacy text below and the App Store privacy label (feedback then leaves the device directly).
 export const FEEDBACK_ENDPOINT = "";
 
-// Web (browser) build only: where the "Bu Stratejiyi Moda Gir Uygulamasında Dene" cards send people.
-// APP_STORE_URL set → "App Store'da Aç" opens the store page (e.g. https://apps.apple.com/app/id…).
-// Empty → APP_WAITLIST_URL (a waiting list / download page) is used with "Uygulamada Dene";
+// Web (browser) build only: where the "Try this strategy in the app" cards send people.
+// APP_STORE_URL set → "Open in the App Store" opens the store page (e.g. https://apps.apple.com/app/id…).
+// Empty → APP_WAITLIST_URL (a waiting list / download page) is used with "Try it in the app";
 // both empty → a "notify me when it's out" e-mail to SUPPORT_EMAIL. The native app never shows these.
 export const APP_STORE_URL = "https://apps.apple.com/app/id6837970093";
 export const APP_WAITLIST_URL = "";
 
-// Web'deki tam metinler (App Store Connect'teki gizlilik politikası URL'si de bu adres).
+// The full texts on the web (also the privacy policy URL in App Store Connect).
 // English: the site's /en pages (en/privacy.html, en/terms.html). Spanish: es/privacidad.html; the terms are in English.
 export const PRIVACY_URL = `https://modagir.app/${{ tr: "gizlilik", es: "es/privacidad" }[lang] ?? "en/privacy"}`;
 export const TERMS_URL = lang === "tr" ? "https://modagir.app/kullanim-kosullari" : "https://modagir.app/en/terms";
 
-export const TAGLINE = t("Odaklanma & Başlama İstasyonu");
+export const TAGLINE = t("Get in the mode · Focus station");
 
 // First-launch card (views/station.js): how Moda Gir differs from a timer, and why it doesn't
-// lock other apps. The website's "Nasıl çalışır?" says the same (web_sablon.py, web-icerik-aktar.py).
+// lock other apps. The website's "How it works" says the same (web_templates.py, build-web-pages.py).
 export const WELCOME_COMPARE = [
-  { name: t("Sıradan sayaçlar (Pomodoro / Forest)"), text: t("Zaten masaya oturmuşken süre tutar; başlamakta zorlanıyorsan işe yaramaz.") },
-  { name: BRAND, us: true, text: t("Çalışırken açık duran bir kronometre değil: masaya oturamadığın o ilk 30 saniyelik direnci kıran, tek tuşla Rahatsız Etme'yi açan ve 27+ bilimsel stratejiyle sana özel başlama ritüeli kuran bir odak istasyonu.") },
+  { name: t("Ordinary timers (Pomodoro / Forest)"), text: t("They keep time once you're already at your desk. If getting started is the hard part, they don't help.") },
+  { name: BRAND, us: true, text: t("Not a stopwatch running in the background: a focus station that breaks the first 30 seconds of resistance before you sit down, turns on Do Not Disturb in one tap and builds your own starting ritual from 27+ science-backed strategies.") },
 ];
 export const WELCOME_NO_LOCK =
-  t("Diğer uygulamaları teknik olarak kilitlemeyiz; Rahatsız Etme modu, fiziksel uzaklaştırma ve iOS Kestirme kilidiyle telefonu masadan tamamen ayırmayı hedefleriz.");
+  t("We don't technically lock other apps. Instead, Do Not Disturb, physical distance and an iOS Shortcut help you get your phone off the desk entirely.");
 
 // Short form, shown on the home screen footer.
 export const PRIVACY_SHORT =
-  t("Moda Gir hesap veya giriş gerektirmez. Çalışma kartlarına yazdığınız tüm notlar, odak geçmişiniz ve tercihleriniz yalnızca kendi cihazınızda saklanır; hiçbir sunucuya gönderilmez ve üçüncü taraflarla paylaşılmaz.");
+  t("Taped In needs no account or sign-in. Every note you write on your cards, your focus history and your preferences stay on your own device; nothing is sent to a server or shared with third parties.");
 
 // Full policy, shown on the About screen (and mirrored in public/gizlilik.html for the store URL).
 export const PRIVACY_POLICY = [
-  [t("Özet"), t("Moda Gir hesap, giriş veya kayıt istemez. Reklam göstermez, analiz ya da izleme (tracking) aracı kullanmaz. Cihazından çıkan tek bilgi, yeni strateji bildirimlerini açarsan kullanılan ve kimliğini içermeyen bildirim anahtarıdır.")],
-  [t("Cihazında kalanlar"), t("Çalışma kartı notların, odak oturumu geçmişin ve tercihlerin (ör. ses, Rahatsız Etme ayarı) yalnızca bu cihazda saklanır: uygulamada cihazın uygulama depolamasında, tarayıcıda localStorage içinde. Bu veriler hiçbir sunucuya gönderilmez ve üçüncü taraflarla paylaşılmaz. Uygulamayı silmek ya da tarayıcı verilerini temizlemek hepsini kalıcı olarak siler.")],
-  [t("İzinler"), t("Bildirim izni yalnızca odak oturumu bittiğinde haber vermek ve (açarsan) seçtiğin saatte günlük odak hatırlatıcısını ya da yeni strateji bildirimlerini göstermek için kullanılır; hatırlatıcı cihazında planlanır, hiçbir sunucudan gönderilmez. Takvime ekleme, cihazının kendi takvim ekranını ya da bir takvim dosyasını açar; Moda Gir takvimini okumaz.")],
-  [t("Yeni strateji bildirimleri"), t("Bu bildirimler kapalı gelir. Açarsan, cihazın için üretilen rastgele bir bildirim anahtarı ve seçtiğin dil, bildirimi iletebilmek için Google Firebase Cloud Messaging ve Apple ile paylaşılır. Adın, e-postan, notların ya da odak geçmişin gönderilmez; anahtar reklam ya da izleme için kullanılmaz. Kapattığında anahtar silinir.")],
-  [t("İçerik güncellemeleri"), t("Uygulama, yeni strateji ve içerikleri App Store güncellemesi beklemeden alabilmek için zaman zaman modagir.app adresinden içerik dosyaları indirir. Bu isteklerle hesap, kimlik ya da cihazındaki notlar gönderilmez; sitenin barındırma sağlayıcısı (Google Firebase Hosting), her web isteğinde olduğu gibi IP adresini ve istek zamanını kısa süreli sunucu kayıtlarında tutar.")],
-  [t("Geri bildirim"), t("Geri bildirim formunu gönderdiğinde mesajın e-posta uygulamanda hazır olarak açılır; yalnızca sen Gönder'e dokunursan, yazdığın mesaj (ve istersen e-posta adresin) bize ulaşır. Bu e-postaları yalnızca yanıt vermek ve uygulamayı geliştirmek için kullanırız.")],
-  [t("Çocuklar"), t("Moda Gir çocuklara yönelik değildir ve kimseden bilerek kişisel veri toplamaz.")],
-  [t("Web sitesi ve çerez tercihleri"), t("Bu politika iOS uygulaması içindir; uygulamada hiçbir analiz ya da izleme aracı kullanılmaz. modagir.app web sitesinde ise yalnızca çerez bildiriminde “Kabul Et” dersen Umami Analytics ile anonim, çerezsiz ziyaret istatistiği tutulur. Ayrıntılar ve KVKK aydınlatma metni: modagir.app/gizlilik")],
-  [t("İletişim"), t("Veri sorumlusu: Moda Gir, Adapazarı / Sakarya. Sorular ve silme talepleri için: {email}", { email: SUPPORT_EMAIL })],
+  [t("Summary"), t("Taped In asks for no account, login or sign-up. It shows no ads and uses no analytics or tracking tools. The only information that leaves your device is the notification token used if you turn on new strategy notifications; it doesn't identify you.")],
+  [t("What stays on your device"), t("Your card notes, focus session history and preferences (e.g. sound, Do Not Disturb setting) are stored only on this device: in the app's storage on your phone, or in localStorage in a browser. This data is never sent to a server or shared with third parties. Deleting the app or clearing your browser data erases it permanently.")],
+  [t("Permissions"), t("Notification permission is used only to let you know when a focus session ends and, if you turn it on, to show your daily focus reminder at the time you choose or new strategy notifications; the reminder is scheduled on your device, not sent from a server. Adding to your calendar opens your device's own calendar screen or a calendar file; Taped In never reads your calendar.")],
+  [t("New strategy notifications"), t("These notifications are off by default. If you turn them on, a random notification token created for your device and your chosen language are shared with Google Firebase Cloud Messaging and Apple so the notification can be delivered. Your name, email, notes and focus history are never sent, and the token isn't used for ads or tracking. Turning them off deletes the token.")],
+  [t("Content updates"), t("To get new strategies and stories without waiting for an App Store update, the app occasionally downloads content files from modagir.app. These requests carry no account, identity or notes from your device; as with any web request, the site's hosting provider (Google Firebase Hosting) keeps the IP address and request time in short-lived server logs.")],
+  [t("Feedback"), t("When you send the feedback form, your message opens ready to go in your mail app; it only reaches us (with your email address, if you choose) when you tap Send. We use these emails only to reply and to improve the app.")],
+  [t("Children"), t("Taped In is not directed at children and does not knowingly collect personal data from anyone.")],
+  [t("Website and cookie preferences"), t("This policy covers the iOS app, which uses no analytics or tracking tools. On the modagir.app website, anonymous, cookie-free visit statistics are collected with Umami Analytics only if you tap “Accept” on the cookie notice. Details and the KVKK (Turkish data protection) notice: modagir.app/en/privacy")],
+  [t("Contact"), t("Data controller: Taped In (Moda Gir), Adapazarı / Sakarya, Türkiye. For questions and deletion requests: {email}", { email: SUPPORT_EMAIL })],
 ];

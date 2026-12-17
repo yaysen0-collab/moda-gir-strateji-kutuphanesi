@@ -142,8 +142,8 @@ if (calendar) {
     setTimeout(() => URL.revokeObjectURL(href), 1000);
   });
 }
-// ---------------------------------------------------------------- ayarlar (assets/js/ayarlar.js)
-const siteSettings = window.MODA_GIR_AYARLAR || {};
+// ---------------------------------------------------------------- settings (assets/js/settings.js)
+const siteSettings = window.MODA_GIR_SETTINGS || {};
 const contactEmail = siteSettings.CONTACT_EMAIL || "iletisim@modagir.app";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 /** An https:// address from the settings, or "" (anything else is ignored). */
@@ -157,10 +157,10 @@ const httpsSetting = value => {
 const mailto = (subject, body) =>
   `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-// ---------------------------------------------------------------- bülten
+// ---------------------------------------------------------------- newsletter
 const newsletterForm = document.querySelector("[data-newsletter-form]");
 if (newsletterForm) {
-  const { buttondownUsername, issue } = window.modaGirBulten || {};
+  const { buttondownUsername, issue } = window.modaGirNewsletter || {};
   const buttondown = typeof buttondownUsername === "string" && /^[a-z0-9][a-z0-9_-]*$/i.test(buttondownUsername)
     ? "https://buttondown.com/api/emails/embed-subscribe/" + encodeURIComponent(buttondownUsername) : "";
   const endpoint = httpsSetting(siteSettings.NEWSLETTER_FORM_URL) || buttondown;
@@ -213,7 +213,7 @@ if (newsletterForm) {
       return;
     }
     submit.disabled = true;
-    // Google Apps Script (Google E-Tablolar): { email, source } JSON. Other services (Buttondown)
+    // Google Apps Script (Google Sheets): { email, source } JSON. Other services (Buttondown)
     // get the form fields. Neither sends CORS headers: "no-cors" still delivers the request and
     // only a network failure rejects.
     const toSheets = new URL(endpoint).hostname === "script.google.com";
@@ -244,7 +244,7 @@ if (newsletterForm) {
   }
 }
 
-// ---------------------------------------------------------------- iletişim formu (/iletisim, /en/contact)
+// ---------------------------------------------------------------- contact form (/iletisim, /en/contact)
 const contactForm = document.querySelector("[data-contact-form]");
 if (contactForm) {
   const text = contactForm.dataset;
@@ -394,7 +394,7 @@ if (tapeHome || tapeIntro || tapeStory) {
   const play = tape.querySelector(".tape-play");
   const photo = tape.querySelector(".tape-photo");
   const scriptUrl = document.currentScript.src;
-  const themeSound = new Audio(new URL("../audio/moda-gir-kaset.wav", scriptUrl).href);
+  const themeSound = new Audio(new URL("../audio/theme.wav", scriptUrl).href);
   themeSound.preload = "none";
 
   // The two knobs are the left and right volume. The sound goes through them from the first play on.
@@ -424,7 +424,7 @@ if (tapeHome || tapeIntro || tapeStory) {
   const MUTE_KEY = "modagir:ses-kapali";
   let muted = false;
   try { muted = localStorage.getItem(MUTE_KEY) === "1"; } catch { /* private mode */ }
-  let music = null; // odak/tape-music.js, once loaded
+  let music = null; // focus/tape-music.js, once loaded
   const playMusic = delay => { if (!muted && photo.dataset.state === "playing") music?.play(delay); };
   const THEME_START = 1.51; // before it: silence, as long as the lid takes to close
   const THEME_END = 3.7;
@@ -456,12 +456,12 @@ if (tapeHome || tapeIntro || tapeStory) {
   tape.addEventListener("click", toggleTape);
 
   // Keys, knobs and needles (shared with the app). Until they load the deck still works as one big button.
-  const styles = Object.assign(document.createElement("link"), { rel: "stylesheet", href: new URL("../css/kaset-tuslari.css", scriptUrl).href });
+  const styles = Object.assign(document.createElement("link"), { rel: "stylesheet", href: new URL("../css/deck-controls.css", scriptUrl).href });
   const styled = new Promise(done => { styles.onload = done; });
   document.head.append(styles);
-  Promise.all([import(new URL("odak/deck-controls.js", scriptUrl).href), import(new URL("odak/tape-music.js", scriptUrl).href), styled]).then(([controls, tapeMusic]) => {
+  Promise.all([import(new URL("focus/deck-controls.js", scriptUrl).href), import(new URL("focus/tape-music.js", scriptUrl).href), styled]).then(([controls, tapeMusic]) => {
     levels = controls.levels;
-    music = tapeMusic.createMusic({ url: n => new URL(`../audio/kaset-${n}.mp3`, scriptUrl).href, levels });
+    music = tapeMusic.createMusic({ url: n => new URL(`../audio/tape-${n}.mp3`, scriptUrl).href, levels });
     photo.insertAdjacentHTML("afterbegin", controls.deckArt());
     photo.insertAdjacentHTML("beforeend", controls.deckHits(words.keys) + controls.muteButton(words.keys, muted));
     controls.wireDecks({
@@ -496,9 +496,9 @@ if (tapeHome || tapeIntro || tapeStory) {
   }
 }
 
-// ---------------------------------------------------------------- çerez izni + Umami Analytics
-// KVKK/GDPR: Umami, ziyaretçi "Kabul Et" demeden yüklenmez ve hiçbir istek göndermez. Tercih bu
-// tarayıcıda saklanır; alt bilgideki "Çerez Tercihleri" bildirimi yeniden açar.
+// ---------------------------------------------------------------- cookie consent + Umami Analytics
+// KVKK/GDPR: Umami does not load and sends no request until the visitor taps "Kabul Et". The choice is
+// stored in this browser; "Çerez Tercihleri" (Cookie Preferences) in the footer opens the notice again.
 (() => {
   const KEY = "modagir:cerez-izni"; // "kabul" | "ret"
   const english = document.documentElement.lang === "en";
@@ -509,7 +509,7 @@ if (tapeHome || tapeIntro || tapeStory) {
   const siteRoot = (document.querySelector('script[src*="assets/js/site.js"]')?.src || location.href).replace(/assets\/js\/site\.js.*$/, "");
   const storage = {
     get: key => { try { return localStorage.getItem(key); } catch { return null; } },
-    set: (key, value) => { try { localStorage.setItem(key, value); } catch { /* özel mod: yalnızca bu sayfa */ } },
+    set: (key, value) => { try { localStorage.setItem(key, value); } catch { /* private mode: this page only */ } },
     remove: key => { try { localStorage.removeItem(key); } catch {} },
   };
 
@@ -526,7 +526,7 @@ if (tapeHome || tapeIntro || tapeStory) {
     document.head.append(script);
   };
   const stopUmami = () => {
-    storage.set("umami.disabled", "1"); // Umami'nin kendi devre dışı anahtarı: yüklenmiş script de ölçmez
+    storage.set("umami.disabled", "1"); // Umami's own opt-out key: even a loaded script stops measuring
     document.querySelector("script[data-umami]")?.remove();
   };
 

@@ -17,7 +17,7 @@ const FocusMode = registerPlugin("FocusMode", {
 // The shortcut the user builds by hand (views/silence-setup.js). The setup screen asks for the name in the
 // app language; the native plugin (FocusModePlugin.swift) accepts exactly these two names.
 export const SHORTCUT_NAMES = ["Moda Gir Odak", "Taped In Focus"];
-export const SHORTCUT_NAME = t("Moda Gir Odak");
+export const SHORTCUT_NAME = t("Taped In Focus");
 
 /**
  * The name the user's own shortcut has: the one that last ran without an error, otherwise the one they
@@ -96,7 +96,7 @@ export async function silenceOn(session, { resumed = false } = {}) {
 /** Called when a session pauses or ends. Nothing to undo on iOS: the shortcut's Focus ends on its own timer. */
 export async function silenceOff() {}
 
-// ---------------------------------------------------------------- sayaçsız Rahatsız Etme ("silence" aksiyonu)
+// ---------------------------------------------------------------- Do Not Disturb without a timer (the "silence" action)
 
 /** Without a timer, Do Not Disturb still switches itself off after this long, so it is never forgotten. */
 export const QUICK_SILENCE_MINUTES = 180;
@@ -127,7 +127,7 @@ export async function quickSilence(slug) {
   return state;
 }
 
-// ---------------------------------------------------------------- uygulamanın açtığı Rahatsız Etme'yi kapatma
+// ---------------------------------------------------------------- turning off the Do Not Disturb the app turned on
 
 /** Saved so the home screen shows the state at once: { on, until } (until 0 = no known end). */
 function markDnd(on) {

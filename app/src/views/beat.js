@@ -17,14 +17,14 @@ import { connectShare } from "../share-card.js";
 import { notFoundView } from "./not-found.js";
 
 // Under the pad: what the last tap was, so a missing green ring is never a riddle.
-const HINT = t("Yeşil yanarsa sesi yakaladın");
+const HINT = t("A green ring means you caught the sound");
 const FEEDBACK = {
-  hit: t("Yakaladın"),
-  early: t("Erken bastın · önce sesi bekle"),
-  late: t("Geç kaldın · sesi duyar duymaz bas"),
+  hit: t("Caught it"),
+  early: t("Too early · wait for the sound"),
+  late: t("Too late · tap as soon as you hear it"),
 };
-const PHASE_STEADY = t("1. Aşama · Düzenli Ritim");
-const PHASE_IRREGULAR = t("2. Aşama · Düzensiz Ritim — Sese Bağlı Kal");
+const PHASE_STEADY = t("Stage 1 · Steady Rhythm");
+const PHASE_IRREGULAR = t("Stage 2 · Irregular Rhythm — Stay with the Sound");
 
 /** The dial: `count` marks around a circle, the first at twelve o'clock; every fifth is longer. */
 const dial = (count, lit = 0) => raw(`<svg class="beat-dial" viewBox="0 0 320 320" aria-hidden="true" focusable="false">${
@@ -35,7 +35,7 @@ const dial = (count, lit = 0) => raw(`<svg class="beat-dial" viewBox="0 0 320 32
 const tape = marks => html`
   <div class="beat-tape" aria-hidden="true">
     <div class="beat-tape-line" data-tape>${marks}</div>
-    <p class="beat-tape-names"><span>${t("Düzenli")}</span><span>${t("Düzensiz")}</span></p>
+    <p class="beat-tape-names"><span>${t("Steady")}</span><span>${t("Irregular")}</span></p>
   </div>`;
 const mark = (beat, kind) => `<i class="beat-mark${kind ? ` is-${kind}` : ""}" style="left:${(beat / TOTAL * 100).toFixed(2)}%"></i>`;
 
@@ -51,8 +51,8 @@ export function beatView(slug) {
       <div class="focus-screen beat-screen" data-state="starting">
         <h1 class="visually-hidden" tabindex="-1" data-autofocus>${item.try.actions[0].label}</h1>
         <header class="focus-top beat-top">
-          <p class="beat-clock" role="timer" aria-label="${t("Kalan süre")}" data-clock>${formatClock(TOTAL * 1000)}</p>
-          <a class="icon-button focus-close" href="#${articlePath}" data-close aria-label="${t("Egzersizi kapat ve stratejiye dön")}">
+          <p class="beat-clock" role="timer" aria-label="${t("Time left")}" data-clock>${formatClock(TOTAL * 1000)}</p>
+          <a class="icon-button focus-close" href="#${articlePath}" data-close aria-label="${t("Close the exercise and go back to the strategy")}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </a>
         </header>
@@ -60,7 +60,7 @@ export function beatView(slug) {
         <div class="beat-stage" data-stage>
           <div class="beat-intro">
             <p class="beat-phase" data-phase>${PHASE_STEADY}</p>
-            <p class="beat-reminder">${t("Tahmin etme; ritim değişse bile sesi duyduğun an dokun.")}</p>
+            <p class="beat-reminder">${t("Don't guess; even when the rhythm changes, tap the moment you hear the sound.")}</p>
           </div>
           <div class="beat-face">
             ${dial(TOTAL)}
@@ -69,7 +69,7 @@ export function beatView(slug) {
               <i class="beat-wave" aria-hidden="true" data-wave></i>
               <button type="button" class="beat-pad" data-pad>
                 <span class="beat-bars" aria-hidden="true" data-bars><i></i><i></i><i></i><i></i><i></i></span>
-                <span>${t("Sesi Duyunca Dokun")}</span>
+                <span>${t("Tap When You Hear It")}</span>
               </button>
               <i class="beat-glow" aria-hidden="true" data-glow></i>
             </div>
@@ -126,7 +126,7 @@ export function beatView(slug) {
       const buttons = label => html`
         <div class="focus-controls single">
           <button type="button" class="button primary big" data-again>${label}</button>
-          <button type="button" class="button ghost" data-leave>${t("Stratejiye Dön")}</button>
+          <button type="button" class="button ghost" data-leave>${t("Back to the Strategy")}</button>
         </div>`;
 
       const finish = () => {
@@ -137,25 +137,25 @@ export function beatView(slug) {
         showPanel("done", html`
           <div class="beat-face beat-result">
             ${dial(TOTAL, Math.round(r.percent / 100 * TOTAL))}
-            <h2 class="beat-score" tabindex="-1" aria-label="${t("%{n} Eşleşme", { n: r.percent })}"><b>${t("%{n}", { n: r.percent })}</b><span>${t("Eşleşme")}</span></h2>
+            <h2 class="beat-score" tabindex="-1" aria-label="${t("{n}% Match", { n: r.percent })}"><b>${t("{n}%", { n: r.percent })}</b><span>${t("Match")}</span></h2>
           </div>
           ${tape(raw(beats.map(beat => mark(beat, caught.has(beat) ? "hit" : "miss")).join("")))}
           <dl class="beat-facts">
-            <div><dd>${r.hits} / ${r.total}</dd><dt>${t("ses yakalandı")}</dt></div>
-            <div><dd>${r.missed}</dd><dt>${t("vuruş kaçtı")}</dt></div>
-            <div><dd>${lag || r.reaction == null ? "—" : `${r.reaction} ms`}</dd><dt>${lag ? t("Kulaklık gecikmesi nedeniyle ölçülemedi") : t("ortalama tepki süresi")}</dt></div>
-            <div><dd>${r.extra}</dd><dt>${t("erken ya da boş dokunuş")}</dt></div>
+            <div><dd>${r.hits} / ${r.total}</dd><dt>${t("sounds caught")}</dt></div>
+            <div><dd>${r.missed}</dd><dt>${t("beats missed")}</dt></div>
+            <div><dd>${lag || r.reaction == null ? "—" : `${r.reaction} ms`}</dd><dt>${lag ? t("Not measured: headphone delay") : t("average reaction time")}</dt></div>
+            <div><dd>${r.extra}</dd><dt>${t("early or empty taps")}</dt></div>
           </dl>
           <div class="focus-controls beat-again">
-            <button type="button" class="button ghost" data-share disabled>${t("Paylaş")}</button>
-            <button type="button" class="button primary" data-again>${t("Tekrar Dene")}</button>
-            <button type="button" class="button ghost" data-leave>${t("Stratejiye Dön")}</button>
+            <button type="button" class="button ghost" data-share disabled>${t("Share")}</button>
+            <button type="button" class="button primary" data-again>${t("Try Again")}</button>
+            <button type="button" class="button ghost" data-leave>${t("Back to the Strategy")}</button>
           </div>
           <p class="done-error" role="status" data-share-status></p>`);
         offerCard({ ...r, reaction: lag ? null : r.reaction, beats, caught, at: Date.now() });
       };
 
-      /** "Paylaş": the result as a picture, drawn beforehand so the tap itself opens the share sheet. */
+      /** "Share": the result as a picture, drawn beforehand so the tap itself opens the share sheet. */
       const offerCard = result => {
         const canvas = document.createElement("canvas");
         connectShare({
@@ -174,8 +174,8 @@ export function beatView(slug) {
 
       const interrupted = () => {
         if (!run) return;
-        showPanel("stopped", message(t("Egzersiz durdu"),
-          t("Ses kesildiği ya da uygulamadan çıktığın için ölçüm yarım kaldı. Baştan başlayabilirsin."), t("Tekrar Dene")));
+        showPanel("stopped", message(t("Exercise stopped"),
+          t("The sound was cut off or you left the app, so the measurement wasn't finished. You can start over."), t("Try Again")));
       };
 
       /** Marks on the tape follow the score: lime once caught, short once the time to answer is over, unseen until then. */
@@ -218,8 +218,8 @@ export function beatView(slug) {
         const started = await startRun();
         if (gone) { started?.stop(); return; }
         if (!started) { // opened without a tap (a link, a reload): sound needs one first
-          showPanel("ready", message(t("Sesi aç ve başla"),
-            t("Telefonunun sesini aç ya da kulaklığını tak. 45 saniye boyunca duyduğun her vuruşta dokun."), t("Başla")));
+          showPanel("ready", message(t("Turn up the sound and start"),
+            t("Turn up your phone or put on headphones. For 45 seconds, tap on every beat you hear."), t("Start")));
           return;
         }
         run = started;

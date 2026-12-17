@@ -28,10 +28,10 @@ export const SQUAT_FIGURE = raw(`
   </g>
 </svg>`);
 
-const secondsText = seconds => (seconds % 60 ? t("{n} sn", { n: seconds }) : t("{n} dk", { n: seconds / 60 }));
-export const moveMeta = action => `${secondsText(action.seconds)} · ${t("tam ekran kaset")}`;
+const secondsText = seconds => (seconds % 60 ? t("{n} sec", { n: seconds }) : t("{n} min", { n: seconds / 60 }));
+export const moveMeta = action => `${secondsText(action.seconds)} · ${t("full-screen tape")}`;
 export const moveLength = ({ seconds }) =>
-  seconds % 60 ? t("{n} saniyelik hareket kaseti", { n: seconds }) : t("{n} dakikalık hareket kaseti", { n: seconds / 60 });
+  seconds % 60 ? t("{n}-second movement tape", { n: seconds }) : t("{n}-minute movement tape", { n: seconds / 60 });
 
 // One movement tape at a time, kept outside the view so pausing (an in-place update) and a
 // quick re-render keep it. { slug, seconds, endAt, pausedRemaining }

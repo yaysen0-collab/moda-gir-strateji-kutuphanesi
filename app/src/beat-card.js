@@ -50,17 +50,17 @@ export async function drawBeatCard(canvas, { beats, caught, percent, hits, total
   ctx.textAlign = "center";
   ctx.fillStyle = LIME;
   ctx.font = `700 190px ${display}`;
-  const score = t("%{n}", { n: percent });
+  const score = t("{n}%", { n: percent });
   const size = Math.min(190, 190 * 420 / ctx.measureText(score).width); // "100%" stays clear of the dial
   ctx.font = `700 ${size}px ${display}`;
   ctx.fillText(score, cx, cy + 42);
   ctx.fillStyle = "#fff";
   ctx.font = `600 46px ${sans}`;
-  ctx.fillText(t("Eşleşme"), cx, cy + 122);
+  ctx.fillText(t("Match"), cx, cy + 122);
   ctx.textAlign = "left";
 
   ctx.font = `700 70px ${display}`;
-  const lines = wrap(ctx, t("45 saniye boyunca sesi takip ettim."), INNER);
+  const lines = wrap(ctx, t("I followed the sound for 45 seconds."), INNER);
   lines.forEach((line, i) => ctx.fillText(line, PAD, 1226 + i * 80));
 
   // The tape: every sound in its place, tall when caught; the small notch is where the rhythm breaks.
@@ -75,8 +75,8 @@ export async function drawBeatCard(canvas, { beats, caught, percent, hits, total
     ctx.fillRect(PAD + beat / TOTAL * (INNER - 9), tapeBase - height, 9, height);
   }
 
-  const facts = [[`${hits} / ${total}`, t("ses yakalandı")]];
-  if (reaction != null) facts.push([`${reaction} ms`, t("ortalama tepki süresi")]);
+  const facts = [[`${hits} / ${total}`, t("sounds caught")]];
+  if (reaction != null) facts.push([`${reaction} ms`, t("average reaction time")]);
   facts.forEach(([value, label], i) => {
     const x = PAD + i * INNER * 0.44;
     ctx.fillStyle = "#fff";

@@ -89,20 +89,20 @@ const photoUrlOf = item => {
 };
 
 export const STEPS = [
-  { key: "discover", name: t("Keşfet") },
-  { key: "understand", name: t("Anla") },
-  { key: "adapt", name: t("Kendine Uyarla"), short: t("Uyarla") },
-  { key: "try", name: t("Dene") },
+  { key: "discover", name: t("Discover") },
+  { key: "understand", name: t("Understand") },
+  { key: "adapt", name: t("Adapt (step)"), short: t("Adapt") },
+  { key: "try", name: t("Try") },
 ];
 
 // Keys are ids in the content and the address (?kategori=…); only the names are translated.
 export const CATEGORIES = {
-  "odaklanma": t("Odaklanma"),
-  "karar-verme": t("Karar Verme"),
-  "ogrenme": t("Öğrenme"),
-  "zaman-yonetimi": t("Zaman Yönetimi"),
-  "disiplin": t("Disiplin"),
-  "yaraticilik": t("Yaratıcılık"),
+  "odaklanma": t("Focus"),
+  "karar-verme": t("Decision-Making"),
+  "ogrenme": t("Learning"),
+  "zaman-yonetimi": t("Time Management"),
+  "disiplin": t("Discipline"),
+  "yaraticilik": t("Creativity"),
 };
 
 export function normalize(value) {
@@ -112,7 +112,7 @@ export function normalize(value) {
 // Editorial kinds. An older "kitap" (book note) entry in downloaded content is shown as an article.
 
 // ---------------------------------------------------------------- checks (bundle, cache and network alike)
-// The same rules as icerik-aktar.py, kept to what the screens rely on. A strategy or article that
+// The same rules as check-content.py, kept to what the screens rely on. A strategy or article that
 // fails is left out (e.g. an action type this app version does not know); a document with none left is refused.
 const str = value => typeof value === "string" && value.trim() !== "";
 const text = value => typeof value === "string";
@@ -200,7 +200,7 @@ function build(files) {
       ].join(" ")),
     }));
   if (!nextStrategies.length) throw new Error("no strategies");
-  // "hidden": true olan içerik gösterilmez (content/articles.json).
+  // Content marked "hidden": true is not shown (content/articles.json).
   const nextArticles = localize(usable(files["tr/articles"].articles.filter(item => !item?.hidden), validArticle), files, "articles", validArticle)
     .map(item => ({ ...item, coverUrl: photoUrlOf(item) }));
   strategies = nextStrategies;
@@ -274,13 +274,13 @@ export const paragraphs = body => body.split("\n").map(line => line.trim()).filt
 
 export const reflectAction = item => item.steps.try.actions.find(action => action.type === "reflect");
 
-// Source links to a paper (DOI, PubMed, Google Scholar, a journal) read "Araştırmayı İncele";
-// biographies, essays and interviews read "Kaynağı İncele". web_sablon.py uses the same rule.
+// Source links to a paper (DOI, PubMed, Google Scholar, a journal) read "View the Research";
+// biographies, essays and interviews read "View the Source". web_templates.py uses the same rule.
 const RESEARCH_HOSTS = /(^|\.)(doi\.org|scholar\.google\.com|pubmed\.ncbi\.nlm\.nih\.gov|ncbi\.nlm\.nih\.gov|jstor\.org|nature\.com|science\.org|pnas\.org|sciencedirect\.com|springer\.com|wiley\.com|sagepub\.com|apa\.org)$/;
 export function sourceLinkLabel(url) {
   let host = "";
   try { host = new URL(url).hostname; } catch { /* not a URL */ }
-  return RESEARCH_HOSTS.test(host) ? t("Araştırmayı İncele ↗") : t("Kaynağı İncele ↗");
+  return RESEARCH_HOSTS.test(host) ? t("View the Research ↗") : t("View the Source ↗");
 }
 
 /** Today's strategy: the same one all day, the next one tomorrow (the daily reminder opens it). */
@@ -301,12 +301,12 @@ export function randomStrategy() {
   return pick;
 }
 
-// ---------------------------------------------------------------- özgün içerikler
+// ---------------------------------------------------------------- original stories
 
 /**
  * Where a focus session (or its history entry) came from: a strategy's "04 Dene" or an
  * article's own "Dene" card. Returns { title, href, kind } or null for a free session.
- * An article's title is shortened to the part before the colon ("Ritüelsiz Derin Odak").
+ * An article's title is shortened to the part before the colon ("Deep Focus Without Rituals").
  */
 export function sessionOrigin(session) {
   const strategy = session?.strategyId ? byId.get(session.strategyId) : null;

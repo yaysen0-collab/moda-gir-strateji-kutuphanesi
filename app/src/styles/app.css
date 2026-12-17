@@ -1,7 +1,7 @@
-/* Moda Gir · mobil uygulama (dikey).
-   Tasarım dili web sitesinden (assets/css/visual.css): mor hero, lime vurgu, kâğıt kartlar, kaset çalar.
-   Performans kuralları: backdrop-filter yok, tam ekran desen/maske yok, 3B dönüşüm yok,
-   küçük gölgeler; animasyonlar yalnızca transform ve opacity. Kart desenleri satır içi SVG. */
+/* Moda Gir / Taped In · mobile app (portrait).
+   Design language from the website (assets/css/visual.css): violet hero, lime accent, paper cards, a cassette deck.
+   Performance rules: no backdrop-filter, no full-screen patterns or masks, no 3D transforms,
+   small shadows; animations use transform and opacity only. Card patterns are inline SVG. */
 :root {
   --ink: #171733;
   --muted: #57536f;
@@ -24,7 +24,7 @@
   --flow-bg: #fcfaff;
   --flow-border: #d7c9ed;
   --flow-ink: #281b46;
-  --try-bg: #22214a; /* "04 Dene": alttaki düğmeyle aynı koyu lacivert zemin, lime vurgu */
+  --try-bg: #22214a; /* "04 Try": the same dark navy background as the button below it, lime accent */
   --try-border: #47457e;
   --try-ink: var(--lime);
   --option-bg: #ffffff0f;
@@ -33,7 +33,7 @@
 
   /* Web: .hero-stage */
   --hero-bg: linear-gradient(150deg, #232057 10%, #3f32a1 62%, #5a46c2);
-  /* Web: kaset sahnesi */
+  /* Web: the cassette stage */
   --tape-bg: linear-gradient(170deg, #3a2a6a, #1c1539 70%);
 
   --display: "Bricolage Grotesque Variable", "DM Sans Variable", system-ui, sans-serif;
@@ -58,7 +58,7 @@
 [data-category="disiplin"] { --cat: #f9c7b6; }
 [data-category="yaraticilik"] { --cat: #f7d6ee; }
 
-/* ---------------------------------------------------------------- temel */
+/* ---------------------------------------------------------------- base */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; } /* component display rules must not unhide it */
 html, body { height: 100%; }
@@ -84,7 +84,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .label { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--purple-ink); }
-/* Web: .issue — lime nokta + küçük büyük harfli üst başlık */
+/* Web: .issue — a lime dot + a small uppercase kicker */
 .issue { display: flex; align-items: center; gap: 10px; font-size: .74rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #eeeaff; }
 .issue::before { content: ""; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--lime); }
 .tape-play {
@@ -100,7 +100,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .button:active, .cta:active, .tile:active, .story:active, .door:active, .deck-button:active,
 .random-button:active, .dnd-pill:active, .chip:active, .next-card:active { transform: scale(.975); }
 
-/* ---------------------------------------------------------------- açılış (1.5 s) */
+/* ---------------------------------------------------------------- splash (1.5 s) */
 .splash {
   position: fixed; inset: 0; z-index: 50;
   display: grid; place-content: center; justify-items: center; gap: 18px;
@@ -121,7 +121,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 @keyframes splash-out { to { opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; } }
 
-/* ---------------------------------------------------------------- uygulama kabuğu */
+/* ---------------------------------------------------------------- app shell */
 /* minmax(0, 1fr): the column is the screen width, never the widest content (e.g. a card rail). */
 .app { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); }
 .view { min-height: 0; min-width: 0; display: flex; flex-direction: column; }
@@ -134,12 +134,12 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 /* Scrolling columns: children keep their natural height instead of being squeezed. */
 .screen > *, .reader-scroll > *, .focus-screen > * { flex-shrink: 0; }
 
-/* Alt sekme çubuğu: safe-area'ya oturan, hafif yükselmiş bar; aktif sekmede üstte ince lime
-   gösterge + lavanta hap (açılırken bir kez yumuşakça büyür); dokunuşta kısa basılma hissi. */
+/* Bottom tab bar: a slightly raised bar sitting on the safe area; the active tab gets a thin lime
+   indicator on top + a lavender pill (grows softly once as it appears); a short press-in on touch. */
 .tabbar {
   position: relative; z-index: 2;
   display: grid; grid-template-columns: repeat(3, 1fr);
-  background: var(--bar-bg); /* eski WebKit: düz zemin */
+  background: var(--bar-bg); /* older WebKit: a flat background */
   background: color-mix(in srgb, var(--bar-bg) 92%, transparent); border-top: 1px solid var(--line);
   box-shadow: 0 -8px 24px -18px #1b142766;
   -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
@@ -162,21 +162,21 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   width: 64px; height: 30px; border-radius: 999px; background: var(--lavender);
   animation: tab-pill .22s cubic-bezier(.2, .8, .2, 1) both;
 }
-.tab[aria-current="page"]::after { /* ince üst gösterge */
+.tab[aria-current="page"]::after { /* thin indicator on top */
   content: ""; position: absolute; top: -4px; left: 50%; width: 28px; height: 3px; margin-left: -14px;
   border-radius: 0 0 3px 3px; background: var(--lime); box-shadow: 0 0 0 1px #84cc1633;
 }
 .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 16px; }
 @keyframes tab-pill { from { transform: scaleX(.5); opacity: 0; } }
 
-/* Ekran geçişi (~200 ms): sekme ekranları hafifçe yukarı süzülerek, açılan ekranlar (strateji,
-   okuma, odak) yandan gelir. Yalnızca transform/opacity; bitince sınıf kaldırılır (main.js). */
+/* Screen transition (~200 ms): tab screens drift up slightly, pushed screens (strategy, reading,
+   focus) come in from the side. Transform/opacity only; the class is removed when done (main.js). */
 .view.enter-fade { animation: view-fade .2s cubic-bezier(.2, .7, .2, 1) both; }
 .view.enter-push { animation: view-push .22s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes view-fade { from { opacity: 0; transform: translateY(8px); } }
 @keyframes view-push { from { opacity: 0; transform: translateX(18px); } }
 
-/* ---------------------------------------------------------------- düğmeler */
+/* ---------------------------------------------------------------- buttons */
 .button {
   min-height: var(--tap);
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -198,7 +198,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .icon-button:active { background: #ffffff22; }
 .icon-button[aria-pressed="true"] svg { stroke: var(--lime); }
 
-/* ---------------------------------------------------------------- marka */
+/* ---------------------------------------------------------------- brand */
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .16em; font-size: .85rem; }
 .brand.on-dark { color: #fff; }
 .brand-mark {
@@ -209,7 +209,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .brand-mark i:nth-child(1) { height: 10px; }
 .brand-mark i:nth-child(3) { height: 20px; background: var(--lime); }
 
-/* ---------------------------------------------------------------- ana ekran */
+/* ---------------------------------------------------------------- home screen */
 .home { padding: 0; gap: 0; background: var(--paper); }
 .home-brand { display: flex; align-items: center; min-height: 44px; }
 .home-lead { color: #eeeaff; max-width: 32ch; }
@@ -239,7 +239,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .tile-grid .tile-art { height: 104px; }
 .pattern { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .22; }
 .tile-cover { width: 100%; height: 100%; object-fit: cover; }
-/* İmza rengi kapak: koyu tonun üstünde beyaz yazı, tam renkte beyaz motif (görsel dosyası yok) */
+/* Signature-colour cover: white text over the dark shade, a white motif in full colour (no image file) */
 .accent-cover { background: linear-gradient(105deg, var(--accent-deep) 12%, var(--accent-c) 78%); color: #fff; }
 .cover-art { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .62; }
 .accent-cover .cover-art { opacity: .78; }
@@ -287,7 +287,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .story-row .story-body { align-content: center; }
 
 
-/* ---------------------------------------------------------------- ana sayfa · karşılama istasyonu */
+/* ---------------------------------------------------------------- home · the welcome station */
 .station { padding: 0; gap: 0; background: var(--paper); }
 .station-top {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
@@ -306,7 +306,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .welcome-card p { color: #d9d3f7; font-size: 1.02rem; line-height: 1.55; }
 .welcome-ok { margin-top: 10px; background: var(--lime); color: var(--lime-ink); }
 
-/* One-line pill: the app link on the web, "Rahatsız Etme Aktif · Kapat" in the app */
+/* One-line pill: the app link on the web, "Do Not Disturb On · Turn Off" in the app */
 .dnd-pill {
   display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px 6px 6px;
   border-radius: 999px; background: #ffffff12; border: 1px solid #ffffff24; color: #eeeaff;
@@ -316,7 +316,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .dnd-pill-icon .icon { width: 17px; height: 17px; }
 .dnd-pill-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dnd-state { flex: none; padding: 5px 12px; border-radius: 999px; background: var(--lime); color: var(--lime-ink); font-size: .82rem; font-weight: 800; }
-/* Aç / Kapat: kapalıyken sakin, açıkken canlı lime */
+/* On / Off: calm when off, bright lime when on */
 .dnd-toggle { width: 100%; font: inherit; font-size: .9rem; font-weight: 600; text-align: left; cursor: pointer; transition: background .2s ease, color .2s ease; }
 .dnd-toggle:disabled { opacity: .7; cursor: default; }
 .dnd-switch { position: relative; flex: none; width: 40px; height: 24px; margin-right: 4px; border-radius: 999px; background: #ffffff2e; transition: background .2s ease; }
@@ -348,7 +348,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 }
 /* Strategy screen: the same full-width deck as on the home screen */
 .reader-deck { margin-top: 8px; }
-/* Tek satırlık aksiyon: lime hap, solda koyu karıştır ikonu, metin taşmadan tek satırda. */
+/* One-line action: a lime pill, a dark shuffle icon on the left, the text on one line without overflowing. */
 .random-button {
   display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px;
   padding: 8px 20px 8px 8px; border: 0; border-radius: 999px; background: var(--lime); color: var(--lime-ink); text-align: left;
@@ -364,7 +364,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .station-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 28px var(--pad-r) 0 var(--pad-l); }
 .station-section:last-child { padding-bottom: 32px; }
 .station-section > h2, .section-head h2 { font-size: 1.35rem; }
-/* Ana ekranın en altı: tek dokunuşla açılan "Gizlilik ve Veri Güvenliği" notu. */
+/* The very bottom of home: the "Privacy & Data Security" note, opened with one tap. */
 .station-foot { padding: 28px var(--pad-r) calc(32px + var(--safe-bottom)) var(--pad-l); }
 .privacy-note { border-top: 1px solid var(--line); padding-top: 6px; color: var(--muted); font-size: .9rem; }
 .privacy-note summary { display: flex; align-items: center; gap: 8px; min-height: var(--tap); cursor: pointer; font-weight: 700; color: var(--ink); list-style: none; }
@@ -398,7 +398,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .list-head { display: grid; gap: 8px; }
 .list-head h1 { font-size: clamp(1.9rem, 8.5vw, 2.4rem); }
 
-/* Özgün içerikler hero */
+/* Originals hero */
 .articles-hero h1 { font-size: clamp(2.05rem, 9.4vw, 2.8rem); line-height: 1; }
 .articles-hero h1 em { display: block; color: var(--lime); }
 .articles-hero {
@@ -411,7 +411,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .chip-icon { width: 16px; height: 16px; }
 .empty { color: var(--muted); font-size: .95rem; }
 
-/* ---------------------------------------------------------------- tüm stratejiler */
+/* ---------------------------------------------------------------- all strategies */
 .list-screen { gap: 16px; }
 .search { position: relative; }
 .search svg { position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: var(--muted); pointer-events: none; }
@@ -432,7 +432,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   font-size: .92rem; font-weight: 600; color: var(--ink);
 }
 .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--lime); }
-/* Yalnızca ikonlu rastgele strateji: lime, kategori etiketlerinden ayrışır. */
+/* Icon-only random strategy: lime, so it stands apart from the category chips. */
 .chip.chip-random {
   justify-content: center; width: 44px; padding: 0; gap: 0;
   background: var(--lime); border-color: #a3d94a; color: var(--lime-ink);
@@ -443,7 +443,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .results { font-size: .88rem; color: var(--muted); margin-bottom: -4px; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
-/* ---------------------------------------------------------------- okuma ekranları (strateji + özgün içerik) */
+/* ---------------------------------------------------------------- reading screens (strategy + original story) */
 .reader { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--paper); }
 /* .topbar.reader-bar: must beat the generic light .topbar further down. */
 .topbar.reader-bar {
@@ -460,19 +460,19 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .reader-hero h1 { font-size: clamp(2.1rem, 9.5vw, 2.7rem); line-height: 1; }
 .reader-hero .summary { color: #e1dbf7; font-size: 1.06rem; }
 .reader-hero .person { color: #c9c2f2; font-size: .92rem; font-weight: 600; }
-/* Strateji: kapak görseli yok; sayfa doğrudan büyük başlıkla açılır, altında imza renginde ince çizgi. */
+/* Strategy: no cover image; the page opens straight on the big title, with a thin line in the signature colour under it. */
 .strategy-hero { padding-top: 22px; }
 .strategy-hero h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
 .strategy-hero h1::after { content: ""; display: block; width: 56px; height: 5px; margin-top: 16px; border-radius: 999px; background: var(--accent-c, var(--lime)); }
 .reader-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; margin-bottom: 6px; }
-/* Kaset etiketi kapak: düz renk + tek satır içi SVG */
+/* Tape-label cover: a flat colour + one inline SVG */
 .hero-label { position: relative; height: 150px; margin-bottom: 6px; overflow: hidden; border-radius: 16px; box-shadow: 0 0 0 5px #ffffff14; }
 .hero-label .cover-art { overflow: visible; } /* header rules span the label */
 .hero-label .cover-cat { left: 18px; top: 28px; font-size: .74rem; }
 .hero-label .cover-no { left: 16px; bottom: 12px; font-size: 3.6rem; }
 .hero-label .cover-person { left: auto; right: 16px; top: 28px; font-size: .78rem; font-weight: 700; opacity: .9; }
 
-/* Sıradaki strateji: kaynak bilgisinin altında, okumaya devam */
+/* Next strategy: under the source details, to keep reading */
 .next-card {
   display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 14px;
   margin: 22px var(--pad-r) 0 var(--pad-l); padding: 10px 16px 10px 10px;
@@ -511,7 +511,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .try-option small { display: block; color: var(--option-ink); font-size: .86rem; }
 .try-calendar, .try-reflect { flex-direction: column; align-items: stretch; gap: 8px; }
 .prompts { margin: 0; padding-left: 1.15em; display: grid; gap: 6px; }
-/* "04 Dene" içindeki odak düğmesi */
+/* The focus button inside "04 Try" */
 .try-focus { width: 100%; text-align: left; font: inherit; cursor: pointer; }
 .try-focus-play {
   flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
@@ -521,14 +521,14 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .try-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
 .try-focus:disabled { opacity: .6; cursor: default; }
 
-/* Sayaçsız Rahatsız Etme: düğmenin altındaki durum satırı (boşken görünmez) */
+/* Do Not Disturb without a timer: the status line under the button (hidden while empty) */
 .try-status { margin-top: 10px; font-size: .95rem; line-height: 1.5; }
 .try-status:empty { display: none; }
 .try-status strong { color: var(--try-ink); }
 .try-status small { display: block; margin-top: 2px; color: var(--option-ink); font-size: .84rem; }
 .try-status a { color: var(--try-ink); font-weight: 700; }
 
-/* Ses oynatıcısı (yağmur, ateş) */
+/* Sound player (rain, fire) */
 .try-ambient { flex-direction: column; align-items: stretch; gap: 12px; }
 /* The fire or the rain itself (scenes.js), a window at the top of the card; a tap opens it full screen. */
 .scene { object-fit: cover; pointer-events: none; }
@@ -547,8 +547,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   width: 3px; height: 100%; border-radius: 2px; background: var(--try-ink); opacity: .45;
   transform: scaleY(.18); transform-origin: 50% 50%;
 }
-/* Çalarken dalga: akıcı animasyon yerine saniyede ~2.5 kez değişen 3 sabit şekil (steps).
-   Kare kare çizim sesi aç bırakmasın: emülatörde ve zayıf cihazlarda takılmayı bu önlüyor. */
+/* The wave while playing: 3 fixed shapes that change ~2.5 times a second (steps) instead of a smooth animation.
+   Frame-by-frame drawing must not starve the audio: this prevents stutter in the emulator and on weak devices. */
 .try-ambient[data-playing="true"] .ambient-wave { animation: ambient-wave 1.2s steps(1, end) infinite; }
 .try-ambient[data-playing="true"] .ambient-wave i { opacity: 1; }
 .try-ambient[data-playing="true"] .ambient-wave i:nth-child(1),
@@ -564,7 +564,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .ambient-volume { display: flex; align-items: center; gap: 12px; font-size: .84rem; font-weight: 700; color: var(--option-ink); }
 .ambient-volume input { flex: 1; min-width: 0; height: 32px; accent-color: var(--lime); }
 
-/* Çalışma kartı: taşmayan deste. Önde tek kart; arkadakiler hafifçe küçülüp aşağı kayar. */
+/* Worksheet cards: a deck that never overflows. One card in front; the ones behind shrink slightly and slide down. */
 .ws-stack { list-style: none; display: grid; margin: 4px 0 0; padding: 0 0 16px; overflow: hidden; }
 .ws-card {
   grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px;
@@ -585,7 +585,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .ws-card label { display: block; line-height: 1.45; font-weight: 600; }
 .ws-card .note { margin-top: auto; user-select: text; -webkit-user-select: text; }
 .ws-count { font-size: .76rem; font-weight: 800; letter-spacing: .08em; color: var(--try-ink); }
-/* Kart sırası: küçük noktalar (dokunma alanı 32px, görünen nokta 7px) */
+/* Card position: small dots (32px touch area, 7px visible dot) */
 .ws-dots { display: flex; justify-content: center; gap: 2px; margin-top: -6px; }
 .ws-dot { display: grid; place-items: center; width: 36px; height: 44px; padding: 0; border: 0; background: none; }
 .ws-dot i { width: 7px; height: 7px; border-radius: 999px; background: var(--try-ink); opacity: .35; transition: width .2s ease, opacity .2s ease; }
@@ -599,7 +599,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .note {
   display: block; width: 100%; min-height: 76px; margin-top: 8px; padding: 12px 14px;
   border: 1.5px solid var(--field-border); border-radius: 14px; background: var(--surface); resize: none; overflow: hidden;
-  font-size: 1rem; line-height: 1.5; color: var(--ink); /* 16px altı iOS’ta odakta yakınlaştırır */
+  font-size: 1rem; line-height: 1.5; color: var(--ink); /* under 16px, iOS zooms in on focus */
 }
 .note::placeholder { color: var(--muted); opacity: .8; }
 .note:focus { outline: none; border-color: var(--accent); }
@@ -610,7 +610,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .source a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--purple-ink); }
 .sample-note { padding: 8px var(--pad-r) 0 var(--pad-l); font-size: .82rem; color: var(--muted); }
 
-/* The fixed "04 Dene" button */
+/* The fixed "04 Try" button */
 .cta-bar { padding: 10px var(--pad-r) calc(var(--safe-bottom) + 10px) var(--pad-l); background: var(--bar-bg); border-top: 1px solid var(--line); }
 .cta {
   display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px;
@@ -621,7 +621,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .cta-step { color: var(--lime); }
 .cta-text small { display: block; color: #cfc8f5; font-size: .82rem; font-weight: 600; }
 
-/* ---------------------------------------------------------------- Moda Gir ambiyansı (kaset takılı)
+/* ---------------------------------------------------------------- Moda Gir ambience (tape in)
    Colours switch instantly via variables, in place: no full-screen veil or blackout.
    A faint fixed lime "focus light" fades in (opacity only). No blur, no animated colours. */
 body.ambience {
@@ -672,7 +672,7 @@ body.ambience {
 }
 .field input:focus { outline: none; border-color: var(--accent); }
 
-/* ---------------------------------------------------------------- basit ekranlar (kurulum, bulunamadı) */
+/* ---------------------------------------------------------------- simple screens (setup, not found) */
 .topbar {
   display: flex; align-items: center; gap: 4px;
   padding: calc(var(--safe-top) + 4px) calc(var(--safe-right) + 6px) 4px calc(var(--safe-left) + 6px);
@@ -694,7 +694,7 @@ body.ambience {
 .check { display: flex; align-items: flex-start; gap: 12px; min-height: var(--tap); padding: 10px 0; font-weight: 600; }
 .check input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--purple); flex: none; }
 
-/* ---------------------------------------------------------------- odak */
+/* ---------------------------------------------------------------- focus */
 .focus-screen {
   flex: 1; min-height: 0; overflow-y: auto;
   display: flex; flex-direction: column; align-items: center; gap: 18px;
@@ -746,18 +746,18 @@ body.ambience {
 .tape-progress { width: min(260px, 70vw); height: 4px; margin: 16px auto 0; border-radius: 2px; background: #ffffff1f; overflow: hidden; }
 .tape-progress i { display: block; height: 100%; background: var(--lime); transform-origin: left; transform: scaleX(0); }
 .focus-controls { width: 100%; max-width: 440px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; }
-.focus-controls.single { grid-template-columns: 1fr; } /* geri sayımda tek ana buton: Duraklat / Devam Et */
-.focus-controls.watch { grid-template-columns: 1fr 1.6fr; } /* kronometre: Devam Et + Bitirdim */
-.focus-controls.watch.has-lock { grid-template-columns: 1fr 1fr; } /* çalışırken: Kilit + Duraklat, altında Bitirdim */
+.focus-controls.single { grid-template-columns: 1fr; } /* countdown: one main button, Pause / Resume */
+.focus-controls.watch { grid-template-columns: 1fr 1.6fr; } /* stopwatch: Resume + I'm done */
+.focus-controls.watch.has-lock { grid-template-columns: 1fr 1fr; } /* running: Lock + Pause, with I'm done below */
 .focus-controls.watch.has-lock [data-done] { grid-column: 1 / -1; }
-/* Sağ üstte sade kapatma (×): kasedi çıkarıp oturumu bitirir. */
+/* A plain close (×) top right: ejects the tape and ends the session. */
 .focus-top .focus-close { grid-column: 3; grid-row: 1 / span 2; justify-self: end; color: #ffffffb3; }
 .focus-top .focus-close svg { width: 22px; height: 22px; }
 .focus-controls .ghost { color: #fff; border-color: #ffffff55; }
 .focus-controls .primary { background: var(--lime); color: var(--lime-ink); }
 
-/* Rahatsız Etme: başlığın altında tek satırlık küçük rozet. Durum sessizce, istek tek dokunuşla;
-   "×" ya da "sessize aldım" cihazda hatırlanır ve bir daha gösterilmez. */
+/* Do Not Disturb: a small one-line badge under the title. Status quietly, a request in one tap;
+   "×" or "I've silenced my phone" is remembered on the device and never shown again. */
 .silence-pill {
   display: inline-flex; align-items: center; max-width: 100%; min-height: 40px; margin: -4px auto 0;
   border-radius: 999px; background: #ffffff12; border: 1px solid #ffffff26; color: #e7e3ff; font-size: .82rem; font-weight: 600;
@@ -774,19 +774,19 @@ body.ambience {
 }
 .silence-pill-main:focus-visible, .silence-pill-x:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; border-radius: 999px; }
 
-/* ---------------------------------------------------------------- kaset çalar (odak ekranı) — flat 2D layers */
-.deck { position: relative; display: block; width: 100%; aspect-ratio: 1.5; background: var(--plum) url("../assets/kaset/deck.webp") center / 100% 100% no-repeat; }
+/* ---------------------------------------------------------------- cassette deck (focus screen) — flat 2D layers */
+.deck { position: relative; display: block; width: 100%; aspect-ratio: 1.5; background: var(--plum) url("../assets/deck/deck.webp") center / 100% 100% no-repeat; }
 .cassette {
   position: absolute; left: 50.3%; top: 45%; width: 29.1%; aspect-ratio: 2; margin: -7.3% 0 0 -14.55%;
-  background: url("../assets/kaset/cassette.webp") center / contain no-repeat;
+  background: url("../assets/deck/cassette.webp") center / contain no-repeat;
 }
 /* Reel rings cut from the cassette image; hole centres at (223.5, 169) and (495.5, 169) of 720×360. */
-.reel { position: absolute; top: 35.3%; width: 11.67%; aspect-ratio: 1; background: url("../assets/kaset/reel.webp") center / 100% 100% no-repeat; }
+.reel { position: absolute; top: 35.3%; width: 11.67%; aspect-ratio: 1; background: url("../assets/deck/reel.webp") center / 100% 100% no-repeat; }
 .reel-left { left: 25.21%; }
 .reel-right { left: 62.99%; }
-.deck-trim { position: absolute; left: 32.5%; top: 60.5%; width: 35.6%; height: 6.1%; background: url("../assets/kaset/trim.webp") center / 100% 100% no-repeat; }
+.deck-trim { position: absolute; left: 32.5%; top: 60.5%; width: 35.6%; height: 6.1%; background: url("../assets/deck/trim.webp") center / 100% 100% no-repeat; }
 .deck-lid { position: absolute; left: 32.5%; top: 31.8%; width: 35.6%; height: 29%; }
-.deck-lid::before, .deck-lid::after { content: ""; position: absolute; inset: 0; background: url("../assets/kaset/lid.webp") center / 100% 100% no-repeat; }
+.deck-lid::before, .deck-lid::after { content: ""; position: absolute; inset: 0; background: url("../assets/deck/lid.webp") center / 100% 100% no-repeat; }
 .deck-lid::before { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 8.1% 16%, 8.1% 80.5%, 91.5% 80.5%, 91.5% 16%, 8.1% 16%, 0 0); }
 .deck-lid::after { clip-path: inset(16% 8.5% 19.5% 8.1%); opacity: .56; }
 .deck-led { position: absolute; left: 81.7%; top: 38.9%; width: 1%; height: .6%; border-radius: 30%; background: #e5ff82; opacity: 0; }
@@ -810,9 +810,9 @@ body.ambience {
     radial-gradient(50% 50% at 52% 60%, #0b071270 0%, transparent 80%);
   opacity: 0; transition: opacity .25s ease;
 }
-/* Gerçek bir nesne: kasetin yüzüne üstten ışık, kenarlarda pah ve ince etiket dokusu;
-   altında kendi gövde kalınlığı (::after, kasetle aynı 3B düzlemde 90° kıvrılmış kenar).
-   Kaset yuvadayken kenar izleyiciye tam yandan bakar ve görünmez; çıkınca masada kalın durur. */
+/* A real object: light from above on the cassette's face, bevelled edges and a fine label texture;
+   under it, the shell's own thickness (::after, an edge folded 90° in the cassette's 3D plane).
+   In the slot the edge faces the viewer side-on and disappears; ejected, it sits thick on the desk. */
 .cassette { transform-style: preserve-3d; }
 .cassette::before {
   content: ""; position: absolute; inset: 0; border-radius: 4.5% / 9%; pointer-events: none;
@@ -832,7 +832,7 @@ body.ambience {
 .deck[data-state="open"] .deck-lid, .deck[data-state="open"] .deck-trim, .deck[data-state="open"] .deck-led { opacity: 0; transition-delay: 0s; }
 @keyframes reel-spin { to { transform: rotate(-360deg); } }
 
-/* ---------------------------------------------------------------- geniş ekran (tablet / masaüstü önizleme) */
+/* ---------------------------------------------------------------- wide screen (tablet / desktop preview) */
 @media (min-width: 700px) {
   :root { --gutter: max(20px, calc((100vw - 640px) / 2)); }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -844,11 +844,11 @@ body.ambience {
   .splash { opacity: 0; }
 }
 
-/* ---------------------------------------------------------------- strateji ekranı renk hiyerarşisi
-   Kapak ve 01–03 adımları koyu mor zeminde beyaz / açık gri metinle sakin kalır;
-   tüm göz alıcı vurgu en alttaki "04 Dene" ritüel alanında toplanır: lime #BEF264 zemin,
-   koyu #141C07 metin, içinde koyu mor #1E1633 yüzeyler ve lime vurgular.
-   Kaset modunda da aynı (değişkenler en yakın öğede tanımlandığı için body.ambience'ı ezer). */
+/* ---------------------------------------------------------------- strategy screen colour hierarchy
+   The cover and steps 01–03 stay calm: white / light grey text on dark violet;
+   every eye-catching accent gathers in the "04 Try" ritual at the bottom: a lime #BEF264 background,
+   dark #141C07 text, dark violet #1E1633 surfaces inside it and lime accents.
+   The same with the tape in (the variables are set on the nearest element, so they beat body.ambience). */
 .reader-hero .summary { color: #cbd5e1; }
 .reader-hero .person { color: #cbd5e1; }
 
@@ -868,15 +868,15 @@ body.ambience {
 .reader .flow-try .flow-label span { background: #141c07; color: #bef264; }
 .reader .flow-try .prose { color: #141c07; }
 
-/* Lime zemin üzerindeki koyu yüzeyler: odak, Rahatsız Etme, yağmur sesi, takvim */
+/* Dark surfaces on the lime background: focus, Do Not Disturb, rain sound, calendar */
 .reader .flow-try .try-option { --try-ink: var(--lime); --try-border: #ffffff1f; background: #1e1633; border-color: #1e1633; color: #fff; }
 .reader .flow-try .try-status small { color: #141c07; opacity: .75; }
 
-/* Çalışma kartı: dış kutu yok, kartlar doğrudan lime zeminde koyu mor */
+/* Worksheet cards: no outer box, the cards sit dark violet straight on the lime */
 .reader .flow-try .try-reflect { --try-ink: #141c07; background: none; border: 0; padding: 0; color: #141c07; }
 .reader .flow-try .ws-card { --try-ink: var(--lime); background: #1e1633; border-color: #3a2d5c; color: #fff; }
 .reader .flow-try .worksheet-clear { border-color: #141c0766; }
-/* Yazma alanı: koyu mor kartın içinde net beyaz kutu, odakta lime çerçeve */
+/* Writing area: a crisp white box inside the dark violet card, a lime frame on focus */
 .reader .flow-try .ws-card .note {
   background: #fff; color: #141c07; border: 2px solid #d9d3ea;
   transition: border-color .15s ease, box-shadow .15s ease;
@@ -886,15 +886,15 @@ body.ambience {
 .reader .flow-try .done-toggle { color: #141c07; }
 .reader .flow-try .worksheet-clear:disabled { opacity: .6; }
 
-/* Adım başlıkları (Keşfet, Anla, Kendine Uyarla): koyu kart üzerinde lime; "Dene" ise lime zeminde koyu.
-   Numaralar kaldırıldı, etiket yalnızca adım adı. */
+/* Step headings (Discover, Understand, Adapt): lime on a dark card; "Try" is dark on lime.
+   The numbers are gone; the label is only the step's name. */
 .reader .flow-card:not(.flow-try) h2,
 .reader .flow-card:not(.flow-try) .flow-label { color: #bef264; }
 .flow-label { letter-spacing: .12em; }
 
-/* ---------------------------------------------------------------- Özgün içerik kapakları
-   Kaset & editoryal dergi: kişinin rengiyle derin, katmanlı gradyan; silik büyük tırnak ve
-   analog bant çizgileri; sol üstte "Özgün Söyleşi" rozeti; altta ad ve unvan. */
+/* ---------------------------------------------------------------- original story covers
+   Cassette & editorial magazine: a deep, layered gradient in the person's colour; a faint big quote mark and
+   analog tape lines; an "Original Interview" badge top left; the name and role at the bottom. */
 .story .story-art.story-cover {
   color: #fff;
   background:
@@ -904,7 +904,7 @@ body.ambience {
     linear-gradient(155deg, var(--accent-deep) 0%, #140c24 92%);
 }
 .story .story-cover .story-lines { opacity: .09; }
-.story-cover::after { /* kaset etiketi gibi ince iki çizgi */
+.story-cover::after { /* two thin lines, like a tape label */
   content: ""; position: absolute; left: 14px; right: 14px; top: 44px; height: 5px;
   border-top: 1px solid #ffffff2e; border-bottom: 1px solid #ffffff1a; pointer-events: none;
 }
@@ -931,7 +931,7 @@ body.ambience {
 .story-row .story-cover::after { display: none; }
 .story-row .story-quote { right: auto; left: 50%; top: 50%; transform: translate(-50%, -30%); font-size: 5.5rem; opacity: .35; }
 
-/* Ses oynatıcısı (yağmur, ateş): lime "Dene" zemininde koyu #141C07, yüksek kontrast. */
+/* Sound player (rain, fire): dark #141C07 on the lime "Try" background, high contrast. */
 .reader .flow-try .try-ambient {
   --try-ink: #141c07;
   background: #ffffff38; border: 2px solid #141c07; color: #141c07;
@@ -947,14 +947,14 @@ body.ambience {
 .reader .flow-try .try-ambient[data-playing="true"] .ambient-wave i { background: #bef264; }
 .reader .flow-try .try-ambient[data-playing="true"] .ambient-volume input { accent-color: #bef264; }
 
-/* "Tam Ekran Odak Noktasını Aç": lime Dene zemininde koyu çerçeve ve metin */
+/* "Open the Full-Screen Focal Point": a dark frame and text on the lime Try background */
 .reader .flow-try .try-option.try-gaze { background: #ffffff38; border: 2px solid #141c07; color: #141c07; }
 .reader .flow-try .try-gaze .try-focus-play { background: #141c07; color: #bef264; }
 .reader .flow-try .try-gaze small { color: #141c07; opacity: .8; }
 
-/* ---------------------------------------------------------------- tam ekran odak noktası
-   Her şeyin üstünde durgun göl fotoğrafı; ağaç ve sabit nokta tam ortada. Yazı yok: küçük bir
-   geri sayım ve kapatma çarpısı. */
+/* ---------------------------------------------------------------- full-screen focal point
+   A still lake photo over everything; the tree and the fixed point exactly in the centre. No text: a small
+   countdown and a close ×. */
 body.gaze-open { overflow: hidden; }
 .gaze {
   position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden;
@@ -976,11 +976,11 @@ body.gaze-open { overflow: hidden; }
 }
 .gaze-exit:focus-visible { outline: 2px solid #ffffffb3; color: #fff; }
 
-/* ---------------------------------------------------------------- hareket kaseti ("move")
-   Dene alanında lime zeminde koyu çerçeveli tek bir düğme (yanında sabit küçük silüet);
-   basınca tam ekran kaset sahnesi açılır (views/move.js): satır içi SVG silüet ~3 sn'lik
-   döngüyle squat yapar, çevresinde lime nabız halkası atar, altında geri sayım.
-   Yalnızca transform / opacity (GPU katmanı); azaltılmış harekette figür ayakta sabit durur. */
+/* ---------------------------------------------------------------- movement tape ("move")
+   In the Try area, one dark-framed button on lime (a small still silhouette beside it);
+   a press opens the full-screen tape scene (views/move.js): an inline SVG silhouette squats in a
+   ~3 s loop, a lime pulse ring beats around it, a countdown below.
+   Transform / opacity only (a GPU layer); with reduced motion the figure stands still. */
 .reader .flow-try .try-option.try-move-open { background: #ffffff38; border: 2px solid #141c07; color: #141c07; }
 .reader .flow-try .try-move-open .try-focus-play { background: #141c07; color: #bef264; }
 .reader .flow-try .try-move-open small { color: #141c07; opacity: .8; }
@@ -1011,7 +1011,7 @@ body.gaze-open { overflow: hidden; }
 .move-arm { animation-name: move-arm; }
 .move-ring { animation-name: move-pulse; animation-timing-function: ease-out; }
 .move-ring-late { animation-delay: 1.5s; }
-/* Ayakta (0%, 100%) → aşağıda kısa bekleme (45–55%): diz öne, kalça geri, gövde öne eğik, kollar ileri. */
+/* Standing (0%, 100%) → a short hold at the bottom (45–55%): knees forward, hips back, torso leaning forward, arms out. */
 @keyframes move-shin  { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(30deg); } }
 @keyframes move-thigh { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(-108deg); } }
 @keyframes move-torso { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: rotate(110deg); } }
@@ -1021,11 +1021,11 @@ body.gaze-open { overflow: hidden; }
   .move-shin, .move-thigh, .move-torso, .move-arm, .move-ring { animation: none !important; will-change: auto; }
 }
 
-/* ---------------------------------------------------------------- ritim egzersizi ("tactile-beat")
-   Tam ekran dokunma sahnesi (views/beat.js): saat kadranı (her saniyeye bir çizgi), içinde dokunma
-   alanı; altında her sesin iz bıraktığı bant. Yakalanan ses lime, kaçan kısa ve turuncu.
-   Ses çalınca ekranda hiçbir şey oynamaz; hareket yalnızca dokunuşa yanıttır.
-   Yalnızca transform / opacity ile oynar. */
+/* ---------------------------------------------------------------- rhythm exercise ("tactile-beat")
+   A full-screen tapping scene (views/beat.js): a clock dial (one tick per second) with the tap area
+   inside; below it, a tape where every sound leaves a mark. A caught sound is lime, a missed one short and orange.
+   Nothing moves on screen when a sound plays; movement only answers a tap.
+   Transform / opacity only. */
 .reader .flow-try .try-option.try-beat { background: #bef264; border: 2px solid #141c07; color: #141c07; }
 .reader .flow-try .try-beat .try-focus-play { background: #141c07; color: #bef264; }
 .reader .flow-try .try-beat small { color: #141c07; opacity: .8; }
@@ -1045,7 +1045,7 @@ body.gaze-open { overflow: hidden; }
 .beat-face { position: relative; flex: none; display: grid; place-items: center; width: min(330px, 84vw, 46vh); aspect-ratio: 1; }
 .beat-stage .beat-face { margin-top: auto; }
 .beat-dial { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
-.beat-dial line { stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .2; transition: opacity 4s linear, stroke 4s linear; } /* yavaş dolar: saniye saniye yanıp "bas" işareti gibi durmasın */
+.beat-dial line { stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .2; transition: opacity 4s linear, stroke 4s linear; } /* fills slowly, so it doesn't flash second by second like a "tap now" cue */
 .beat-dial line.on { stroke: #bef264; opacity: 1; }
 .beat-pad-wrap { position: relative; display: grid; width: 70%; aspect-ratio: 1; }
 .beat-pad-wrap > * { grid-area: 1 / 1; border-radius: 50%; }
@@ -1069,7 +1069,7 @@ body.gaze-open { overflow: hidden; }
 
 .beat-tape { width: 100%; }
 .beat-tape-line { position: relative; height: 34px; margin-inline: 3px; border-bottom: 1px solid #ffffff2e; }
-.beat-tape-line::after { content: ""; position: absolute; left: 32.2%; bottom: -5px; height: 10px; border-left: 1px solid #ffffff73; } /* 14,5. saniye: ritim değişiyor */
+.beat-tape-line::after { content: ""; position: absolute; left: 32.2%; bottom: -5px; height: 10px; border-left: 1px solid #ffffff73; } /* second 14.5: the rhythm changes */
 .beat-mark { position: absolute; bottom: 4px; width: 3px; height: 26px; margin-left: -1.5px; border-radius: 2px; opacity: 0; transform: scaleY(.22); transform-origin: bottom; transition: transform .18s ease-out; }
 .beat-mark.is-hit { background: #bef264; opacity: 1; transform: none; }
 .beat-mark.is-miss { background: #fdba74; opacity: .75; transform: scaleY(.22); }
@@ -1101,10 +1101,10 @@ body.gaze-open { overflow: hidden; }
   .beat-panel { gap: 16px; }
 }
 
-/* ---------------------------------------------------------------- renkli çalışma kartı destesi
-   Lime Dene zemininde: önde radyal derin mor kart, üstte stratejinin imza rengiyle başlayan
-   4px şerit, sağ üstte lime "1 / 3" rozeti. Arkada mor (#4C1D95) ve turkuaz (#0E7490)
-   kenarlı katmanlar görünür. Uçan kart ön yüzünü korur (kurallar katmanlardan sonra gelir). */
+/* ---------------------------------------------------------------- the coloured worksheet deck
+   On the lime Try background: a radial deep violet card in front, a 4px strip on top starting in the
+   strategy's signature colour, a lime "1 / 3" badge top right. Behind it, layers with violet (#4C1D95) and
+   teal (#0E7490) edges show. The flying card keeps its front (these rules come after the layers). */
 .reader .flow-try .ws-stack { padding-bottom: 24px; }
 .reader .flow-try .ws-card {
   --ws-stripe: linear-gradient(90deg, var(--accent-c, #8b5cf6) 0%, #06b6d4 55%, #8b5cf6 100%);
@@ -1149,9 +1149,9 @@ body.gaze-open { overflow: hidden; }
 .ws-hint-arrow { display: inline-block; animation: ws-nudge 1.8s ease-in-out infinite; }
 @keyframes ws-nudge { 0%, 60%, 100% { transform: translateX(0); } 30% { transform: translateX(-5px); } }
 
-/* ---------------------------------------------------------------- takvim kartı ("calendar")
-   360–430px'te taşmaz: kart ve alan min-width 0; iOS WebKit'in datetime-local alanına
-   dayattığı içsel genişlik appearance:none ile kaldırılır. Düğmeler sığmazsa alt satıra iner. */
+/* ---------------------------------------------------------------- calendar card ("calendar")
+   No overflow at 360–430px: the card and the field have min-width 0; the intrinsic width iOS WebKit
+   forces on the datetime-local field is removed with appearance:none. Buttons wrap if they don't fit. */
 .try-calendar { min-width: 0; max-width: 100%; overflow: hidden; }
 .try-calendar > * { min-width: 0; max-width: 100%; }
 .try-calendar .field { grid-template-columns: minmax(0, 1fr); }
@@ -1167,15 +1167,15 @@ body.gaze-open { overflow: hidden; }
   color: var(--try-ink); font-weight: 700; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px;
 }
 .calendar-status { margin-top: 4px; }
-/* Koyu takvim kartının içindeki onay: lime başlık, açık gri yönlendirme (lime zemindeki durum satırı kuralını ezer). */
+/* The confirmation inside the dark calendar card: a lime title, light grey guidance (beats the status-line rule for the lime background). */
 .reader .flow-try .try-calendar .try-status { color: #fff; }
 .reader .flow-try .try-calendar .try-status strong { color: #bef264; }
 .reader .flow-try .try-calendar .try-status small { color: #cbd5e1; opacity: 1; }
-/* Kaset modunda seçili kategori de lime olduğundan rastgele düğmesi mercana döner. */
+/* With the tape in, the selected category is lime too, so the random button turns coral. */
 /* Tape in: the random chip turns violet with a lime ring and icon (the selected topic is the lime one). */
 .ambience .chip.chip-random { background: #2a2050; border-color: #bef26480; color: var(--lime); box-shadow: 0 6px 14px -8px #00000099; }
 
-/* ---------------------------------------------------------------- alttan açılan kart ("Uygulamadan çıktın", focus-shield.js) */
+/* ---------------------------------------------------------------- bottom sheet card ("You left the app", focus-shield.js) */
 .guide { position: fixed; inset: 0; z-index: 60; display: grid; align-items: end; justify-items: center; }
 .guide-backdrop { position: absolute; inset: 0; background: #0b0716a6; animation: fade-in .18s ease-out both; }
 .guide-card {
@@ -1194,8 +1194,8 @@ body.gaze-open { overflow: hidden; }
 .guide-ok { width: 100%; background: var(--lime); color: var(--lime-ink); }
 .guide-more { min-height: 44px; display: inline-flex; align-items: center; color: #d9f99d; font-size: .88rem; font-weight: 600; text-underline-offset: 3px; }
 
-/* ---------------------------------------------------------------- marka satırı: slogan + bilgi ikonu
-   Slogan "MODA GİR"in hemen altında, küçük ve düşük kontrastlı; 360px'te tek satır, taşmaz. */
+/* ---------------------------------------------------------------- brand row: tagline + info icon
+   The tagline sits right under the "MODA GİR" wordmark, small and low-contrast; one line at 360px, no overflow. */
 .home-brand { justify-content: space-between; gap: 8px; }
 .home-brand .brand { min-width: 0; }
 .brand-text { display: grid; min-width: 0; line-height: 1.15; }
@@ -1207,12 +1207,12 @@ body.gaze-open { overflow: hidden; }
 .home-info .icon { width: 22px; height: 22px; }
 .home-info:active { transform: scale(.94); }
 
-/* Alt bilgi bağlantıları */
+/* Footer links */
 .privacy-more { display: inline-flex; align-items: center; min-height: 44px; color: var(--purple-ink); font-weight: 700; font-size: .88rem; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 4px; }
 .foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .86rem; font-weight: 600; text-underline-offset: 3px; }
 
-/* ---------------------------------------------------------------- Hakkında & Destek */
+/* ---------------------------------------------------------------- About & Support */
 .about { gap: 22px; }
 .about-head { display: grid; gap: 10px; }
 .about-head .brand { color: var(--ink); }
@@ -1232,7 +1232,7 @@ body.gaze-open { overflow: hidden; }
 .policy-item p { color: var(--muted); font-size: .95rem; line-height: 1.55; }
 .about-version { color: var(--muted); font-size: .82rem; text-align: center; }
 
-/* ---------------------------------------------------------------- geri bildirim formu */
+/* ---------------------------------------------------------------- feedback form */
 .fb-form { display: grid; gap: 16px; }
 .fb-types { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
 .fb-types legend { width: 100%; margin-bottom: 8px; font-weight: 700; }
@@ -1262,12 +1262,12 @@ body.gaze-open { overflow: hidden; }
 .fb-done h2 { font-size: 1.5rem; outline: none; }
 .fb-done-actions { display: grid; gap: 10px; width: 100%; }
 
-/* Tam ekran katmanlar arkadaki sayfayı kaydırmasın (iOS lastik bant etkisi dahil). */
+/* Full-screen layers must not scroll the page behind them (including iOS rubber-banding). */
 .gaze, .guide-backdrop { touch-action: none; overscroll-behavior: contain; }
 
-/* ---------------------------------------------------------------- Web vitrini: "Uygulamada Dene" kartı
-   Tarayıcıda 04 Dene araçlarının yerini alır (web-funnel.js). Koyu mor kaset gövdesi, lime etiket
-   ve dönen makaralar; lime "Dene" zemininde de, ana ekranın koyu zemininde de okunur. */
+/* ---------------------------------------------------------------- web showcase: the "Try it in the app" card
+   In a browser it replaces the 04 Try tools (web-funnel.js). A dark violet cassette shell, a lime label
+   and turning reels; readable both on the lime "Try" background and on the dark home background. */
 .app-try {
   display: grid; gap: 12px; margin-top: 16px; padding: 18px 18px 16px;
   border-radius: 22px; background: #1e1633; border: 1px solid #ffffff1f; color: #f4f2fb;
@@ -1304,8 +1304,8 @@ body.gaze-open { overflow: hidden; }
 .screen.app-only { display: grid; align-content: start; gap: 16px; }
 .screen.app-only .app-try { margin-top: 0; }
 
-/* İlk açılış kartı: sayaçlardan farkı ve neden uygulama kilitlemediğimiz. Uzun içerikte kart
-   yukarıdan başlar ve kaydırılır (ortalamada üst kısım kesilmesin diye auto margin). */
+/* First-launch card: how it differs from timers and why we don't lock apps. With long content the card
+   starts at the top and scrolls (auto margin, so centring never cuts off the top). */
 .welcome { align-items: start; }
 .welcome-card { margin-block: auto; }
 .compare { display: grid; gap: 8px; margin: 0; }
@@ -1316,7 +1316,7 @@ body.gaze-open { overflow: hidden; }
 .compare-row.is-us dt { color: var(--lime); }
 .welcome-card .welcome-note { font-size: .88rem; line-height: 1.5; color: #bfb6e6; }
 
-/* ---------------------------------------------------------------- "Köşeni seç" (views/corner.js): four photos fill the screen */
+/* ---------------------------------------------------------------- "Choose your corner" (views/corner.js): four photos fill the screen */
 .corner {
   flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; background: #0b0910; color: #fff;
   padding: calc(var(--safe-top) + 8px) calc(var(--safe-right) + 10px) calc(var(--safe-bottom) + 10px) calc(var(--safe-left) + 10px);
@@ -1335,9 +1335,9 @@ body.gaze-open { overflow: hidden; }
 .corner-tile::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, #08060fcc); }
 .corner-tile span { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 13px; text-align: left; font: 700 1.1rem/1.2 var(--display); }
 
-/* ---------------------------------------------------------------- Kaset Kilit Modu (focus-shield.js)
-   Siyah zemin, üstte kaset, altında yedi parçalı rakamlar; yazı yok. Yan çevrilebilir. Seçili bir
-   köşe varsa fotoğrafı kısık ışıkta arkada durur. Yalnızca makaralar yavaşça döner (transform). */
+/* ---------------------------------------------------------------- Tape Lock Mode (focus-shield.js)
+   A black background, the cassette on top, seven-segment digits below; no text. Can be turned sideways.
+   With a corner chosen, its photo sits dimmed behind. Only the reels turn, slowly (transform). */
 .shield {
   position: fixed; inset: 0; z-index: 80; overflow: hidden; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 16px;
   padding: calc(var(--safe-top) + 24px) var(--pad-r) calc(var(--safe-bottom) + 24px) var(--pad-l);
@@ -1407,22 +1407,22 @@ body.gaze-open { overflow: hidden; }
   .shield, .shield-face, .shield-confirm { animation: none; }
 }
 
-/* "Uygulamadan çıktın" kartı (.guide), ortalanmış metinle. */
+/* The "You left the app" card (.guide), with centred text. */
 .away-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #bef2642e; color: var(--lime); }
 .away-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .away-text { margin: 0; text-align: center; font-size: .98rem; line-height: 1.5; color: #d9d3f7; }
 .away-lock { padding: 0; border: 0; background: none; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; }
 
-/* Evet / hayır sorusu (ask.js) */
+/* Yes / no question (ask.js) */
 .ask .guide-card h2 { margin-bottom: 4px; text-align: center; text-wrap: balance; }
 .ask .button { width: 100%; }
 .ask .primary { background: var(--lime); color: var(--lime-ink); }
 .ask .ghost { color: #fff; border-color: #ffffff55; }
 
-/* Odak ekranı: Kilit düğmesi */
+/* Focus screen: the Lock button */
 .focus-lock { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 
-/* Ses oynatıcısı: dört ses arasında seçim ve kilit modu */
+/* Sound player: a choice of four sounds and lock mode */
 .sound-picker { display: flex; flex-wrap: wrap; gap: 8px; }
 .sound-chip {
   min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
@@ -1435,13 +1435,13 @@ body.gaze-open { overflow: hidden; }
   background: none; color: inherit; font: 700 .88rem var(--sans); text-align: left; cursor: pointer;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
 }
-/* Lime "Dene" zemininde oynatıcı iki renk düzeni kullanır (durdu: koyu mürekkep, çalıyor: koyu zemin). */
+/* On the lime "Try" background the player has two colour schemes (stopped: dark ink, playing: dark background). */
 .reader .flow-try .try-ambient .sound-chip { border-color: #141c0759; color: #141c07; }
 .reader .flow-try .try-ambient .sound-chip[aria-checked="true"] { background: #141c07; border-color: #141c07; color: #bef264; }
 .reader .flow-try .try-ambient[data-playing="true"] .sound-chip { border-color: #bef26459; color: #bef264; }
 .reader .flow-try .try-ambient[data-playing="true"] .sound-chip[aria-checked="true"] { background: #bef264; border-color: #bef264; color: #141c07; }
 
-/* Hatırlatıcı & Kestirmeler */
+/* Reminders & Shortcuts */
 .reminder-time input { max-width: 170px; }
 .setup-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: .92rem; color: var(--purple-ink); }
 .siri-card code { padding: 1px 6px; border-radius: 6px; background: #22214a14; font: 600 .9em ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -1601,7 +1601,7 @@ body.gaze-open { overflow: hidden; }
   }
 }
 
-/* ================================================================ Özgün İçerikler: editoryal dergi
+/* ================================================================ Originals: editorial magazine
    Palette unchanged (--tape-bg violet, --lime accent, --paper sheets; each person's --accent-c).
    No backdrop-filter, only light shadows; covers are one inline SVG (art.js storyScene). */
 
@@ -1741,7 +1741,7 @@ body:not(.ambience) .pull-quote { border-left-color: var(--accent-c, var(--purpl
 .ambience .paper-sheet .section-no { color: var(--lime); }
 
 
-/* ================================================================ Kapak fotoğrafları, hap geri butonu
+/* ================================================================ Cover photos, the pill back button
    Story covers are real photos (app/assets/kapaklar/), full-bleed, lightly tinted with the
    person's colour; a dark editorial gradient keeps the white title and badges legible on any photo.
    Without a photo the colour gradient and the typographic texture (art.js storyScene) remain. */
@@ -1786,7 +1786,7 @@ body.ambience .detail-bar .nav-back .nav-back-chevron { color: var(--lime); }
 .screen, .reader-scroll, [data-scroll] { scrollbar-width: none; -ms-overflow-style: none; }
 .screen::-webkit-scrollbar, .reader-scroll::-webkit-scrollbar, [data-scroll]::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
-/* ================================================================ Ana ekran, editoryal dil
+/* ================================================================ Home, editorial style
    The founder's picks are small photo showcases (same anatomy as Originals' lead card); the
    Originals door shows the lead story's photo under a violet wash; the foot is an inset list. */
 .read-spot { min-height: 300px; padding: 14px 16px 18px; border-radius: 24px; gap: 14px; }
@@ -1829,11 +1829,11 @@ a.inset-row:active, .inset-row > summary:active { background: var(--lavender); }
 .read-spot .read-lead-top { flex-wrap: nowrap; gap: 6px; }
 .read-spot .read-badge { flex: none; white-space: nowrap; }
 
-/* ================================================================ Stratejiler, editoryal dil
+/* ================================================================ Strategies, editorial style
    List: colour-dot topic chips, covers in the strategy's colour over deep violet with tape rules and a
    large faint number, roomy card bodies, grid or compact list. Reader: a layered opening (category,
    number, big title, signature line), the steps on a paper sheet rising over it, key points with a
-   bar in the strategy's colour, and a clear lift into the lime "04 Dene". No backdrop-filter. */
+   bar in the strategy's colour, and a clear lift into the lime "04 Try". No backdrop-filter. */
 
 /* --- topic chips --- */
 .chip { min-height: 42px; padding: 8px 16px 8px 14px; gap: 8px; font-weight: 700; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
@@ -1915,7 +1915,7 @@ a.inset-row:active, .inset-row > summary:active { background: var(--lavender); }
 .key-point strong { font: 700 1.04rem/1.35 var(--display); letter-spacing: -.01em; color: #fff; }
 .flow-sheet .pull-quote { background: #ffffff0d; color: #fff; border-left-color: var(--accent-c, var(--lime)); box-shadow: none; }
 
-/* --- reader: the lift into "04 Dene" --- */
+/* --- reader: the lift into "04 Try" --- */
 .reader .flow-sheet .flow-try {
   position: relative; margin-top: 26px;
   box-shadow: 0 -16px 34px -22px rgba(190, 242, 100, .85), 0 0 0 4px rgba(190, 242, 100, .14);
@@ -1938,7 +1938,7 @@ a.inset-row:active, .inset-row > summary:active { background: var(--lavender); }
   .grid.is-line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ================================================================ Strateji fotoğrafları
+/* ================================================================ Strategy photos
    Cards, the reader's opening and "next" use the strategy's own photo (app/assets/stratejiler/),
    full-bleed. Only a dark violet wash sits on it, for the white number, badges and title; no colour
    gradient or vector art on top, so the photo keeps its own texture. */
@@ -1972,32 +1972,32 @@ a.inset-row:active, .inset-row > summary:active { background: var(--lavender); }
 .door-strategies.has-photo .door-icon { background: #ffffff1c; color: var(--lime); }
 .door-strategies.has-photo .door-meta { color: var(--lime); }
 
-/* ================================================================ Acil Durum
+/* ================================================================ Emergency ("Acil Durum")
    Home: a red siren key beside the title, the only red thing on the screen. One tap starts counting up.
    Its lock (focus-shield.js) starts with every bar lit for a moment; bars light up fast and fade out a little slower. */
 .station-top .hero-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .hero-name { display: grid; gap: 4px; min-width: 0; }
-.station-top .hero-name:has(+ .acil-button) .large-title { font-size: clamp(34px, 10vw, 46px); white-space: nowrap; }
-.acil-button {
+.station-top .hero-name:has(+ .emergency-button) .large-title { font-size: clamp(34px, 10vw, 46px); white-space: nowrap; }
+.emergency-button {
   display: flex; align-items: center; gap: 8px; flex: none; min-height: 60px; padding: 8px 14px 8px 10px;
   border: 0; border-radius: 20px; background: #ff5a3c; color: #240803; text-align: left; cursor: pointer;
   box-shadow: inset 0 -4px 0 #c93a20, 0 12px 22px -12px rgba(0, 0, 0, .7); transition: transform .12s ease-out, box-shadow .12s ease-out;
 }
-.acil-button:active { transform: translateY(2px); box-shadow: inset 0 -1px 0 #c93a20, 0 6px 12px -8px rgba(0, 0, 0, .7); }
-.acil-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.acil-siren { width: 30px; height: 30px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.acil-siren .is-solid { fill: currentColor; }
-.acil-text { display: grid; gap: 1px; white-space: nowrap; }
-.acil-text strong { font: 800 1.05rem/1.2 var(--display); letter-spacing: -.02em; }
-.acil-text small { font-size: .82rem; font-weight: 700; line-height: 1.25; }
-@media (max-width: 359px) { .acil-button { padding: 8px 12px; } .acil-siren { display: none; } }
+.emergency-button:active { transform: translateY(2px); box-shadow: inset 0 -1px 0 #c93a20, 0 6px 12px -8px rgba(0, 0, 0, .7); }
+.emergency-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.emergency-siren { width: 30px; height: 30px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.emergency-siren .is-solid { fill: currentColor; }
+.emergency-text { display: grid; gap: 1px; white-space: nowrap; }
+.emergency-text strong { font: 800 1.05rem/1.2 var(--display); letter-spacing: -.02em; }
+.emergency-text small { font-size: .82rem; font-weight: 700; line-height: 1.25; }
+@media (max-width: 359px) { .emergency-button { padding: 8px 12px; } .emergency-siren { display: none; } }
 
-.acil-under { min-height: 100%; background: #000; }
+.emergency-under { min-height: 100%; background: #000; }
 .segments { display: block; width: 100%; height: auto; overflow: visible; fill: #fff; stroke: none; transition: opacity .25s ease-out; }
 .segments path { opacity: 0; transition: opacity .22s ease-in; }
 .segments path.is-on { opacity: 1; transition: opacity .06s linear; }
-.shield.is-testing .segments { animation: acil-power .65s linear both; }
-@keyframes acil-power { 0%, 18% { opacity: 0; } 24% { opacity: .75; } 30% { opacity: .25; } 38%, 100% { opacity: 1; } }
+.shield.is-testing .segments { animation: emergency-power .65s linear both; }
+@keyframes emergency-power { 0%, 18% { opacity: 0; } 24% { opacity: .75; } 30% { opacity: .25; } 38%, 100% { opacity: 1; } }
 .shield.is-holding .segments { opacity: .35; transition: opacity 2.5s linear; } /* held: the digits run out of power */
 .shield.is-confirming .segments { opacity: .16; }
 
@@ -2015,7 +2015,7 @@ a.inset-row:active, .inset-row > summary:active { background: var(--lavender); }
   .segments, .segments path, .segments path.is-on { transition: none; }
 }
 
-/* After a session: the 9:16 share card itself (share-card.js), one line, "Paylaş" and two quiet links. */
+/* After a session: the 9:16 share card itself (share-card.js), one line, "Share" and two quiet links. */
 .focus-screen.focus-done {
   position: relative; gap: 14px; justify-content: flex-end; background: #16141d;
   padding-top: calc(var(--safe-top) + 16px); padding-bottom: calc(var(--safe-bottom) + 12px);
@@ -2040,7 +2040,7 @@ a.inset-row:active, .inset-row > summary:active { background: var(--lavender); }
   .hero-question { font-size: 19px; }
 }
 
-/* ---------------------------------------------------------------- "Yeni strateji eklenince haber verelim mi?" (views/strategies.js) */
+/* ---------------------------------------------------------------- "Should we tell you when a new strategy is added?" (views/strategies.js) */
 .news-ask { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 4px 10px 14px; border-radius: 16px; background: var(--surface, #fff); border: 1px solid var(--line); }
 .news-ask p { flex: 1; min-width: 0; margin: 0; font-size: .95rem; font-weight: 600; line-height: 1.35; }
 .news-ask .button { flex: none; min-height: 44px; padding-inline: 16px; }

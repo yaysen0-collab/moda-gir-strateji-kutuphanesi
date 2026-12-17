@@ -1,7 +1,7 @@
 // The seven-segment digits of the app's clocks ("24:59", "00:04:09"): slightly slanted, white on black.
 // One set of shapes for two uses: live SVG digits (the lock screen) and canvas (the share card).
-// No imports: web-icerik-aktar.py copies this file and card-art.js to the website's focus timer
-// (assets/js/odak/), so the two never drift apart.
+// No imports: build-web-pages.py copies this file and card-art.js to the website's focus timer
+// (assets/js/focus/), so the two never drift apart.
 
 // One digit cell, before the slant. T: bar thickness, G: the gap between bars.
 const W = 70, H = 114, T = 16, G = 1.8;

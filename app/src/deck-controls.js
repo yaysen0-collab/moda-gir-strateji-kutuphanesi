@@ -1,5 +1,5 @@
 // The deck's moving parts: five keys that press, two knobs that turn and the two VU meters that follow them.
-// Shared by the app (cassette.js) and the website (assets/js/site.js; copied by web-icerik-aktar.py with
+// Shared by the app (cassette.js) and the website (assets/js/site.js; copied by build-web-pages.py with
 // styles/deck-controls.css), so nothing app-only may be imported here.
 // The photo (deck.webp / kaset-deck-bos.jpg) has its needles and knob marks removed; they are drawn here, in the
 // photo's own coordinates (1536×1024). The deck element carries data-deck and data-state="open|loaded|playing".

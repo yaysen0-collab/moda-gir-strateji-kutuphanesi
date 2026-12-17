@@ -8,7 +8,7 @@ import { accentStyle, categoryColor, cover, coverMedia, icon, themeOf } from "./
 export function progressDots(progress) {
   const reached = progress?.done ? 4 : progress?.step ?? 0;
   if (!reached) return "";
-  return html`<span class="dots" role="img" aria-label="${progress?.done ? t("Denendi") : t("4 adımdan {n}. adımda", { n: reached })}">
+  return html`<span class="dots" role="img" aria-label="${progress?.done ? t("Tried") : t("Step {n} of 4", { n: reached })}">
     ${STEPS.map((_, i) => html`<i class="${i < reached ? "on" : ""}"></i>`)}
   </span>`;
 }
@@ -37,17 +37,17 @@ export function strategyTile(item, state, variant = "grid") {
         ${categoryBadge(item.category)}
         <strong class="tile-title">${item.title}</strong>
         <span class="tile-foot">
-          <span class="tile-meta">${minutes ? html`${icon("play", "meta-icon")} ${t("{n} dk odak", { n: minutes })}` : t("{n} dk okuma", { n: item.minutes })}</span>
+          <span class="tile-meta">${minutes ? html`${icon("play", "meta-icon")} ${t("{n} min focus", { n: minutes })}` : t("{n} min read", { n: item.minutes })}</span>
           ${progressDots(state.progress[item.id])}
         </span>
       </span>
     </a>`;
 }
 
-const minutesBadge = item => html`<span class="read-badge">${icon("clock", "read-badge-icon")}${t("{n} dk okuma", { n: item.minutes })}</span>`;
+const minutesBadge = item => html`<span class="read-badge">${icon("clock", "read-badge-icon")}${t("{n} min read", { n: item.minutes })}</span>`;
 
 /**
- * Original-content cards for the "Özgün İçerikler" list, editorial-magazine style:
+ * Original-content cards for the "Originals" list, editorial-magazine style:
  *   "lead" — the showcase: the whole card is the person's illustrated cover, big title on it.
  *   "line" — a compact magazine row: a square cover on the left; person, title and time.
  *   "tile" — a large-cover card for the two-column grid.
@@ -74,7 +74,7 @@ export function readCard(item, variant = "line") {
       <span class="read-body">
         ${item.person ? html`<span class="read-byline">${item.person}</span>` : ""}
         <strong class="tile-title">${item.title}</strong>
-        <span class="read-meta">${t("{n} dk okuma", { n: item.minutes })}</span>
+        <span class="read-meta">${t("{n} min read", { n: item.minutes })}</span>
       </span>
     </a>`;
 }

@@ -1,5 +1,5 @@
-/* Kaset çaların hareketli parçaları (deck-controls.js): basılan tuşlar, dönen düğmeler, oynayan ibreler.
-   Uygulama ve site ortak kullanır; sitedeki kopyayı (assets/css/kaset-tuslari.css) web-icerik-aktar.py yazar. */
+/* The cassette deck's moving parts (deck-controls.js): keys that press, knobs that turn, needles that move.
+   Shared by the app and the site; build-web-pages.py writes the site's copy (assets/css/deck-controls.css). */
 .deck-art { position: absolute; inset: 0; background-image: inherit; background-size: 0 0; pointer-events: none; }
 [data-deck] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .deck-dials { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; overflow: visible; fill: none; }

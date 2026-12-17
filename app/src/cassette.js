@@ -11,10 +11,10 @@ import { musicTransport, syncMusic, toggleSound } from "./music.js";
 import { getState, setSetting } from "./store.js";
 import { haptic } from "./device.js";
 
-export const MUTE_WORDS = { mute: t("Sesi kapat"), unmute: t("Sesi aç") };
+export const MUTE_WORDS = { mute: t("Mute"), unmute: t("Unmute") };
 
 /** `controls`: the keys and knobs can be used (home and strategy screens); without it the deck is a picture. */
-export function deck({ state = "loaded", label = t("Kaset çalar"), controls = false } = {}) {
+export function deck({ state = "loaded", label = t("Tape deck"), controls = false } = {}) {
   return html`
     <div class="deck" data-deck data-state="${state}" role="${controls ? "group" : "img"}" aria-label="${label}">
       ${raw(deckArt())}
@@ -26,7 +26,7 @@ export function deck({ state = "loaded", label = t("Kaset çalar"), controls = f
       <span class="deck-trim"></span>
       <span class="deck-lid"></span>
       <span class="deck-led"></span>
-      ${controls ? raw(deckHits({ back: t("Başa sar"), stop: t("Durdur"), play: t("Çal"), forward: t("İleri sar"), pause: t("Duraklat"), left: t("Sol ses seviyesi"), right: t("Sağ ses seviyesi") }) + muteButton(MUTE_WORDS, getState().settings.sound === false)) : ""}
+      ${controls ? raw(deckHits({ back: t("Rewind"), stop: t("Stop"), play: t("Play"), forward: t("Fast forward"), pause: t("Pause"), left: t("Left volume"), right: t("Right volume") }) + muteButton(MUTE_WORDS, getState().settings.sound === false)) : ""}
     </div>`;
 }
 
@@ -51,7 +51,7 @@ export function startDecks() {
   });
 }
 
-// ---------------------------------------------------------------- kaset sesi (Web Audio sentezi)
+// ---------------------------------------------------------------- tape sound (Web Audio synthesis)
 // The recorded sound carried tape hiss, which compression and gain only made more audible.
 // So the clicks are synthesised: short tonal transients and a low "seat" thump, shaped with
 // envelopes and a gentle low-pass. No noise source anywhere, hence no crackle, and no file.
@@ -131,7 +131,7 @@ export function playTapeSound(kind = "insert") {
   }
 }
 
-// ---------------------------------------------------------------- ambiyans (kaset takılı / çıkık)
+// ---------------------------------------------------------------- ambience (tape in / out)
 
 export const isAmbience = () => Boolean(getState().settings.tapeMode);
 

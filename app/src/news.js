@@ -1,6 +1,6 @@
-// "Yeni strateji gelince haber ver": a push notification when a strategy is added. Off until the user turns it on.
+// "Tell me when a new strategy arrives": a push notification when a strategy is added. Off until the user turns it on.
 // No account and no list of people: the phone joins a topic ("yeni-tr" | "yeni-en" | "yeni-es", its language) at
-// Firebase Cloud Messaging, and one message to the topic reaches everyone in it (bildirim-gonder.mjs in the repo root).
+// Firebase Cloud Messaging, and one message to the topic reaches everyone in it (send-notification.mjs in the repo root).
 // Turning it off leaves the topic and deletes the phone's notification token. iPhone app only.
 import { Capacitor, registerPlugin } from "@capacitor/core";
 import { lang } from "./i18n.js";

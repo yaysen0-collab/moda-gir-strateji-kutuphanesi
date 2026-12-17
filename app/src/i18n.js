@@ -1,15 +1,17 @@
-// Language: Turkish (source), English or Spanish. Fixed for the whole launch; switching reloads the app.
+// Language: Turkish, English or Spanish. Fixed for the whole launch; switching reloads the app.
 // Order: ?lang=tr|en|es in the address (testing) → the user's choice (About screen) → the device
 // language (Turkish and Spanish devices get their own, every other language gets English).
 //
-// UI strings are written in Turkish in the code and wrapped in t(): the Turkish text is the key
-// (gettext style), so the Turkish app is exactly what the code says. The translations live in
-// locales/en.js and locales/es.js (same keys). Placeholders: t("{n} dk okuma", { n: 3 }). An entry may be a
-// function of the same values (plurals). Strategy and article texts come from content/{en,es}/*.json.
+// UI strings are written in English in the code and wrapped in t(): the English text is the key
+// (gettext style), so the English app is exactly what the code says. The translations live in
+// locales/tr.js and locales/es.js (same keys); locales/en.js only holds English plurals and keys with a
+// context in brackets ("Home (tab)"). Placeholders: t("{n} min read", { n: 3 }). An entry may be a
+// function of the same values (plurals). Strategy and article texts come from content/{,en/,es/}*.json.
 import { Capacitor } from "@capacitor/core";
 import { Preferences } from "@capacitor/preferences";
 import EN from "./locales/en.js";
 import ES from "./locales/es.js";
+import TR from "./locales/tr.js";
 
 export const LANGS = ["tr", "en", "es"];
 const KEY = "modagir.lang";
@@ -86,19 +88,18 @@ export async function setLang(next) {
 
 const fill = (text, vars) => (vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match)) : text);
 
-const TEXTS = pick({ tr: null, en: EN, es: ES });
+const TEXTS = pick({ tr: TR, en: EN, es: ES });
 const missing = new Set();
 
-/** Translates a Turkish UI string (see the note above). */
+/** Translates an English UI string (see the note above); a missing translation falls back to English. */
 export function t(source, vars) {
-  if (!TEXTS) return fill(source, vars);
-  const entry = TEXTS[source] ?? EN[source];
-  if (TEXTS[source] === undefined) {
-    if (import.meta.env.DEV && !missing.has(source)) {
+  let entry = TEXTS[source];
+  if (entry === undefined) {
+    if (lang !== "en" && import.meta.env.DEV && !missing.has(source)) {
       missing.add(source);
       console.warn(`[i18n] missing ${lang} text: ${JSON.stringify(source)}`);
     }
-    if (entry === undefined) return fill(source, vars);
+    entry = EN[source] ?? source;
   }
   return typeof entry === "function" ? entry(vars ?? {}) : fill(entry, vars);
 }

@@ -49,7 +49,7 @@ export function pattern(name, className = "pattern") {
   return raw(`<svg class="${className}" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="currentColor" stroke="currentColor">${PATTERNS[name] ?? PATTERNS.wave}</svg>`);
 }
 
-// ---------------------------------------------------------------- kapaklar
+// ---------------------------------------------------------------- covers
 // Cassette-label covers: a ruled label header, a tape-counter tick strip and one geometric
 // motif per theme. One small inline SVG, tinted with currentColor; no images, no animation.
 const TICKS = Array.from({ length: 20 }, (_, i) =>
@@ -92,7 +92,7 @@ export function cover(theme, className = "cover-art", fit = "xMidYMid slice") {
     + ` fill="none" stroke="currentColor" stroke-width="1.8">${LABEL}${MOTIFS[theme] ?? MOTIFS.dikkat}</svg>`);
 }
 
-// ---------------------------------------------------------------- imza renkleri
+// ---------------------------------------------------------------- signature colours
 // Each strategy carries its own vivid accent (content: accentColor). Covers are a CSS gradient
 // from a deep shade of it (where the white type sits) to the full colour (where the motif sits),
 // so white text stays readable even on orange and gold.
@@ -127,7 +127,7 @@ export const accentStyle = item => {
   return `--accent-c:${accent};--accent-deep:${shade(accent, .5)}`;
 };
 
-// ---------------------------------------------------------------- hikâye kapakları (Özgün İçerikler)
+// ---------------------------------------------------------------- story covers (Originals)
 // A cover is the article's own photo (cover.src → app/assets/kapaklar/, resolved to item.coverUrl),
 // full-bleed, with a light tint of the person's colour; the dark editorial gradient that keeps the
 // white text legible is CSS (.has-photo::after). Without a photo: the person's colour gradient
@@ -165,7 +165,7 @@ document.addEventListener("error", event => {
   }
 }, true);
 
-// ---------------------------------------------------------------- strateji kategorileri ve numaraları
+// ---------------------------------------------------------------- strategy categories and numbers
 /** Each topic's own small colour (filter chips, category badges): soft tones that sit on violet and paper. */
 export const CATEGORY_COLORS = {
   "odaklanma": "#bef264",

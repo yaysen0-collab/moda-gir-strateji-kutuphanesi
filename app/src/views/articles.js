@@ -1,4 +1,4 @@
-// "Özgün İçerikler" tab, editorial-magazine style: a hero, a showcase card for the first read, then
+// "Originals" tab, editorial-magazine style: a hero, a showcase card for the first read, then
 // every other read as compact magazine rows or a two-column grid of large covers (the user's choice,
 // remembered).
 import { html } from "../html.js";
@@ -17,19 +17,19 @@ function savedLayout() {
 
 function readsMarkup(layout) {
   const [lead, ...rest] = articles;
-  if (!lead) return html`<p class="empty home-section">${t("Yakında burada ilk özgün içerik olacak.")}</p>`;
+  if (!lead) return html`<p class="empty home-section">${t("The first original story is coming here soon.")}</p>`;
   return html`
     <section class="home-section lead-story">
-      <div class="section-head"><h2>${t("Öne çıkan")}</h2></div>
+      <div class="section-head"><h2>${t("Featured")}</h2></div>
       ${readCard(lead, "lead")}
     </section>
     ${rest.length ? html`
       <section class="home-section">
         <div class="section-head">
-          <h2>${t("Tüm okumalar")}</h2>
-          <div class="view-switch" role="group" aria-label="${t("Görünüm")}">
-            <button type="button" data-layout="list" aria-pressed="${String(layout === "list")}" aria-label="${t("Liste görünümü")}">${icon("view-list", "view-switch-icon")}</button>
-            <button type="button" data-layout="grid" aria-pressed="${String(layout === "grid")}" aria-label="${t("Izgara görünümü")}">${icon("view-grid", "view-switch-icon")}</button>
+          <h2>${t("All reads")}</h2>
+          <div class="view-switch" role="group" aria-label="${t("View")}">
+            <button type="button" data-layout="list" aria-pressed="${String(layout === "list")}" aria-label="${t("List view")}">${icon("view-list", "view-switch-icon")}</button>
+            <button type="button" data-layout="grid" aria-pressed="${String(layout === "grid")}" aria-label="${t("Grid view")}">${icon("view-grid", "view-switch-icon")}</button>
           </div>
         </div>
         <div class="read-list is-${layout}">${rest.map(item => readCard(item, layout === "grid" ? "tile" : "line"))}</div>
@@ -44,10 +44,10 @@ export function articlesView() {
     dark: true,
     html: html`
       <div class="screen home" data-scroll>
-        ${tabBar({ title: t("Özgün İçerikler"), overlay: true })}
+        ${tabBar({ title: t("Originals (title)"), overlay: true })}
         <section class="articles-hero">
-          ${largeTitle(t("Özgün İçerikler"))}
-          <p class="large-title-sub">${t("Gerçek isimler,")} <em>${t("gerçek hikâyeler.")}</em></p>
+          ${largeTitle(t("Originals (title)"))}
+          <p class="large-title-sub">${t("Real people,")} <em>${t("real stories.")}</em></p>
           <p class="home-lead">${ARTICLES_INTRO}</p>
         </section>
         <div class="reads" data-reads>${readsMarkup(layout)}</div>

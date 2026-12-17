@@ -10,7 +10,7 @@
 // Why ".bin" and not ".wav": on iOS Capacitor (WebViewAssetHandler.swift, isMediaExtension) answers
 // wav/mp3/m4a… without an HTTP status, so fetch() sees status 0 and ok = false, though the file is there.
 // The app then never played the recordings on an iPhone. Checked in real WebKit on every iOS build
-// (ios/scripts/ses_testi.swift). A sound that can't be played says so; nothing stands in for it.
+// (ios/scripts/sound_test.swift). A sound that can't be played says so; nothing stands in for it.
 //
 // Recordings, trimmed, levelled and made into seamless loops:
 //   rain  — "Lo-fi Rain Sounds" by Dragon Studio, Pixabay sound 444804 (Pixabay Content License). 60 s loop;
@@ -24,10 +24,9 @@
 // cleanup; an in-place re-render (cleanup + mount in the same tick) keeps it playing, while
 // leaving the screen stops it, drops the decoded audio and closes the AudioContext.
 
-const FILES = { rain: "yagmur", fire: "ates" };
 const MARGIN = 0.08; // seconds of loop padding at each end of the file
-const urlOf = sound => new URL(`audio/${FILES[sound]}.bin`, document.baseURI).href;
-export const AMBIENT_SOUNDS = Object.keys(FILES);
+const urlOf = sound => new URL(`audio/${sound}.bin`, document.baseURI).href;
+export const AMBIENT_SOUNDS = ["rain", "fire"]; // each one is public/audio/<name>.bin
 const FADE = 0.3; // seconds, in and out: no click
 export const DEFAULT_VOLUME = 0.55;
 

@@ -1,133 +1,135 @@
-# Uygulama içeriği · `strategies.json` (şema 1)
+# App content · `strategies.json` (schema 1)
 
-Uygulamanın ve web sitesinin tek veri kaynağı bu klasördür. Dosyalar doğrudan kod üzerinden düzenlenir.
+This folder is the single data source for the app and the website. The files are edited directly in the repo.
 
 ```text
-python icerik-aktar.py --kontrol  # strategies.json + articles.json dosyalarını değiştirmeden doğrular
-python -B web-icerik-aktar.py     # web sayfalarını bu dosyalardan yeniden üretir
+python check-content.py --check  # validates strategies.json + articles.json without changing them
+python -B build-web-pages.py     # regenerates the web pages from these files
 ```
 
-Bir stratejiyi kaldırmak için kaydı bu dosyadan sil; `slug` değerleri benzersiz olmalı.
+To remove a strategy, delete its record from this file; `slug` values must be unique.
 
-**Yayınlanmış bir strateji ya da içeriğin `id` ve `slug` değeri değiştirilmez.** Kullanıcının ilerlemesi `id`'ye,
-çalışma kartı notları `slug`'a bağlıdır ve uygulama içeriği uzaktan güncellenir: slug değişirse web adresi
-kırılır, kullanıcının notları da görünmez olur. Başlık, metin ve diğer alanlar serbestçe düzenlenebilir.
+**Never change the `id` or `slug` of a published strategy or original.** A person's progress is tied to the `id`,
+worksheet notes to the `slug`, and the app updates its content remotely: if a slug changes, the web address
+breaks and the person's notes disappear. Titles, texts and the other fields can be edited freely.
 
-## Strateji
+## Strategy
 
-| Alan | Tür | Not |
+| Field | Type | Note |
 |---|---|---|
-| `id` | metin | Değişmez kimlik. Kullanıcının ilerlemesi ve notları buna bağlanır. |
-| `slug` | metin | `kucuk-harf-ve-tire`, web sayfasının adresiyle aynı |
-| `title`, `summary` | metin | |
-| `category` | metin | `odaklanma`, `karar-verme`, `ogrenme`, `zaman-yonetimi`, `disiplin`, `yaraticilik` |
-| `theme` | metin, isteğe bağlı | Kapaktaki motif: `dikkat`, `baslama`, `hazirlik`, `zihin`, `planlama`. Yoksa kategoriden türetilir. |
-| `accentColor` | metin, isteğe bağlı | Kapağın imza rengi, `#RRGGBB`. Yoksa temadan türetilir. |
-| `minutes` | tam sayı | Tahmini okuma süresi |
-| `person` | metin | Boş olabilir |
-| `source` | `{note, url}` veya `null` | `url` yalnızca `https://` ya da `null`. Araştırmanın DOI (`https://doi.org/…`), PubMed ya da Google Scholar bağlantısı. Uygulamada ve web'de bağlantı adresine göre “Araştırmayı İncele ↗” (DOI, Scholar, dergi) ya da “Kaynağı İncele ↗” (biyografi, deneme, röportaj) olarak görünür. |
-| `intents` | metin listesi | Arama ifadeleri |
-| `cover` | `{src, alt}` veya `null` | `src` → `kapaklar/…` |
-| `sample` | true/false | Örnek içerik işareti |
-| `steps` | nesne | `discover` (01 Keşfet), `understand` (02 Anla), `adapt` (03 Kendine Uyarla), `try` (04 Dene). Her biri `{title, body}`. `body` içindeki her satır bir paragraftır. |
+| `id` | text | Permanent id. A person's progress and notes are tied to it. |
+| `slug` | text | `lowercase-with-hyphens`, the same as the web page's address |
+| `title`, `summary` | text | |
+| `category` | text | `odaklanma`, `karar-verme`, `ogrenme`, `zaman-yonetimi`, `disiplin`, `yaraticilik` |
+| `theme` | text, optional | The motif on the cover: `dikkat`, `baslama`, `hazirlik`, `zihin`, `planlama`. Derived from the category when missing. |
+| `accentColor` | text, optional | The cover's signature colour, `#RRGGBB`. Derived from the theme when missing. |
+| `minutes` | integer | Estimated reading time |
+| `person` | text | Can be empty |
+| `source` | `{note, url}` or `null` | `url` is `https://` only, or `null`. The research's DOI (`https://doi.org/…`), PubMed or Google Scholar link. In the app and on the web the link reads “Araştırmayı İncele ↗” (DOI, Scholar, journal) or “Kaynağı İncele ↗” (biography, essay, interview), depending on the address. |
+| `intents` | list of text | Search phrases |
+| `cover` | `{src, alt}` or `null` | `src` → `kapaklar/…` |
+| `sample` | true/false | Marks sample content |
+| `steps` | object | `discover` (01 Keşfet), `understand` (02 Anla), `adapt` (03 Kendine Uyarla), `try` (04 Dene). Each is `{title, body}`. Every line in `body` is a paragraph. |
 
-`steps.try.actions` en fazla 3 aksiyon içerir. Uygulama bunları Dene adımında düğme olarak gösterir.
+`steps.try.actions` holds at most 3 actions. The app shows them as buttons in the Try step.
 
-## Dene aksiyonları
+## Try actions
 
 ```json
 {"type": "focus", "label": "25 dakikalık odak başlat", "minutes": 25, "silence": true, "keepAwake": true}
 ```
-Odak sayacı. `silence`: iOS'ta Odak kestirmesini önerir. `keepAwake`: oturum boyunca ekranı açık tutar. Süre 1–180 dk.
+Focus timer. `silence`: suggests the Focus shortcut on iOS. `keepAwake`: keeps the screen on during the session. Length 1–180 min.
 
 ```json
 {"type": "calendar", "label": "Takvime ekle", "title": "Zaman kaydını gözden geçir", "minutes": 15, "dayOffset": 1, "time": "18:00"}
 ```
-Takvim hatırlatıcısı. `dayOffset` gün sonra, `time` saatinde başlayan bir öneri sunar. Kullanıcı tarihi değiştirebilir.
+Calendar reminder. Suggests an event starting `dayOffset` days later at `time`. The person can change the date.
 
 ```json
 {"type": "reflect", "label": "Çalışma kartını doldur", "prompts": ["Vermek istediğim karar ne?"]}
 ```
-Dene kartında "Kendine sor" soruları olarak gösterilir (1–5 soru). Her sorunun altında isteğe bağlı bir not alanı vardır; yazılanlar cihazda strateji `slug` değerine göre saklanır ve "Temizle · yeni oturum" ile silinir.
+Shown on the Try card as "Kendine sor" questions (1–5 questions). Each question has an optional note field; the notes are stored on the device by the strategy's `slug` and deleted with "Temizle · yeni oturum".
 
 ```json
 {"type": "silence", "label": "Rahatsız Etme Modunu Aç ve Telefonu Bırak"}
 ```
-Sayaçsız Rahatsız Etme. Sayaç başlatmaz; iOS'ta "Moda Gir Odak" kestirmesini çalıştırır, ardından "Rahatsız Etme aktif" bildirimini gösterir. Unutulmasın diye 3 saat sonra kendiliğinden kapanır.
+Do Not Disturb without a timer. Starts no timer; on iOS it runs the "Moda Gir Odak" shortcut, then shows a "Do Not Disturb is on" notice. It turns itself off after 3 hours so it is never forgotten.
 
 ```json
 {"type": "ambient", "label": "Yağmur Sesini Başlat", "sound": "rain"}
 ```
-Süresiz arka plan sesi oynatıcısı (başlat/durdur, ses seviyesi, dört ses arasında seçim, Kaset Kilit Modu). `sound` stratejinin varsayılan sesidir: `rain` (yağmur), `fire` (ateş çıtırtısı), `library` (kütüphane ortamı: uzak oda dinginliği, ara sıra sayfa çevirme) veya `lofi` (derin lo-fi: kahverengi gürültü üstünde sözsüz, düşük ritim). Kullanıcı oynatıcıdaki çiplerle diğer üç sese geçebilir. `rain` / `fire`: `app/public/audio/` içindeki kayıt kesintisiz döngüde çalar: önce `<ad>.wav`, yoksa `<ad>.mp3` (`yagmur`, `ates`). Kayıtlar kamu malı (Wikimedia Commons; kaynaklar `app/src/ambient.js` başında). Dosya yoksa 180 Hz altı derin bir uğultu çalar. `library` / `lofi` dosya kullanmaz: `app/src/synth-sounds.js` cihazda kısa, kesintisiz bir döngü üretir. İnternet gerekmez; stratejiden çıkınca durur. Kullanıcı ses açıkken uygulamadan çıkarsa ses duraklar; döndüğünde “Kaset duraklatıldı” kartı devam etmeyi sorar.
+Open-ended background sound player (play/stop, volume, a choice of four sounds, Tape Lock Mode). `sound` is the strategy's default sound: `rain`, `fire` (crackling fire), `library` (library ambience: a distant quiet room, the odd page turn) or `lofi` (deep lo-fi: a wordless, low beat over brown noise). The person can switch to the other three with the chips in the player. `rain` / `fire`: the recording in `app/public/audio/` (`rain.bin`, `fire.bin`) plays in a seamless loop. The recordings are public domain (Wikimedia Commons; sources at the top of `app/src/ambient.js`). Without the file a deep hum below 180 Hz plays. `library` / `lofi` use no file: `app/src/synth-sounds.js` makes a short seamless loop on the device. No internet needed; it stops when the strategy is left. If the person leaves the app while the sound is on, it pauses; on return a “Tape paused” card asks whether to continue.
 
 ```json
 {"type": "gaze", "label": "Tam Ekran Odak Noktasını Aç"}
 ```
-Tam ekran görsel odak modu. Ekranı sakin bir şafak gölü manzarası kaplar (satır içi SVG, dosya indirmez, hareketsiz). Ufkun tam ortasında küçük, sabit bir odak noktası vardır. Yazı ve sayaç yoktur. Açıkken ekran kararmaz; "× Çık" ya da ESC ile kapanır.
+Full-screen visual focus mode. A calm lake at dawn fills the screen (inline SVG, downloads nothing, still). A small fixed focus point sits right in the middle of the horizon. No text and no timer. The screen does not dim while it is open; "× Çık" or ESC closes it.
 
 ```json
 {"type": "move", "label": "3 Dakikalık Hareket Ritmini Başlat", "exercise": "squat", "seconds": 180}
 ```
-Hareket kaseti. Dene alanında tek bir düğme olarak görünür. Basınca tam ekran kaset sahnesi açılır (`#/hareket/<slug>`). Sahnede satır içi SVG bir insan silüeti yaklaşık 3 saniyelik döngüyle squat yapar, çevresinde nabız halkası atar. Altında `seconds` süreli (30–600 sn) geri sayım ve bant çubuğu vardır; geri sayım sahne açılınca başlar. Duraklat / Devam et, "Kasedi çıkar" ile stratejiye dönülür. Süre bitince titreşim verir. Açıkken ekran kararmaz. Görsel dosyası indirmez, yalnızca CSS `transform` / `opacity` animasyonu kullanır. "Azaltılmış hareket" ayarı açıksa figür sabit durur. `exercise`: şimdilik yalnızca `squat`.
+Movement tape. Shown as a single button in the Try area. Tapping it opens a full-screen cassette scene (`#/hareket/<slug>`). In the scene an inline SVG human silhouette does squats on a loop of about 3 seconds, with a pulse ring around it. Below it is a countdown of `seconds` (30–600 s) and a tape bar; the countdown starts when the scene opens. Pause / Resume, and "Kasedi çıkar" returns to the strategy. A haptic fires when time is up. The screen does not dim while it is open. Downloads no image; uses only CSS `transform` / `opacity` animation. With "Reduce Motion" on, the figure stays still. `exercise`: only `squat` for now.
 
-Bilinmeyen ya da yazım hatası olan alanlar doğrulamada hata verir. Yeni bir alan eklemek için önce `icerik-aktar.py` dosyasındaki şemayı güncelle ve `schemaVersion` değerini artır.
+Unknown or misspelled fields fail validation. To add a new field, first update the schema in `check-content.py` and raise `schemaVersion`.
 
-# Özgün içerikler · `articles.json` (şema 1)
+# Originals · `articles.json` (schema 1)
 
-Uygulamadaki **Özgün İçerikler** sekmesi bu dosyadan beslenir. Dosya elle düzenlenir. `python icerik-aktar.py --kontrol` her iki dosyayı da doğrular.
+The app's **Originals** tab is fed by this file. It is edited by hand. `python check-content.py --check` validates both files.
 
-| Alan | Tür | Not |
+| Field | Type | Note |
 |---|---|---|
-| `id`, `slug` | metin | `slug`: `kucuk-harf-ve-tire` |
-| `kind` | metin | `hikaye`, `kitap` veya `makale`. Kartın ikonunu ve rengini belirler. |
-| `title`, `summary` | metin | Kartlarda yalnızca başlık ve kişi görünür. Özet, okuma ekranının başında yer alır. |
-| `person` | metin | Boş olabilir |
-| `role` | metin, isteğe bağlı | Kişinin kısa unvanı (en çok 60 karakter). Kart kapağında adın altında görünür. |
-| `minutes` | tam sayı | Okuma süresi |
-| `accentColor` | metin, isteğe bağlı | Kartın ve okuma ekranı başlığının imza rengi, `#RRGGBB`. Yoksa türün rengi kullanılır. |
-| `sections` | `[{heading, body}]` | 1–12 bölüm. `body` içindeki her satır bir paragraftır. |
-| `source` | `{note, url}` veya `null` | |
-| `relatedStrategy` | strateji `slug` değeri veya `null` | Okuma ekranının altında "04 Dene" düğmesi bu stratejiye götürür |
-| `try` | `{title, body, actions}`, isteğe bağlı | Okuma ekranının sonunda lime zeminli "Dene" alanı. `actions` tek bir aksiyondur: `focus` (stratejilerdeki gibi `label`, `minutes`, `silence`, `keepAwake`) ya da `tactile-beat` (aşağıda). Varsa alttaki düğme oturumu doğrudan başlatır ve `relatedStrategy` bağlantısının yerini alır. |
+| `id`, `slug` | text | `slug`: `lowercase-with-hyphens` |
+| `kind` | text | `hikaye` or `makale`. Sets the card's icon and colour. |
+| `title`, `summary` | text | Cards show only the title and the person. The summary opens the reading screen. |
+| `person` | text | Can be empty |
+| `role` | text, optional | The person's short title (at most 60 characters). Shown under the name on the card cover. |
+| `minutes` | integer | Reading time |
+| `accentColor` | text, optional | Signature colour of the card and the reading screen title, `#RRGGBB`. The kind's colour is used when missing. |
+| `sections` | `[{heading, body}]` | 1–12 sections. Every line in `body` is a paragraph. |
+| `source` | `{note, url}` or `null` | |
+| `relatedStrategy` | a strategy `slug` or `null` | The "04 Dene" button under the reading screen leads to this strategy |
+| `try` | `{title, body, actions}`, optional | A lime "Try" area at the end of the reading screen. `actions` is a single action: `focus` (`label`, `minutes`, `silence`, `keepAwake` as in strategies) or `tactile-beat` (below). When present, the button at the bottom starts the session directly and replaces the `relatedStrategy` link. |
+| `cover` | `{src, alt}`, optional | `src` → `kapaklar/<name>.webp`, a local image under `app/assets/kapaklar/` |
+| `hidden` | true/false, optional | Temporarily unpublished: not shown on the site or in the app |
 | `sample` | true/false | |
 
-### Ritim egzersizi (yalnızca özgün içeriklerin `try` alanında)
+### Rhythm exercise (only in the `try` field of originals)
 
 ```json
 {"type": "tactile-beat", "label": "Ritim Egzersizini Başlat"}
 ```
-İşitsel-taktil ritim egzersizi. Tam ekran sahne açılır (`#/ritim/<slug>`): 45 saniye boyunca "tik tak" çalar, kullanıcı sesi duyduğu an ortadaki büyük daireye dokunur. İlk 15 saniye saniyede bir vuruş, sonraki 30 saniye 0,55–1,65 sn arası değişen aralıklar (`app/src/tactile-beat.js`). Ses cihazda üretilir, dosya indirmez. Sesten sonraki 450 ms içindeki dokunuş her zaman eşleşme sayılır ve tepki süresine girer; erken pay düzenli bölümde 250 ms, düzensiz bölümde 120 ms'dir. Dairenin altında her dokunuşun sonucu yazar (yakaladın, erken, geç); zaman çizgisinde her ses ayrı işaretlenir. Daha erken ya da boş dokunuşlar ayrı sayılır. Sonunda eşleşme oranı, yakalanan ve kaçan vuruş, ortalama tepki süresi görünür; sonuç hiçbir yere kaydedilmez. "×", ESC ve geri ile kapanır; ekrandan ya da uygulamadan çıkınca ses ve zamanlayıcılar tamamen durur. Süre ve aralıklar sabittir, ek ayar almaz. 1.3 sürümünden eski uygulamalar bu türü tanımaz ve içeriği göstermez.
+Auditory-tactile rhythm exercise. A full-screen scene opens (`#/ritim/<slug>`): "tick tock" plays for 45 seconds and the person taps the big circle in the middle the moment they hear a sound. The first 15 seconds have one beat per second, the next 30 seconds intervals that vary between 0.55 and 1.65 s (`app/src/tactile-beat.js`). The sound is made on the device; nothing is downloaded. A tap within 450 ms after a sound always counts as a match and enters the reaction time; the early allowance is 250 ms in the steady part and 120 ms in the irregular part. Under the circle each tap's result is written (caught, early, late); on the timeline each sound is marked separately. Earlier or empty taps are counted separately. At the end the match rate, caught and missed beats and the average reaction time are shown; the result is saved nowhere. "×", ESC and back close it; leaving the screen or the app stops the sound and the timers completely. Length and intervals are fixed and take no settings. App versions older than 1.3 do not know this type and do not show the content.
 
-**Sıralama:** Ana ekran, iki dosyada da ilk 6 kaydı "öne çıkanlar" olarak gösterir. Öne çıkarmak istediğin içeriği dosyanın başına taşı.
+**Order:** the home screen shows the first 6 records of both files as "featured". Move the content you want to feature to the top of the file.
 
-## İngilizce (`en/`)
+## English (`en/`)
 
-`en/strategies.json` ve `en/articles.json`, uygulamanın İngilizce metinleridir. Kayıtlar `id` ile eşleşir ve
-yalnızca metin alanlarını içerir (`title`, `summary`, `source.note`, `intents`, `steps.*.title/body`,
-aksiyonların `label` / `title` / `prompts`'u; içeriklerde `role`, `sections`, `try`). Renk, süre, kategori,
-aksiyon türü ve ayarları her zaman Türkçe dosyadan gelir; listeler (aksiyonlar, sorular, bölümler) sıra ile eşleşir.
-Türkçe bir metni değiştirdiğinde ya da yeni strateji eklediğinde İngilizcesini ve İspanyolcasını da
-(`content/es/`, aynı biçim) ekle: biri eksikse site yayını durur (`web-hazirla.py`). Arayüz metinleri
-`app/src/locales/en.js` ve `es.js`'te. Dili denemek için adrese `?lang=en`, `?lang=es` ya da `?lang=tr` ekle; uygulamada Hakkında › Dil'den değiştirilir.
+`en/strategies.json` and `en/articles.json` are the app's English texts. Records match by `id` and
+hold only the text fields (`title`, `summary`, `source.note`, `intents`, `steps.*.title/body`,
+the actions' `label` / `title` / `prompts`; for originals `role`, `sections`, `try`). Colour, duration, category,
+action type and settings always come from the Turkish file; lists (actions, questions, sections) match by order.
+When you change a Turkish text or add a new strategy, add the English and the Spanish
+(`content/es/`, same format) too: if either is missing, publishing the site stops (`prepare-hosting.py`). Interface texts
+are in `app/src/locales/` (`tr.js`, `es.js`, and `en.js` for the few English overrides; the English text is the key itself). To try a language add `?lang=en`, `?lang=es` or `?lang=tr` to the address; in the app it is changed under About › Language.
 
-## Uygulamaya App Store güncellemesi olmadan içerik gönderme
+## Sending content to the app without an App Store update
 
-`firebase deploy --only hosting` bu klasördeki içeriği uygulamanın okuduğu adreslere de yayınlar
-(`web-hazirla.py` → `hosting/content/`):
+`firebase deploy --only hosting` also publishes the content in this folder to the addresses the app reads
+(`prepare-hosting.py` → `hosting/content/`):
 
 ```text
 https://modagir.app/content/tr/strategies.json   ← content/strategies.json
 https://modagir.app/content/tr/articles.json     ← content/articles.json
 https://modagir.app/content/en/strategies.json   ← content/en/strategies.json
 https://modagir.app/content/en/articles.json     ← content/en/articles.json
-https://modagir.app/content/es/strategies.json   ← content/es/strategies.json (yalnızca uygulama)
-https://modagir.app/content/es/articles.json     ← content/es/articles.json (yalnızca uygulama)
+https://modagir.app/content/es/strategies.json   ← content/es/strategies.json (app only)
+https://modagir.app/content/es/articles.json     ← content/es/articles.json (app only)
 ```
 
-Uygulama (`app/src/content.js`, `app/src/remote-content.js`) açılışta önce paketteki ya da son indirdiği
-içeriği gösterir, ardından bu adresleri arka planda kontrol eder (en sık 30 dakikada bir) ve yeni içeriği
-cihazda saklar. Ağ hatası, zaman aşımı ya da bozuk dosyada sessizce elindekini kullanmaya devam eder.
-Uygulamanın tanımadığı bir aksiyon türü (ör. eski sürümlerde olmayan yeni bir `type`) içeren strateji o
-sürümde gösterilmez; diğerleri etkilenmez. Şema değişikliği (`schemaVersion`) eski sürümleri kırar: yeni alan
-eklemek serbest, var olan alanın anlamını değiştirmek değil. `"hidden": true` içerik yayına girmez.
-`npm run dev` sırasında uzak içerik kapalıdır (yerel düzenlemeleri görürsün); denemek için adrese `?remote=1` ekle.
+On launch the app (`app/src/content.js`, `app/src/remote-content.js`) first shows the bundled or last downloaded
+content, then checks these addresses in the background (at most every 30 minutes) and stores new content
+on the device. On a network error, a timeout or a broken file it quietly keeps what it has.
+A strategy with an action type the app does not know (e.g. a new `type` missing in older versions) is not
+shown in that version; the others are unaffected. A schema change (`schemaVersion`) breaks older versions: adding
+a field is fine, changing the meaning of an existing one is not. Content with `"hidden": true` is not published.
+During `npm run dev` remote content is off (you see your local edits); add `?remote=1` to the address to try it.

@@ -1,4 +1,4 @@
-// The "Sınırlarımı zorluyorum" screens (series.js holds the plan, the notes and the state):
+// The "Pushing my limits" screens (series.js holds the plan, the notes and the state):
 //   #/seri         intro, or today's place in the series
 //   #/seri/sec     who draws the line: the founder's plan (easy / hard) or my own limit
 //   #/seri/not/N   the founder's note that opens week N (days 1, 8, 15)

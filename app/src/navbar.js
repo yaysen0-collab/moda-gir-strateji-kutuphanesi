@@ -36,7 +36,7 @@ export function detailBar({ fallback = "/", title = "", always = false, dark = f
   const label = backLabel(fallback);
   return html`
     <header class="topbar detail-bar${dark ? " detail-bar--dark" : ""}${overlay ? " detail-bar--overlay" : ""}${always ? " has-title" : ""}" data-detail-bar>
-      <a class="nav-back" href="#${fallback}" data-nav-back aria-label="${t("Geri: {label}", { label })}">${CHEVRON}<span class="nav-back-label" data-label="${label}">${label}</span></a>
+      <a class="nav-back" href="#${fallback}" data-nav-back aria-label="${t("Back: {label}", { label })}">${CHEVRON}<span class="nav-back-label" data-label="${label}">${label}</span></a>
       <p class="detail-title" ${always ? "" : html`aria-hidden="true"`}>${title}</p>
       <span class="detail-side" aria-hidden="true"></span>
       ${extra}
@@ -72,7 +72,7 @@ export function connectBars(root) {
       if (titled === fitted) return;
       fitted = titled;
       label.textContent = label.dataset.label;
-      if (label.scrollWidth > label.clientWidth + 1) label.textContent = t("Geri");
+      if (label.scrollWidth > label.clientWidth + 1) label.textContent = t("Back");
     };
     watch(scroller, () => {
       bar.classList.toggle("is-scrolled", scroller.scrollTop > 2);

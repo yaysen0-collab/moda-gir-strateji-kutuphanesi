@@ -12,7 +12,7 @@ const empty = () => ({
   history: [],    // finished focus sessions, newest first
   answers: {},    // strategy slug -> worksheet answers, one string per "Kendine sor" prompt
   session: null,  // the running focus session, see timer.js
-  series: null,   // "Sınırlarımı zorluyorum", the 21-day series (series.js)
+  series: null,   // "Pushing my limits", the 21-day series (series.js)
   settings: {
     iosShortcut: false, sound: true, tapeMode: false, // see silence.js, cassette.js
     shortcutName: "", // the user's own Do Not Disturb shortcut name (silence.js userShortcutName)

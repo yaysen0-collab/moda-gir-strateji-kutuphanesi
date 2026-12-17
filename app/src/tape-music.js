@@ -1,10 +1,10 @@
 // The quiet music on the cassette: three instrumentals that play one after the other, round and round.
-// Shared by the app (music.js) and the website (assets/js/site.js; copied by web-icerik-aktar.py): no imports here.
+// Shared by the app (music.js) and the website (assets/js/site.js; copied by build-web-pages.py): no imports here.
 //
 // Public domain (CC0 1.0): free for any use, no attribution needed. Levelled to −20 LUFS, short fades, 96 kbit/s MP3.
-//   kaset-1 "First Snow", HoliznaCC0: https://opengameart.org/content/lo-fi-and-chill-collection
-//   kaset-2 "Cat caffe", TAD:         https://opengameart.org/content/lofi-compilation
-//   kaset-3 "Love", HoliznaCC0:       https://opengameart.org/content/relaxing-instrumentals-collection
+//   tape-1 "First Snow", HoliznaCC0: https://opengameart.org/content/lo-fi-and-chill-collection
+//   tape-2 "Cat caffe", TAD:         https://opengameart.org/content/lofi-compilation
+//   tape-3 "Love", HoliznaCC0:       https://opengameart.org/content/relaxing-instrumentals-collection
 //
 // Fetched and decoded one at a time, only when first played. In the app the files end in ".bin" (see ambient.js).
 // Pausing suspends the AudioContext, so the music goes on from the same note.

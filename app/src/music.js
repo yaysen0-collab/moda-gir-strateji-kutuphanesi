@@ -7,7 +7,7 @@ import { currentSession, isOpen, isPaused } from "./timer.js";
 import { getState, setSetting } from "./store.js";
 import { createMusic } from "./tape-music.js";
 
-const music = createMusic({ url: n => new URL(`audio/kaset-${n}.bin`, document.baseURI).href, levels });
+const music = createMusic({ url: n => new URL(`audio/tape-${n}.bin`, document.baseURI).href, levels });
 const QUIET = /^#?\/(?:ritim|hareket)\//; // the rhythm exercise is played by ear; the movement tape has its own pace
 let forSession = false; // turned on from the timer, without a tape in: plays on the timer only
 const onTimer = () => location.hash === "#/odak";

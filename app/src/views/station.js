@@ -1,4 +1,4 @@
-// Ana Sayfa · Karşılama İstasyonu. Not a timer: a station for breaking the moment before you start.
+// Home · the welcome station. Not a timer: a station for breaking the moment before you start.
 //   1. the red "Acil Durum" button — straight to the running clock
 //   2. the cassette deck + "put me in a random mode" → a random strategy
 //   3. two doors: strategies / original content, and a short intro to the original content
@@ -18,7 +18,7 @@ import { webShowcase } from "../web-funnel.js";
 import { largeTitle, tabBar } from "../navbar.js";
 import { DAYS, KICKER, L, REST_DAYS, TITLE, progressBar, series, tape, todayMinutes } from "../series.js";
 
-/** "Sınırlarımı zorluyorum": the way into the 21-day series, with today's place in it. */
+/** "Pushing my limits": the way into the 21-day series, with today's place in it. */
 function seriesDoor() {
   const st = series();
   const meta = !st ? L({ tr: "Kolay ya da zor: sınırını her gün biraz öteye taşı", en: "Easy or hard: push your limit a bit further every day", es: "Fácil o difícil: empuja tu límite un poco más cada día" })
@@ -43,10 +43,10 @@ function seriesDoor() {
 
 /** The hero's small greeting line, by the time of day. */
 export function greeting(hour = new Date().getHours()) {
-  if (hour < 5) return t("İyi geceler");
-  if (hour < 12) return t("Günaydın");
-  if (hour < 18) return t("İyi günler");
-  return t("İyi akşamlar");
+  if (hour < 5) return t("Good night");
+  if (hour < 12) return t("Good morning");
+  if (hour < 18) return t("Good afternoon");
+  return t("Good evening");
 }
 
 /** Today's date for the hero, e.g. "5 Aralık Cumartesi" / "Saturday, December 5". */
@@ -55,10 +55,10 @@ export function todayLabel(date = new Date()) {
 }
 
 export const ARTICLES_INTRO =
-  t("Başarılı isimlerden alınan gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.");
+  t("Real focus stories from accomplished people, and strategies for everyday life.");
 
-const PITCH_TITLE = t("Bu bir kronometre değil; masaya oturamadığın, elinin sürekli telefona gittiği o ilk anı kırma istasyonu.");
-const PITCH_TEXT = t("Kafan mı dağınık? Sana uyan stratejiyi seç, 2 dakikada mantığını çöz ve tek tuşla bildirimleri susturup kasedi tak. Gerisini uygulamaya bırak.");
+const PITCH_TITLE = t("This isn't a stopwatch. It's a station for breaking that first moment when you can't sit down and your hand keeps reaching for your phone.");
+const PITCH_TEXT = t("Mind all over the place? Pick a strategy that fits, get the idea in 2 minutes, then silence notifications and insert the tape in one tap. Leave the rest to the app.");
 
 /** Only while the app itself has Do Not Disturb on: one tap switches it off again. Otherwise nothing. */
 function silenceRow() {
@@ -66,7 +66,7 @@ function silenceRow() {
   return html`
     <button type="button" class="dnd-pill dnd-toggle is-on" data-dnd-off>
       <span class="dnd-pill-icon">${icon("moon")}</span>
-      <span class="dnd-pill-text">${t("Rahatsız Etme Aktif · Kapat")}</span>
+      <span class="dnd-pill-text">${t("Do Not Disturb On · Turn Off")}</span>
       <span class="dnd-switch" aria-hidden="true"><i></i></span>
     </button>`;
 }
@@ -78,12 +78,12 @@ function welcomeCard() {
         <span class="brand on-dark"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>${BRAND_MARK}</span>
         <h1 id="karsilama-baslik" tabindex="-1">${PITCH_TITLE}</h1>
         <p>${PITCH_TEXT}</p>
-        <dl class="compare" aria-label="${t("Moda Gir ile sıradan sayaçların farkı")}">
+        <dl class="compare" aria-label="${t("How Taped In differs from ordinary timers")}">
           ${WELCOME_COMPARE.map(row => html`
             <div class="compare-row ${row.us ? "is-us" : ""}"><dt>${row.name}</dt><dd>${row.text}</dd></div>`)}
         </dl>
         <p class="welcome-note">${WELCOME_NO_LOCK}</p>
-        <button type="button" class="button big welcome-ok" data-welcome-ok>${t("Anladım, İstasyonu Aç")}</button>
+        <button type="button" class="button big welcome-ok" data-welcome-ok>${t("Got It, Open the Station")}</button>
       </div>
     </div>`;
 }
@@ -94,8 +94,8 @@ function sessionBanner() {
   const origin = sessionOrigin(session);
   return html`
     <a class="session-banner" href="#/odak">
-      <span class="tape-kicker">${isPaused(session) ? t("Duraklatıldı") : t("Şerit dönüyor")}</span>
-      <strong>${session.open ? t("Acil odak") : origin ? origin.title : t("Odak oturumu")}</strong>
+      <span class="tape-kicker">${isPaused(session) ? t("Paused") : t("Tape rolling")}</span>
+      <strong>${session.open ? t("Emergency focus") : origin ? origin.title : t("Focus session")}</strong>
       <span class="session-time"><span data-session-time>${sessionClock(session)}</span> ${icon("arrow", "dnd-arrow")}</span>
     </a>`;
 }
@@ -104,12 +104,12 @@ function sessionBanner() {
 function emergencyButton() {
   if (webShowcase || currentSession()) return "";
   return html`
-    <button type="button" class="acil-button" data-emergency>
-      <svg class="acil-siren" viewBox="0 0 24 24" aria-hidden="true">
+    <button type="button" class="emergency-button" data-emergency>
+      <svg class="emergency-siren" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 1.8v2.4M4.3 4.6 6 6.3M19.7 4.6 18 6.3M1.8 11.6h2.4M19.8 11.6h2.4"/>
         <path class="is-solid" d="M6.6 17v-4.6a5.4 5.4 0 0 1 10.8 0V17z"/><path d="M4.6 20.4h14.8"/>
       </svg>
-      <span class="acil-text"><strong>${t("Acil Durum")}</strong><small>${t("Hemen odaklan")}</small></span>
+      <span class="emergency-text"><strong>${t("Emergency")}</strong><small>${t("Focus now")}</small></span>
     </button>`;
 }
 
@@ -139,14 +139,14 @@ export function stationView() {
           ${silenceRow()}
           ${sessionBanner()}
           <div class="deck-button" data-ambience-deck data-tape-toggle>
-            ${deck({ state: inserted ? deckState() : "open", controls: true, label: t("Kaset çalar") })}
-            <button type="button" class="deck-hint" aria-pressed="${String(isAmbience())}" aria-label="${t("Kaseti tak ya da çıkar: Moda Gir ambiyansı")}" data-ambience-label data-on="${t("Kaseti çıkar")}" data-off="${t("Kaseti tak")}">${isAmbience() ? t("Kaseti çıkar") : t("Kaseti tak")}</button>
+            ${deck({ state: inserted ? deckState() : "open", controls: true, label: t("Tape deck") })}
+            <button type="button" class="deck-hint" aria-pressed="${String(isAmbience())}" aria-label="${t("Insert or eject the tape: Taped In ambience")}" data-ambience-label data-on="${t("Eject tape")}" data-off="${t("Insert tape")}">${isAmbience() ? t("Eject tape") : t("Insert tape")}</button>
           </div>
           <div class="hero-cta">
-            <p class="hero-question">${t("Bugün hangi moda giriyorsun?")}</p>
+            <p class="hero-question">${t("Which mode are you in today?")}</p>
             <button type="button" class="random-button" data-random>
               <span class="tape-play" aria-hidden="true">${icon("shuffle", "random-icon")}</span>
-              <strong>${t("Bugün beni rastgele bir moda sok")}</strong>
+              <strong>${t("Put me in a random mode today")}</strong>
             </button>
           </div>
         </section>
@@ -154,21 +154,21 @@ export function stationView() {
         ${seriesDoor()}
 
         <section class="station-section">
-          <h2>${t("Şu an ne yapmak istiyorsun?")}</h2>
+          <h2>${t("What do you want to do right now?")}</h2>
           <div class="doors">
             <a class="door door-strategies${doorPhoto ? " has-photo" : ""}" href="#/stratejiler">
               ${doorPhoto ? html`<span class="cover-media"><img class="cover-photo" src="${doorPhoto}" alt="" decoding="async"></span>` : pattern("reels")}
               <span class="door-icon">${icon("cassette")}</span>
-              <strong>${t("Stratejileri keşfet")}</strong>
-              <small>${t("Adım adım uygulanabilir odaklanma teknikleri.")}</small>
-              <span class="door-meta">${t("{n} strateji", { n: strategies.length })} ${icon("arrow", "dnd-arrow")}</span>
+              <strong>${t("Explore strategies")}</strong>
+              <small>${t("Step-by-step focus techniques you can actually use.")}</small>
+              <span class="door-meta">${t("{n} strategies", { n: strategies.length })} ${icon("arrow", "dnd-arrow")}</span>
             </a>
             <a class="door door-articles${articles[0]?.coverUrl ? " has-photo" : ""}" href="#/icerikler" style="${articles[0] ? `--accent-c:${articles[0].accentColor ?? "#4936b9"}` : ""}">
               ${articles[0]?.coverUrl ? coverMedia(articles[0], "door") : pattern("wave")}
               <span class="door-icon">${icon("hikaye")}</span>
-              <strong>${t("Özgün içerikler")}</strong>
+              <strong>${t("Originals")}</strong>
               <small>${ARTICLES_INTRO}</small>
-              <span class="door-meta">${t("{n} okuma", { n: articles.length })} ${icon("arrow", "dnd-arrow")}</span>
+              <span class="door-meta">${t("{n} reads", { n: articles.length })} ${icon("arrow", "dnd-arrow")}</span>
             </a>
           </div>
         </section>
@@ -176,8 +176,8 @@ export function stationView() {
         ${articles.length ? html`
           <section class="station-section">
             <div class="section-head">
-              <h2>${t("Kurucunun seçkisinden")}</h2>
-              <a class="see-all" href="#/icerikler">${t("Tümü")} ${icon("arrow", "see-all-icon")}</a>
+              <h2>${t("Founder's picks")}</h2>
+              <a class="see-all" href="#/icerikler">${t("All")} ${icon("arrow", "see-all-icon")}</a>
             </div>
             <div class="rail" role="list">
               ${articles.slice(0, 6).map(item => html`<div role="listitem">${readCard(item, "spot")}</div>`)}
@@ -185,18 +185,18 @@ export function stationView() {
           </section>` : ""}
 
         <footer class="station-foot">
-          <nav class="inset-list" aria-label="${t("Destek")}">
+          <nav class="inset-list" aria-label="${t("Support")}">
             <a class="inset-row" href="#/geri-bildirim">
-              <span class="inset-icon">${icon("hikaye")}</span><span class="inset-label">${t("Geri Bildirim & İstek Gönder")}</span>${icon("arrow", "inset-chevron")}
+              <span class="inset-icon">${icon("hikaye")}</span><span class="inset-label">${t("Send Feedback & Requests")}</span>${icon("arrow", "inset-chevron")}
             </a>
             <a class="inset-row" href="#/hakkinda">
-              <span class="inset-icon">${icon("info")}</span><span class="inset-label">${t("Hakkında & Destek")}</span>${icon("arrow", "inset-chevron")}
+              <span class="inset-icon">${icon("info")}</span><span class="inset-label">${t("About & Support")}</span>${icon("arrow", "inset-chevron")}
             </a>
             <details class="inset-row privacy-note">
-              <summary><span class="inset-icon">${icon("lock")}</span><span class="inset-label">${t("Gizlilik ve Veri Güvenliği")}</span></summary>
+              <summary><span class="inset-icon">${icon("lock")}</span><span class="inset-label">${t("Privacy & Data Security")}</span></summary>
               <div class="inset-more">
                 <p>${PRIVACY_SHORT}</p>
-                <a class="privacy-more" href="#/hakkinda">${t("Gizlilik politikasının tamamı ›")}</a>
+                <a class="privacy-more" href="#/hakkinda">${t("Full privacy policy ›")}</a>
               </div>
             </details>
           </nav>

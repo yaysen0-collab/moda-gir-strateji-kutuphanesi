@@ -4,15 +4,15 @@
 @media(min-width:981px) and (max-width:1250px){.header-row .header-cta{display:none}}
 @media(max-width:980px){.header-row{flex-wrap:wrap;gap:0;min-height:76px}.header-row .menu{display:block;font-size:.84rem;font-weight:500;letter-spacing:0;cursor:pointer;padding:12px;margin-left:auto;margin-right:12px}.header-row nav{order:4;width:100%;display:none;flex-wrap:wrap;gap:4px 10px;margin:0;padding:10px 0 18px}.header-row:has(details[open]) nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.header-row nav a{padding:10px 12px;border-radius:10px;border:0;background:#efecfa}.header-row nav a[aria-current]{background:#e2fc83;color:#242144}.header-row .header-cta{display:none}}
 @media(max-width:480px){.header-row:has(details[open]) nav{grid-template-columns:repeat(2,minmax(0,1fr))}.header-row .brand strong{font-size:.8rem}.header-row .brand small{font-size:.43rem}}
-/* Strategy covers: vivid SVG cassette covers from each accent colour (web-icerik-aktar.py). No filters. */
+/* Strategy covers: vivid SVG cassette covers from each accent colour (build-web-pages.py). No filters. */
 .generated-card-cover{overflow:hidden}.card .strategy-cover{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;opacity:1;filter:none;mix-blend-mode:normal}.card:hover .strategy-cover{transform:scale(1.02)}.card .strategy-cover{transition:transform .4s ease}.featured .card h3{font-size:clamp(1.5rem,2.1vw,1.95rem);line-height:1.12;letter-spacing:-.04em}.featured .card-body{gap:14px}.featured .card .label{color:#5f4fa2}.featured .card-body>p:not(.label):not(.credit){font-size:.91rem;line-height:1.65}
 /* App announcement uses the actual mobile icon; the store badge is a status. */
 .app-launch{background:#eeebf8}.app-launch-panel{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:clamp(30px,5vw,66px);border:1px solid #d0dba4;border-radius:32px;background:#e8f1cc}.app-launch-copy{z-index:1}.app-launch .eyebrow{font-size:.68rem;color:#4b5733}.app-launch h2{font-size:clamp(2.3rem,4.2vw,3.8rem);line-height:1.04;color:#27223c}.app-launch h2 em{color:#6550b8;font-style:normal}.app-launch-copy>p:not(.eyebrow){max-width:440px;font-size:.95rem;color:#535744;margin-top:23px}.app-store-soon{display:inline-flex;align-items:center;gap:13px;margin-top:28px;border-radius:15px;background:#282239;color:#fff;padding:14px 20px}.app-store-soon svg{width:23px;height:28px;flex:none}.app-store-soon small,.app-store-soon strong{display:block;line-height:1.35}.app-store-soon small{font-size:.64rem;color:#e1dbea}.app-store-soon strong{font-size:1.15rem;font-weight:600;letter-spacing:-.03em}.soon-dot{width:7px;height:7px;background:#e2fc83;border-radius:50%;margin-left:15px}.app-launch-visual{position:relative;min-height:310px;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate}.app-launch-visual img{width:158px;height:158px;border-radius:35px;box-shadow:0 23px 30px #42356925;transform:rotate(-7deg);z-index:1}.app-icon-caption{margin-top:27px;font:600 1rem var(--serif);color:#50446b;z-index:1}.app-orbit{position:absolute;width:290px;height:290px;border:1px solid #b4bca0;border-radius:50%;z-index:-1}.app-orbit--two{width:370px;height:370px;border-style:dashed;border-color:#b4bca070}.app-spark{position:absolute;top:22px;right:20%;font-size:32px;color:#6b50bd}
 @media(max-width:700px){.app-launch-panel{grid-template-columns:1fr;gap:30px}.app-launch-visual{min-height:270px;grid-row:1}.app-launch-visual img{width:138px;height:138px;border-radius:30px}.app-orbit{width:240px;height:240px}.app-orbit--two{width:300px;height:300px}.app-launch-copy{max-width:100%}.app-spark{top:12px}}
 @media(prefers-reduced-motion:reduce){.card .strategy-cover{transition:none}.card:hover .strategy-cover{transform:none}}
 .app-store-soon{text-decoration:none}.app-store-soon:hover,.app-store-soon:focus-visible{background:#3a3152}
-/* Web vitrini: "Bu Stratejiyi Moda Gir Uygulamasında Dene" — the app's browser card (app/src/web-funnel.js). */
-/* Özgün içerik kartları: fotoğraf açık ve temiz, yazının tamamı altında. İlk kart geniş, diğerleri üç sütun. */
+/* Web showcase: "Bu Stratejiyi Moda Gir Uygulamasında Dene" — the app's browser card (app/src/web-funnel.js). */
+/* Original cards: the photo clear and clean, all the text below it. The first card is wide, the rest in three columns. */
 .quote-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4.4vw,64px) clamp(20px,2.4vw,34px);margin-top:clamp(28px,3.4vw,48px)}
 .quote-card{position:relative;display:grid;grid-template-rows:auto 1fr;gap:20px;min-width:0}
 .quote-photo{overflow:hidden;aspect-ratio:4/3;border-radius:20px;background:#d9d3ee}
@@ -27,7 +27,7 @@
 .quote-person small{font-size:.9rem;line-height:1.4;opacity:.8}
 .quote-link{padding-block:10px;margin-top:auto;font:700 1rem/24px var(--sans);color:#4a37b0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
 .quote-link span{display:inline-block;margin-left:6px}
-.quote-link::after{content:"";position:absolute;inset:0;border-radius:20px} /* kartın tamamı tıklanır */
+.quote-link::after{content:"";position:absolute;inset:0;border-radius:20px} /* the whole card is clickable */
 .quote-link:focus-visible{outline:none}.quote-link:focus-visible::after{outline:3px solid #6251dc;outline-offset:6px}
 .strategy-mode .quote-link{color:var(--lime)}
 @media(min-width:701px){
@@ -40,11 +40,11 @@
 @media(min-width:701px) and (max-width:1000px){.quote-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.quote-list{grid-template-columns:minmax(0,1fr);gap:44px}.quote-card{gap:16px}.quote-photo{aspect-ratio:3/2}.quote-text p{font-size:1.35rem}}
 @media(prefers-reduced-motion:reduce){.quote-photo img{transition:none}.quote-card:hover .quote-photo img{transform:none}}
-/* Ana sayfa: "Gerçek isimler, gerçek hikâyeler" kompakt ızgara (yalnızca ana sayfadaki bölüm):
-   masaüstü (≥1024px) 3 sütun, tablet 2 sütun, mobil 1 sütun; ilk kart da tek hücre. */
-/* Strateji sayfaları: geri bağlantısı, başlık bloğu ve dört adım AYNI kapsayıcıda, aynı genişlikte (1080px).
-   1) sınıfla (yeni HTML), 2) sayfa yapısıyla (:has; önbellekteki eski HTML). Ayrı bloklar: :has desteklemeyen
-   bir tarayıcı yalnızca ikinci bloğu yok sayar. */
+/* Home page: the compact "Gerçek isimler, gerçek hikâyeler" grid (only the home page section):
+   desktop (≥1024px) 3 columns, tablet 2, mobile 1; the first card takes a single cell too. */
+/* Strategy pages: the back link, the title block and the four steps in the SAME container, at the same width (1080px).
+   1) by class (new HTML), 2) by page structure (:has; old cached HTML). Separate blocks: a browser without :has
+   ignores only the second block. */
 .wrap.strategy-read{width:min(1080px,calc(100% - 2 * clamp(20px,5.5vw,88px)));max-width:1080px;margin-inline:auto}
 .wrap.strategy-read .article-lead,.wrap.strategy-read .article-lead--text{display:block;width:100%;max-width:none;margin-inline:0}
 .wrap.strategy-read .article-lead--text .page-intro p:last-child{max-width:68ch}
@@ -60,7 +60,7 @@
 .section.paper>.wrap:has(>.action.back[data-tape-intro]) .strategy-flow,.section.paper>.wrap:has(>.action.back[data-tape-intro]) .strategy-step{width:100%;max-width:none;margin-inline:0;box-sizing:border-box}
 .section.paper>.wrap:has(>.action.back[data-tape-intro]) .strategy-step p{max-width:75ch}
 #ozgun-icerikler .page-intro h2{margin-bottom:clamp(12px,1.4vw,18px)}
-/* Çalışma kartı sayfası: sorular dengeli iç boşluklu editoryal bir kartta. */
+/* Worksheet page: the questions in an editorial card with balanced padding. */
 .article-content .ws-sheet{display:grid;gap:clamp(18px,2.4vw,26px);padding:clamp(22px,3.6vw,44px);border-radius:24px;background:#fff;border:1px solid #2f235421;box-shadow:0 12px 30px #28214f0f}
 .ws-sheet-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:clamp(14px,2vw,20px);border-bottom:1px solid #2f235421}
 .ws-sheet-head h2{margin:0;font-size:clamp(1.5rem,1.1rem + 1.3vw,2.2rem);line-height:1.1}
@@ -73,7 +73,7 @@
 .ws-q p{margin:0;max-width:62ch;font-size:clamp(1rem,.94rem + .3vw,1.15rem);line-height:1.55;color:#1d1838;font-weight:600}
 .ws-sheet + .app-try{margin-top:clamp(22px,3vw,32px)}
 [hidden]{display:none!important}
-/* İletişim sayfaları (/iletisim, /en/contact): Hakkımızda diliyle, 1080px ortalı sütun. */
+/* Contact pages (/iletisim, /en/contact): in the About page's style, a centred 1080px column. */
 .wrap.page-read{width:min(1080px,calc(100% - 2 * clamp(20px,5.5vw,88px)));max-width:1080px;margin-inline:auto}
 .contact-hero .wrap{padding-block:clamp(56px,8vw,104px)}
 .contact-hero h1{margin:14px 0 18px;font-size:clamp(2.6rem,1.6rem + 4vw,4.6rem);line-height:1}
@@ -107,27 +107,27 @@
 .contact-success p{margin:0;max-width:44ch;color:#4b4766}
 .success-mark{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#e2fc83;color:#1a1230;font:600 1.8rem/1 var(--sans)}
 @media(max-width:860px){.contact-section .contact-grid{grid-template-columns:1fr}}
-/* Bülten: doğrulama ve onay mesajı */
+/* Newsletter: validation and confirmation message */
 .newsletter-form input[aria-invalid=true]{outline:2px solid #ffb4b4;outline-offset:1px}
 .newsletter-status.is-error{color:#ffc9c9;font-weight:600}
 .newsletter-status.is-success{display:flex;align-items:center;gap:14px;max-width:520px;padding:16px 18px;border-radius:16px;background:#e2fc831f;border:1px solid #e2fc83;color:#fbf8ff;font-size:.95rem}
 .newsletter-status.is-success::before{content:"✓";flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e2fc83;color:#1a1230;font-weight:800}
 .en-note{margin-top:18px;font-size:.85rem;opacity:.75}
-/* Alt bilgi: sosyal medya ikonları */
+/* Footer: social media icons */
 .footer-social{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .footer-social a{--yt-play:#15122d;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff38;color:#fbf8ff;text-decoration:none;transition:background .2s ease,color .2s ease,border-color .2s ease}
 .footer-social a:hover,.footer-social a:focus-visible{--yt-play:#e2fc83;background:#e2fc83;border-color:#e2fc83;color:#1a1230}
 .footer-social a:focus-visible{outline:2px solid #e2fc83;outline-offset:3px}
 .footer-social svg{width:19px;height:19px}
 @media(prefers-reduced-motion:reduce){.footer-social a{transition:none}}
-/* Hikâye sayfaları: strateji sayfalarıyla aynı 1080 px okuma sütunu; başlık ve özetin altında kaset çalar ("Kaseti tak"). */
+/* Story pages: the same 1080 px reading column as strategy pages; the cassette player ("Kaseti tak") under the title and summary. */
 .story-read .page-intro h1{font-size:clamp(1.9rem,1.2rem + 2.3vw,3rem);line-height:1.08;letter-spacing:-.03em;overflow-wrap:break-word}
 .story-read .article-content{width:100%;max-width:none;margin:clamp(26px,3.5vw,44px) 0 0}
 .story-tape{margin-top:clamp(22px,3vw,34px)}
 .story-tape .strategy-tape{margin:0}
-/* Kaset çalar (strateji ve hikâye sayfaları): başlık sağ panelde kalır. Eskiden white-space:nowrap ile tek satıra
-   zorlanıyordu; "Kaseti tak" sığıyor ama İngilizce "Insert the tape" kartın sağ kenarından kesiliyordu. */
-/* Çerez bildirimi: ekranı kapatmayan, alt kenarda ince kart (antrasit zemin, lime vurgu). */
+/* Cassette player (strategy and story pages): the title stays in the right panel. It used to be forced onto one line
+   with white-space:nowrap; "Kaseti tak" fit, but the English "Insert the tape" was cut off at the card's right edge. */
+/* Cookie notice: a slim card on the bottom edge that never covers the screen (anthracite, lime accent). */
 .cookie-banner{position:fixed;z-index:60;left:50%;bottom:clamp(12px,2vw,20px);transform:translateX(-50%);display:flex;align-items:center;gap:clamp(12px,2vw,20px);width:min(760px,calc(100% - 24px));box-sizing:border-box;padding:14px 16px 14px 20px;border-radius:18px;background:#16141d;color:#f3f0fa;border:1px solid #bef26459;box-shadow:0 16px 40px #0b081659}
 .cookie-text{margin:0;flex:1;font-size:.86rem;line-height:1.5}
 .cookie-actions{display:flex;flex:none;gap:8px}
@@ -141,7 +141,7 @@
 .cookie-more{color:#bef264;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .footer-privacy{margin-left:auto;color:inherit}
 .footer-privacy + .cookie-prefs{margin-left:18px}
-/* Gizlilik ve çerez politikası */
+/* Privacy and cookie policy */
 .policy-section .page-read{display:grid;gap:clamp(16px,2vw,22px)}
 .policy-updated{margin:0;color:#6b6589;font-size:.85rem}
 .policy-card{display:grid;gap:14px;padding:clamp(22px,3vw,34px);border-radius:24px;background:#fff;border:1px solid #2f235421;box-shadow:0 12px 30px #28214f0f}
@@ -166,7 +166,7 @@
 @media(max-width:640px){.footer-terms{margin-left:0}
 .policy-table{min-width:0}.policy-table thead{display:none}.policy-table tr{display:grid;padding:10px 0;border-bottom:1px solid #2f23541a}
 .policy-table th,.policy-table td{border:0;padding:4px 13px}.policy-table td::before{content:attr(data-label) " · ";font-weight:700;color:#4936b9}}
-/* Hero: App Store rozeti (ana sayfanın en üstü; aşağıdaki uygulama bölümüne götürür) */
+/* Hero: App Store badge (top of the home page; leads to the app section below) */
 .hero-app-soon{display:inline-flex;align-items:center;gap:12px;margin-top:20px;padding:10px 18px 10px 14px;border-radius:16px;background:#ffffff14;border:1px solid #e2fc8366;color:#fff;text-decoration:none;transition:background .2s ease,border-color .2s ease}
 .hero-app-soon:hover,.hero-app-soon:focus-visible{background:#ffffff24;border-color:#e2fc83}
 .hero-app-soon:focus-visible{outline:2px solid #e2fc83;outline-offset:3px}
@@ -186,39 +186,39 @@
 .app-try a.app-try-button .app-try-play{color:#e2fc83 !important;background:#141c07 !important}
 .app-try a.app-try-button small{opacity:.85}
 
-/* Kaset çalar (strateji ve hikâye sayfaları, her genişlik): "Insert the tape" / "Kaseti tak" hiçbir zaman kartın sağ
-   kenarından taşmaz. Başlık küçük, sığmazsa alt satıra geçer; metin kutusu daralabilir ve sağdan 32 px boşluk bırakır. */
+/* Cassette player (strategy and story pages, every width): "Insert the tape" / "Kaseti tak" never runs past the card's
+   right edge. The title is small and wraps when it does not fit; the text box can shrink and keeps 32 px on the right. */
 .strategy-tape:not(.hero-tape) .tape-copy{min-width:0 !important;max-width:100%;box-sizing:border-box;padding-right:32px !important}
 .strategy-tape:not(.hero-tape) .tape-copy strong{max-width:100%;font-size:clamp(1.5rem,2.5vw,2.2rem) !important;line-height:1.04;white-space:normal !important;overflow-wrap:break-word;text-wrap:balance}
 
-/* Gerçek fotoğraflar (uygulamadakiyle aynı): strateji kartlarında fotoğraf kapak alanını
-   kaplar; üstünde yalnızca hafif koyu mor karartma. Kapakta numara ya da çizim yok. */
+/* Real photos (the same as in the app): on strategy cards the photo fills the cover area,
+   with only a light dark-purple shade on top. No number or drawing on the cover. */
 .generated-card-cover{position:relative}
 .card .strategy-photo{aspect-ratio:2/1}
 .photo-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,#120c1f 10%,rgba(18,12,31,.45) 60%,rgba(18,12,31,.25) 100%)}
 .generated-card-cover .photo-shade{background:linear-gradient(to top,rgba(18,12,31,.55) 0%,rgba(18,12,31,.18) 60%,rgba(18,12,31,.08) 100%)}
 
-/* Üst menüdeki Acil Durum: web odak sayacı. Telefonda yalnızca siren simgesi görünür. */
-.header-acil{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:46px;padding:4px 16px 7px 12px;border-radius:12px;background:#ff5a3c;color:#240803;box-shadow:inset 0 -3px 0 #c93a20;font:800 .95rem/1.2 var(--serif);letter-spacing:-.01em;white-space:nowrap}
-.header-acil:hover{background:#ff6d52;text-decoration:none}
-.header-acil:active{transform:translateY(1px);box-shadow:inset 0 -1px 0 #c93a20}
-.header-acil svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.header-acil .is-solid{fill:currentColor}
-.header-acil small{display:block;margin-top:1px;font:700 .75rem/1.2 var(--sans,inherit);letter-spacing:0}
+/* Emergency in the top menu: the web focus timer. On phones only the siren icon shows. */
+.header-emergency{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:46px;padding:4px 16px 7px 12px;border-radius:12px;background:#ff5a3c;color:#240803;box-shadow:inset 0 -3px 0 #c93a20;font:800 .95rem/1.2 var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.header-emergency:hover{background:#ff6d52;text-decoration:none}
+.header-emergency:active{transform:translateY(1px);box-shadow:inset 0 -1px 0 #c93a20}
+.header-emergency svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.header-emergency .is-solid{fill:currentColor}
+.header-emergency small{display:block;margin-top:1px;font:700 .75rem/1.2 var(--sans,inherit);letter-spacing:0}
 @media(max-width:980px){
-  .header-acil{order:1;margin-left:auto;width:44px;min-height:44px;padding:2px 0 5px;justify-content:center}
-  .header-acil span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .header-row:has(.header-acil) .menu{order:2;margin-left:4px}
-  .header-row:has(.header-acil) .language-switch{order:3}
+  .header-emergency{order:1;margin-left:auto;width:44px;min-height:44px;padding:2px 0 5px;justify-content:center}
+  .header-emergency span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .header-row:has(.header-emergency) .menu{order:2;margin-left:4px}
+  .header-row:has(.header-emergency) .language-switch{order:3}
 }
-@media(max-width:385px){.header-acil{display:none}.header-row:has(.header-acil) .menu{margin-left:auto}}
-@media(min-width:981px) and (max-width:1120px){.header-acil{width:46px;padding:2px 0 5px;justify-content:center}.header-acil span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:385px){.header-emergency{display:none}.header-row:has(.header-emergency) .menu{margin-left:auto}}
+@media(min-width:981px) and (max-width:1120px){.header-emergency{width:46px;padding:2px 0 5px;justify-content:center}.header-emergency span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
-/* Geçici bağlantı (site.js data-until): gizliyken .button görünümü onu geri getirmesin. */
+/* Temporary link (site.js data-until): while hidden, the .button style must not bring it back. */
 [data-until][hidden]{display:none}
 [data-until]:not([hidden]){display:inline-flex;align-items:center;touch-action:manipulation}
 
-/* Uygulama kartı (web-icerik-aktar.py app_card): sayfanın uygulamadaki ekranı telefonda; arkada sayfanın kendi fotoğrafı. */
+/* App card (build-web-pages.py app_card): the page's screen in the app, on a phone; the page's own photo behind it. */
 .app-try{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,5vw,72px);margin-top:26px;padding:clamp(28px,4vw,48px) clamp(28px,7vw,88px) clamp(28px,4vw,48px) clamp(28px,5vw,60px);border-radius:26px;background:#17112b;color:#fff;box-sizing:border-box}
 .app-try::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#110c20d9 0%,#110c2099 55%,#110c2059 100%)}
 .app-try .app-try-photo{position:absolute;inset:-60px;z-index:-2;width:calc(100% + 120px);max-width:none;height:calc(100% + 120px);object-fit:cover;filter:blur(20px) saturate(1.6)}
@@ -241,8 +241,8 @@
   .app-try .app-try-phone{width:min(250px,78%)}
 }
 
-/* Yazı ve strateji sayfalarının başlığı, uygulamadaki gibi kendi kapak fotoğrafının üstünde (photo_hero): menünün
-   hemen altından başlar, ekranın bütün genişliğini kaplar; metin okuma sütunuyla aynı hizada durur. */
+/* The title of story and strategy pages sits on its own cover photo, as in the app (photo_hero): it starts right
+   under the menu and spans the full width; the text lines up with the reading column. */
 .section.paper:has(>.photo-hero){padding-top:0}
 .photo-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;min-height:clamp(480px,46vw,680px);background:#17112b}
 .photo-hero>img{position:absolute;inset:0;z-index:-2;width:100%;max-width:none;height:100%;object-fit:cover}

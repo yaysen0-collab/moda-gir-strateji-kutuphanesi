@@ -46,7 +46,7 @@ export async function drawStrategyCard(canvas, item, at) {
 
   ctx.fillStyle = "#bef264";
   ctx.font = `700 54px ${sans}`;
-  ctx.fillText(t("Bu stratejiyi denedim."), PAD, top - size - 34);
+  ctx.fillText(t("I tried this strategy."), PAD, top - size - 34);
 
   ctx.font = `600 40px ${sans}`;
   ctx.fillStyle = categoryColor(item.category);

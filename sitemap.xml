@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://modagir.app/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/"/>
@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://modagir.app/en</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/"/>
@@ -373,14 +373,14 @@
   </url>
   <url>
     <loc>https://modagir.app/odak</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/odak"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/focus"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/odak"/>
   </url>
   <url>
     <loc>https://modagir.app/en/focus</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/focus"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/odak"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/odak"/>

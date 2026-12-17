@@ -5,7 +5,7 @@
   Moda Gir does not track. Collected: the notification token, only if new strategy notifications are turned on. Declared APIs:
     UserDefaults  CA92.1  app-only settings (FocusModePlugin, Capacitor Preferences)
     FileTimestamp C617.1  timestamps of files inside the app container (Capacitor Filesystem: .ics file)
-  Must be added to the "App" target in Xcode (see YAYIN-HAZIRLIK.md).
+  Must be added to the "App" target in Xcode (see RELEASE-PREP.md).
 -->
 <plist version="1.0">
 <dict>
