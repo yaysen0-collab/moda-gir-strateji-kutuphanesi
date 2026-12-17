@@ -3,7 +3,7 @@ import { t } from "../i18n.js";
 import { ask, closeAsk } from "../ask.js";
 import { sessionOrigin } from "../content.js";
 import {
-  acknowledgeSilence, currentSession, elapsedMs, finishSession, formatClock, formatElapsed, isOpen, isPaused,
+  acknowledgeSilence, currentSession, elapsedMs, finishSession, formatClock, formatElapsed, formatWatch, isOpen, isPaused,
   pauseSession, remainingMs, resumeSession,
 } from "../timer.js";
 import { haptic, keepAwake } from "../device.js";
@@ -141,6 +141,9 @@ function runningView(session) {
   const origin = sessionOrigin(session);
   const paused = isPaused(session);
   const place = placeOf(session.place);
+  // A stopwatch counts up and ends with "Bitirdim"; a countdown ends by itself.
+  const watch = Boolean(session.stopwatch);
+  const shown = live => (watch ? formatWatch(elapsedMs(live)) : formatClock(remainingMs(live)));
 
   return {
     immersive: true,
@@ -167,17 +170,18 @@ function runningView(session) {
         ${place ? "" : html`<div class="focus-deck">${deck({ state: paused ? "loaded" : "playing", label: paused ? t("Kaset duraklatıldı") : t("Kaset çalıyor") })}</div>`}
 
         <div class="run-clock">
-          <p class="visually-hidden" role="timer" aria-label="${t("Kasetin kalan süresi")}" data-clock tabindex="-1" data-autofocus>${formatClock(remainingMs(session))}</p>
+          <p class="visually-hidden" role="timer" aria-label="${watch ? t("Geçen süre") : t("Kasetin kalan süresi")}" data-clock tabindex="-1" data-autofocus>${shown(session)}</p>
           <div class="run-digits" data-digits></div>
           <div class="tape-progress" aria-hidden="true"><i data-bar></i></div>
         </div>
 
-        <div class="focus-controls ${paused ? "single" : ""}">
-          ${paused ? "" : html`
+        <div class="focus-controls ${watch ? "watch" : paused ? "single" : ""}">
+          ${paused || watch ? "" : html`
             <button type="button" class="button ghost big focus-lock" data-lock aria-label="${t("Kaset Kilit Modu: tam ekran odak kalkanı")}">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>${t("Kilit")}
             </button>`}
-          <button type="button" class="button primary big" data-toggle>${paused ? t("Devam Et") : t("Duraklat")}</button>
+          <button type="button" class="button ${watch ? "ghost" : "primary"} big" data-toggle>${paused ? t("Devam Et") : t("Duraklat")}</button>
+          ${watch ? html`<button type="button" class="button primary big" data-done>${t("Bitirdim")}</button>` : ""}
         </div>
       </div>`,
 
@@ -187,27 +191,27 @@ function runningView(session) {
       const bar = root.querySelector("[data-bar]");
       const total = session.minutes * 60_000;
 
-      const paint = left => {
-        const text = formatClock(left);
+      const paint = live => {
+        const text = shown(live);
         if (clock.textContent !== text || !digits.firstElementChild) {
           clock.textContent = text;
           showSegments(digits, text);
         }
-        bar.style.transform = `scaleX(${1 - left / total})`;
+        // A stopwatch's bar fills once an hour.
+        bar.style.transform = `scaleX(${watch ? (elapsedMs(live) % 3_600_000) / 3_600_000 : 1 - remainingMs(live) / total})`;
       };
       // Only called asynchronously (interval / visibility), never during mount.
       const tick = () => {
         const live = currentSession();
         if (!live) return;
-        const left = remainingMs(live);
-        paint(left);
-        if (left <= 0 && !isPaused(live)) {
+        paint(live);
+        if (remainingMs(live) <= 0 && !isPaused(live)) {
           lastResult = finishSession(true);
           haptic("success");
           app.render();
         }
       };
-      paint(remainingMs(session));
+      paint(session);
       const interval = setInterval(tick, 250);
       const onVisible = () => { if (document.visibilityState === "visible") tick(); };
       document.addEventListener("visibilitychange", onVisible);
@@ -218,6 +222,12 @@ function runningView(session) {
       root.querySelector("[data-toggle]").addEventListener("click", () => {
         if (isPaused()) resumeSession(); else pauseSession();
         haptic();
+        app.render();
+      });
+      root.querySelector("[data-done]")?.addEventListener("click", () => {
+        if (!currentSession()) return;
+        lastResult = finishSession(true);
+        haptic("success");
         app.render();
       });
       // × → confirm → the tape ejects on screen, then straight back to where the session began
@@ -256,7 +266,7 @@ function runningView(session) {
       };
       const openLock = () => openShield({
         photo: place?.photo,
-        line: () => (running() ? formatClock(remainingMs(running())) : null),
+        line: () => (running() ? shown(running()) : null),
       });
       root.querySelector("[data-lock]")?.addEventListener("click", openLock);
 

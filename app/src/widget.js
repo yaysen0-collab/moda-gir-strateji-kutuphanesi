@@ -10,11 +10,13 @@ let last = null;
 /** `session`: the store's session (or null); `lang`: "tr" | "en" | "es". */
 export function syncWidget(session, lang) {
   if (!Capacitor.isNativePlatform()) return;
-  const paused = session?.pausedRemaining != null;
+  const watch = Boolean(session?.stopwatch);
+  const paused = session?.pausedRemaining != null || (watch && session.pausedElapsed != null);
   const data = {
-    startedAt: session?.open ? Math.round(session.startedAt / 1000) : 0, // "Acil Durum": counts up, no end
-    endsAt: session && !session.open && !paused ? Math.round(session.endAt / 1000) : 0,
-    pausedSeconds: session && paused ? Math.ceil(session.pausedRemaining / 1000) : 0,
+    // "Acil Durum" and a stopwatch count up, with no end.
+    startedAt: session?.open ? Math.round(session.startedAt / 1000) : watch && !paused ? Math.round(session.runFrom / 1000) : 0,
+    endsAt: session && !session.open && !watch && !paused ? Math.round(session.endAt / 1000) : 0,
+    pausedSeconds: session && paused ? Math.ceil((watch ? session.pausedElapsed : session.pausedRemaining) / 1000) : 0,
     lang,
   };
   const key = JSON.stringify(data);

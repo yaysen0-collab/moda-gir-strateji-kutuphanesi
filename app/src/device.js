@@ -164,6 +164,40 @@ export async function cancelDailyReminder() {
   await LocalNotifications.cancel({ notifications: [{ id: DAILY_NOTIFICATION }] }).catch(() => {});
 }
 
+// "Sınırlarımı zorluyorum", own goal: one reminder at the chosen time if the day isn't closed by then.
+// series.js replaces it whenever the goal, the time or the day changes, and cancels it once the day is closed.
+const SERIES_NOTIFICATION = 1003;
+let seriesVersion = 0;
+
+/** Resolves to "scheduled" | "denied" | "web" | "error". */
+export async function scheduleSeriesReminder(at, title, body) {
+  if (!isNative) return "web";
+  const version = ++seriesVersion;
+  try {
+    await LocalNotifications.cancel({ notifications: [{ id: SERIES_NOTIFICATION }] });
+    if (!(await notificationsAllowed())) return "denied";
+    if (version !== seriesVersion) return "scheduled";
+    await LocalNotifications.schedule({
+      notifications: [{
+        id: SERIES_NOTIFICATION,
+        title,
+        body,
+        schedule: { at: new Date(at), allowWhileIdle: true },
+        extra: { route: "/seri/gun" },
+      }],
+    });
+    return "scheduled";
+  } catch {
+    return "error";
+  }
+}
+
+export async function cancelSeriesReminder() {
+  if (!isNative) return;
+  seriesVersion++;
+  await LocalNotifications.cancel({ notifications: [{ id: SERIES_NOTIFICATION }] }).catch(() => {});
+}
+
 // ---------------------------------------------------------------- uygulama yaşam döngüsü
 
 /**

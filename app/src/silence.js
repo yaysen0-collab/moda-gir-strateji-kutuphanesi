@@ -79,9 +79,11 @@ export async function silenceOn(session, { resumed = false } = {}) {
     try {
       // An emergency session has no length (and 0 minutes would switch the Focus off): it uses the
       // long default and shows on the home toggle, so it can be switched off when the session ends.
-      if (session.open && dndActive()) return;
-      await runShortcut(String(session.open ? QUICK_SILENCE_MINUTES : session.minutes), RETURN_URL);
-      if (session.open) markDnd(true);
+      // A stopwatch has no length either.
+      const endless = session.open || session.stopwatch;
+      if (endless && dndActive()) return;
+      await runShortcut(String(endless ? QUICK_SILENCE_MINUTES : session.minutes), RETURN_URL);
+      if (endless) markDnd(true);
       report(startedAt, "shortcut");
     } catch {
       report(startedAt, "shortcut-error");

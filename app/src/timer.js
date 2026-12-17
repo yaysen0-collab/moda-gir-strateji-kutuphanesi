@@ -7,6 +7,7 @@ import { cancelFocusEnd, scheduleFocusEnd } from "./device.js";
 import { silenceOff, silenceOn } from "./silence.js";
 
 function remind(session) {
+  if (session.stopwatch) return; // a stopwatch has no end to announce
   const title = sessionOrigin(session)?.title;
   const text = t("{n} dakikalık kaset bitti. Eşiği geçtin.", { n: session.minutes });
   scheduleFocusEnd(session.endAt, title ? `${title} · ${text}` : text);
@@ -17,31 +18,42 @@ export const currentSession = () => getState().session;
 /** An emergency session ("Acil Durum") counts up, has no length and is never paused. */
 export const isOpen = (session = currentSession()) => Boolean(session?.open);
 
-/** A forgotten emergency session ends by itself here, so it can't record a whole night. */
+/**
+ * A stopwatch session counts up from 0 until the user says "done"; it can be paused. Its clock runs
+ * from `runFrom` (moved forward by every pause) and stands at `pausedElapsed` while paused.
+ */
+export const isStopwatch = (session = currentSession()) => Boolean(session?.stopwatch);
+
+/** A forgotten emergency or stopwatch session ends by itself here, so it can't record a whole night. */
 const OPEN_MAX_MS = 8 * 60 * 60_000;
 
-export const elapsedMs = (session = currentSession(), now = Date.now()) =>
-  (session ? Math.min(OPEN_MAX_MS, Math.max(0, now - session.startedAt)) : 0);
+export function elapsedMs(session = currentSession(), now = Date.now()) {
+  if (!session) return 0;
+  const ms = session.stopwatch ? session.pausedElapsed ?? now - session.runFrom : now - session.startedAt;
+  return Math.min(OPEN_MAX_MS, Math.max(0, ms));
+}
 
-/** Time left; an emergency session has no end until it reaches OPEN_MAX_MS. */
+/** Time left; an emergency or stopwatch session has no end until it reaches OPEN_MAX_MS. */
 export function remainingMs(session = currentSession(), now = Date.now()) {
   if (!session) return 0;
-  if (session.open) return OPEN_MAX_MS - elapsedMs(session, now);
+  if (session.open || session.stopwatch) return OPEN_MAX_MS - elapsedMs(session, now);
   return session.pausedRemaining ?? Math.max(0, session.endAt - now);
 }
 
-export const isPaused = (session = currentSession()) => session?.pausedRemaining != null;
+export const isPaused = (session = currentSession()) => session?.pausedRemaining != null || session?.pausedElapsed != null;
 
-export function startSession({ minutes, strategyId = null, articleSlug = null, silence = false, keepAwake = true, place = null, series = null }) {
+/** `stopwatch`: count up from 0 instead of down from `minutes` (minutes is then ignored). */
+export function startSession({ minutes, strategyId = null, articleSlug = null, silence = false, keepAwake = true, place = null, series = null, stopwatch = false }) {
   const now = Date.now();
   update(s => {
     s.session = {
-      strategyId, articleSlug, minutes, silence, keepAwake, place, // place: the photo behind the clock (places.js)
+      strategyId, articleSlug, minutes: stopwatch ? 0 : minutes, silence, keepAwake, place, // place: the photo behind the clock (places.js)
       series, // the day of the 21-day series this session belongs to (series.js), or null
-      startedAt: now, endAt: now + minutes * 60_000, pausedRemaining: null,
+      startedAt: now, endAt: stopwatch ? null : now + minutes * 60_000, pausedRemaining: null,
       activeSince: now, // last start or resume: the away card ignores the Shortcuts round-trip after it
       silenceState: null, silenceSeen: false,
     };
+    if (stopwatch) Object.assign(s.session, { stopwatch: true, runFrom: now, pausedElapsed: null });
   });
   remind(currentSession());
   silenceOn(currentSession());
@@ -63,7 +75,9 @@ export function startEmergency() {
 
 export function pauseSession() {
   update(s => {
-    if (s.session && !isPaused(s.session)) s.session.pausedRemaining = remainingMs(s.session);
+    if (!s.session || isPaused(s.session)) return;
+    if (s.session.stopwatch) s.session.pausedElapsed = elapsedMs(s.session);
+    else s.session.pausedRemaining = remainingMs(s.session);
   });
   cancelFocusEnd();
   silenceOff();
@@ -72,8 +86,13 @@ export function pauseSession() {
 export function resumeSession() {
   update(s => {
     if (!isPaused(s.session)) return;
-    s.session.endAt = Date.now() + s.session.pausedRemaining;
-    s.session.pausedRemaining = null;
+    if (s.session.stopwatch) {
+      s.session.runFrom = Date.now() - s.session.pausedElapsed;
+      s.session.pausedElapsed = null;
+    } else {
+      s.session.endAt = Date.now() + s.session.pausedRemaining;
+      s.session.pausedRemaining = null;
+    }
     s.session.activeSince = Date.now();
   });
   if (!currentSession()) return;
@@ -89,20 +108,22 @@ export function acknowledgeSilence() {
 export function finishSession(completed) {
   const session = currentSession();
   if (!session) return null;
-  const focusedMs = session.open ? elapsedMs(session) : completed ? session.minutes * 60_000 : session.minutes * 60_000 - remainingMs(session);
+  const counted = session.open || session.stopwatch; // counted up: what passed is what was focused
+  const focusedMs = counted ? elapsedMs(session) : completed ? session.minutes * 60_000 : session.minutes * 60_000 - remainingMs(session);
   const entry = {
     strategyId: session.strategyId,
     articleSlug: session.articleSlug ?? null,
     series: session.series ?? null,
-    minutes: session.open ? Math.floor(focusedMs / 60_000) : session.minutes,
-    focusedMinutes: session.open ? Math.floor(focusedMs / 60_000) : Math.round(focusedMs / 60_000),
+    minutes: counted ? Math.floor(focusedMs / 60_000) : session.minutes,
+    focusedMinutes: counted ? Math.floor(focusedMs / 60_000) : Math.round(focusedMs / 60_000),
     focusedSeconds: Math.floor(focusedMs / 1000),
     open: Boolean(session.open),
+    stopwatch: Boolean(session.stopwatch),
     completed,
     place: session.place ?? null,
     startedAt: session.startedAt,
     // A session that ran out while the app was closed ended back then, not now.
-    endedAt: Math.min(Date.now(), session.open ? session.startedAt + focusedMs : completed ? session.endAt ?? Date.now() : Date.now()),
+    endedAt: Math.min(Date.now(), session.stopwatch ? Date.now() : session.open ? session.startedAt + focusedMs : completed ? session.endAt ?? Date.now() : Date.now()),
   };
   update(s => {
     s.history.unshift(entry);
@@ -126,8 +147,17 @@ export function formatElapsed(ms) {
   return [Math.floor(total / 3600), Math.floor(total / 60) % 60, total % 60].map(n => String(n).padStart(2, "0")).join(":");
 }
 
-/** What a running session's clock shows: time left, or time passed in an emergency session. */
-export const sessionClock = session => (session.open ? formatElapsed(elapsedMs(session)) : formatClock(remainingMs(session)));
+/** A stopwatch's time passed: "04:09", with hours once there are any ("1:04:09"). */
+export function formatWatch(ms) {
+  const total = Math.floor(ms / 1000);
+  const hours = Math.floor(total / 3600);
+  const rest = `${String(Math.floor(total / 60) % 60).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+  return hours ? `${hours}:${rest}` : rest;
+}
+
+/** What a running session's clock shows: time left, or time passed in an emergency or stopwatch session. */
+export const sessionClock = session => (session.open ? formatElapsed(elapsedMs(session))
+  : session.stopwatch ? formatWatch(elapsedMs(session)) : formatClock(remainingMs(session)));
 
 export function focusedToday(history = getState().history) {
   const start = new Date();

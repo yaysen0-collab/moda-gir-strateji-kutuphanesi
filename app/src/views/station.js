@@ -24,6 +24,8 @@ function seriesDoor() {
   const meta = !st ? L({ tr: "Kolay ya da zor: sınırını her gün biraz öteye taşı", en: "Easy or hard: push your limit a bit further every day", es: "Fácil o difícil: empuja tu límite un poco más cada día" })
     : st.doneAt ? L({ tr: "21 / 21 tamamlandı", en: "21 / 21 complete", es: "21 / 21 completado" })
     : REST_DAYS.has(st.day) ? L({ tr: "Gün {d} / {n} · dinlenme", en: "Day {d} / {n} · rest", es: "Día {d} / {n} · descanso" }).replace("{d}", st.day).replace("{n}", DAYS)
+    : st.plan === "own" ? L({ tr: "Gün {d} / {n} · {goal}", en: "Day {d} / {n} · {goal}", es: "Día {d} / {n} · {goal}" }).replace("{d}", st.day).replace("{n}", DAYS)
+      .replace("{goal}", st.goal ? (st.goal.length > 42 ? `${st.goal.slice(0, 40).trim()}…` : st.goal) : L({ tr: "bugünkü hedefini yaz", en: "write today's goal", es: "escribe tu meta de hoy" }))
     : L({ tr: "Gün {d} / {n} · bugün {m} dk", en: "Day {d} / {n} · today {m} min", es: "Día {d} / {n} · hoy {m} min" }).replace("{d}", st.day).replace("{n}", DAYS).replace("{m}", todayMinutes(st));
   return html`
     <section class="station-section">

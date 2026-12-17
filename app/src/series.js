@@ -1,13 +1,15 @@
 // "Sınırlarımı zorluyorum" (#/seri): a 21-day series from the founder's notes. Every day has a target
 // length, a small push and a strategy; days 7 and 14 are rest days without a timer. The founder wrote four
 // notes (weeks 1-3 and the close); every other day asks one short question instead.
-// Two ways in: the founder's plan (easy 15 → 45 min or hard 25 → 60 min) or the user's own limit
-// (a start between 10 and 60 minutes, then fixed / +2 / +5 a day). The series follows order, not the
-// calendar: a missed day doesn't break it; at most one day is completed per calendar day.
+// Two ways in: the founder's plan (easy 15 → 45 min or hard 25 → 60 min) or the user's own limit: every
+// work day they write their own goal ("15 sayfa kitap okuyacağım") and pick the focus time; we only keep
+// track, and remind them of the goal at their chosen hour if the day isn't closed by then. The series
+// follows order, not the calendar: a missed day doesn't break it; at most one day is completed per day.
 // Everything stays on the device (store.js `series`).
 import { html, raw } from "./html.js";
 import { lang } from "./i18n.js";
 import { getState, update } from "./store.js";
+import { cancelSeriesReminder, scheduleSeriesReminder } from "./device.js";
 
 /** The text of this language from { tr, en, es }. */
 export const L = values => values[lang] ?? values.en;
@@ -21,8 +23,10 @@ export const PLANS = {
   easy: [15, 15, 20, 20, 25, 25, 0, 25, 30, 30, 35, 35, 40, 0, 40, 40, 45, 45, 45, 45, 45],
   hard: [25, 30, 30, 35, 35, 40, 0, 40, 45, 45, 50, 50, 55, 0, 55, 55, 60, 60, 60, 60, 60],
 };
-export const OWN_START = { min: 10, max: 60, step: 5 };
-export const OWN_STEPS = [0, 2, 5];
+/** Own goal: the focus time they pick each day, and the default reminder hour. */
+export const OWN_MINUTES = { min: 5, max: 180, step: 5, first: 25 };
+export const DEFAULT_REMIND = "20:00";
+export const GOAL_MAX = 120;
 const MAX_MINUTES = 180;
 
 export const TITLE = L({ tr: "Sınırlarımı zorluyorum", en: "Pushing my limits", es: "Forzando mis límites" });
@@ -139,32 +143,33 @@ export const CLOSING_NOTE = {
 export const series = () => getState().series ?? null;
 
 /**
- * Starts a new series. plan: "easy" | "hard" | "own"; own: { start, step }.
- * State: { plan, start, step, day (the next day to do, 1-21), bonus (minutes added to the next day),
- *          log: { [day]: { minutes, feel, answer, at } }, notesSeen: [week], pending, startedAt, doneAt }
+ * Starts a new series. plan: "easy" | "hard" | "own"; own: { remindAt: "HH:MM" }.
+ * State: { plan, day (the next day to do, 1-21), bonus (minutes added to the next day),
+ *          log: { [day]: { minutes, feel, answer, goal?, at } }, notesSeen: [week], pending, startedAt, doneAt }
+ *   own only: goal (today's goal text, carried over as tomorrow's starting point), minutes,
+ *   mode ("timer": counts down from minutes | "stopwatch": counts up until "done"), remindAt.
  */
 export function startSeries(plan, own = {}) {
-  const start = clamp(Number(own.start) || 20, OWN_START.min, OWN_START.max);
-  const step = OWN_STEPS.includes(Number(own.step)) ? Number(own.step) : 2;
   update(s => {
-    s.series = { plan, start, step, day: 1, bonus: 0, log: {}, notesSeen: [], pending: null, startedAt: Date.now(), doneAt: null };
+    s.series = { plan, day: 1, bonus: 0, log: {}, notesSeen: [], pending: null, startedAt: Date.now(), doneAt: null };
+    if (plan === "own") Object.assign(s.series, { goal: "", minutes: OWN_MINUTES.first, mode: "timer", remindAt: validTime(own.remindAt) });
   });
+  syncReminder();
 }
 
 export function resetSeries() {
   update(s => { s.series = null; });
+  cancelSeriesReminder();
 }
+
+const validTime = value => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(value)) ? String(value) : DEFAULT_REMIND);
 
 const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 
 /** Planned minutes of a day (0 on rest days), without the next-day bonus. */
 export function plannedMinutes(day, state = series()) {
   if (!state || REST_DAYS.has(day)) return 0;
-  if (state.plan === "own") {
-    let workDaysBefore = 0;
-    for (let d = 1; d < day; d++) if (!REST_DAYS.has(d)) workDaysBefore++;
-    return clamp(state.start + state.step * workDaysBefore, 1, MAX_MINUTES);
-  }
+  if (state.plan === "own") return clamp(Number(state.minutes) || OWN_MINUTES.first, OWN_MINUTES.min, MAX_MINUTES);
   return (PLANS[state.plan] ?? PLANS.easy)[day - 1];
 }
 
@@ -172,12 +177,13 @@ export function plannedMinutes(day, state = series()) {
 export function todayMinutes(state = series()) {
   if (!state) return 0;
   const base = plannedMinutes(state.day, state);
+  if (state.plan === "own") return base;
   return base ? clamp(base + (state.bonus || 0), 1, MAX_MINUTES) : 0;
 }
 
 /** The previous work day's planned minutes, if lower than today's ("stay at N today"). */
 export function easierMinutes(state = series()) {
-  if (!state) return 0;
+  if (!state || state.plan === "own") return 0;
   for (let d = state.day - 1; d >= 1; d--) {
     const m = plannedMinutes(d, state);
     if (m) return m < todayMinutes(state) ? m : 0;
@@ -186,7 +192,6 @@ export function easierMinutes(state = series()) {
 }
 
 export const planRange = state => {
-  if (state.plan === "own") return [plannedMinutes(1, state), plannedMinutes(DAYS, state)];
   const list = PLANS[state.plan] ?? PLANS.easy;
   return [list[0], list[DAYS - 1]];
 };
@@ -240,10 +245,56 @@ export function recordDay(feel, answer) {
       return;
     }
     st.log[day] = { minutes, feel, answer: String(answer ?? "").slice(0, 600), at: Date.now() };
-    st.bonus = feel === "easy" ? 5 : 0;
+    if (st.plan === "own" && feel !== "rest" && st.goal) st.log[day].goal = st.goal;
+    st.bonus = feel === "easy" && st.plan !== "own" ? 5 : 0;
     if (day >= DAYS) { st.doneAt = Date.now(); finished = true; } else st.day = day + 1;
   });
+  syncReminder();
   return finished;
+}
+
+// ---------------------------------------------------------------- own goal
+
+/** Saves today's goal and focus time (own plan), and moves the reminder to match. */
+export function setGoal({ goal, minutes, mode, remindAt } = {}) {
+  update(s => {
+    const st = s.series;
+    if (!st || st.plan !== "own") return;
+    if (goal !== undefined) st.goal = String(goal).replace(/\s+/g, " ").trim().slice(0, GOAL_MAX);
+    if (minutes !== undefined) st.minutes = clamp(Number(minutes) || OWN_MINUTES.first, OWN_MINUTES.min, OWN_MINUTES.max);
+    if (mode !== undefined) st.mode = mode === "stopwatch" ? "stopwatch" : "timer";
+    if (remindAt !== undefined) st.remindAt = validTime(remindAt);
+  });
+  return syncReminder();
+}
+
+/** When the goal reminder would go off next: today at the chosen hour, or tomorrow once today is closed. */
+export function reminderTime(state = series()) {
+  if (!state || state.plan !== "own" || state.doneAt || !state.goal) return null;
+  const done = doneForToday(state);
+  if (REST_DAYS.has(state.day)) return null;
+  const [hour, minute] = validTime(state.remindAt).split(":").map(Number);
+  const at = new Date();
+  if (done) at.setDate(at.getDate() + 1);
+  at.setHours(hour, minute, 0, 0);
+  return at.getTime() > Date.now() ? at.getTime() : null;
+}
+
+/** One local notification for the own goal, or none. Resolves like scheduleSeriesReminder (or "off"). */
+export async function syncReminder(state = series()) {
+  const at = reminderTime(state);
+  if (!at) { await cancelSeriesReminder(); return "off"; }
+  const title = L({ tr: "Gün {d} · hedefin seni bekliyor", en: "Day {d} · your goal is waiting", es: "Día {d} · tu meta te espera" }).replace("{d}", state.day);
+  const body = (state.mode === "stopwatch" ? L({
+    tr: "“{goal}” · kronometre seni bekliyor. Günü henüz kapatmadın; hâlâ vakit var.",
+    en: "“{goal}” · your stopwatch is waiting. You haven't closed the day yet; there's still time.",
+    es: "«{goal}» · tu cronómetro te espera. Aún no has cerrado el día; todavía hay tiempo.",
+  }) : L({
+    tr: "“{goal}” · {n} dakikalık odak. Günü henüz kapatmadın; hâlâ vakit var.",
+    en: "“{goal}” · {n} minutes of focus. You haven't closed the day yet; there's still time.",
+    es: "«{goal}» · {n} minutos de foco. Aún no has cerrado el día; todavía hay tiempo.",
+  })).replace("{goal}", state.goal).replace("{n}", todayMinutes(state));
+  return scheduleSeriesReminder(at, title, body);
 }
 
 /** Numbers for the finish screen. */

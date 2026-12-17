@@ -2,7 +2,8 @@
 //   #/seri         intro, or today's place in the series
 //   #/seri/sec     who draws the line: the founder's plan (easy / hard) or my own limit
 //   #/seri/not/N   the founder's note that opens week N (days 1, 8, 15)
-//   #/seri/gun     today's push, its strategy and the start button (or a rest day)
+//   #/seri/gun     today's push, its strategy and the start button (or a rest day);
+//                  on the own plan: today's goal, its focus time and the reminder hour
 //   #/seri/sonra   after the session: how did the limit feel, and today's question
 //   #/seri/bitti   the finish: the numbers, the founder's closing note and "write to me"
 import { html } from "../html.js";
@@ -13,9 +14,9 @@ import { ask, closeAsk, endRunningSession } from "../ask.js";
 import { haptic } from "../device.js";
 import { SUPPORT_EMAIL } from "../app-info.js";
 import {
-  CLOSING_NOTE, DAYS, KICKER, NOTES, OWN_START, OWN_STEPS, PLAN, PLANS, REST_DAYS, SIGNATURE, TITLE,
+  CLOSING_NOTE, DAYS, DEFAULT_REMIND, GOAL_MAX, KICKER, NOTES, OWN_MINUTES, PLAN, PLANS, REST_DAYS, SIGNATURE, TITLE,
   L, askOf, doneForToday, easierMinutes, markNoteSeen, noteDue, planName, planRange, plannedMinutes,
-  progressBar, pushOf, recordDay, resetSeries, series, startSeries, summary, tape, todayMinutes,
+  progressBar, pushOf, recordDay, resetSeries, series, setGoal, startSeries, summary, tape, todayMinutes,
 } from "../series.js";
 
 const MIN = L({ tr: "dk", en: "min", es: "min" });
@@ -56,6 +57,7 @@ export function seriesView() {
     const rest = REST_DAYS.has(st.day);
     const today = st.doneAt ? L({ tr: "Seri tamamlandı", en: "Series complete", es: "Serie completada" })
       : rest ? L({ tr: "Bugün dinlenme · {plan}", en: "Rest day · {plan}", es: "Día de descanso · {plan}" }).replace("{plan}", planName(st))
+      : st.plan === "own" ? (st.goal || L({ tr: "Bugünkü hedefini yaz", en: "Write today's goal", es: "Escribe tu meta de hoy" }))
       : L({ tr: "Bugün {n} dakika · {plan}", en: "Today {n} min · {plan}", es: "Hoy {n} min · {plan}" }).replace("{n}", todayMinutes(st)).replace("{plan}", planName(st));
     status = html`
       <div class="series-progress">
@@ -105,12 +107,22 @@ export function seriesView() {
 
 // ---------------------------------------------------------------- #/seri/sec
 
-const choice = { plan: "hard", start: 20, step: 2 };
+/** The own goal's reminder hour. */
+const remindRow = value => html`
+  <label class="series-remind">
+    <span class="series-remind-text">
+      <strong>${L({ tr: "Hatırlatma saati", en: "Reminder time", es: "Hora del recordatorio" })}</strong>
+      <small>${L({ tr: "Bu saate kadar günü kapatmazsan hedefini hatırlatırız.", en: "If the day isn't closed by then, we'll remind you of your goal.", es: "Si a esa hora no has cerrado el día, te recordamos tu meta." })}</small>
+    </span>
+    <input type="time" value="${value}" data-remind required>
+  </label>`;
+
+const choice = { plan: "hard", remindAt: DEFAULT_REMIND };
 
 export function chooseView() {
   const own = choice.plan === "own";
-  const preview = { plan: choice.plan, start: choice.start, step: choice.step };
-  const [from, to] = planRange(preview);
+  const preview = { plan: choice.plan };
+  const [from, to] = own ? [0, 0] : planRange(preview);
   const option = (id, title, text) => html`
     <button type="button" class="series-option" data-plan="${id}" aria-pressed="${String(id === "own" ? own : !own)}">
       <span class="series-dot" aria-hidden="true"></span>
@@ -121,7 +133,6 @@ export function chooseView() {
       <strong>${id === "hard" ? L({ tr: "Zor", en: "Hard", es: "Difícil" }) : L({ tr: "Kolay", en: "Easy", es: "Fácil" })}</strong>
       <small>${PLANS[id][0]} → ${PLANS[id][DAYS - 1]} ${MIN}</small>
     </button>`;
-  const stepName = step => (step ? `+${step} ${L({ tr: "dk/gün", en: "min/day", es: "min/día" })}` : L({ tr: "Sabit", en: "Fixed", es: "Fijo" }));
 
   return {
     immersive: true,
@@ -138,22 +149,19 @@ export function chooseView() {
         </div>
         <div class="series-card${own ? " is-on" : ""}">
           ${option("own", L({ tr: "Kendi sınırım", en: "My own limit", es: "Mi propio límite" }),
-            L({ tr: "Başlangıcı ve artışı sen seç", en: "You pick the start and the increase", es: "Tú eliges el inicio y el aumento" }))}
+            L({ tr: "Hedefini ve süreni her gün sen yaz", en: "You write your goal and time each day", es: "Tú escribes tu meta y tu tiempo cada día" }))}
           ${own ? html`
             <div class="series-own">
-              <div class="series-stepper">
-                <span>${L({ tr: "1. gün", en: "Day 1", es: "Día 1" })}</span>
-                <button type="button" class="series-round" data-start="-1" aria-label="${L({ tr: "5 dakika azalt", en: "5 minutes less", es: "5 minutos menos" })}" ${choice.start <= OWN_START.min ? "disabled" : ""}>−</button>
-                <span class="series-hand" aria-live="polite">${choice.start} ${MIN}</span>
-                <button type="button" class="series-round" data-start="1" aria-label="${L({ tr: "5 dakika arttır", en: "5 minutes more", es: "5 minutos más" })}" ${choice.start >= OWN_START.max ? "disabled" : ""}>+</button>
-              </div>
-              <div class="series-picks series-picks--3">
-                ${OWN_STEPS.map(step => html`<button type="button" class="series-pick" data-step="${step}" aria-pressed="${String(choice.step === step)}"><strong>${stepName(step)}</strong></button>`)}
-              </div>
+              <p class="series-own-text">${L({
+                tr: "Her gün ne yapacağını yaz (“15 sayfa kitap okuyacağım”) ve odak süreni seç. Biz sadece takip ederiz.",
+                en: "Each day, write what you'll do (“I'll read 15 pages”) and pick your focus time. We just keep track.",
+                es: "Cada día escribe qué harás («Leeré 15 páginas») y elige tu tiempo de foco. Nosotros solo llevamos la cuenta.",
+              })}</p>
+              ${remindRow(choice.remindAt)}
             </div>` : ""}
         </div>
       </div>
-      <div class="series-tape-wrap tilt-left small">${tape({ top: `${from} → ${to} ${MIN_UP}`, bottom: `${planName(preview)} · ${L({ tr: "21 gün", en: "21 days", es: "21 días" })}` })}</div>
+      <div class="series-tape-wrap tilt-left small">${tape({ top: own ? L({ tr: "KENDİ HEDEFİN", en: "YOUR OWN GOAL", es: "TU PROPIA META" }) : `${from} → ${to} ${MIN_UP}`, bottom: `${planName(preview)} · ${L({ tr: "21 gün", en: "21 days", es: "21 días" })}` })}</div>
       <div class="series-actions">
         <button type="button" class="button big series-go" data-begin>${L({ tr: "Bu kasetle başla", en: "Start with this tape", es: "Empieza con esta cinta" })}</button>
       </div>`, { fallback: "/seri" }),
@@ -164,13 +172,9 @@ export function chooseView() {
         choice.plan = id === "founder" ? (choice.plan === "own" ? "hard" : choice.plan) : id;
         redraw();
       }));
-      root.querySelectorAll("[data-start]").forEach(b => b.addEventListener("click", () => {
-        choice.start = Math.min(OWN_START.max, Math.max(OWN_START.min, choice.start + Number(b.dataset.start) * OWN_START.step));
-        redraw();
-      }));
-      root.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => { choice.step = Number(b.dataset.step); redraw(); }));
+      root.querySelector("[data-remind]")?.addEventListener("change", event => { choice.remindAt = event.target.value || DEFAULT_REMIND; });
       root.querySelector("[data-begin]").addEventListener("click", () => {
-        startSeries(choice.plan, { start: choice.start, step: choice.step });
+        startSeries(choice.plan, { remindAt: choice.remindAt });
         haptic("success");
         app.navigate("/seri/not/1", { replace: true });
       });
@@ -199,7 +203,9 @@ export function noteView(week) {
       <div class="series-tape-wrap tilt-left small">${tape({ top: weekWord, bottom: L({ tr: "kurucunun notu", en: "founder's note", es: "nota personal" }), still: true })}</div>
       <h1 class="series-title" tabindex="-1" data-autofocus>${L(note.title)}</h1>
       ${paper({ label: L({ tr: `Kurucunun notu · ${week}. hafta`, en: `Founder's note · Week ${week}`, es: `Nota personal · Semana ${week}` }), text: L(note.text), sign: SIGNATURE })}
-      <p class="series-meta">${L({ tr: "Bu hafta", en: "This week", es: "Esta semana" })} · ${planName(st)} · ${range(first, first + 6)}</p>
+      <p class="series-meta">${L({ tr: "Bu hafta", en: "This week", es: "Esta semana" })} · ${planName(st)} · ${st.plan === "own"
+        ? L({ tr: "hedefini ve süreni her gün sen yazarsın", en: "you set your goal and time each day", es: "tú pones tu meta y tu tiempo cada día" })
+        : range(first, first + 6)}</p>
       <div class="series-actions">
         <button type="button" class="button big series-go" data-read>${L(note.go)}</button>
       </div>`, { fallback: "/seri" }),
@@ -244,7 +250,7 @@ export function dayView() {
       html: screen(html`
         <div class="series-head">${head}</div>
         <div class="series-tape-wrap tilt-right">${tape({ top: `${upper(L({ tr: "Gün", en: "Day", es: "Día" }))} ${day}`, bottom: L({ tr: "kaset dönüyor", en: "the tape is playing", es: "la cinta está sonando" }) })}</div>
-        <h1 class="series-title" tabindex="-1" data-autofocus>${pushOf(day)}</h1>
+        <h1 class="series-title" tabindex="-1" data-autofocus>${st.plan === "own" && st.goal ? st.goal : pushOf(day)}</h1>
         <div class="series-actions"><a class="button big series-go" href="#/odak">${L({ tr: "Sayaca dön", en: "Back to the clock", es: "Volver al reloj" })}</a></div>`, { fallback: "/seri" }),
     };
   }
@@ -258,7 +264,9 @@ export function dayView() {
         <div class="series-head">${head}</div>
         <div class="series-tape-wrap tilt-right">${tape({ top: `${upper(L({ tr: "Gün", en: "Day", es: "Día" }))} ${day - 1} ✓`, bottom: L({ tr: "bugünlük bu kadar", en: "that's it for today", es: "por hoy, listo" }), still: true })}</div>
         <h1 class="series-title" tabindex="-1" data-autofocus>${L({ tr: lime("Bugünü", "kapattın."), en: lime("Today is", "done."), es: lime("Hoy ya", "está hecho.") })}</h1>
-        <p class="series-lead">${next
+        <p class="series-lead">${st.plan === "own" && !REST_DAYS.has(day)
+          ? L({ tr: "Yarın Gün {d}: hedefini yeniden yazarsın. Hatırlatma {t}.", en: "Tomorrow, Day {d}: you'll write your goal again. Reminder at {t}.", es: "Mañana, Día {d}: vuelves a escribir tu meta. Recordatorio a las {t}." }).replace("{d}", day).replace("{t}", st.remindAt || DEFAULT_REMIND)
+          : next
           ? L({ tr: "Yarın Gün {d} seni bekliyor: {n} dakika.", en: "Tomorrow, Day {d} is waiting: {n} minutes.", es: "Mañana te espera el Día {d}: {n} minutos." }).replace("{d}", day).replace("{n}", next)
           : L({ tr: "Yarın Gün {d}: dinlenme günü.", en: "Tomorrow, Day {d}: a rest day.", es: "Mañana, Día {d}: día de descanso." }).replace("{d}", day)}</p>
         ${progressBar(st)}
@@ -292,6 +300,8 @@ export function dayView() {
       },
     };
   }
+
+  if (st.plan === "own") return ownDay(st, head);
 
   const minutes = todayMinutes(st);
   const easier = easierMinutes(st);
@@ -328,6 +338,117 @@ export function dayView() {
   };
 }
 
+/** Own plan, work day: the goal they write, the focus time they pick, the reminder hour, then start. */
+function ownDay(st, head) {
+  const day = st.day;
+  const minutes = todayMinutes(st);
+  const dayUp = upper(L({ tr: "Gün", en: "Day", es: "Día" }));
+  const WATCH_UP = L({ tr: "KRONOMETRE", en: "STOPWATCH", es: "CRONÓMETRO" });
+  let mode = st.mode === "stopwatch" ? "stopwatch" : "timer";
+  const startText = (m, n) => (m === "stopwatch"
+    ? L({ tr: "Kronometreyi başlat", en: "Start the stopwatch", es: "Iniciar el cronómetro" })
+    : L({ tr: "{n} dakikayı başlat", en: "Start {n} minutes", es: "Empezar {n} minutos" }).replace("{n}", n));
+  const modeButton = (id, title, sub) => html`
+    <button type="button" class="series-mode-option" role="radio" aria-checked="${String(mode === id)}" data-mode="${id}">
+      <strong>${title}</strong><small>${sub}</small>
+    </button>`;
+  return {
+    immersive: true,
+    dark: true,
+    html: screen(html`
+      <div class="series-head">${head}</div>
+      <div class="series-tape-wrap tilt-right">${tape({ top: `${dayUp} ${day} · ${mode === "stopwatch" ? WATCH_UP : `${minutes} ${MIN_UP}`}`, bottom: st.goal || L({ tr: "kendi hedefin", en: "your own goal", es: "tu propia meta" }) })}</div>
+      <div class="series-goal">
+        <h1 class="series-kicker" id="series-goal-label" tabindex="-1" data-autofocus>${L({ tr: "Bugünkü hedefin", en: "Today's goal", es: "Tu meta de hoy" })}</h1>
+        <textarea rows="2" maxlength="${GOAL_MAX}" data-goal aria-labelledby="series-goal-label"
+          placeholder="${L({ tr: "Örn. 15 sayfa kitap okuyacağım", en: "E.g. I'll read 15 pages", es: "Ej.: Leeré 15 páginas" })}">${st.goal || ""}</textarea>
+      </div>
+      <div class="series-own-box">
+        <div class="series-mode" role="radiogroup" aria-label="${L({ tr: "Saat", en: "Clock", es: "Reloj" })}">
+          ${modeButton("timer", L({ tr: "Sayaç", en: "Timer", es: "Temporizador" }), L({ tr: "Süreyi sen seç, geriye sayar", en: "Pick the time, it counts down", es: "Eliges el tiempo y cuenta atrás" }))}
+          ${modeButton("stopwatch", L({ tr: "Kronometre", en: "Stopwatch", es: "Cronómetro" }), L({ tr: "İleri sayar, bitince durdurursun", en: "Counts up, stop it when you're done", es: "Cuenta hacia arriba; lo paras al terminar" }))}
+        </div>
+        <div class="series-stepper" data-stepper ${mode === "stopwatch" ? "hidden" : ""}>
+          <span>${L({ tr: "Odak süresi", en: "Focus time", es: "Tiempo de foco" })}</span>
+          <button type="button" class="series-round" data-minutes="-1" aria-label="${L({ tr: "5 dakika azalt", en: "5 minutes less", es: "5 minutos menos" })}">−</button>
+          <span class="series-hand" aria-live="polite" data-minutes-value>${minutes} ${MIN}</span>
+          <button type="button" class="series-round" data-minutes="1" aria-label="${L({ tr: "5 dakika arttır", en: "5 minutes more", es: "5 minutos más" })}">+</button>
+        </div>
+        ${remindRow(st.remindAt || DEFAULT_REMIND)}
+        <p class="series-remind-note" data-remind-note hidden>${L({ tr: "Bildirimler kapalı; hatırlatma gelmez. Ayarlar'dan açabilirsin.", en: "Notifications are off, so no reminder will come. You can turn them on in Settings.", es: "Las notificaciones están desactivadas; no llegará el recordatorio. Puedes activarlas en Ajustes." })}</p>
+      </div>
+      ${paper({ label: L({ tr: `Günün sorusu · ${day}. gün`, en: `Question of the day · Day ${day}`, es: `Pregunta del día · Día ${day}` }), text: askOf(day),
+        extra: html`<p class="series-paper-hint">${L({ tr: "Oturumdan sonra bir satırla cevaplayabilirsin.", en: "You can answer in one line after the session.", es: "Puedes responder en una línea después de la sesión." })}</p>` })}
+      <div class="series-actions">
+        <button type="button" class="button big series-go" data-begin>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+          <span data-begin-label>${startText(mode, minutes)}</span>
+        </button>
+      </div>`, { fallback: "/seri" }),
+    mount(root, app) {
+      const goal = root.querySelector("[data-goal]");
+      const value = root.querySelector("[data-minutes-value]");
+      const label = root.querySelector("[data-begin-label]");
+      const note = root.querySelector("[data-remind-note]");
+      let current = minutes;
+      // The cassette label follows the goal and the time as they are typed.
+      const label0 = root.querySelector(".stape");
+      const retape = () => {
+        const top = `${dayUp} ${day} · ${mode === "stopwatch" ? WATCH_UP : `${current} ${MIN_UP}`}`;
+        const bottom = goal.value.trim() || L({ tr: "kendi hedefin", en: "your own goal", es: "tu propia meta" });
+        label0.querySelector(".stape-top").textContent = top;
+        label0.querySelector(".stape-bottom").textContent = bottom;
+        label0.setAttribute("aria-label", `${top} · ${bottom}`);
+        label0.style.setProperty("--fit-top", Math.min(1, 14 / top.length).toFixed(2));
+        label0.style.setProperty("--fit-bottom", Math.min(1, 28 / bottom.length).toFixed(2));
+      };
+      const save = async changes => {
+        const result = await setGoal(changes);
+        note.hidden = result !== "denied";
+      };
+      const show = () => {
+        value.textContent = `${current} ${MIN}`;
+        label.textContent = startText(mode, current);
+        root.querySelector("[data-stepper]").hidden = mode === "stopwatch";
+        root.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.mode === mode)));
+        root.querySelector('[data-minutes="-1"]').disabled = current <= OWN_MINUTES.min;
+        root.querySelector('[data-minutes="1"]').disabled = current >= OWN_MINUTES.max;
+        retape();
+      };
+      show();
+      root.querySelectorAll("[data-minutes]").forEach(button => button.addEventListener("click", () => {
+        current = Math.min(OWN_MINUTES.max, Math.max(OWN_MINUTES.min, current + Number(button.dataset.minutes) * OWN_MINUTES.step));
+        show();
+        haptic();
+        save({ minutes: current });
+      }));
+      root.querySelectorAll("[data-mode]").forEach(button => button.addEventListener("click", () => {
+        mode = button.dataset.mode;
+        show();
+        haptic();
+        save({ mode });
+      }));
+      goal.addEventListener("change", () => save({ goal: goal.value }));
+      root.querySelector("[data-remind]").addEventListener("change", event => save({ remindAt: event.target.value }));
+      root.querySelector("[data-begin]").addEventListener("click", async () => {
+        if (!goal.value.trim()) {
+          goal.focus();
+          goal.classList.add("is-empty");
+          haptic("warning");
+          return;
+        }
+        if (!await endRunningSession()) return;
+        await save({ goal: goal.value, minutes: current, mode });
+        startSession({ minutes: current, series: day, silence: true, keepAwake: true, stopwatch: mode === "stopwatch" });
+        haptic();
+        app.navigate("/odak");
+      });
+      goal.addEventListener("input", () => { goal.classList.remove("is-empty"); retape(); });
+      return () => closeAsk();
+    },
+  };
+}
+
 // ---------------------------------------------------------------- #/seri/sonra
 
 let feel = "hard";
@@ -341,8 +462,10 @@ export function afterView() {
   const nextBase = nextDay <= DAYS ? plannedMinutes(nextDay, st) : 0;
   const nextText = id => {
     if (id === "missed") return L({ tr: "{n} dk · bugünü tekrarla", en: "{n} min · repeat today", es: "{n} min · repetir hoy" }).replace("{n}", plannedMinutes(day, st));
+    if (id === "easy" && st.plan === "own" && nextDay <= DAYS && nextBase) return L({ tr: "süreyi biraz arttırabilirsin", en: "you could add a little time", es: "puedes sumar un poco de tiempo" });
     if (nextDay > DAYS) return L({ tr: "seri biter", en: "the series ends", es: "la serie termina" });
     if (!nextBase) return L({ tr: "yarın dinlenme", en: "rest tomorrow", es: "mañana descansas" });
+    if (st.plan === "own") return L({ tr: "hedefini yeniden yazarsın", en: "you write your goal again", es: "vuelves a escribir tu meta" });
     return id === "easy"
       ? L({ tr: "{n} dk · plana +5", en: "{n} min · plan +5", es: "{n} min · plan +5" }).replace("{n}", nextBase + 5)
       : L({ tr: "{n} dk · plandaki gibi", en: "{n} min · as planned", es: "{n} min · según el plan" }).replace("{n}", nextBase);

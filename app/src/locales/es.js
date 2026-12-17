@@ -188,6 +188,8 @@ export default {
   "Kaset duraklatıldı": "Cinta en pausa",
   "Kaset çalıyor": "Cinta en marcha",
   "Kasetin kalan süresi": "Tiempo restante de la cinta",
+  "Geçen süre": "Tiempo transcurrido",
+  "Bitirdim": "Terminé",
   "Kaset Kilit Modu: tam ekran odak kalkanı": "Modo Bloqueo: escudo de concentración a pantalla completa",
   "Kilit": "Bloqueo",
   "Devam Et": "Continuar",

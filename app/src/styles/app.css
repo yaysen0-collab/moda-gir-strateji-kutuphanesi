@@ -747,6 +747,7 @@ body.ambience {
 .tape-progress i { display: block; height: 100%; background: var(--lime); transform-origin: left; transform: scaleX(0); }
 .focus-controls { width: 100%; max-width: 440px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; }
 .focus-controls.single { grid-template-columns: 1fr; } /* geri sayımda tek ana buton: Duraklat / Devam Et */
+.focus-controls.watch { grid-template-columns: 1fr 1.6fr; } /* kronometre: Duraklat / Devam Et + Bitirdim */
 /* Sağ üstte sade kapatma (×): kasedi çıkarıp oturumu bitirir. */
 .focus-top .focus-close { grid-column: 3; grid-row: 1 / span 2; justify-self: end; color: #ffffffb3; }
 .focus-top .focus-close svg { width: 22px; height: 22px; }
