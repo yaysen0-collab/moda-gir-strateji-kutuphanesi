@@ -33,7 +33,7 @@ export const PLANS = {
 /** Own goal: the focus time they pick each day, and the default reminder hour. */
 export const OWN_MINUTES = { min: 5, max: 180, step: 5, first: 25 };
 export const DEFAULT_REMIND = "20:00";
-export const GOAL_MAX = 120;
+export const GOAL_MAX = 80;
 const MAX_MINUTES = 180;
 
 export const TITLE = L({ tr: "Sınırlarımı zorluyorum", en: "Pushing my limits", es: "Forzando mis límites" });
@@ -170,7 +170,7 @@ export const series = () => getState().series ?? null;
  * State: { plan, day (the next day to do, from 1), bonus (minutes added to the next day),
  *          log: { [day]: { minutes, feel, answer, goal?, at } }, notesSeen: [week], pending, startedAt, doneAt }
  *   own only: days (length of the series), goal (carried over as tomorrow's starting point),
- *   goalDay (the day the goal was written for), minutes,
+ *   goalDay (the day the goal was written for), missedDay (the day last answered "not yet"), minutes,
  *   mode ("timer": counts down from minutes | "stopwatch": counts up until "done"), remindAt.
  */
 export function startSeries(plan, own = {}) {
@@ -278,7 +278,8 @@ export function clearPending() {
 }
 
 /**
- * Saves today's result. feel: "easy" | "hard" | "missed" | "rest". "missed" keeps the same day;
+ * Saves today's result. feel: "easy" | "hard" | "missed" (founder's plan), "done" (own limit) or "rest".
+ * Own days count minutes only when a timer was used. "missed" keeps the same day;
  * "easy" adds 5 minutes to the next day only. Returns true when the series has just been finished.
  */
 export function recordDay(feel, answer) {
@@ -287,7 +288,7 @@ export function recordDay(feel, answer) {
     const st = s.series;
     if (!st || st.doneAt) return;
     const day = st.day;
-    const minutes = feel === "rest" ? 0 : (st.pending?.minutes ?? todayMinutes(st));
+    const minutes = feel === "rest" ? 0 : (st.pending?.minutes ?? (st.plan === "own" ? 0 : todayMinutes(st)));
     st.pending = null;
     if (feel === "missed") {
       st.bonus = 0;
@@ -304,6 +305,20 @@ export function recordDay(feel, answer) {
 
 // ---------------------------------------------------------------- own goal
 
+/** "Not yet": the day stays open and its goal waits. */
+export function setMissed() {
+  update(s => {
+    if (!s.series) return;
+    s.series.pending = null;
+    s.series.missedDay = s.series.day;
+  });
+}
+
+/** The optional note of a day that was just closed. */
+export function setNote(day, text) {
+  update(s => { if (s.series?.log[day]) s.series.log[day].answer = String(text).slice(0, 600); });
+}
+
 /** Saves today's goal and focus time (own plan), and moves the reminder to match. */
 export function setGoal({ goal, minutes, mode, remindAt } = {}) {
   update(s => {
@@ -312,6 +327,7 @@ export function setGoal({ goal, minutes, mode, remindAt } = {}) {
     if (goal !== undefined) {
       st.goal = String(goal).replace(/\s+/g, " ").trim().slice(0, GOAL_MAX);
       st.goalDay = st.goal ? st.day : 0;
+      st.missedDay = 0;
     }
     if (minutes !== undefined) st.minutes = clamp(Number(minutes) || OWN_MINUTES.first, OWN_MINUTES.min, OWN_MINUTES.max);
     if (mode !== undefined) st.mode = mode === "stopwatch" ? "stopwatch" : "timer";

@@ -16,7 +16,7 @@ import { readCard } from "../cards.js";
 import { coverMedia, icon, pattern } from "../art.js";
 import { webShowcase } from "../web-funnel.js";
 import { largeTitle, tabBar } from "../navbar.js";
-import { KICKER, L, TITLE, goalSet, isRestDay, planName, progressBar, series, seriesDays, tape, todayMinutes } from "../series.js";
+import { KICKER, L, TITLE, doneForToday, goalSet, isRestDay, planName, progressBar, series, seriesDays, tape, todayMinutes } from "../series.js";
 
 /** "Pushing my limits": the way into the series, with today's place in it. */
 function seriesDoor() {
@@ -24,6 +24,7 @@ function seriesDoor() {
   const days = seriesDays(st);
   const meta = !st ? L({ tr: "Her gün biraz daha uzun odaklan", en: "Focus a little longer each day", es: "Cada día, un poco más de foco" })
     : st.doneAt ? L({ tr: "{n} / {n} tamamlandı", en: "{n} / {n} complete", es: "{n} / {n} completado" }).replaceAll("{n}", days)
+    : doneForToday(st) ? L({ tr: "Gün {d} / {n} · bugün tamam", en: "Day {d} / {n} · done for today", es: "Día {d} / {n} · hoy ya está" }).replace("{d}", st.day - 1).replace("{n}", days)
     : isRestDay(st.day, st) ? L({ tr: "Gün {d} / {n} · dinlenme", en: "Day {d} / {n} · rest", es: "Día {d} / {n} · descanso" }).replace("{d}", st.day).replace("{n}", days)
     : st.plan === "own" ? L({ tr: "Gün {d} / {n} · {goal}", en: "Day {d} / {n} · {goal}", es: "Día {d} / {n} · {goal}" }).replace("{d}", st.day).replace("{n}", days)
       .replace("{goal}", goalSet(st) ? (st.goal.length > 42 ? `${st.goal.slice(0, 40).trim()}…` : st.goal) : L({ tr: "bugünkü hedefini yaz", en: "write today's goal", es: "escribe tu meta de hoy" }))

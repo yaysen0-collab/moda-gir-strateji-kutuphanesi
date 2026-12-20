@@ -35,7 +35,7 @@ import { syncWidget } from "./widget.js";
 import { connectNews } from "./news.js";
 import { scheduleDailyReminder } from "./device.js";
 import { feedbackView } from "./views/feedback.js";
-import { afterView, chooseView, dayView, endView, noteView, seriesView } from "./views/series.js";
+import { afterView, calendarView, chooseView, dayView, endView, noteView, seriesView } from "./views/series.js";
 import { notFoundView } from "./views/not-found.js";
 import { appOnlyView, webShowcase } from "./web-funnel.js";
 
@@ -62,6 +62,7 @@ const ROUTES = [
   [/^\/gunun-stratejisi$/, () => ({ html: "", mount: (root, app) => app.navigate(`/strateji/${strategyOfDay().slug}/4`, { replace: true }) })],
   // the "Pushing my limits" series (views/series.js). Its sessions run in the app only.
   [/^\/seri$/, () => (webShowcase ? appOnlyView() : seriesView())],
+  [/^\/seri\/takvim$/, () => (webShowcase ? appOnlyView() : calendarView())],
   [/^\/seri\/sec$/, () => (webShowcase ? appOnlyView() : chooseView())],
   [/^\/seri\/not\/([1-3])$/, week => (webShowcase ? appOnlyView() : noteView(Number(week)))],
   [/^\/seri\/gun$/, () => (webShowcase ? appOnlyView() : dayView())],

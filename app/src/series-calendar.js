@@ -1,4 +1,4 @@
-// The month calendar of the "Pushing my limits" series (#/seri): the days that were closed, by date.
+// The month calendar of the "Pushing my limits" series (#/seri/takvim): the days that were closed, by date.
 // Tapping one shows what was done that day. Days without an entry stay plain: a missed day is no failure.
 import { ask } from "./ask.js";
 import { haptic } from "./device.js";
@@ -10,6 +10,7 @@ const FIRST_WEEKDAY = lang === "en" ? 0 : 1; // Sunday or Monday
 const FEEL = {
   easy: L({ tr: "Rahat geçti", en: "Felt easy", es: "Fue fácil" }),
   hard: L({ tr: "Zorladı ama yaptım", en: "Hard, but I did it", es: "Costó, pero lo hice" }),
+  done: L({ tr: "Yaptım", en: "I did it", es: "Lo hice" }),
   rest: L({ tr: "Dinlenme günü", en: "Rest day", es: "Día de descanso" }),
 };
 

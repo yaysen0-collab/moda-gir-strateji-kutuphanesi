@@ -76,8 +76,6 @@
 .sbar.is-line i { border-radius: 0; background: var(--lime); }
 
 /* ---------------------------------------------------------------- calendar (series-calendar.js) */
-.series-place { display: grid; gap: 6px; }
-.series-place .series-lead { overflow-wrap: anywhere; }
 .scal { padding: 6px 10px 12px; border-radius: 22px; background: #ffffff12; }
 .scal-head { display: flex; align-items: center; justify-content: space-between; }
 .scal-head strong { font-size: 1rem; font-weight: 800; }
@@ -173,29 +171,6 @@
 }
 .series-remind input[type="number"] { width: 92px; text-align: center; appearance: textfield; }
 .series-remind input::-webkit-inner-spin-button { display: none; }
-.series-goal { display: grid; gap: 18px; }
-.series-goal textarea {
-  width: 100%; resize: none; padding: 14px 16px; border-radius: 18px; border: 1px solid #ffffff2e;
-  background: #ffffff0f; color: #fff; font: 700 1.25rem/1.35 var(--display); letter-spacing: -.01em;
-}
-.series-goal textarea::placeholder { color: #9a91c4; font-weight: 600; }
-.series-goal textarea.is-empty { border-color: var(--orange); box-shadow: 0 0 0 3px #ff8a3d33; }
-.series-goal-set { overflow-wrap: anywhere; }
-.series-goal-set button { width: 44px; height: 44px; margin: -10px 0 -10px -4px; padding: 0; border: 0; background: none; vertical-align: middle; }
-.series-goal-set svg { display: block; margin: auto; width: 20px; height: 20px; fill: none; stroke: #b9b0e3; stroke-width: 2; stroke-linejoin: round; }
-.series-own-box { border-radius: 18px; background: #ffffff12; }
-.series-own-box summary {
-  display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px;
-  list-style: none; font-size: .95rem; font-weight: 600; color: #e9e2ff; cursor: pointer;
-}
-.series-own-box summary::-webkit-details-marker { display: none; }
-.series-own-box summary svg { margin-left: auto; width: 20px; height: 20px; fill: none; stroke: #cfc8f5; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.series-own-box[open] summary svg { transform: rotate(180deg); }
-.series-own-settings { display: grid; gap: 14px; padding: 4px 16px 16px; }
-.series-own-remind { padding: 4px 4px 4px 16px; }
-.series-own-remind strong { font-size: .95rem; font-weight: 600; color: #e9e2ff; }
-.series-timer-go { background: #ffffff24; color: #fff; font-weight: 800; }
-.series-timer-go svg { width: 16px; height: 16px; fill: currentColor; }
 .series-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .series-mode-option {
   min-height: 44px; padding: 8px 10px; border: 0; border-radius: 14px; text-align: center;
@@ -204,8 +179,6 @@
 .series-mode-option strong { font-size: .95rem; }
 .series-mode-option[aria-checked="true"] { background: var(--lime); color: var(--lime-ink, #14110f); box-shadow: none; }
 .series-stepper[hidden] { display: none; }
-.series-remind-note { font-size: .82rem; color: var(--orange); }
-
 /* ---------------------------------------------------------------- after the session */
 .series-feel { display: grid; gap: 10px; }
 .series-feel-option {
@@ -235,6 +208,68 @@
 .series-stat small { font-size: .78rem; color: #cfc8f5; }
 .series-stat.is-hot { background: var(--lime); color: var(--lime-ink); }
 .series-stat.is-hot small { color: var(--lime-ink); }
+
+/* ---------------------------------------------------------------- the road (series-road.js) */
+.road { --keyboard: 0px; --marker: "Permanent Marker", var(--display); position: relative; flex: 1; min-height: 0; overflow: hidden; background: #1a1233; color: #fff; }
+.road .topbar.detail-bar { background: linear-gradient(#120c22e6 40%, #120c2200); -webkit-backdrop-filter: none; backdrop-filter: none; padding-bottom: 18px; }
+.road-calendar { position: absolute; right: calc(var(--safe-right) + 10px); top: calc(var(--safe-top) + 6px); display: grid; place-items: center; width: 44px; height: 44px; }
+.road-calendar svg { width: 25px; height: 25px; fill: none; stroke: var(--lime); stroke-width: 2; stroke-linecap: round; }
+.road-map { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.road-world { position: relative; overflow: hidden; }
+.road-slice { position: absolute; left: 0; display: block; stroke: none; } /* the app's icons are outlined by default */
+.road-step { position: absolute; left: 0; top: 0; pointer-events: none; }
+.road-stop { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; margin: -24px; padding: 0; border: 0; background: none; }
+.road-stop i {
+  position: relative; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: #2d2150; color: #e0d8ff; font: 800 .88rem var(--sans); box-shadow: 0 0 0 4px #00000033;
+}
+.road-stop.is-done i { background: var(--lime); color: var(--lime-ink); }
+.road-stop.is-today i { width: 44px; height: 44px; font-size: 1.1rem; background: #fff; color: #1b1427; box-shadow: 0 0 0 7px #ffffff40; }
+.road-stop.is-today i::after, .road-stop.is-reached i::after {
+  content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 3px solid #fff; opacity: 0; animation: road-ring 1.9s ease-out infinite;
+}
+.road-stop.is-reached i::after { border-color: var(--lime); animation: road-ring .8s ease-out 2; }
+@keyframes road-ring { 0% { transform: scale(1); opacity: .8; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+.road-sign {
+  position: absolute; transform: translateY(-50%); padding: 11px 14px; border-radius: 16px; background: #fff; color: #1b1427;
+  font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; box-shadow: 0 10px 24px #0005;
+}
+.road-sign small { display: block; font-size: .82rem; font-weight: 600; color: #5b4f7d; }
+.road-sign p { margin: 3px 0 0; font-size: .9rem; font-weight: 400; color: #d9d3f2; }
+.road-sign.is-today { cursor: pointer; }
+.road-sign.is-past { z-index: 1; background: #1b1427; color: #fff; font-weight: 600; }
+.road-sign.is-past small { color: var(--lime); }
+.road-sign.is-next { background: #1b142799; color: #fff; font-weight: 600; box-shadow: none; }
+.road-sign.is-new { animation: road-pop .45s cubic-bezier(.2, 1.3, .4, 1) both; }
+@keyframes road-pop { from { opacity: 0; transform: translateY(-50%) scale(.6); } }
+.road-me { position: absolute; left: -36px; top: -52px; width: 72px; height: 72px; display: grid; place-items: center; pointer-events: none; }
+.road-me::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; background: radial-gradient(#ffd98a66, #ffd98a00 68%); }
+.road-me svg { position: relative; width: 46px; height: 56px; overflow: visible; stroke: none; }
+.road-leg { transform-origin: 23px 36px; }
+.road-me.is-walking .road-leg { animation: road-leg .35s linear infinite alternate; }
+.road-me.is-walking .road-leg.is-other { animation-direction: alternate-reverse; }
+@keyframes road-leg { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+.road-foot { position: absolute; left: 0; right: 0; bottom: calc(var(--safe-bottom) + 14px); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0 var(--pad-r) 0 var(--pad-l); pointer-events: none; }
+.road-foot > * { display: grid; place-items: center; min-height: 48px; margin: 0; padding: 0 20px; border: 0; border-radius: 999px; background: #1b1427f2; color: #fff; font: 700 .95rem var(--sans); text-decoration: none; pointer-events: auto; }
+.road-foot p { padding-block: 10px; border-radius: 18px; text-align: center; }
+.road-foot .is-main { background: var(--lime); color: var(--lime-ink); }
+.road-panel {
+  position: absolute; z-index: 7; left: 10px; right: 10px; bottom: max(calc(var(--safe-bottom) + 10px), calc(var(--keyboard) + 10px));
+  display: grid; gap: 14px; padding: 18px; border-radius: 26px; background: #1b1427; box-shadow: 0 -10px 40px #0006;
+}
+.road-panel h2 { margin: 0; font: 800 1.45rem/1.12 var(--display); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.road-panel p { margin: -6px 0 0; color: #d9d3f2; }
+.road-row { display: flex; gap: 10px; }
+.road-row input { flex: 1; min-width: 0; min-height: 54px; padding: 0 16px; border: 1px solid #ffffff2e; border-radius: 18px; background: #ffffff14; color: #fff; font: 600 1.05rem var(--sans); }
+.road-row input::placeholder { color: #a89fcc; font-weight: 400; }
+.road-ok { flex: none; width: 54px; height: 54px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 18px; background: var(--lime); color: var(--lime-ink); }
+.road-ok svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.road-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.road-two button { min-height: 58px; border: 0; border-radius: 18px; background: #ffffff1f; color: #fff; font: 800 1.05rem var(--sans); }
+.road-two .is-yes { background: var(--lime); color: var(--lime-ink); }
+.road-links { display: flex; flex-wrap: wrap; justify-content: space-around; margin: -6px 0 -10px; }
+.road-links button { min-height: 44px; padding: 0 8px; border: 0; background: none; color: #cfc8f5; font: 600 .95rem var(--sans); }
+@media (prefers-reduced-motion: reduce) { .road-stop i::after, .road-sign, .road-leg { animation: none !important; } }
 
 /* ---------------------------------------------------------------- home screen card (views/station.js) */
 .series-door {
