@@ -6,8 +6,11 @@ import { currentSession, finishSession } from "./timer.js";
 
 let open = null; // { settle }
 
-/** Resolves to true for `yes`; false for `no`, a tap outside, Escape or leaving the screen. */
-export function ask({ title, yes, no }) {
+/**
+ * Resolves to true for `yes`; false for `no`, a tap outside, Escape or leaving the screen.
+ * `body`: extra content under the title. Without `yes` it is a plain card with a close button.
+ */
+export function ask({ title, body = "", yes = "", no }) {
   closeAsk();
   const returnFocus = document.activeElement;
   const app = document.querySelector(".app");
@@ -15,9 +18,10 @@ export function ask({ title, yes, no }) {
   layer.className = "guide ask";
   layer.innerHTML = String(html`
     <div class="guide-backdrop" data-ask-no></div>
-    <section class="guide-card" role="alertdialog" aria-modal="true" aria-labelledby="ask-title">
+    <section class="guide-card" role="${yes ? "alertdialog" : "dialog"}" aria-modal="true" aria-labelledby="ask-title">
       <h2 id="ask-title" tabindex="-1">${title}</h2>
-      <button type="button" class="button primary big" data-ask-yes>${yes}</button>
+      ${body}
+      ${yes ? html`<button type="button" class="button primary big" data-ask-yes>${yes}</button>` : ""}
       <button type="button" class="button ghost" data-ask-no>${no}</button>
     </section>`);
   return new Promise(resolve => {
@@ -34,7 +38,7 @@ export function ask({ title, yes, no }) {
     const onKey = event => { if (event.key === "Escape") settle(false); };
     const onLeave = () => settle(false);
     open = { settle };
-    layer.querySelector("[data-ask-yes]").addEventListener("click", () => settle(true));
+    layer.querySelector("[data-ask-yes]")?.addEventListener("click", () => settle(true));
     layer.querySelectorAll("[data-ask-no]").forEach(el => el.addEventListener("click", () => settle(false)));
     document.addEventListener("keydown", onKey);
     window.addEventListener("hashchange", onLeave);

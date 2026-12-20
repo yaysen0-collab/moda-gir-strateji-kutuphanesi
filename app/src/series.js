@@ -2,7 +2,7 @@
 // without a timer. The founder wrote four notes (weeks 1-3 and the close); every session ends with one
 // short question. Two ways in: the founder's plan (21 days, easy 15 → 45 min or hard 25 → 60 min, with
 // a push and a strategy per day) or the user's own limit: they choose how many days, write a goal every
-// work day ("I'll read 15 pages") and pick the focus time; we only keep track, and remind them of the
+// work day ("I'll read 15 pages") and mark it done, with or without a timer; we only keep track, and remind them of the
 // goal at their chosen hour if the day isn't closed by then. The series
 // follows order, not the calendar: a missed day doesn't break it; at most one day is completed per day.
 // Everything stays on the device (store.js `series`).
@@ -181,8 +181,20 @@ export function startSeries(plan, own = {}) {
   syncReminder();
 }
 
+const PAST_LIMIT = 1500;
+/** The closed days of a series, as calendar entries: { day, days, plan, minutes, feel, answer, goal?, at }. */
+const entriesOf = state => Object.entries(state?.log ?? {})
+  .map(([day, entry]) => ({ ...entry, day: Number(day), days: seriesDays(state), plan: state.plan }));
+
+/** Every closed day, of this series and the earlier ones. */
+export const closedDays = () => [...getState().seriesPast, ...entriesOf(series())];
+
+/** Ends the series. Its closed days stay in the calendar. */
 export function resetSeries() {
-  update(s => { s.series = null; });
+  update(s => {
+    s.seriesPast = [...s.seriesPast, ...entriesOf(s.series)].slice(-PAST_LIMIT);
+    s.series = null;
+  });
   cancelSeriesReminder();
 }
 
@@ -252,6 +264,19 @@ export function setPending(result) {
   });
 }
 
+/** "I did it" without a timer: today waits for "how did it feel?" like a session, with no minutes. */
+export function setDoneByHand() {
+  update(s => {
+    if (!s.series || s.series.doneAt) return;
+    s.series.pending = { day: s.series.day, minutes: 0, byHand: true, at: Date.now() };
+  });
+}
+
+/** Takes back an "I did it" that was tapped too early. */
+export function clearPending() {
+  update(s => { if (s.series) s.series.pending = null; });
+}
+
 /**
  * Saves today's result. feel: "easy" | "hard" | "missed" | "rest". "missed" keeps the same day;
  * "easy" adds 5 minutes to the next day only. Returns true when the series has just been finished.
@@ -317,7 +342,7 @@ export async function syncReminder(state = series()) {
   const title = (written
     ? L({ tr: "Gün {d} · hedefin seni bekliyor", en: "Day {d} · your goal is waiting", es: "Día {d} · tu meta te espera" })
     : L({ tr: "Gün {d} · bugün ne yapacaksın?", en: "Day {d} · what will you do today?", es: "Día {d} · ¿qué harás hoy?" })).replace("{d}", state.day);
-  const body = written ? state.goal : L({ tr: "Hedefini yaz, sonra başla.", en: "Write your goal, then start.", es: "Escribe tu meta y empieza." });
+  const body = written ? state.goal : L({ tr: "Hedefini yaz.", en: "Write your goal.", es: "Escribe tu meta." });
   return scheduleSeriesReminder(at, title, body);
 }
 

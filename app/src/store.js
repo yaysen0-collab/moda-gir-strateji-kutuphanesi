@@ -13,6 +13,7 @@ const empty = () => ({
   answers: {},    // strategy slug -> worksheet answers, one string per "Kendine sor" prompt
   session: null,  // the running focus session, see timer.js
   series: null,   // the "Pushing my limits" series (series.js)
+  seriesPast: [], // closed days of earlier series, oldest first; the calendar shows them (series.js)
   settings: {
     iosShortcut: false, sound: true, tapeMode: false, // see silence.js, cassette.js
     shortcutName: "", // the user's own Do Not Disturb shortcut name (silence.js userShortcutName)

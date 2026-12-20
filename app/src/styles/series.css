@@ -65,9 +65,6 @@
 @media (prefers-reduced-motion: reduce) { .stape-reel { animation: none; } }
 
 /* ---------------------------------------------------------------- progress */
-.series-progress { display: grid; gap: 10px; }
-.series-progress-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .88rem; font-weight: 600; color: #e9e2ff; }
-.series-progress-row .series-hand { font-size: 1.2rem; }
 .sbar { display: grid; grid-template-columns: repeat(var(--days, 21), minmax(0, 1fr)); gap: 3px; align-items: center; }
 .sbar i { display: block; height: 14px; border-radius: 3px; background: #ffffff24; }
 .sbar i.is-done { background: var(--lime); }
@@ -77,6 +74,31 @@
 .sbar.is-tight i { border-radius: 1px; }
 .sbar.is-line { display: block; border-radius: 99px; background: #ffffff24; overflow: hidden; }
 .sbar.is-line i { border-radius: 0; background: var(--lime); }
+
+/* ---------------------------------------------------------------- calendar (series-calendar.js) */
+.series-place { display: grid; gap: 6px; }
+.series-place .series-lead { overflow-wrap: anywhere; }
+.scal { padding: 6px 10px 12px; border-radius: 22px; background: #ffffff12; }
+.scal-head { display: flex; align-items: center; justify-content: space-between; }
+.scal-head strong { font-size: 1rem; font-weight: 800; }
+.scal-arrow { width: 44px; height: 44px; padding: 0; border: 0; background: none; }
+.scal-arrow svg { display: block; margin: auto; width: 20px; height: 20px; fill: none; stroke: #e9e2ff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.scal-arrow:disabled { opacity: .25; }
+.scal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-items: center; }
+.scal-grid small { padding-bottom: 4px; font-size: .76rem; font-weight: 700; color: #b9b0e3; }
+.scal-day { display: grid; place-items: center; width: 100%; height: 44px; padding: 0; border: 0; background: none; color: #b9b0e3; font: 600 .95rem var(--sans); }
+.scal-day span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
+.scal-day.is-done span { background: var(--lime); color: var(--lime-ink); font-weight: 800; }
+.scal-day.is-rest span { background: #bef26433; color: var(--lime); }
+.scal-day.is-today span { box-shadow: 0 0 0 2px #1b1427, 0 0 0 4px var(--orange); }
+.scal-entry { width: 100%; display: grid; gap: 6px; text-align: left; overflow-wrap: anywhere; }
+.scal-entry + .scal-entry { padding-top: 14px; border-top: 1px solid #ffffff24; }
+.scal-entry p { margin: 0; }
+.scal-entry-day { font-size: .85rem; font-weight: 700; color: var(--lime); }
+.scal-entry-goal { font: 800 1.2rem/1.25 var(--display); letter-spacing: -.02em; color: #fff; }
+.scal-entry-feel { font-size: .95rem; color: #e9e2ff; }
+.scal-entry-answer { padding: 12px 14px; border-radius: 14px; background: #ffffff14; color: #fff; white-space: pre-line; }
+.scal-entry-answer small { display: block; margin-bottom: 4px; font-size: .8rem; color: #c3b4ff; }
 
 /* ---------------------------------------------------------------- actions */
 .series-actions { margin-top: auto; padding-top: 6px; display: grid; gap: 4px; }
@@ -170,6 +192,10 @@
 .series-own-box summary svg { margin-left: auto; width: 20px; height: 20px; fill: none; stroke: #cfc8f5; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .series-own-box[open] summary svg { transform: rotate(180deg); }
 .series-own-settings { display: grid; gap: 14px; padding: 4px 16px 16px; }
+.series-own-remind { padding: 4px 4px 4px 16px; }
+.series-own-remind strong { font-size: .95rem; font-weight: 600; color: #e9e2ff; }
+.series-timer-go { background: #ffffff24; color: #fff; font-weight: 800; }
+.series-timer-go svg { width: 16px; height: 16px; fill: currentColor; }
 .series-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .series-mode-option {
   min-height: 44px; padding: 8px 10px; border: 0; border-radius: 14px; text-align: center;
@@ -203,7 +229,7 @@
 .series-top { margin-top: 8px; }
 
 /* ---------------------------------------------------------------- the finish */
-.series-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.series-stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
 .series-stat { display: grid; gap: 4px; padding: 12px 8px; border-radius: 16px; background: #ffffff14; text-align: center; }
 .series-stat strong { font-family: var(--display); font-weight: 800; font-size: 1.45rem; line-height: 1; letter-spacing: -.03em; }
 .series-stat small { font-size: .78rem; color: #cfc8f5; }
