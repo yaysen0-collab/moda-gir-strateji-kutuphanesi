@@ -245,11 +245,24 @@
 .road-me { position: absolute; left: -36px; top: -84px; width: 72px; height: 92px; display: grid; place-items: center; pointer-events: none; }
 .road-me::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; background: radial-gradient(#ffd98a66, #ffd98a00 68%); }
 .road-me svg { position: relative; width: 46px; height: 92px; overflow: visible; stroke: none; }
-.road-edge * { stroke: #fff; stroke-width: 14; } /* the white sticker edge: a wider copy behind the figure */
-.road-leg { transform-origin: 51px 106px; }
-.road-me.is-walking .road-leg { animation: road-leg .35s linear infinite alternate; }
-.road-me.is-walking .road-leg.is-other { animation-direction: alternate-reverse; }
-@keyframes road-leg { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+/* The walk, seen from behind: a foot is lifted (the shin shortens), the weight moves over the other one, the opposite arm swings. */
+.road-shin { transform-origin: 50px 143px; }
+.road-sole { transform-origin: 50px 189px; }
+.road-arm { transform-origin: 50px 62px; }
+.road-gait { transform-origin: 50px 194px; }
+.road-me.is-walking :is(.road-shin, .road-boot, .road-sole, .road-arm, .road-gait) { animation: road-shin .7s ease-in-out infinite; }
+.road-me.is-walking .road-boot { animation-name: road-boot; }
+.road-me.is-walking .road-sole { animation-name: road-sole; }
+.road-me.is-walking .road-arm { animation-name: road-arm; }
+.road-me.is-walking .road-gait { animation-name: road-gait; }
+.road-me.is-walking :is(.road-leg.is-other .road-shin, .road-leg.is-other .road-boot, .road-leg.is-other .road-sole, .road-arm.is-other) { animation-delay: -.35s; }
+.road-me.is-walking .road-torso { animation: road-torso .35s ease-in-out infinite; }
+@keyframes road-shin { 0%, 50%, 100% { transform: none; } 25% { transform: scaleY(.6); } }
+@keyframes road-boot { 0%, 50%, 100% { transform: none; } 25% { transform: translateY(-13px); } }
+@keyframes road-sole { 0%, 50%, 100% { transform: none; } 25% { transform: scaleY(1.9); } }
+@keyframes road-arm { 0%, 50%, 100% { transform: none; } 25% { transform: scaleY(.84); } }
+@keyframes road-gait { 0%, 50%, 100% { transform: none; } 25% { transform: rotate(2.2deg); } 75% { transform: rotate(-2.2deg); } }
+@keyframes road-torso { 0%, 100% { transform: none; } 50% { transform: translateY(-3px); } }
 .road-foot { position: absolute; left: 0; right: 0; bottom: calc(var(--safe-bottom) + 14px); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0 var(--pad-r) 0 var(--pad-l); pointer-events: none; }
 .road-foot > * { display: grid; place-items: center; min-height: 48px; margin: 0; padding: 0 20px; border: 0; border-radius: 999px; background: #1b1427f2; color: #fff; font: 700 .95rem var(--sans); text-decoration: none; pointer-events: auto; }
 .road-foot p { padding-block: 10px; border-radius: 18px; text-align: center; }
@@ -270,7 +283,7 @@
 .road-two .is-yes { background: var(--lime); color: var(--lime-ink); }
 .road-links { display: flex; flex-wrap: wrap; justify-content: space-around; margin: -6px 0 -10px; }
 .road-links button { min-height: 44px; padding: 0 8px; border: 0; background: none; color: #cfc8f5; font: 600 .95rem var(--sans); }
-@media (prefers-reduced-motion: reduce) { .road-stop i::after, .road-sign, .road-leg { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .road-stop i::after, .road-sign, .road-me * { animation: none !important; } }
 
 /* ---------------------------------------------------------------- home screen card (views/station.js) */
 .series-door {
