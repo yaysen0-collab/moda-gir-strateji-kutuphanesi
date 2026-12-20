@@ -48,7 +48,7 @@ export function startSession({ minutes, strategyId = null, articleSlug = null, s
   update(s => {
     s.session = {
       strategyId, articleSlug, minutes: stopwatch ? 0 : minutes, silence, keepAwake, place, // place: the photo behind the clock (places.js)
-      series, // the day of the 21-day series this session belongs to (series.js), or null
+      series, // the day of the "Pushing my limits" series this session belongs to (series.js), or null
       startedAt: now, endAt: stopwatch ? null : now + minutes * 60_000, pausedRemaining: null,
       activeSince: now, // last start or resume: the away card ignores the Shortcuts round-trip after it
       silenceState: null, silenceSeen: false,

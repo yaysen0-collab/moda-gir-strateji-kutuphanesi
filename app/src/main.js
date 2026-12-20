@@ -60,7 +60,7 @@ const ROUTES = [
   [/^\/hatirlatici$/, () => (webShowcase ? appOnlyView() : remindersView())],
   // The daily reminder and the "Moda Gir" Siri shortcut land here: today's strategy, at its Dene step.
   [/^\/gunun-stratejisi$/, () => ({ html: "", mount: (root, app) => app.navigate(`/strateji/${strategyOfDay().slug}/4`, { replace: true }) })],
-  // "Pushing my limits", the 21-day series (views/series.js). Its sessions run in the app only.
+  // the "Pushing my limits" series (views/series.js). Its sessions run in the app only.
   [/^\/seri$/, () => (webShowcase ? appOnlyView() : seriesView())],
   [/^\/seri\/sec$/, () => (webShowcase ? appOnlyView() : chooseView())],
   [/^\/seri\/not\/([1-3])$/, week => (webShowcase ? appOnlyView() : noteView(Number(week)))],

@@ -313,7 +313,7 @@ export function focusView() {
   if (currentSession()) return runningView(currentSession());
   const result = lastResult;
   lastResult = null;
-  // A day of the 21-day series: straight to "how did your limit feel?" (views/series.js).
+  // A day of the "Pushing my limits" series: straight to "how did your limit feel?" (views/series.js).
   if (result?.series && result.completed) {
     setPending(result);
     return { html: html``, mount: (root, app) => { app.navigate("/seri/sonra", { replace: true }); } };

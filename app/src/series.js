@@ -1,9 +1,9 @@
-// "Pushing my limits" (#/seri): a 21-day series from the founder's notes. Every day has a target
-// length, a small push and a strategy; days 7 and 14 are rest days without a timer. The founder wrote four
-// notes (weeks 1-3 and the close); every other day asks one short question instead.
-// Two ways in: the founder's plan (easy 15 → 45 min or hard 25 → 60 min) or the user's own limit: every
-// work day they write their own goal ("I'll read 15 pages") and pick the focus time; we only keep
-// track, and remind them of the goal at their chosen hour if the day isn't closed by then. The series
+// "Pushing my limits" (#/seri): a series from the founder's notes. Every seventh day is a rest day
+// without a timer. The founder wrote four notes (weeks 1-3 and the close); every session ends with one
+// short question. Two ways in: the founder's plan (21 days, easy 15 → 45 min or hard 25 → 60 min, with
+// a push and a strategy per day) or the user's own limit: they choose how many days, write a goal every
+// work day ("I'll read 15 pages") and pick the focus time; we only keep track, and remind them of the
+// goal at their chosen hour if the day isn't closed by then. The series
 // follows order, not the calendar: a missed day doesn't break it; at most one day is completed per day.
 // Everything stays on the device (store.js `series`).
 import { html, raw } from "./html.js";
@@ -14,8 +14,15 @@ import { cancelSeriesReminder, scheduleSeriesReminder } from "./device.js";
 /** The text of this language from { tr, en, es }. */
 export const L = values => values[lang] ?? values.en;
 
+/** Length of the founder's plan, and of an own series saved before the length could be chosen. */
 export const DAYS = 21;
-export const REST_DAYS = new Set([7, 14]);
+/** Own limit: how many days the series may last. */
+export const OWN_DAYS = { min: 3, max: 365, picks: [21, 30, 50] };
+export const clampDays = value => clamp(Math.round(Number(value)) || DAYS, OWN_DAYS.min, OWN_DAYS.max);
+/** How many days this series lasts. */
+export const seriesDays = (state = series()) => (state?.plan === "own" && state.days ? clampDays(state.days) : DAYS);
+/** Every seventh day is a rest day, except the last day of the series. */
+export const isRestDay = (day, state = series()) => day % 7 === 0 && day < seriesDays(state);
 /** Day → week whose founder's note opens that day. */
 export const NOTE_DAYS = { 1: 1, 8: 2, 15: 3 };
 
@@ -98,8 +105,24 @@ export const PLAN = [
 
 /** Asked on the founder's note days, which have no question of their own. */
 const GENERAL_ASK = { tr: "Bugün seni ne zorladı, neyi aştın?", en: "What pushed you today, and what did you get past?", es: "¿Qué te costó hoy y qué superaste?" };
-export const askOf = day => L(PLAN[day - 1].ask ?? GENERAL_ASK);
-export const pushOf = day => L(PLAN[day - 1].push);
+/** Own limit: questions that fit any goal, one per work day of the week. */
+const OWN_ASKS = [
+  GENERAL_ASK,
+  { tr: "Dikkatini en çok ne dağıttı?", en: "What distracted you most?", es: "¿Qué te distrajo más?" },
+  { tr: "Başlamak ne kadar zor geldi?", en: "How hard was it to start?", es: "¿Cuánto te costó empezar?" },
+  { tr: "En iyi odaklandığın an hangisiydi?", en: "When were you most focused?", es: "¿En qué momento tuviste más foco?" },
+  { tr: "Yarın neyi farklı yaparsın?", en: "What would you do differently tomorrow?", es: "¿Qué harías distinto mañana?" },
+  { tr: "Bugün kendinde ne fark ettin?", en: "What did you notice about yourself today?", es: "¿Qué notaste hoy en ti?" },
+];
+/** The plan entry of a day. An own series can outlast the plan: its rest days reuse days 7 and 14. */
+export const planDay = (day, state = series()) =>
+  (isRestDay(day, state) ? PLAN[day % 14 === 0 ? 13 : 6] : PLAN[(day - 1) % PLAN.length]);
+export function askOf(day, state = series()) {
+  if (isRestDay(day, state)) return L(PLAN[day === 14 ? 13 : 6].ask);
+  if (state?.plan === "own") return L(OWN_ASKS[(day - 1) % 7] ?? GENERAL_ASK);
+  return L(PLAN[day - 1].ask ?? GENERAL_ASK);
+}
+export const pushOf = (day, state = series()) => L(planDay(day, state).push);
 
 // The founder's own words. Week notes open days 1, 8 and 15; the closing note is on the finish screen.
 export const NOTES = {
@@ -132,9 +155,9 @@ export const NOTES = {
   },
 };
 export const CLOSING_NOTE = {
-  tr: "Bu sadece bir başlangıçtı. Sınırlarını 21 gün zorlayabildiysen, seni daha fazlasını yapmaya davet ediyorum. Başardıysan bana kısa bir not yaz; bu beni çok mutlu eder.",
-  en: "This was only the beginning. If you could push your limits for 21 days, I invite you to do even more. If you made it, write me a short note; it would make me very happy.",
-  es: "Esto fue solo el comienzo. Si pudiste forzar tus límites durante 21 días, te invito a hacer aún más. Si lo lograste, escríbeme una nota breve; me hará muy feliz.",
+  tr: "Bu sadece bir başlangıçtı. Sınırlarını {n} gün zorlayabildiysen, seni daha fazlasını yapmaya davet ediyorum. Başardıysan bana kısa bir not yaz; bu beni çok mutlu eder.",
+  en: "This was only the beginning. If you could push your limits for {n} days, I invite you to do even more. If you made it, write me a short note; it would make me very happy.",
+  es: "Esto fue solo el comienzo. Si pudiste forzar tus límites durante {n} días, te invito a hacer aún más. Si lo lograste, escríbeme una nota breve; me hará muy feliz.",
 };
 
 // ---------------------------------------------------------------- state
@@ -143,16 +166,17 @@ export const CLOSING_NOTE = {
 export const series = () => getState().series ?? null;
 
 /**
- * Starts a new series. plan: "easy" | "hard" | "own"; own: { remindAt: "HH:MM" }.
- * State: { plan, day (the next day to do, 1-21), bonus (minutes added to the next day),
+ * Starts a new series. plan: "easy" | "hard" | "own"; own: { days, remindAt: "HH:MM" }.
+ * State: { plan, day (the next day to do, from 1), bonus (minutes added to the next day),
  *          log: { [day]: { minutes, feel, answer, goal?, at } }, notesSeen: [week], pending, startedAt, doneAt }
- *   own only: goal (today's goal text, carried over as tomorrow's starting point), minutes,
+ *   own only: days (length of the series), goal (carried over as tomorrow's starting point),
+ *   goalDay (the day the goal was written for), minutes,
  *   mode ("timer": counts down from minutes | "stopwatch": counts up until "done"), remindAt.
  */
 export function startSeries(plan, own = {}) {
   update(s => {
     s.series = { plan, day: 1, bonus: 0, log: {}, notesSeen: [], pending: null, startedAt: Date.now(), doneAt: null };
-    if (plan === "own") Object.assign(s.series, { goal: "", minutes: OWN_MINUTES.first, mode: "timer", remindAt: validTime(own.remindAt) });
+    if (plan === "own") Object.assign(s.series, { days: clampDays(own.days), goal: "", goalDay: 0, minutes: OWN_MINUTES.first, mode: "timer", remindAt: validTime(own.remindAt) });
   });
   syncReminder();
 }
@@ -168,7 +192,7 @@ const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 
 /** Planned minutes of a day (0 on rest days), without the next-day bonus. */
 export function plannedMinutes(day, state = series()) {
-  if (!state || REST_DAYS.has(day)) return 0;
+  if (!state || isRestDay(day, state)) return 0;
   if (state.plan === "own") return clamp(Number(state.minutes) || OWN_MINUTES.first, OWN_MINUTES.min, MAX_MINUTES);
   return (PLANS[state.plan] ?? PLANS.easy)[day - 1];
 }
@@ -247,7 +271,7 @@ export function recordDay(feel, answer) {
     st.log[day] = { minutes, feel, answer: String(answer ?? "").slice(0, 600), at: Date.now() };
     if (st.plan === "own" && feel !== "rest" && st.goal) st.log[day].goal = st.goal;
     st.bonus = feel === "easy" && st.plan !== "own" ? 5 : 0;
-    if (day >= DAYS) { st.doneAt = Date.now(); finished = true; } else st.day = day + 1;
+    if (day >= seriesDays(st)) { st.doneAt = Date.now(); finished = true; } else st.day = day + 1;
   });
   syncReminder();
   return finished;
@@ -260,7 +284,10 @@ export function setGoal({ goal, minutes, mode, remindAt } = {}) {
   update(s => {
     const st = s.series;
     if (!st || st.plan !== "own") return;
-    if (goal !== undefined) st.goal = String(goal).replace(/\s+/g, " ").trim().slice(0, GOAL_MAX);
+    if (goal !== undefined) {
+      st.goal = String(goal).replace(/\s+/g, " ").trim().slice(0, GOAL_MAX);
+      st.goalDay = st.goal ? st.day : 0;
+    }
     if (minutes !== undefined) st.minutes = clamp(Number(minutes) || OWN_MINUTES.first, OWN_MINUTES.min, OWN_MINUTES.max);
     if (mode !== undefined) st.mode = mode === "stopwatch" ? "stopwatch" : "timer";
     if (remindAt !== undefined) st.remindAt = validTime(remindAt);
@@ -268,32 +295,29 @@ export function setGoal({ goal, minutes, mode, remindAt } = {}) {
   return syncReminder();
 }
 
-/** When the goal reminder would go off next: today at the chosen hour, or tomorrow once today is closed. */
+/** Own plan: the goal of the day that is up next has been written. */
+export const goalSet = (state = series()) => Boolean(state?.goal && state.goalDay === state.day);
+
+/** When the goal reminder goes off next: today at the chosen hour, or tomorrow if that has passed or today is closed. */
 export function reminderTime(state = series()) {
   if (!state || state.plan !== "own" || state.doneAt || !state.goal) return null;
-  const done = doneForToday(state);
-  if (REST_DAYS.has(state.day)) return null;
+  if (isRestDay(state.day, state)) return null;
   const [hour, minute] = validTime(state.remindAt).split(":").map(Number);
   const at = new Date();
-  if (done) at.setDate(at.getDate() + 1);
   at.setHours(hour, minute, 0, 0);
-  return at.getTime() > Date.now() ? at.getTime() : null;
+  if (doneForToday(state) || at.getTime() <= Date.now()) at.setDate(at.getDate() + 1);
+  return at.getTime();
 }
 
 /** One local notification for the own goal, or none. Resolves like scheduleSeriesReminder (or "off"). */
 export async function syncReminder(state = series()) {
   const at = reminderTime(state);
   if (!at) { await cancelSeriesReminder(); return "off"; }
-  const title = L({ tr: "Gün {d} · hedefin seni bekliyor", en: "Day {d} · your goal is waiting", es: "Día {d} · tu meta te espera" }).replace("{d}", state.day);
-  const body = (state.mode === "stopwatch" ? L({
-    tr: "“{goal}” · kronometre seni bekliyor. Günü henüz kapatmadın; hâlâ vakit var.",
-    en: "“{goal}” · your stopwatch is waiting. You haven't closed the day yet; there's still time.",
-    es: "«{goal}» · tu cronómetro te espera. Aún no has cerrado el día; todavía hay tiempo.",
-  }) : L({
-    tr: "“{goal}” · {n} dakikalık odak. Günü henüz kapatmadın; hâlâ vakit var.",
-    en: "“{goal}” · {n} minutes of focus. You haven't closed the day yet; there's still time.",
-    es: "«{goal}» · {n} minutos de foco. Aún no has cerrado el día; todavía hay tiempo.",
-  })).replace("{goal}", state.goal).replace("{n}", todayMinutes(state));
+  const written = goalSet(state);
+  const title = (written
+    ? L({ tr: "Gün {d} · hedefin seni bekliyor", en: "Day {d} · your goal is waiting", es: "Día {d} · tu meta te espera" })
+    : L({ tr: "Gün {d} · bugün ne yapacaksın?", en: "Day {d} · what will you do today?", es: "Día {d} · ¿qué harás hoy?" })).replace("{d}", state.day);
+  const body = written ? state.goal : L({ tr: "Hedefini yaz, sonra başla.", en: "Write your goal, then start.", es: "Escribe tu meta y empieza." });
   return scheduleSeriesReminder(at, title, body);
 }
 
@@ -325,13 +349,18 @@ export function tape({ top, bottom = "", still = false, className = "" }) {
     </div>`;
 }
 
-/** 21 small bars: done (lime), today (orange), rest days thinner. */
+/** One small bar per day: done (lime), today (orange), rest days thinner. Long series get one solid bar. */
 export function progressBar(state = series()) {
+  const days = seriesDays(state);
+  if (days > 50) {
+    const share = state?.doneAt ? 100 : ((state?.day ?? 1) - 1) / days * 100;
+    return raw(`<span class="sbar is-line" aria-hidden="true"><i style="width:${share.toFixed(1)}%"></i></span>`);
+  }
   const cells = [];
-  for (let d = 1; d <= DAYS; d++) {
+  for (let d = 1; d <= days; d++) {
     const done = Boolean(state?.log[d]);
     const today = state && !state.doneAt && d === state.day;
-    cells.push(`<i class="${done ? "is-done" : ""}${today ? " is-today" : ""}${REST_DAYS.has(d) ? " is-rest" : ""}"></i>`);
+    cells.push(`<i class="${done ? "is-done" : ""}${today ? " is-today" : ""}${isRestDay(d, state) ? " is-rest" : ""}"></i>`);
   }
-  return raw(`<span class="sbar" aria-hidden="true">${cells.join("")}</span>`);
+  return raw(`<span class="sbar${days > 31 ? " is-tight" : ""}" style="--days:${days}" aria-hidden="true">${cells.join("")}</span>`);
 }
