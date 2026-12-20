@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 -7 154 164" width="154" height="164" stroke-linejoin="round" stroke-linecap="round">
+<g fill="#fff" stroke="#fff" stroke-width="12"><ellipse cx="70" cy="128" rx="60" ry="20"/><ellipse cx="68" cy="98" rx="44" ry="17"/><ellipse cx="74" cy="71" rx="33" ry="14"/><ellipse cx="68" cy="48" rx="23" ry="11"/><ellipse cx="72" cy="29" rx="15" ry="9"/></g>
+<ellipse cx="70" cy="128" rx="60" ry="20" fill="#50427a" stroke="#1a1036" stroke-width="3"/>
+<path d="M40 121Q64 113 91 118" fill="none" stroke="#8f80ba" stroke-width="2.5"/>
+<ellipse cx="68" cy="98" rx="44" ry="17" fill="#6a5a94" stroke="#1a1036" stroke-width="3"/>
+<path d="M46 92.05Q63.6 85.25 83.4 89.5" fill="none" stroke="#8f80ba" stroke-width="2.5"/>
+<ellipse cx="74" cy="71" rx="33" ry="14" fill="#5b3bb3" stroke="#1a1036" stroke-width="3"/>
+<path d="M57.5 66.1Q70.7 60.5 85.55 64" fill="none" stroke="#8f80ba" stroke-width="2.5"/>
+<ellipse cx="68" cy="48" rx="23" ry="11" fill="#6a5a94" stroke="#1a1036" stroke-width="3"/>
+<path d="M56.5 44.15Q65.7 39.75 76.05 42.5" fill="none" stroke="#8f80ba" stroke-width="2.5"/>
+<ellipse cx="72" cy="29" rx="15" ry="9" fill="#e0402f" stroke="#1a1036" stroke-width="3"/>
+<path d="M64.5 25.85Q70.5 22.25 77.25 24.5" fill="none" stroke="#8f80ba" stroke-width="2.5"/>
+</svg>

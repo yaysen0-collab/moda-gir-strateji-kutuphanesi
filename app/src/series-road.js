@@ -14,9 +14,17 @@ import {
   DEFAULT_REMIND, GOAL_MAX, L, OWN_MINUTES, askOf, clearPending, doneForToday, goalSet, isRestDay, noteDue, pushOf,
   recordDay, series, seriesDays, setGoal, setMissed, setNote, todayMinutes,
 } from "./series.js";
+import cabin from "./assets/road/cabin.svg";
+import campfire from "./assets/road/campfire.svg";
+import climber from "./assets/road/climber.svg?raw";
+import flag from "./assets/road/flag.svg";
+import lantern from "./assets/road/lantern.svg";
+import signpost from "./assets/road/signpost.svg";
+import stones from "./assets/road/stones.svg";
+import tent from "./assets/road/tent.svg";
 
 const GAP = 132; // between two stops
-const FOOT = 210; // below the first step: the house the road leaves from
+const FOOT = 220; // below the first step: the house the road leaves from
 const HEAD = 330; // above the last stop: the sun
 const SLICE = 640;
 const WALK_MS = 1500;
@@ -49,11 +57,16 @@ const ramp = (colors, t) => {
 const rnd = seed => { const x = Math.sin(seed * 127.1 + 31.7) * 43758.5453; return x - Math.floor(x); };
 
 const treeSvg = (x, y, s, color) => `<path fill="${color}" d="M${x} ${y - 44 * s}l${12 * s} ${20 * s}h${-5 * s}l${9 * s} ${18 * s}h${-13 * s}v${6 * s}h${-6 * s}v${-6 * s}h${-13 * s}l${9 * s} ${-18 * s}h${-5 * s}z"/>`;
-const campSvg = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-30 6L0-40 30 6z" fill="#f2b34c"/><path d="M0-40L30 6H8z" fill="#d98b2b"/><path d="M-8 6L0-18 8 6z" fill="#3a1f4d"/><g transform="translate(46 4)"><circle r="26" cy="-8" fill="#ff9a3d33"/><path d="M0-24C9-12 11-6 8 0H-8C-12-7-3-11 0-24z" fill="#ff7a2f"/><path d="M0-12C5-6 5-3 4 0H-4C-6-4-2-6 0-12z" fill="#ffe08a"/><path d="M-13 3L13-2M-13-2L13 3" stroke="#6b3c24" stroke-width="5" stroke-linecap="round"/></g></g>`;
-// A white edge and a red coat keep the traveller clear of the lime road, the night and the sunrise alike.
-const FIGURE = '<path class="road-leg" d="M21 36L17 52" stroke="#1b1427" stroke-width="6" stroke-linecap="round"/><path class="road-leg is-other" d="M26 36L30 52" stroke="#1b1427" stroke-width="6" stroke-linecap="round"/><rect x="5" y="16" width="14" height="20" rx="5" fill="#4936b9"/><rect x="14" y="15" width="18" height="24" rx="8" fill="#f0433a"/><circle cx="24" cy="8" r="8" fill="#f4c9a0"/><path d="M15 7a9 8 0 0 1 18-1z" fill="#4936b9"/><path d="M29 22l10 6" stroke="#c92f2a" stroke-width="5" stroke-linecap="round"/><rect x="35" y="30" width="9" height="12" rx="3" fill="#ffd34d"/>';
-const TRAVELLER = raw(`<svg viewBox="0 0 46 56"><g class="road-edge">${FIGURE}</g>${FIGURE}</svg>`);
-const houseSvg = (x, y) => `<g transform="translate(${x} ${y})"><path d="M18-72h11v26H18z" fill="#8d4a3c"/><rect x="-34" y="-42" width="68" height="46" rx="3" fill="#f3e2cf"/><path d="M-44-38L0-76 44-38z" fill="#c8503f"/><rect x="-24" y="-30" width="18" height="17" rx="2" fill="#ffd34d"/><path d="M-15-30v17M-24-21.5h18" stroke="#8d4a3c" stroke-width="2"/><path d="M6 4v-24a8 8 0 0 1 16 0V4z" fill="#8d4a3c"/><circle cx="18" cy="-8" r="1.6" fill="#ffd34d"/></g>`;
+/** A drawing from assets/road, standing at (x, y): its bottom centre. `ratio`: height / width. */
+const picture = (href, ratio, width) => (x, y) => `<image href="${href}" x="${x - width / 2}" y="${y - width * ratio}" width="${width}" height="${width * ratio}"/>`;
+const CABIN = picture(cabin, 202 / 290, 158);
+const TENT = picture(tent, 210 / 258, 104);
+const CAMPFIRE = picture(campfire, 230 / 214, 56);
+const SIGNPOST = picture(signpost, 220 / 172, 62);
+const LANTERN = picture(lantern, 214 / 134, 50);
+const STONES = picture(stones, 164 / 154, 48);
+const FLAG = picture(flag, 220 / 144, 62);
+const TRAVELLER = raw(climber);
 const CALENDAR = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg>');
 
 /** Where everything is, for a road of `days` stops on a screen `width` wide. */
@@ -92,14 +105,20 @@ function sliceSvg(geo, index, closed, state) {
       <rect width="${w}" height="${bottom}" fill="url(#road-sky)"/><circle cx="${w / 2}" cy="200" r="190" fill="url(#road-sun)"/>`;
   }
   const start = stop(0);
-  const home = { x: start.x < w / 2 ? start.x + w * .3 : start.x - w * .3, y: start.y + 34 };
-  const camp = d => { const p = stop(d); return { x: p.x < w / 2 ? p.x + w * .3 : p.x - w * .36, y: p.y - 46 }; };
-  const byCamp = (x, y) => {
-    if (Math.abs(x - home.x) < 70 && y > home.y - 90 && y < home.y + 60) return true;
-    const d = Math.round((h - FOOT - y) / GAP / 7) * 7;
-    if (!isRestDay(d, state) || d < 1) return false;
-    const p = camp(d);
-    return Math.abs(y - p.y - 10) < 70 && x > p.x - 50 && x < p.x + 90;
+  const aside = (x, share) => (x < w / 2 ? x + w * share : x - w * share);
+  const home = { x: Math.min(w - 84, Math.max(84, aside(start.x, .36))), y: start.y + 44 };
+  /** What stands beside the road at a day: a camp on rest days, now and then a signpost, a lantern or stones. */
+  const decor = d => {
+    if (d < 1 || d >= geo.days) return null;
+    if (isRestDay(d, state)) { const p = stop(d); return { x: aside(p.x, .43), y: p.y + 30, art: (x, y) => TENT(x - 14, y) + CAMPFIRE(x + 54, y + 8) }; }
+    const art = { 3: SIGNPOST, 5: LANTERN, 9: LANTERN, 10: SIGNPOST, 12: STONES }[d % 14];
+    const y = stop(d).y - GAP / 2;
+    return art ? { x: aside(geo.roadX(y), .33), y: y + 22, art } : null;
+  };
+  const taken = (x, y) => {
+    const near = (p, room) => p && Math.abs(x - p.x) < room && y > p.y - 100 && y < p.y + 62;
+    const d = Math.round((h - FOOT - y) / GAP);
+    return near(home, 104) || [d - 1, d, d + 1].some(i => near(decor(i), isRestDay(i, state) ? 100 : 48));
   };
   // Ridges from far (top) to near (bottom), each with its trees.
   for (let k = Math.max(1, Math.floor((top - 600) / 190)); 250 + (k - 1) * 190 < Math.min(h, bottom + 80); k++) {
@@ -110,22 +129,22 @@ function sliceSvg(geo, index, closed, state) {
     for (let i = 0; i < 9; i++) {
       const x = rnd(k * 10 + i) * w;
       const ty = y + 45 + rnd(k * 20 + i) * 120;
-      if (Math.abs(x - geo.roadX(ty)) > 56 && Math.abs(x - geo.roadX(ty - 30)) > 50 && !byCamp(x, ty)) s += treeSvg(x, ty, .65 + rnd(k + i * 7) * .65, ramp(TREES, light(ty)));
+      if (Math.abs(x - geo.roadX(ty)) > 56 && Math.abs(x - geo.roadX(ty - 30)) > 50 && !taken(x, ty)) s += treeSvg(x, ty, .65 + rnd(k + i * 7) * .65, ramp(TREES, light(ty)));
     }
   }
   for (let i = 0; i < 14; i++) {
     const y = top + rnd(index * 40 + i) * SLICE;
     if (light(y) < .55) s += `<circle cx="${rnd(index * 60 + i + 500) * w}" cy="${y}" r="${.7 + rnd(i) * 1.1}" fill="#fff" opacity="${.25 + rnd(i + 9) * .45}"/>`;
   }
-  if (bottom > h - FOOT - 90) s += houseSvg(home.x, home.y);
+  if (bottom > h - FOOT - 90) s += CABIN(home.x, home.y);
   const days = geo.between(top, bottom);
-  for (const d of days) if (isRestDay(d, state)) { const p = camp(d); s += campSvg(p.x, p.y); }
+  for (const d of days) { const spot = decor(d); if (spot) s += spot.art(spot.x, spot.y); }
   const road = days.map(geo.curve).join("");
   const walked = days.filter(d => d <= closed).map(geo.curve).join("");
   s += `<g fill="none" stroke-linecap="round"><path d="${road}" stroke="#0005" stroke-width="30"/><path d="${road}" stroke="#f3e9ff" stroke-opacity=".3" stroke-width="22"/><path d="${road}" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="8 13"/><path d="${walked}" stroke="#bef264" stroke-width="9"/></g>`;
   if (!index) {
     const p = stop(geo.days);
-    s += `<g transform="translate(${p.x} ${p.y - 20})"><path d="M0 0V-74" stroke="#4a2433" stroke-width="5" stroke-linecap="round"/><path d="M2-74C18-84 30-64 50-74V-44C30-34 18-54 2-44z" fill="#4936b9"/></g>`;
+    s += FLAG(p.x + 8, p.y - 14);
   }
   return `<svg class="road-slice" style="top:${top}px" width="${w}" height="${bottom - top}" viewBox="0 ${top} ${w} ${bottom - top}" aria-hidden="true">${s}</svg>`;
 }
