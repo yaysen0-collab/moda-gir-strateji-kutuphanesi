@@ -27,7 +27,7 @@ const GAP = 132; // between two stops
 const FOOT = 220; // below the first step: the house the road leaves from
 const HEAD = 330; // above the last stop: the sun
 const SLICE = 640;
-const WALK_MS = 1500;
+const WALK_MS = 2800; // whole strides of .7s (series.css), so the last step lands on the stop
 const MIN = L({ tr: "dk", en: "min", es: "min" });
 const DAY = L({ tr: "Gün {d}", en: "Day {d}", es: "Día {d}" });
 
@@ -59,13 +59,14 @@ const rnd = seed => { const x = Math.sin(seed * 127.1 + 31.7) * 43758.5453; retu
 const treeSvg = (x, y, s, color) => `<path fill="${color}" d="M${x} ${y - 44 * s}l${12 * s} ${20 * s}h${-5 * s}l${9 * s} ${18 * s}h${-13 * s}v${6 * s}h${-6 * s}v${-6 * s}h${-13 * s}l${9 * s} ${-18 * s}h${-5 * s}z"/>`;
 /** A drawing from assets/road, standing at (x, y): its bottom centre. `ratio`: height / width. */
 const picture = (href, ratio, width) => (x, y) => `<image href="${href}" x="${x - width / 2}" y="${y - width * ratio}" width="${width}" height="${width * ratio}"/>`;
-const CABIN = picture(cabin, 202 / 290, 158);
-const TENT = picture(tent, 210 / 258, 104);
-const CAMPFIRE = picture(campfire, 230 / 214, 56);
-const SIGNPOST = picture(signpost, 220 / 172, 62);
-const LANTERN = picture(lantern, 214 / 134, 50);
-const STONES = picture(stones, 164 / 154, 48);
-const FLAG = picture(flag, 220 / 144, 62);
+const CABIN = picture(cabin, 168 / 276, 156);
+const TENT = picture(tent, 196 / 244, 104);
+const CAMPFIRE = picture(campfire, 216 / 200, 44);
+const SIGNPOST = picture(signpost, 206 / 158, 54);
+const LANTERN = picture(lantern, 200 / 120, 48);
+const STONES = picture(stones, 150 / 140, 40);
+const FLAG = picture(flag, 206 / 130, 58);
+const shadow = (x, y, rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx * .13}" fill="#0b0620" opacity=".38"/>`;
 const TRAVELLER = raw(climber);
 const CALENDAR = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg>');
 
@@ -104,16 +105,27 @@ function sliceSvg(geo, index, closed, state) {
     s = `<defs><linearGradient id="road-sky" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f08a5d"/><stop offset="1" stop-color="#ffd27a"/></linearGradient><radialGradient id="road-sun"><stop offset="0" stop-color="#fffbe0"/><stop offset=".32" stop-color="#fff0ae"/><stop offset=".34" stop-color="#ffe9a077"/><stop offset="1" stop-color="#ffe08a00"/></radialGradient></defs>
       <rect width="${w}" height="${bottom}" fill="url(#road-sky)"/><circle cx="${w / 2}" cy="200" r="190" fill="url(#road-sun)"/>`;
   }
+  s += `<defs><radialGradient id="road-glow-${index}"><stop offset="0" stop-color="#ffc766" stop-opacity=".6"/><stop offset=".4" stop-color="#ff9d4d" stop-opacity=".22"/><stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/></radialGradient></defs>`;
+  /** Warm light in the air and, flatter, on the ground. */
+  const glow = (x, y, rx, ry = rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#road-glow-${index})"/>`;
+  const tree = (x, y, size) => treeSvg(x, y, size, ramp(TREES, light(y)));
+  // Everything stands in the landscape: trees behind it, a shadow under it, its light on the ground.
+  const cabinAt = (x, y) => tree(x - 66, y - 12, 1.7) + tree(x + 58, y - 16, 1.9) + tree(x + 82, y - 6, 1.3) + glow(x + 12, y - 30, 120, 74) + shadow(x, y - 1, 84) + CABIN(x, y) + glow(x + 1, y + 4, 62, 15) + tree(x - 80, y + 10, 1.1);
+  const campAt = (x, y) => tree(x - 58, y - 14, 1.5) + tree(x - 6, y - 24, 1.7) + glow(x + 54, y - 12, 88, 66) + shadow(x - 12, y - 4, 56) + TENT(x - 14, y) + glow(x + 54, y + 6, 50, 13) + CAMPFIRE(x + 54, y + 10);
+  const signpostAt = (x, y) => shadow(x, y - 3, 26) + SIGNPOST(x, y);
+  const lanternAt = (x, y) => glow(x + 9, y - 46, 62) + shadow(x - 8, y - 3, 18) + LANTERN(x, y) + glow(x + 6, y, 44, 11);
+  const stonesAt = (x, y) => shadow(x, y - 3, 22) + STONES(x, y);
   const start = stop(0);
   const aside = (x, share) => (x < w / 2 ? x + w * share : x - w * share);
   const home = { x: Math.min(w - 84, Math.max(84, aside(start.x, .36))), y: start.y + 44 };
   /** What stands beside the road at a day: a camp on rest days, now and then a signpost, a lantern or stones. */
   const decor = d => {
     if (d < 1 || d >= geo.days) return null;
-    if (isRestDay(d, state)) { const p = stop(d); return { x: aside(p.x, .43), y: p.y + 30, art: (x, y) => TENT(x - 14, y) + CAMPFIRE(x + 54, y + 8) }; }
-    const art = { 3: SIGNPOST, 5: LANTERN, 9: LANTERN, 10: SIGNPOST, 12: STONES }[d % 14];
+    if (isRestDay(d, state)) { const p = stop(d); return { x: aside(p.x, .43), y: p.y + 30, art: campAt }; }
+    const art = { 3: signpostAt, 5: lanternAt, 9: lanternAt, 10: signpostAt, 12: stonesAt }[d % 14];
     const y = stop(d).y - GAP / 2;
-    return art ? { x: aside(geo.roadX(y), .33), y: y + 22, art } : null;
+    // On the side the road bends away from.
+    return art ? { x: Math.min(w - 32, Math.max(32, geo.roadX(y) + (stop(d + 1).x < stop(d).x ? 100 : -100))), y: y + 22, art } : null;
   };
   const taken = (x, y) => {
     const near = (p, room) => p && Math.abs(x - p.x) < room && y > p.y - 100 && y < p.y + 62;
@@ -136,7 +148,7 @@ function sliceSvg(geo, index, closed, state) {
     const y = top + rnd(index * 40 + i) * SLICE;
     if (light(y) < .55) s += `<circle cx="${rnd(index * 60 + i + 500) * w}" cy="${y}" r="${.7 + rnd(i) * 1.1}" fill="#fff" opacity="${.25 + rnd(i + 9) * .45}"/>`;
   }
-  if (bottom > h - FOOT - 90) s += CABIN(home.x, home.y);
+  if (bottom > h - FOOT - 90) s += cabinAt(home.x, home.y);
   const days = geo.between(top, bottom);
   for (const d of days) { const spot = decor(d); if (spot) s += spot.art(spot.x, spot.y); }
   const road = days.map(geo.curve).join("");
@@ -281,7 +293,7 @@ export function roadView() {
         const frame = now => {
           if (!me.isConnected) return;
           const t = calm ? 1 : Math.min(1, Math.max(0, (now - start) / WALK_MS));
-          place(day, t);
+          place(day, t - Math.sin(t * 2 * Math.PI) / 14); // sets off and stops gently
           if (t < 1) { requestAnimationFrame(frame); return; }
           walking = 0;
           me.classList.remove("is-walking");
