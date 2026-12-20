@@ -244,7 +244,9 @@
 @keyframes road-pop { from { opacity: 0; transform: translateY(-50%) scale(.6); } }
 .road-me { position: absolute; left: -36px; top: -52px; width: 72px; height: 72px; display: grid; place-items: center; pointer-events: none; }
 .road-me::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; background: radial-gradient(#ffd98a66, #ffd98a00 68%); }
-.road-me svg { position: relative; width: 46px; height: 56px; overflow: visible; stroke: none; }
+.road-me svg { position: relative; width: 52px; height: 63px; overflow: visible; stroke: none; }
+.road-edge * { stroke: #fff; stroke-width: 6; stroke-linejoin: round; }
+.road-edge [stroke-linecap] { stroke-width: 12; }
 .road-leg { transform-origin: 23px 36px; }
 .road-me.is-walking .road-leg { animation: road-leg .35s linear infinite alternate; }
 .road-me.is-walking .road-leg.is-other { animation-direction: alternate-reverse; }
