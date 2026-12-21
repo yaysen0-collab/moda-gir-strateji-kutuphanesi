@@ -118,10 +118,12 @@ function sliceSvg(geo, index, closed, state) {
   const start = stop(0);
   const aside = (x, share) => (x < w / 2 ? x + w * share : x - w * share);
   const home = { x: Math.min(w - 84, Math.max(84, aside(start.x, .36))), y: start.y + 44 };
+  /** The camp (tent and fire, from x - 66 to x + 76) in the middle of the wider side of the stop, never off the screen. */
+  const campX = x => Math.min(w - 80, Math.max(70, (x < w / 2 ? (x + 34 + w) / 2 : (x - 34) / 2) - 5));
   /** What stands beside the road at a day: a camp on rest days, now and then a signpost, a lantern or stones. */
   const decor = d => {
     if (d < 1 || d >= geo.days) return null;
-    if (isRestDay(d, state)) { const p = stop(d); return { x: aside(p.x, .43), y: p.y + 30, art: campAt }; }
+    if (isRestDay(d, state)) { const p = stop(d); return { x: campX(p.x), y: p.y + 30, art: campAt }; }
     const art = { 3: signpostAt, 5: lanternAt, 9: lanternAt, 10: signpostAt, 12: stonesAt }[d % 14];
     const y = stop(d).y - GAP / 2;
     // On the side the road bends away from.
