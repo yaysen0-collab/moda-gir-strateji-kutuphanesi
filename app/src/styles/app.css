@@ -1376,6 +1376,8 @@ body.gaze-open { overflow: hidden; }
 .shield.is-holding .shield-reel { animation: shield-rewind 2.5s cubic-bezier(.55, 0, 1, .45) forwards; }
 @keyframes shield-rewind { from { transform: rotate(0deg); } to { transform: rotate(-2520deg); } }
 .shield.is-holding .shield-cassette { stroke: var(--lime); }
+.shield.is-paused .shield-reel { animation-play-state: paused; } /* "Acil Durum" paused: the tape stands still */
+.shield.is-paused .shield-digits { opacity: .55; }
 
 /* Step 2, the intention check: the lock stays dim behind; one big way back, one quiet way out. */
 .shield.is-confirming .shield-cassette { opacity: .25; }

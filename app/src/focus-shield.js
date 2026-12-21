@@ -46,12 +46,15 @@ const SELF_TEST_MS = 650;
 
 let shield = null; // { layer, timer, onKey, release, awakeBefore, keepUpright }
 
+const PAUSE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>';
+const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+
 /**
  * Opens the lock screen.
- * @param {{ line: () => string | null, photo?: string, scene?: "rain" | "fire", onClose?: (digits: DOMRect) => void, emergency?: { seconds: () => number } }} options
+ * @param {{ line: () => string | null, photo?: string, scene?: "rain" | "fire", onClose?: (digits: DOMRect) => void, emergency?: { seconds: () => number, paused: () => boolean, toggle: () => void } }} options
  *   `line`: the clock to show ("24:59"), read several times a second; returning null closes the lock.
  *   `photo`: the place the session runs in. `scene`: the moving picture of a focus sound (scenes.js). `onClose` gets where the digits were.
- *   `emergency`: "Acil Durum", where opening the lock ends the session.
+ *   `emergency`: "Acil Durum", where opening the lock ends the session; it also has a pause button.
  */
 export function openShield({ line, photo, scene, onClose, emergency }) {
   if (shield) return;
@@ -73,6 +76,7 @@ export function openShield({ line, photo, scene, onClose, emergency }) {
       <button type="button" class="shield-unlock" data-shield-unlock aria-label="${emergency ? t("Press and hold to finish") : t("Press and hold to unlock")}">
         <span class="shield-unlock-fill" aria-hidden="true"></span>${LOCK}
       </button>
+      ${emergency ? html`<button type="button" class="shield-turn" data-shield-pause></button>` : ""}
       ${canRotate() ? html`<button type="button" class="shield-turn" data-shield-turn aria-label="${t("Turn the screen sideways or upright")}">${raw(TURN_ICON)}</button>` : ""}
     </div>
     <section class="shield-confirm" data-shield-confirm role="alertdialog" aria-modal="true" aria-labelledby="shield-confirm-title" aria-describedby="shield-confirm-text" hidden>
@@ -147,12 +151,24 @@ export function openShield({ line, photo, scene, onClose, emergency }) {
   const keepUpright = allowTurn();
   layer.querySelector("[data-shield-turn]")?.addEventListener("click", () => { haptic(); turnScreen(); });
 
+  // "Acil Durum" only: pause and resume. While paused, the reels stand still and the hint says so.
+  const pauseButton = layer.querySelector("[data-shield-pause]");
+  const showPause = () => {
+    const paused = emergency.paused();
+    pauseButton.innerHTML = paused ? PLAY_ICON : PAUSE_ICON;
+    pauseButton.setAttribute("aria-label", paused ? t("Resume") : t("Pause"));
+    layer.classList.toggle("is-paused", paused);
+    hint.textContent = paused ? t("Tape paused") : "";
+  };
+  pauseButton?.addEventListener("click", () => { emergency.toggle(); haptic(); showPause(); });
+  if (pauseButton) showPause();
+
   // A tap that was too short: says what the button wants, then goes quiet again.
   let hintTimer = null;
   const showHint = () => {
     hint.textContent = t("Press and hold");
     clearTimeout(hintTimer);
-    hintTimer = setTimeout(() => { hint.textContent = ""; }, HINT_MS);
+    hintTimer = setTimeout(() => { hint.textContent = emergency?.paused() ? t("Tape paused") : ""; }, HINT_MS);
   };
 
   // Step 1: press and hold. The fill grows for HOLD_MS (CSS transition) and the reels rewind

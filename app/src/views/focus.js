@@ -123,7 +123,11 @@ function emergencyView() {
       holdShield();
       const live = () => (isOpen() && remainingMs() > 0 ? currentSession() : null);
       openShield({
-        emergency: { seconds: () => elapsedMs() / 1000 },
+        emergency: {
+          seconds: () => elapsedMs() / 1000,
+          paused: () => isPaused(),
+          toggle: () => (isPaused() ? resumeSession() : pauseSession()),
+        },
         line: () => (live() ? formatElapsed(elapsedMs(live())) : null),
         onClose: from => {
           const entry = finishSession(true);
