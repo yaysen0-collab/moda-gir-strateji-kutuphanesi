@@ -6,7 +6,7 @@
       "title": "Gather Your Materials First (The Archive Rule)",
       "summary": "Instead of getting lost in browser tabs hunting for information mid-task, collect every source and note in one place before you begin.",
       "source": {
-        "note": "Jules Verne — Work Discipline & His 20,000-Card Research Archive"
+        "note": "Journal of Experimental Psychology: Human Perception and Performance (2001) — Rubinstein, Meyer & Evans: the time cost of switching between tasks (Executive control of cognitive processes in task switching)"
       },
       "intents": [
         "lost in browser tabs",
@@ -16,11 +16,11 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why does your focus snap within seconds? The moment you start creating and reach for the browser to 'just check one thing', your brain drops into shallow search mode.\nThe unprepared-start trap: Sitting down with missing information makes you stall every couple of minutes."
+          "body": "Why does your focus break within seconds? The moment you reach for the browser to 'just check something', you've switched to another task; when you come back, your mind has to reset for the work.\nThe unprepared start: Sitting down with missing information means stopping again and again during the session to go searching."
         },
         "understand": {
           "title": "Why it works",
-          "body": "Separate gathering from making: Jules Verne collected newspaper clippings and scientific notes in boxes holding more than 20,000 index cards, long before he wrote.\nSet off once the materials are in: With everything in front of him, he sat down and simply built the story, without looking elsewhere."
+          "body": "Every switch has a price: In experiments by Rubinstein, Meyer and Evans (2001), each switch between two tasks cost participants measurable time, and the cost grew as the tasks got more complex.\nSeparate gathering from making: Searching for sources and producing work are two different jobs. Gather your material in one place beforehand and you won't bounce between them mid-session, keeping switch costs to a minimum."
         },
         "adapt": {
           "title": "Make it yours",
@@ -46,7 +46,7 @@
       "title": "The Continuous Partial Attention Trap",
       "summary": "Notice when tracking notifications keeps you from the task in your hands, and pull your mind back to a single center.",
       "source": {
-        "note": "Think Differently, Live Well (p. 45) — Linda Stone & University of London Research"
+        "note": "PNAS (2018) — Uncapher & Wagner: a review of media multitasking, attention and memory (Minds and brains of media multitaskers)"
       },
       "intents": [
         "notifications distract me",
@@ -56,11 +56,11 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why does your mind tire so fast? Without noticing, you may be scanning your surroundings and your screen, wondering 'am I missing an important update or message?'\nThe cost of split attention: Research shows that constant exposure to email and message streams can temporarily lower mental capacity by up to 10 IQ points."
+          "body": "Why does your mind tire so fast? Without noticing, you may be scanning your surroundings and your screen, wondering 'am I missing an important update or message?'\nThe cost of split attention: Constantly checking email and messages splits your attention. After each interruption, it takes time to refocus."
         },
         "understand": {
           "title": "Why it works",
-          "body": "Put one task at the center: Real mastery and fast decision-making grow when the mind connects the pieces of a field through uninterrupted practice.\nSwitch off the urge to be reachable: Instead of watching every channel at once, check them in batches at set times of the day."
+          "body": "What the research says: According to a 2018 review by Uncapher and Wagner of Stanford University, people who heavily use several media at once scored lower on some attention and memory tests. The review also notes that many studies found no difference and that cause and effect are still unclear.\nOne channel, set times: Instead of watching every channel all day, checking them in batches at set times cuts the switches in the middle of your work. (The term 'continuous partial attention' comes from writer Linda Stone.)"
         },
         "adapt": {
           "title": "Make it yours",
@@ -81,7 +81,7 @@
       "title": "Seal Your Focus to One Place",
       "summary": "Working in bed or at the dinner table mixes up your brain's rest and focus signals; give it one dedicated work spot, and sitting there will trigger focus automatically.",
       "source": {
-        "note": "British Journal of Psychology — Prof. Alan D. Baddeley & Prof. Richard R. Bootzin (Context-Dependent Memory & Stimulus Control)"
+        "note": "British Journal of Psychology (1975) — Godden & Baddeley: context-dependent memory, the land and underwater experiment (Context-dependent memory in two natural environments: on land and underwater)"
       },
       "intents": [
         "working in bed",
@@ -91,11 +91,11 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why do you get sleepy within 10 minutes, or drift to social media, when you open your laptop in bed or on the couch in front of the TV?\nYour brain builds strong links between physical places and mental states; try to work where you rest and it falls back on the old habit."
+          "body": "Why do you get sleepy so quickly, or find your hand drifting to social media, when you open your laptop in bed or on the sofa in front of the TV?\nYour brain links places with the things you do there; when you try to work where you usually rest, that place's familiar habits take over."
         },
         "understand": {
           "title": "Why it works",
-          "body": "Context-dependent memory and stimulus control: Research by psychologists Prof. Alan Baddeley and Richard Bootzin shows the brain automatically shifts into 'work' or 'relax' mode depending on its physical surroundings.\nOne place, one task: Pick a single chair or corner of a desk reserved for deep work, and after a while your brain slips into focus mode the second you sit there, no negotiating."
+          "body": "Context-dependent memory: In Godden and Baddeley's 1975 experiment, divers remembered word lists better when they were tested in the same setting where they had learned them, on land or underwater. The setting works like a cue for memory.\nOne place, one task: Behaviours repeated in the same place become tied to that place over time. Insomnia treatment builds on this by keeping the bed for sleep only (Richard Bootzin's stimulus control method). Keep one corner for work only, and sitting there can make it easier to start."
         },
         "adapt": {
           "title": "Make it yours",
@@ -119,9 +119,9 @@
     },
     "gunun-ilk-isigiyla-biyolojik-odak-saatini-kur": {
       "title": "Set Your Body's Focus Clock with Morning Light",
-      "summary": "Getting outside into daylight within the first hour after waking calibrates the biological clock that drives your daytime alertness peak and your sleep quality at night.",
+      "summary": "Morning daylight is the strongest signal that sets your body clock; it helps steady your alertness during the day and your sleep at night.",
       "source": {
-        "note": "Circadian Neurobiology & Current Biology / Journal of Clinical Sleep Medicine — Prof. Till Roenneberg & Prof. Mariana Figueiro"
+        "note": "Somnologie (2019) — Blume, Garbazza & Spitschan: how light affects human circadian rhythms, sleep and mood (Effects of light on human circadian rhythms, sleep and mood)"
       },
       "intents": [
         "morning routine",
@@ -131,11 +131,11 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why does the fog in your head stick around until noon, even after your morning coffee?\nWhen you wake up and go straight to your phone screen in a closed room, your brain thinks it's still night and holds back the hormones that power focus."
+          "body": "Why doesn't the fog in your head lift until noon, even after your morning coffee?\nIf you go straight to your phone after waking and stay in a dim room, you miss daylight, the strongest signal for setting your body clock."
         },
         "understand": {
           "title": "Why it works",
-          "body": "Your body clock's light switch: Chronobiology research shows that natural daylight reaching the light-sensitive cells in your eyes (ipRGCs) outdoors in the first 30–60 minutes of the morning resets the brain's master clock (the suprachiasmatic nucleus) and directly boosts attention during the day.\nA better night's sleep, too: That morning light signal also makes it easier to fall into deep sleep about 14–16 hours later, protecting tomorrow's focus."
+          "body": "Your body clock's light switch: According to a 2019 review by Blume, Garbazza and Spitschan, light is the strongest signal for setting the brain's master clock (the suprachiasmatic nucleus). The signal is carried mostly by special light-sensitive cells in the eye (ipRGCs). Light can also raise alertness directly.\nBright mornings, dim evenings: Bright light in the morning shifts your clock earlier, while bright light in the evening pushes it later. Outdoor daylight, even on a cloudy day, is far brighter than indoor lighting, so getting outside in the morning supports a steady sleep-wake rhythm."
         },
         "adapt": {
           "title": "Make it yours",
@@ -171,7 +171,7 @@
         },
         "understand": {
           "title": "Why it works",
-          "body": "The magical number 4: Research by cognitive psychologist Prof. Nelson Cowan of the University of Missouri showed that working memory can actively hold only 3 to 4 pieces of information (chunks) at a time.\nLighten the cognitive load: Split a big task into just 3 concrete pieces and your mind lets go of the sense of threat and overload, and starts on the first piece."
+          "body": "The magic number 4: According to a major 2001 review by cognitive psychologist Prof. Nelson Cowan of the University of Missouri, human working memory can actively hold about 4 chunks of information at once on average.\nLower the mental load: Break a big task into just 3 concrete pieces and working memory has less to hold at once, which makes the first piece easier to start."
         },
         "adapt": {
           "title": "Make it yours",
@@ -195,9 +195,9 @@
     },
     "ates-citirtisiyla-sinir-sistemini-sakinlestir": {
       "title": "Calm Your Nervous System with a Crackling Fire",
-      "summary": "The crackle of a campfire or fireplace lowers the brain's sense of threat and engages the parasympathetic nervous system, easing stress-driven distraction.",
+      "summary": "The crackle of a campfire or fireplace may help you relax; in one study, watching a fire video with sound lowered blood pressure.",
       "source": {
-        "note": "Evolutionary Psychology (2014) — Prof. Christopher D. Lynn (University of Alabama, Department of Anthropology — Hearth and Campfire Influences on Arterial Blood Pressure)"
+        "note": "Evolutionary Psychology (2014) — Christopher D. Lynn, University of Alabama: how hearths and campfires affect blood pressure (Hearth and campfire influences on arterial blood pressure)"
       },
       "intents": [
         "working under stress",
@@ -207,11 +207,11 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why, when you sit down tense, stressed or with a crowded head, do you read the lines without taking anything in?\nUnder stress ('fight or flight' mode) your brain turns down its deep-thinking center and stays on alert for every stimulus around you; forcing focus with a tense nervous system only wears your mind out more."
+          "body": "Why, when you sit down tense or stressed with a full head, do you read the lines and take in nothing?\nUnder stress it's harder to gather your attention and you stay on alert to everything around you; forcing focus with a tense body only tires you more."
         },
         "understand": {
           "title": "Why it works",
-          "body": "The calming frequency of fire: In controlled experiments with 226 participants, anthropologist Prof. Christopher D. Lynn of the University of Alabama showed that the sound of a real crackling fire lowers blood pressure and quickly engages the parasympathetic nervous system (rest-and-focus mode).\nA safe place to focus: Rhythmic but varied crackles soften sudden noises from the outside world and tell your mind 'it's safe here, you can look only at the task in front of you'."
+          "body": "Fire's calming effect: Across three studies with 226 adults in total, anthropologist Christopher D. Lynn of the University of Alabama found in 2014 that people watching a fireplace video with sound had lower blood pressure afterwards. The muted video did not show the same consistent drop, and the effect grew with longer viewing.\nKnow the limits: The study measured blood pressure, not attention or work performance. Use the fire sound as a calm background to soften a tense mind."
         },
         "adapt": {
           "title": "Make it yours",
@@ -219,7 +219,7 @@
         },
         "try": {
           "title": "What can you do today?",
-          "body": "Put on your headphones, start the crackling fire below and focus on your work as your nervous system settles.",
+          "body": "Put on your headphones, start the crackling fire below and focus on your work against this calm background.",
           "actions": [
             {
               "label": "Start Fire Sound"
@@ -230,9 +230,9 @@
     },
     "en-kuvvetli-aninda-hamle-yap": {
       "title": "Strike When You're Strongest (The Scouting Rule)",
-      "summary": "Instead of diving in with an unprepared, tired mind, scout every detail of the task first and make your move when your energy peaks.",
+      "summary": "Instead of charging in with a tired, unprepared mind, review the details of the task first and put the hardest work at the hour your mind is clearest.",
       "source": {
-        "note": "Ottoman Geniuses (Çamlıca Publishing, pp. 74–75) — The Campaign Discipline of Sultan Mehmed the Conqueror"
+        "note": "Cognitive Neuropsychology (2007) — Schmidt, Collette, Cajochen & Peigneux: how cognitive performance changes with time of day (A time to think: Circadian rhythms in human cognition)"
       },
       "intents": [
         "preparing",
@@ -246,7 +246,7 @@
         },
         "understand": {
           "title": "Why it works",
-          "body": "Scout it down to the finest detail: Sultan Mehmed the Conqueror planned the destination, the obstacles and his own strength in minute detail before every campaign.\nMove when the time is right: Instead of rushing and scattering his forces, he let conditions ripen and struck decisively at his strongest moment."
+          "body": "Time of day changes performance: According to a 2007 review by Schmidt and colleagues, attention and executive functions rise and fall over the day. Many people perform better at the hours that suit their chronotype, whether they are a morning or an evening person.\nScout first, then move: Put your hardest work at the hour your mind is clearest, and briefly review the obstacles and what you need before you begin, so you start prepared."
         },
         "adapt": {
           "title": "Make it yours",
@@ -270,9 +270,9 @@
     },
     "bakisini-tek-bir-noktaya-kilitle-gorsel-odak": {
       "title": "Lock Your Gaze on a Single Point",
-      "summary": "Mental focus starts with the focus of your eye muscles; looking at one fixed point before you start work switches on the brain's alertness chemistry.",
+      "summary": "Narrowing your gaze to a single target can make the goal look closer and make it easier to act; try a short visual focus ritual before you start working.",
       "source": {
-        "note": "New York University & Stanford Neurobiology Research — Prof. Emily Balcetis & Prof. Andrew Huberman (Visual Vergence)"
+        "note": "Motivation and Emotion (2014) — Cole, Riccio & Balcetis, New York University: narrowed attention makes a goal look closer and speeds up action (Focused and fired up: Narrowed attention produces perceived proximity and increases goal-relevant action)"
       },
       "intents": [
         "my eyes wander",
@@ -282,11 +282,11 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Can your mind settle on one topic while your eyes keep jumping between tabs, notifications and the room around you?\nEye movements and mental attention share the same neural networks; when your eyes are scattered, so is your mind."
+          "body": "Can your mind settle on one thing while your eyes keep wandering between tabs, notifications and the room?\nEye movements and attention are tightly linked; when your gaze keeps jumping, your attention moves with it."
         },
         "understand": {
           "title": "Why it works",
-          "body": "Visual focus pulls mental focus: Research by psychologist Prof. Emily Balcetis of New York University shows that narrowing your gaze onto one target point sends your brain a direct command: 'we're locking onto one goal now'.\nA brainstem alertness response: Locking both eyes on a single point (vergence) releases the brain's attention and alertness chemicals (norepinephrine) within seconds."
+          "body": "Narrow focus, closer goal: In a 2014 study by Emily Balcetis and colleagues at New York University, people who narrowed their gaze to the finish line judged it as closer, reported less effort and finished a weighted walking task faster.\nTry it as a starting ritual: The study measured a physical task, not focus at a desk. Still, gathering your gaze on a single point can be a simple ritual for turning your attention to the work."
         },
         "adapt": {
           "title": "Make it yours",
@@ -307,7 +307,7 @@
       "title": "Clear Attention Residue and Come Back (The Context-Switch Rule)",
       "summary": "After a break or a quick look at a message, stop your mind from staying stuck on the previous thing, and return to deep focus with a single transition ritual.",
       "source": {
-        "note": "Deep Work — Prof. Sophie Leroy & Cal Newport (Attention Residue)"
+        "note": "Organizational Behavior and Human Decision Processes (2009) — Sophie Leroy: attention residue (Why is it so hard to do my work?). Also Leroy & Glomb (2018, Organization Science): the 'ready-to-resume' plan."
       },
       "intents": [
         "can't get back on track",
@@ -317,11 +317,11 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why does a 'quick 10-second look at a message' cost you 15 minutes to get back on track? When you switch from one task to another, not all of your attention comes with you; part of it stays stuck on the last thing.\nThe attention residue trap: According to Prof. Sophie Leroy's research, this leftover 'attention residue' seriously lowers your cognitive performance and keeps you working at the surface."
+          "body": "Why can't you get back on track after 'just ten seconds' on a message? When you move from one task to another, not all of your attention comes with you; part of it stays stuck on the last thing.\nThe attention residue trap: In Prof. Sophie Leroy's 2009 experiments, people who switched before finishing the previous task kept thinking about it, and their performance on the new task dropped."
         },
         "understand": {
           "title": "Why it works",
-          "body": "A closing line that cuts the residue: When you move from one task to another or to a break, writing a one-line status note so the last topic isn't left open in your head clears the residue.\nA re-entry ritual: When your attention drifts, instead of feeling guilty and leaving your desk, you can bring your mind back to center with one breath and one clear next step."
+          "body": "A closing note that cuts residue: Across four studies published by Leroy and Glomb in 2018, people who briefly planned how they would return to their unfinished work before an interruption had less attention residue, and their performance on the interrupting task did not suffer.\nA re-entry ritual: When your attention slips, instead of feeling guilty and leaving the desk, you can pull your mind back with one breath and a clear next step."
         },
         "adapt": {
           "title": "Make it yours",
@@ -344,10 +344,10 @@
       }
     },
     "sureyi-sikistir-odagi-keskinlestir": {
-      "title": "Squeeze the Time, Sharpen the Focus (Parkinson's Law)",
-      "summary": "Give a task more time than it needs and your mind relaxes and dawdles; set an artificial but realistic finish line to trigger deep focus.",
+      "title": "Compress the Time, Sharpen the Focus (A Clear Finish Line)",
+      "summary": "When you give a task more time than it needs, your mind slackens and drifts; set a realistic but tight finish line to sharpen your focus.",
       "source": {
-        "note": "Time and Organizational Psychology — Cyril Northcote Parkinson (1955)"
+        "note": "American Psychologist (2002) — Locke & Latham: a summary of 35 years of goal-setting research (Building a practically useful theory of goal setting and task motivation)"
       },
       "intents": [
         "tasks drag on",
@@ -361,15 +361,15 @@
         },
         "understand": {
           "title": "Why it works",
-          "body": "Parkinson's Law: Work expands to fill all the time available for its completion.\nArtificial urgency creates deep focus: Give a task you'd normally spend 3 hours on a firm 60-minute finish line, and your brain automatically cuts the unnecessary snags."
+          "body": "Specific, challenging goals: According to Locke and Latham's 2002 summary of decades of research, specific and challenging goals lead to higher performance than vague goals like 'do your best'. Tight deadlines can also speed up the pace of work.\nRealistic limit, clear finish: Give the task a clear end time instead of open-ended time and your priorities become clear. The limit should be challenging but reachable. (Parkinson's Law, 'work expands to fill the time available', is an observation; the research-backed part is goal setting.)"
         },
         "adapt": {
           "title": "Make it yours",
-          "body": "Halve your estimate: Take the time you have in mind for one of today's tasks, cut it in half, and open only that much of a window on your calendar.\nLock the finish line: Put another activity or a break right at the end of the calendar block."
+          "body": "Tighten the time a little: Take the time you'd normally give a task today, cut it down realistically (for example to three quarters), and open only that window in your calendar.\nLock the finish line: Put another activity or a break right at the end of the calendar block."
         },
         "try": {
           "title": "What can you do today?",
-          "body": "Block out one task you'll finish today on your calendar, using half the time you'd normally give it, and make the finish line final.",
+          "body": "Block out one task you'll finish today on your calendar, using three quarters of the time you'd normally give it, and make the finish line final.",
           "actions": [
             {
               "label": "Add a Compressed Focus Block",
@@ -381,9 +381,9 @@
     },
     "acik-donguleri-kapat-zeigarnik-etkisi": {
       "title": "Close Your Open Loops (The Zeigarnik Effect)",
-      "summary": "Before you sit down, get your open loops onto paper so unfinished tasks stop occupying your mind in the background and draining your focus.",
+      "summary": "To keep unfinished tasks from occupying your mind in the background and splitting your attention, get your open loops onto paper before you sit down and write a plan for each.",
       "source": {
-        "note": "Cognitive Psychology Literature — Bluma Zeigarnik & the 1927 Waiter Experiment"
+        "note": "Journal of Personality and Social Psychology (2011) — Masicampo & Baumeister: making a plan stops unfinished goals from occupying the mind (Consider it done!). Also Ghibellini & Meier (2025, Humanities and Social Sciences Communications): a meta-analysis of the Zeigarnik and Ovsiankina effects."
       },
       "intents": [
         "my mind is cluttered",
@@ -393,15 +393,15 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why do unrelated tasks flood your mind while you work? Unfinished tasks popping up again and again is no coincidence.\nA mental RAM leak: Your brain keeps incomplete tasks running in the background so it won't forget them, and that drains your focus."
+          "body": "Why do unrelated tasks crowd into your mind while you work? Unfinished tasks popping up again and again is no accident.\nOpen loops: Unfinished goals can keep coming to mind even while you're busy with something else, splitting your attention."
         },
         "understand": {
           "title": "Why it works",
-          "body": "The waiter experiment: Bluma Zeigarnik discovered that waiters remembered unpaid orders perfectly, then wiped them from memory the moment the bill was settled.\nSignal your brain that it's safe: Write a task down somewhere clear and set a time for it, and your brain closes that open loop."
+          "body": "The classic idea and what we know now: In 1927 Bluma Zeigarnik proposed that unfinished tasks are remembered better. A meta-analysis published in 2025 did not confirm that memory advantage, but it did find that people tend to go back to interrupted tasks.\nA plan closes the loop: In Masicampo and Baumeister's 2011 experiments, when people wrote a specific plan for when and how they would finish an open goal, that goal stopped intruding on their next task."
         },
         "adapt": {
           "title": "Make it yours",
-          "body": "Do a 2-minute brain dump before you start: Write every half-finished task and distracting thought on a single sheet of paper.\nPick just one task for the session: Mark everything else as 'after the session'."
+          "body": "Do a 2-minute brain dump before you start: Write every unfinished task on your mind on one sheet, and next to each one note when you'll deal with it.\nPick a single task for the session: Mark everything else for after the session."
         },
         "try": {
           "title": "What can you do today?",
@@ -421,9 +421,9 @@
     },
     "dusunme-ve-uygulamayi-ayirma": {
       "title": "Separate Thinking from Doing (The Plotting Rule)",
-      "summary": "Instead of sitting at your desk trying to plan and produce at the same time, step away from screens, work it out in your head first, then execute.",
+      "summary": "Instead of sitting down to plan and produce at the same time, first think the work through and outline it, then move on to doing it.",
       "source": {
-        "note": "Agatha Christie — An Autobiography & Work Habits"
+        "note": "Journal of Experimental Psychology: Learning, Memory, and Cognition (1988) — Ronald T. Kellogg: the effect of outlining before writing (Attentional overload and writing performance: Effects of rough draft and outline strategies)"
       },
       "intents": [
         "staring at a blank page",
@@ -437,7 +437,7 @@
         },
         "understand": {
           "title": "Why it works",
-          "body": "Separate thinking from writing: Agatha Christie didn't plot her novels at the typewriter; she worked them out completely in her head while out walking.\nSit down once it's clear: Only after every knot was untied in her mind did she go to her desk and simply put down what was ready."
+          "body": "Plan first, then write: In Kellogg's 1988 experiments, people who made an outline before writing produced better texts. According to the research, the outline eased attentional overload during writing.\nSit down once it's clear: When you've worked out what to do in advance, you don't have to decide and produce at the same time while you work."
         },
         "adapt": {
           "title": "Make it yours",
@@ -455,10 +455,10 @@
       }
     },
     "irade-enerjini-sabaha-sakla": {
-      "title": "Save Your Willpower for the Morning (Decision Fatigue)",
-      "summary": "Small decisions all day, like what to wear, what to eat or which message to answer, drain your mental battery; lock in routine choices and save your mind for the real work.",
+      "title": "Set Up Your Morning in Advance, Let Habit Decide",
+      "summary": "Instead of bargaining with willpower every morning over what to do, fix your first steps of the day in advance; research shows people with strong self-control reach their goals largely through good habits.",
       "source": {
-        "note": "Social Psychology & Neuroeconomics — Roy Baumeister & Jonathan Levav"
+        "note": "Journal of Personality and Social Psychology (2015) — Galla & Duckworth: much of the benefit of self-control comes from good habits (More than resisting temptation). Also Hagger et al. (2016, Perspectives on Psychological Science): a 23-lab replication."
       },
       "intents": [
         "decision fatigue",
@@ -468,24 +468,24 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why can't you start even the simplest task in the afternoon? Every small decision you make during the day burns willpower fuel in your brain's frontal lobe.\nThe decision fatigue leak: When your mental battery runs low, your brain avoids hard work and takes refuge in effortless procrastination."
+          "body": "Why can't you start even the simplest task on some days? Asking 'what should I do now?' every time turns starting into a negotiation.\nThe willpower trap: When you leave the moment of starting to willpower, on tired or unmotivated days you slide to whatever is easiest."
         },
         "understand": {
           "title": "Why it works",
-          "body": "Willpower is a limited resource: Roy Baumeister's experiments showed that people making decision after decision quickly lose self-control and the ability to focus.\nFreeze small decisions in advance: Set how your day starts and what your first task will be the night before, and you'll slip into deep work in the morning without spending any mental energy."
+          "body": "Is willpower a battery? The idea that willpower is a resource that runs down during the day was popular for years, but in 2016 a large replication across 23 labs could not confirm the effect.\nWhat really helps is habit: In six studies with 2,274 people in total, Galla and Duckworth (2015) found that people with high self-control fought their impulses less yet made more progress on their goals, and good habits largely explained the difference. When your first steps of the day are fixed in advance, you don't decide in the morning; you just start."
         },
         "adapt": {
           "title": "Make it yours",
-          "body": "Keep the first 90 minutes decision-free: Don't wake up wondering 'what should I do today?'; have the single task you chose the evening before waiting on your desk.\nRemove morning friction: Clear the desk, open the file and silence your phone the night before."
+          "body": "Pick the first task the night before: Don't wake up wondering 'what should I do today?'; have the single task you chose the evening before waiting on your desk.\nRemove morning friction: Clear the desk, open the file and silence your phone the night before, and start in the same order every morning so it becomes a habit."
         },
         "try": {
           "title": "What can you do today?",
           "body": "Before you start your session, ask yourself the questions below.",
           "actions": [
             {
-              "label": "Review Your Decision Fatigue Card",
+              "label": "Review Your Morning Prep Card",
               "prompts": [
-                "Which unnecessary small decisions are quietly draining my energy today?",
+                "Which decisions do I rethink every morning when starting work that I could fix in advance?",
                 "Do I know the one task I'll start without thinking the second I sit down tomorrow morning?",
                 "Can I lock in my prep (file, desk, silent mode) the night before?"
               ]
@@ -495,10 +495,10 @@
       }
     },
     "dikkat-dagiticiya-20-saniye-engel-koy": {
-      "title": "Put 20 Seconds Between You and Distraction (Friction Design)",
-      "summary": "Instead of fighting your willpower to put the phone down, make the distraction at least 20 seconds harder to reach and your brain will steer itself toward focus.",
+      "title": "Put a Barrier Between You and Distraction (Friction Design)",
+      "summary": "Instead of fighting yourself to put the phone down, make the distraction harder to reach; even a little extra effort can cut down a habitual behaviour.",
       "source": {
-        "note": "The Happiness Advantage — Shawn Achor (The 20-Second Rule)"
+        "note": "Annual Review of Psychology (2016) — Wood & Rünger: the psychology of habit, context cues and friction (Psychology of Habit)"
       },
       "intents": [
         "phone addiction",
@@ -508,11 +508,11 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why isn't willpower enough on its own? With your phone right at hand and its screen facing you, resisting the 'what's happening?' urge every 3 minutes burns through your mental fuel fast.\nThe brain takes the easiest path: When a habit takes more than 20 seconds of effort to reach, the brain automatically gives up on it."
+          "body": "Why isn't willpower enough on its own? With your phone right at hand and its screen facing you, resisting the frequent 'what's happening?' urge every single time wears you out.\nHabits are tied to context: When the phone is in sight and within reach, picking it up becomes a move you make without thinking."
         },
         "understand": {
           "title": "Why it works",
-          "body": "Add friction to the bad habit: Harvard researcher Shawn Achor showed that putting distracting objects somewhere just 20 seconds harder to reach breaks the habit for good.\nRemove friction from the good habit: Leaving the notebook, book or file you'll work on open in the middle of your desk removes the resistance to starting."
+          "body": "Friction changes habits: According to Wood and Rünger's 2016 review, habits are largely triggered by cues in our surroundings, and even small differences in effort can noticeably change behaviour: when something gets a little harder to reach, it gets used less.\nCut the friction for good habits: Leaving your notebook, book or file open in the middle of the desk makes it easier to start."
         },
         "adapt": {
           "title": "Make it yours",
@@ -520,7 +520,7 @@
         },
         "try": {
           "title": "What can you do today?",
-          "body": "Turn on Do Not Disturb now, put your phone somewhere that takes at least 20 seconds to reach and start a 30-minute uninterrupted focus session.",
+          "body": "Turn on Do Not Disturb now, put your phone somewhere awkward to reach (another room, the bottom of a bag) and start a 30-minute uninterrupted focus session.",
           "actions": [
             {
               "label": "Add Friction and Start (30 min)"
@@ -530,10 +530,10 @@
       }
     },
     "uc-dakikalik-tempolu-hareketle-odak-yakiti-pompala": {
-      "title": "Pump Focus Fuel to Your Brain with 3 Minutes of Movement",
-      "summary": "Sitting still for a long time slows blood flow and alertness chemicals in the brain; 3 minutes of brisk movement before you start lifts your focus chemistry right away.",
+      "title": "Wake Up Your Mind with 3 Minutes of Brisk Movement",
+      "summary": "After sitting still for a long time, a short, brisk movement break can lift your mood and attention for a while.",
       "source": {
-        "note": "New York University Center for Neural Science — Prof. Wendy Suzuki & Prof. Charles H. Hillman (Acute Exercise & Prefrontal Cortex)"
+        "note": "Brain Plasticity (2016) — Basso & Suzuki, New York University: how a single bout of exercise affects mood, cognition and brain chemistry (The Effects of Acute Exercise on Mood, Cognition, Neurophysiology, and Neurochemical Pathways: A Review)"
       },
       "intents": [
         "brain fog",
@@ -544,11 +544,11 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "After hours in your chair, have you noticed your brain feeling foggy and heavy, unable to put together even a simple sentence?\nIn a body that isn't moving, circulation slows; the brain reads this as 'rest or sleep is coming' and turns down its attention center."
+          "body": "Have you noticed your mind growing heavy after hours in your chair, until you can't put together even a simple sentence?\nWhen you stay still for a long time, your alertness can drop and it gets harder to gather your attention."
         },
         "understand": {
           "title": "Why it works",
-          "body": "Movement fuels the prefrontal cortex: Studies by neuroscientist Prof. Wendy Suzuki of New York University show that even a few minutes of brisk movement releases dopamine and norepinephrine in the brain and directly extends your focus span.\nFaster and cleaner than coffee: A short burst of physical activity lifts your brain to deep-work frequency without the jitters."
+          "body": "What one bout of exercise does: According to a 2016 review by Basso and Suzuki of New York University, even a single exercise session can improve mood and give a short-term boost to attention and executive functions. Brain chemicals such as dopamine and noradrenaline are thought to play a role.\nGet up, even briefly: The studies reviewed usually used longer exercise sessions; a 3-minute movement break is a small version of that. Still, standing up and raising your heart rate a little is a better break than staring at the screen."
         },
         "adapt": {
           "title": "Make it yours",
@@ -567,9 +567,9 @@
     },
     "zihnini-yoran-sesi-birak-isitsel-maskeleme": {
       "title": "Drop the Noise That Drains You, Tune In to Focus",
-      "summary": "Human speech and sudden background sounds keep triggering the brain's language center; mask outside noise with steady rain and protect your deep focus.",
+      "summary": "Conversations around you can disrupt your short-term memory even when you're not listening; soften sudden sounds with a steady rain sound without words.",
       "source": {
-        "note": "Ergonomics & Journal of Environmental Psychology — Evans & Johnson / The Irrelevant Speech Effect"
+        "note": "Journal of Verbal Learning and Verbal Behavior (1982) — Salamé & Baddeley: unattended speech disrupts short-term memory (Disruption of short-term memory by unattended speech)"
       },
       "intents": [
         "noisy environment",
@@ -579,11 +579,11 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why do you have to read a paragraph three times in a café, or with voices drifting in from the next room?\nWhen your brain hears human voices or songs with lyrics, it tries to decode the words whether you want it to or not, and that splits your working memory."
+          "body": "Why do you have to read the same paragraph three times when people are talking at the café or in the next room?\nWhen you hear voices or songs with lyrics, your ears catch the words even if you don't want them to, and they get mixed up with what you're trying to hold in mind."
         },
         "understand": {
           "title": "Why it works",
-          "body": "The Irrelevant Speech Effect: Cognitive psychology research shows the brain can't filter out intelligible voices or songs with lyrics, and that these sounds directly slow down reading and problem-solving.\nAn acoustic masking shield: Steady, wordless rain softens sudden spikes of sound around you and builds a safe wall of sound for your mind."
+          "body": "The irrelevant speech effect: In Salamé and Baddeley's 1982 experiments, people recalled a sequence of digits worse while speech they had been told to ignore played in the background. Nonsense syllables had a similar effect; white noise did not disrupt memory.\nSound masking: A steady background sound without words, like rain, can make speech harder to pick out and soften sudden spikes of noise. That's why wordless sounds are a better choice than songs with lyrics or podcasts while you work."
         },
         "adapt": {
           "title": "Make it yours",
@@ -601,10 +601,10 @@
       }
     },
     "nefesle-zihinsel-daginikligi-sifirla-fizyolojik-ic-cekis": {
-      "title": "Reset a Scattered Mind in 60 Seconds with Your Breath",
-      "summary": "Two inhales in a row through the nose followed by a long exhale through the mouth slows your heart rate within seconds and brings scattered focus back to center.",
+      "title": "Calm a Scattered Mind with Your Breath (Cyclic Sighing)",
+      "summary": "Breathing in twice through the nose and breathing out slowly through the mouth (cyclic sighing), done regularly, may help lift your mood and ease tension.",
       "source": {
-        "note": "Cell Reports Medicine (2023) — Stanford University School of Medicine Neurobiology Lab (Prof. Andrew Huberman & Prof. David Spiegel)"
+        "note": "Cell Reports Medicine (2023) — Balban, Neri, Kogon et al., Stanford University: how brief breathing practices affect mood and physiological arousal (Brief structured respiration practices enhance mood and reduce physiological arousal)"
       },
       "intents": [
         "breathing exercise",
@@ -614,19 +614,19 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why doesn't forcing yourself to 'just focus' work when your attention scatters before or in the middle of a task?\nWhen your mind is racing, you can't stop thoughts by thinking alone; but by changing your breathing rhythm you can send your nervous system a direct physical brake command."
+          "body": "Why doesn't forcing yourself to 'just focus' work when your attention scatters before or during a task?\nWhen your mind races, you can't stop thoughts just by thinking; changing your breathing rhythm, though, can affect how aroused your body is. A longer exhale is the simplest way."
         },
         "understand": {
           "title": "Why it works",
-          "body": "The physiological sigh (cyclic sighing): In a randomized controlled study published by Stanford University School of Medicine in 2023, taking a full breath through the nose, topping it up with a short second inhale and then slowly emptying through the mouth reopened the lungs' air sacs and lowered heart rate within seconds via the vagus nerve.\nAn instant mental reset: Even 3–5 rounds call a scattered mind back to the desk in front of you."
+          "body": "Cyclic sighing: In a randomized controlled study published in 2023 by researchers at Stanford University, participants did 5 minutes of breathwork or mindfulness meditation every day for a month. The 'cyclic sighing' group, who breathed in twice through the nose and out slowly through the mouth, showed more improvement in mood than the meditation group, and their resting breathing rate fell.\nThe effect comes with regular practice: The study measured daily practice. A few rounds of breathing can still help as a short break when you feel scattered, but the real gain comes from a few minutes every day."
         },
         "adapt": {
           "title": "Make it yours",
-          "body": "Do 3 rounds before your session: Before you even open your laptop, sit up straight; breathe in deeply through your nose, add a short extra inhale on top and let it out slowly through your mouth.\nUse it the moment you drift, without leaving your desk: Whenever you notice your mind slipping, do a 1-minute breath reset."
+          "body": "Set aside 5 minutes a day: Sit up straight; breathe in deeply through your nose, add a short second breath on top, then let it out slowly through your mouth. Repeat for 5 minutes.\nUse it the moment you drift, without leaving the desk: Whenever you notice your mind slipping, take a 1-minute breathing break."
         },
         "try": {
           "title": "What can you do today?",
-          "body": "Fill in the 3 cards below to reset your body and mind in 60 seconds.",
+          "body": "Do a few rounds of cyclic sighing, then fill in the 3 cards below.",
           "actions": [
             {
               "label": "Fill In Your Breath Reset Cards",
@@ -644,7 +644,7 @@
       "title": "Set an \"If-Then\" Trigger (Implementation Intentions)",
       "summary": "Instead of vague intentions, tie the task to a specific time of day and a physical trigger, and procrastination disappears.",
       "source": {
-        "note": "Cognitive Planning Research — Prof. Peter Gollwitzer (Implementation Intentions)"
+        "note": "Advances in Experimental Social Psychology (2006) — Gollwitzer & Sheeran: a meta-analysis of 94 independent tests (Implementation intentions and goal achievement: A meta-analysis of effects and processes)"
       },
       "intents": [
         "procrastination",
@@ -658,7 +658,7 @@
         },
         "understand": {
           "title": "Why it works",
-          "body": "Wipe out the decision load: Prof. Peter Gollwitzer's research shows that people who plan their goals as 'If X happens, I'll do Y' are twice as likely to follow through.\nAn autopilot trigger: When the time and place are locked in advance, your brain goes straight into action when the moment comes, no negotiating."
+          "body": "Lighten the decision load: According to Gollwitzer and Sheeran's 2006 meta-analysis of 94 tests, people who planned their goals as 'If X happens, I will do Y' reached them noticeably more often (a medium-to-large effect, d = 0.65).\nAn automatic trigger: When the time and place are set in advance, you don't have to decide again when the moment comes; the plan takes you straight to action."
         },
         "adapt": {
           "title": "Make it yours",
@@ -678,9 +678,9 @@
     },
     "sesli-dusunerek-zihnindeki-sisi-dagit": {
       "title": "Think Out Loud to Clear the Fog",
-      "summary": "When you think through a complex problem silently, your brain gets stuck in the same loop; explaining it out loud in 2 sentences, as if someone were sitting across from you, instantly exposes logic gaps and scattered focus.",
+      "summary": "Thinking through a complex problem silently can leave you stuck in the same loop; explaining it out loud in 2 sentences, as if someone were sitting across from you, helps you clarify your thinking and spot the gaps.",
       "source": {
-        "note": "Cognitive Science (1994) — Prof. Michelene T. H. Chi (The Self-Explanation Effect)"
+        "note": "Cognitive Science (1994) — Chi, De Leeuw, Chiu & LaVancher: explaining to yourself deepens understanding (Eliciting self-explanations improves understanding)"
       },
       "intents": [
         "going in circles",
@@ -695,7 +695,7 @@
         },
         "understand": {
           "title": "Why it works",
-          "body": "The self-explanation effect: Research by cognitive scientist Prof. Michelene Chi shows that when people explain out loud what they're about to do or what they've learned, the brain drops surface-level thinking and switches into deep analysis.\nThoughts become clear once spoken: The moment you describe your task out loud in 2 sentences, the vagueness disappears."
+          "body": "The self-explanation effect: In a 1994 study by cognitive scientist Michelene Chi and colleagues, students who were asked to explain each part of a biology text to themselves while reading understood the topic more deeply than students who read the text twice.\nThoughts put into words get clearer: Describing out loud in 2 sentences what you're about to do makes the gaps and fuzzy spots in your thinking visible."
         },
         "adapt": {
           "title": "Make it yours",
@@ -718,10 +718,10 @@
       }
     },
     "telefonun-sessiz-varligi-beyin-gocu-etkisi": {
-      "title": "Even a Silent Phone Splits Your Focus",
-      "summary": "Your phone drains part of your mental capacity just by being in view, even switched off or face down; put it in another room to get full mental clarity.",
+      "title": "Get Your Phone Out of Sight and Earshot",
+      "summary": "A notification can split your attention even if you don't look at it; silence your phone and move it out of sight to remove both the alerts and the urge to check.",
       "source": {
-        "note": "Journal of the Association for Consumer Research (2017) — Prof. Adrian F. Ward & the University of Texas Experiment"
+        "note": "Journal of Experimental Psychology: Human Perception and Performance (2015) — Stothart, Mitchum & Yehnert, Florida State University: the attention cost of a phone notification (The attentional cost of receiving a cell phone notification)"
       },
       "intents": [
         "phone on the desk",
@@ -731,15 +731,15 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "When you silence your phone and lay it face down on your desk, are you really safe?\nResearch shows that simply having your phone in view or within reach quietly drains your brain's working memory, even if you never touch it."
+          "body": "When you put your phone face down on the desk, are you really safe?\nEven with the screen down, the phone buzzes or lights up with notifications, and each one can pull your attention from the work even if you don't look."
         },
         "understand": {
           "title": "Why it works",
-          "body": "The brain drain effect: In an experiment with 800 people, Prof. Adrian F. Ward of the University of Texas showed that people with a silenced phone on the desk scored noticeably lower on cognitive capacity tests than those whose phone was in another room.\nOut of sight, out of mind: While the phone sits on your desk, part of your brain keeps spending energy pressing the 'don't look' brake; leave it in another room and that hidden watch ends."
+          "body": "A notification alone is enough: In a 2015 experiment by Stothart and colleagues at Florida State University, people who got a phone notification during an attention-demanding task made more errors, even when they didn't look at it. The size of the effect was close to that of actually using a phone.\nWhat about its mere presence? A 2017 study (Ward et al.) suggested that just having the phone on the desk reduces mental capacity, but later replication attempts did not find the same result. Even so, leaving the phone in another room is the easiest way to remove both the notifications and the urge to check."
         },
         "adapt": {
           "title": "Make it yours",
-          "body": "Take the phone out of the room: For work that needs deep focus, silence your phone or put it in airplane mode and leave it completely out of view (in the next room or a closed bag).\nSet an emergency filter: Turn on a Do Not Disturb setting that lets through calls from only 1–2 key people, so 'what if there's an emergency?' doesn't pull you back.\nWhy no app blocking? Even a locked phone grabs your attention as long as it's on your desk; that's why, instead of locking apps, Taped In aims to separate your phone from your desk entirely with Do Not Disturb, physical distance and an iOS Shortcut."
+          "body": "Take the phone out of the room: For deep-focus work, switch your phone to silent or airplane mode and leave it completely out of sight, in another room or a closed bag.\nSet an emergency filter: Turn on a Do Not Disturb setting that lets only 1–2 truly important people through, so worry about emergencies doesn't pull you back.\nWhy no app lock? Even a locked phone grabs your attention as long as it buzzes and lights up on the desk; that's why Taped In doesn't lock apps and instead aims to separate you from the phone completely with Do Not Disturb, physical distance and the iOS Shortcut lock."
         },
         "try": {
           "title": "What can you do today?",
@@ -770,7 +770,7 @@
         },
         "understand": {
           "title": "Why it works",
-          "body": "The Ulysses contract (precommitment): In an experiment at MIT, Prof. Dan Ariely and Klaus Wertenbroch showed that people who locked in their own limits in advance procrastinated far less and performed better.\nFewer options set you free: Lock in your work hours, and the distractions that will be off during them, in advance, and when the time comes there's nothing left to negotiate."
+          "body": "The Ulysses contract (precommitment): According to a 2010 review by Bryan, Karlan and Nelson, people voluntarily use 'commitment devices' that restrict, in advance, the options that will tempt them later. In field experiments on saving and health, these devices increased the desired behaviour; the review also notes they don't work for everyone.\nFewer options, more freedom: When you lock in your work time and the distractions that will be off during it in advance, there's nothing left to bargain over when the moment comes."
         },
         "adapt": {
           "title": "Make it yours",
@@ -793,10 +793,10 @@
       }
     },
     "90-dakika-calis-20-dakika-dinlendir": {
-      "title": "Work 90 Minutes, Rest Your Mind 20 (The Ultradian Rhythm)",
-      "summary": "Sitting at your desk for hours without a break doesn't boost output; match your brain's natural 90-minute energy wave and focus without burning out.",
+      "title": "Work for 90 Minutes, Then Rest Your Mind",
+      "summary": "Sitting at your desk for hours without a pause doesn't boost output; put real, screen-free breaks between long work blocks and work without burning out.",
       "source": {
-        "note": "Sleep and Biological Rhythm Research — Nathaniel Kleitman (Ultradian Rhythms)"
+        "note": "PLOS ONE (2022) — Albulescu et al.: a meta-analysis of how short breaks affect vigour, fatigue and performance ('Give me a break!' A systematic review and meta-analysis on the efficacy of micro-breaks)"
       },
       "intents": [
         "taking breaks",
@@ -806,11 +806,11 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why can you sit at your desk for 4 hours and not get even 1 hour of work done? Your brain isn't built to run at high frequency for hours without a break.\nThe fake-break trap: Staying at your desk and scrolling your phone or news sites when you're tired doesn't rest your brain; it multiplies mental fatigue."
+          "body": "Why can you sit at your desk for 4 hours and get barely an hour's work done? The longer you work without a break, the more fatigue builds up and the more your attention drops.\nThe fake break trap: Staying at your desk when you're tired and scrolling your phone or news sites may not really rest your mind."
         },
         "understand": {
           "title": "Why it works",
-          "body": "A biological energy wave (the ultradian rhythm): Nathaniel Kleitman discovered that even while awake, the human brain runs in cycles of 90 minutes of high focus and 20 minutes of recovery.\nDon't fight the wave, ride it: At the end of a 90-minute focus peak, step away from the screen for 20 minutes of real rest and your mind returns to its first-hour clarity."
+          "body": "What breaks do: According to a 2022 meta-analysis by Albulescu and colleagues combining 22 study samples, even short breaks of up to 10 minutes made people feel more energised and less fatigued; the effects were small but significant. The effect on performance only grew with longer breaks, and recovering from draining work may take breaks longer than 10 minutes.\n90 minutes is a frame, not a rule: Sleep researcher Nathaniel Kleitman proposed that the 90-minute cycles of sleep continue during the day, but research has not confirmed a strict 90/20 daytime rhythm. Ninety minutes is simply a practical block: long enough for deep work and short enough to finish before you're worn out."
         },
         "adapt": {
           "title": "Make it yours",
@@ -834,9 +834,9 @@
     },
     "zihnini-kagida-aktararak-gorsel-hafizani-devreye-sok": {
       "title": "Put Your Mind on Paper to Engage Visual Memory",
-      "summary": "Instead of just reading or thinking on a screen, sketching a tangled topic by hand as 3 boxes on a blank sheet wakes up the brain's visual-spatial processing centers.",
+      "summary": "Instead of just reading a topic on screen, putting it on paper as a simple drawing or a 3-box diagram strengthens recall and makes the work concrete.",
       "source": {
-        "note": "Psychological Science (2014) — Prof. Pam A. Mueller & Prof. Daniel M. Oppenheimer"
+        "note": "Quarterly Journal of Experimental Psychology (2016) — Wammes, Meade & Fernandes, University of Waterloo: how drawing affects recall (The drawing effect). Also Morehead, Dunlosky & Rawson (2019, Educational Psychology Review): a replication of the longhand note-taking study."
       },
       "intents": [
         "topic isn't clicking",
@@ -847,11 +847,11 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why doesn't a topic get any clearer even after you've stared at a document or note on screen for minutes?\nThe keyboard and screen are a passive space for consuming; when your hand isn't moving, your mind stays in shallow scanning mode."
+          "body": "Why doesn't a topic become clear in your mind, even after staring at a document or note on screen for minutes?\nReading alone is passive; when you don't reorganise information with your own hand, the topic can stay scattered in your head."
         },
         "understand": {
           "title": "Why it works",
-          "body": "The pen processes deeper than the keyboard: Research by Prof. Pam Mueller and Daniel Oppenheimer of Princeton University shows that handwriting and sketching force the brain to filter information and process it actively.\nMake the abstract concrete: The moment you pour the jumble in your head onto paper as 3 boxes or a simple arrow diagram, your brain lets go of the stress of uncertainty and moves straight to action."
+          "body": "Drawing boosts recall: In 2016 experiments by Wammes, Meade and Fernandes at the University of Waterloo, people who drew words remembered noticeably more of them than people who wrote them down. Drawing brings together meaning, hand movement and a visual image.\nPen or keyboard? A 2014 study (Mueller and Oppenheimer) suggesting that longhand notes beat typing did not hold up in a 2019 replication. What matters is not the tool but turning information into your own diagram. Put the scattered task in your head on paper as 3 boxes and arrows, and the steps become visible."
         },
         "adapt": {
           "title": "Make it yours",
@@ -875,9 +875,9 @@
     },
     "girdileri-kes-dusuncelerine-bosluk-ac-cevrimdisi-kurali": {
       "title": "Cut Inputs, Create Space for Your Own Thoughts",
-      "summary": "Constant messages, news, and notifications crowd out your own original ideas; cut external inputs and go offline to create mental space for deep output.",
+      "summary": "A constant stream of messages, news and notifications splits your attention and can raise your stress; check outside inputs in batches at set times and open up uninterrupted time for your own thinking.",
       "source": {
-        "note": "Derek Sivers — Offline 23 hours a day & Disconnect (sive.rs/off23, sive.rs/dc)"
+        "note": "Computers in Human Behavior (2015) — Kushlev & Dunn, University of British Columbia: checking email less often reduces stress (Checking email less frequently reduces stress)"
       },
       "intents": [
         "going offline",
@@ -888,15 +888,15 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why is it so hard to develop your own original ideas when your phone and the internet are on all day?\nA constant stream of outside messages, notifications and content fills your mind and leaves no room for your own thoughts to deepen and expand."
+          "body": "Why is it hard to develop your own ideas when your phone and the internet are on all day?\nMessages, notifications and content constantly coming in fill your mind and leave little room for your own thoughts to deepen."
         },
         "understand": {
           "title": "Why it works",
-          "body": "The vacuum rule: The core focus rule that writer and entrepreneur Derek Sivers has practiced for years is simple: 'Cut inputs to create a vacuum to expand your output.' Silence from media and notifications creates a vacuum in your mind, and your own ideas and solutions expand to fill it.\nConnect in batches, not in fragments: Instead of instantly searching for everything that pops into your head or checking messages all day, disconnect and move into deep work; your mental clarity multiplies."
+          "body": "Batch checking, less stress: In a 2015 experiment by Kushlev and Dunn at the University of British Columbia, people who checked their email only three times a day for a week reported less daily stress than those who checked as often as they liked.\nMake space: Instead of instantly searching everything that comes to mind or checking messages all day, disconnecting at set times creates uninterrupted time for your own thinking."
         },
         "adapt": {
           "title": "Make it yours",
-          "body": "Set offline blocks: Even if it isn't 23 hours a day, switch off the internet and notifications completely for 1–2 hours every day and disconnect from the outside world.\nNote what you're curious about, don't search it right away: When a question comes up while you work, write it down instead of looking it up; check everything at once in a short online window you've set."
+          "body": "Set offline blocks: Every day, switch off the internet and notifications completely for 1–2 hours and disconnect from the outside world.\nWrite down what you're curious about, don't search it right away: Instead of looking up questions as they come to you while working, jot them down and check them all together in a short online window you've set."
         },
         "try": {
           "title": "What can you do today?",
@@ -910,10 +910,10 @@
       }
     },
     "iyi-giderken-durma-teknigi": {
-      "title": "Stop While It's Going Well (The Two-Minute Rule)",
-      "summary": "Don't wait for the work to turn tedious; stop right while it's enjoyable, and you'll leave your mind wanting to start again tomorrow.",
+      "title": "Stop While It's Going Well, Leave a Note for Your Return",
+      "summary": "Instead of working until you're drained, stop while the next step is clear and note where you left off; starting the next day gets easier.",
       "source": {
-        "note": "Atomic Habits (James Clear, p. 180) — Ernest Hemingway & Greg McKeown"
+        "note": "International Journal of Human-Computer Studies (2003) — Trafton, Altmann, Brock & Mintz: preparing before an interruption speeds up getting back to work (Preparing to resume an interrupted task)"
       },
       "intents": [
         "struggling to start",
@@ -923,11 +923,11 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why is it hard to sit down again the next day? When you keep going until you're drained, your mind files the task as a heavy burden.\nThe perfectionism trap: Instead of chasing big goals every time, what really makes the difference is casting a vote every day, however small."
+          "body": "Why is it hard to sit down again the next day? When you push a task until you're drained, you finish tired and have to work out again the next day where to start.\nSmall but regular: Instead of chasing big goals every time, short but regular sessions can make starting easier."
         },
         "understand": {
           "title": "Why it works",
-          "body": "Stop while it's going well: As Ernest Hemingway did, end your work session before it starts to feel like a chore.\nDo less than you hoped: Like leadership consultant Greg McKeown, finish your daily practice while you still have energy left."
+          "body": "Prepare before you stop: In a 2003 experiment by Trafton and colleagues, people who had a few seconds to review where they were and what they'd do next before a break got back on track faster when they returned.\nStop knowing the next step: When you stop while the next step is clear and write it down, you don't have to figure out where to begin when you sit down the next day."
         },
         "adapt": {
           "title": "Make it yours",
@@ -945,10 +945,10 @@
       }
     },
     "gozunu-uzaga-cevirerek-zihinsel-yorgunlugu-sifirla": {
-      "title": "Look Into the Distance to Reset Mental Fatigue",
-      "summary": "Staring nonstop at a nearby screen locks up your eye muscles and nervous system; lifting your head and looking at least 20 feet away for 20 seconds instantly eases focus fatigue.",
+      "title": "Look Into the Distance to Ease Screen Fatigue",
+      "summary": "Staring at a nearby screen for a long time tires your eyes; looking far away for 20 seconds every 20 minutes, done regularly, can reduce eye strain symptoms.",
       "source": {
-        "note": "Optometry and Vision Science & American Academy of Ophthalmology — Dr. Jeffrey Anshel (The 20-20-20 Rule)"
+        "note": "Contact Lens and Anterior Eye (2023) — Talens-Estarelles et al.: how the 20-20-20 rule affects digital eye strain, dry eye and binocular vision (The effects of breaks on digital eye strain, dry eye and binocular vision: Testing the 20-20-20 rule)"
       },
       "intents": [
         "eye strain",
@@ -959,11 +959,11 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "After 40–50 minutes of looking at your computer screen without a break, why do your eyes burn, your head feel heavy and the sentence you're reading get harder to follow?\nEye muscles locked on close range stay contracted and keep telling the brain 'we're still on high alert', which speeds up mental fatigue."
+          "body": "Why, after 40–50 minutes of staring at a screen, do your eyes burn, your head feel heavy and sentences get harder to follow?\nWhen you look at something close, your eyes' focusing muscles work constantly and you blink less often, which leads to a tired, dry feeling."
         },
         "understand": {
           "title": "Why it works",
-          "body": "Close focus strains the nervous system: Eye ergonomics and visual neuroscience research shows that lifting your gaze from a nearby screen to at least 20 feet (6 meters) away, out of the window or to the far corner of the room, relaxes both your eye muscles and the brain's stress response.\nA visual micro-break: A break spent looking at your phone keeps your eyes in close focus, so it doesn't rest your brain; real rest only begins when you look far away."
+          "body": "How well does the 20-20-20 rule work? In a 2023 study by Talens-Estarelles and colleagues, computer users were reminded for two weeks to look 20 feet away for 20 seconds every 20 minutes, and their digital eye strain and dry eye symptoms went down. But a week after the reminders stopped the benefit was gone, and measures of tears and binocular vision did not change.\nMake the rule a habit: The effect depends on regular practice. Spending the break looking at your phone keeps your eyes on near focus."
         },
         "adapt": {
           "title": "Make it yours",
@@ -987,9 +987,9 @@
     },
     "gorevi-degil-zamanini-takvime-muhurle-zaman-bloklama": {
       "title": "Schedule the Time, Not the Task (Time Blocking)",
-      "summary": "Open-ended to-do lists keep your mind stuck on 'what's next?'; give your critical work a clear start and end time on your calendar and the decision load disappears.",
+      "summary": "Open-ended to-do lists keep your mind stuck on 'what's next?'; give your key task a clear start and end time in your calendar and lighten the decision load.",
       "source": {
-        "note": "Productivity Psychology & Decision Science — Prof. Daniel Kahneman (The Planning Fallacy) & Cal Newport (Timeboxing)"
+        "note": "Journal of Personality and Social Psychology (1994) — Buehler, Griffin & Ross: the planning fallacy (Exploring the 'planning fallacy': Why people underestimate their task completion times)"
       },
       "intents": [
         "to-do list",
@@ -1000,11 +1000,11 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Why, with 12 items on your to-do list, do you end the day without touching the most important one?\nClassic lists tell you 'what to do' but not 'when and for how long'; so the brain picks the quick, easy items and keeps putting off the hard one."
+          "body": "Why, with 12 items on your to-do list, do you end the day without touching the most important one?\nClassic lists tell you 'what' to do but not 'when or for how long'; in the end the quick, easy items usually win and the hard one gets pushed back."
         },
         "understand": {
           "title": "Why it works",
-          "body": "From list to calendar: Nobel laureate psychologist Daniel Kahneman's research on how we perceive time, along with deep-work practice, shows that a task only becomes a real commitment once it has a place and an end time on your calendar.\nA shield around your time: When you create a blocked-out slot on your calendar, that window is closed to other demands and clutter."
+          "body": "The planning fallacy: In studies by Buehler, Griffin and Ross (1994), students predicted when they would finish their theses, and most finished much later than they had predicted. People consistently underestimate how long tasks will take.\nThe calendar shows reality: When you give a task a start and end time in your calendar, you see how many hours your day really has and what fits and what doesn't. That time slot is also closed to other requests."
         },
         "adapt": {
           "title": "Make it yours",
@@ -1024,9 +1024,9 @@
     },
     "yeni-bir-uyaran-geldiginde-bes-dakika-bekle": {
       "title": "When a New Urge Hits, Wait 5 Minutes",
-      "summary": "Instead of giving in right away to the 'let me just check this' urge while you work, a simple 5-minute delay rule lets the brain's dopamine wave fade on its own.",
+      "summary": "Instead of giving in right away to the 'let me just check' urge while working, notice it and put it off for 5 minutes; watching an urge without fighting it can make you less likely to act on it.",
       "source": {
-        "note": "Neuroscience & Self-Control Research — Prof. Walter Mischel & Dr. Judson Brewer (Urge Surfing)"
+        "note": "Psychology of Addictive Behaviors (2009) — Bowen & Marlatt: urge surfing, a brief mindfulness intervention (Surfing the urge: Brief mindfulness-based intervention for college student smokers)"
       },
       "intents": [
         "urges",
@@ -1037,15 +1037,15 @@
       "steps": {
         "discover": {
           "title": "The core idea",
-          "body": "Right in the middle of your work, why does your hand move within seconds to look up a random question or check your phone?\nWhen bored or challenged, your brain looks for a quick dopamine reward; the urge feels as urgent as 'look now or else', but it's really a passing wave."
+          "body": "Why does your hand move within seconds to search an unrelated question or check your phone right in the middle of your work?\nReaching for a quick reward when you're bored or stuck is natural; the urge feels urgent, like 'I have to look now', but it usually passes."
         },
         "understand": {
           "title": "Why it works",
-          "body": "The urge wave fades on its own: Research by neuroscientist Dr. Judson Brewer and psychologist Walter Mischel shows that instead of fighting a distracting urge with 'no', giving it time with 'I'll look in 5 minutes' quickly lowers its intensity.\nDelay instead of forbid: Tell your brain 'you can never look' and resistance grows; tell it 'work 5 more minutes, then look' and your focus keeps going without a break."
+          "body": "Watch the urge, don't follow it: In a 2009 experiment by Bowen and Marlatt, college students who smoked got a brief 'urge surfing' training: noticing the craving without suppressing it and watching it rise and fall like a wave. Their cravings didn't decrease, but they smoked fewer cigarettes in the days that followed.\nDelay instead of forbid: The goal isn't to kill the urge but not to obey it right away. Saying 'not now, in 5 minutes' and writing the urge down opens a small gap between the urge and your reaction."
         },
         "adapt": {
           "title": "Make it yours",
-          "body": "Keep a small 'Check Later' note beside you: Instead of opening every curiosity or message that comes to mind while you work, jot it down in one word and keep working for 5 more minutes.\nApply the 5-minute rule: After 5 minutes, you'll find the urge to look has mostly faded."
+          "body": "Keep a small 'Check Later' note nearby: Instead of opening every curiosity or message as it comes up, write it down in one word and keep working for 5 more minutes.\nRun the 5-minute rule: When the 5 minutes are up, you may notice the urge to check has often faded or no longer seems important."
         },
         "try": {
           "title": "What can you do today?",
@@ -1065,9 +1065,9 @@
     },
     "dunya-uyanmadan-once-basla-sessiz-sabah-blogu": {
       "title": "Start Before the World Wakes (The Quiet Morning Block)",
-      "summary": "Claim the first hour before anyone needs anything from you. An uninterrupted morning block from Qi Lu's 4:00 AM routine, without cutting your sleep.",
+      "summary": "Keep the first hour before anyone asks anything of you for yourself; set up a morning block where you can work uninterrupted, without cutting your sleep.",
       "source": {
-        "note": "Qi Lu — Computer scientist; senior executive at Yahoo and Microsoft, former COO of Baidu. Morning routine: The New York Times profile (2009), as reported by Search Engine Land."
+        "note": "CHI Conference (2008) — Mark, Gudith & Klocke: the stress and time-pressure cost of interrupted work (The cost of interrupted work: More speed and stress). Sleep duration: Watson et al. (2015, SLEEP), joint consensus statement of the American Academy of Sleep Medicine and the Sleep Research Society."
       },
       "intents": [
         "starting early in the morning",
@@ -1081,11 +1081,11 @@
         },
         "understand": {
           "title": "Why it works",
-          "body": "Starting before the world wakes: Computer scientist Qi Lu, who led the launch of Bing, would get up around 4:00 AM on most weekdays during his Microsoft years, go through his email and run about four miles on a treadmill. By the time the day began, his inbox was already clear.\nNot less sleep, a protected hour: Lu is said to have slept three to four hours a night, but that is not healthy for most people; most adults need seven hours or more. The part worth borrowing is not cutting sleep but keeping the quiet stretch before others start for yourself."
+          "body": "The cost of interruption: In a 2008 experiment by Mark, Gudith and Klocke, people who were often interrupted by email and phone finished their work faster, but paid for it with more stress, frustration and time pressure. An hour when no one interrupts you is a slice of time you can work in without that load.\nA protected hour, not less sleep: Cutting sleep to get up early wipes out the gain. According to a 2015 joint statement by the American Academy of Sleep Medicine and the Sleep Research Society, adults need 7 or more hours of sleep a night on a regular basis."
         },
         "adapt": {
           "title": "Make it yours",
-          "body": "Open a quiet morning block: Without shortening your sleep, set aside the 60 minutes before the people around you start their day. If that means getting up earlier, move your bedtime earlier by the same amount.\nLift the heaviest stone first: Lu gave this hour to his inbox; for you, the best use may be the one task of the day that needs the deepest focus. Check messages after the block ends."
+          "body": "Open a quiet morning block: Without cutting your sleep, keep the 60 minutes before the people around you start their day for yourself. If you need to get up earlier, move your bedtime earlier by the same amount.\nLift the heaviest stone first: Give this hour not to your inbox but to the one task that needs your deepest focus. Check messages after the block."
         },
         "try": {
           "title": "What can you do today?",

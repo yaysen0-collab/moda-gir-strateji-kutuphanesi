@@ -10,12 +10,12 @@ let last = null;
 /** `session`: the store's session (or null); `lang`: "tr" | "en" | "es". */
 export function syncWidget(session, lang) {
   if (!Capacitor.isNativePlatform()) return;
-  const watch = Boolean(session?.stopwatch);
+  const watch = Boolean(session?.stopwatch || session?.open); // counts up: a stopwatch or "Acil Durum"
   const paused = session?.pausedRemaining != null || (watch && session.pausedElapsed != null);
   const data = {
     // "Acil Durum" and a stopwatch count up, with no end.
-    startedAt: session?.open ? Math.round(session.startedAt / 1000) : watch && !paused ? Math.round(session.runFrom / 1000) : 0,
-    endsAt: session && !session.open && !watch && !paused ? Math.round(session.endAt / 1000) : 0,
+    startedAt: watch && !paused ? Math.round((session.runFrom ?? session.startedAt) / 1000) : 0,
+    endsAt: session && !watch && !paused ? Math.round(session.endAt / 1000) : 0,
     pausedSeconds: session && paused ? Math.ceil((watch ? session.pausedElapsed : session.pausedRemaining) / 1000) : 0,
     lang,
   };

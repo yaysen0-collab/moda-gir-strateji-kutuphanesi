@@ -6,7 +6,7 @@
       "title": "Primero reúne el material (la regla del archivo)",
       "summary": "En lugar de perderte entre pestañas buscando información a mitad de la tarea, junta todas las fuentes y notas en un solo lugar antes de empezar.",
       "source": {
-        "note": "Jules Verne — Disciplina de trabajo y su archivo de 20.000 fichas"
+        "note": "Journal of Experimental Psychology: Human Perception and Performance (2001) — Rubinstein, Meyer y Evans: el coste en tiempo de cambiar de tarea (Executive control of cognitive processes in task switching)"
       },
       "intents": [
         "perdido entre pestañas",
@@ -16,11 +16,11 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué pierdes la concentración en segundos? En cuanto empiezas a crear y abres el navegador para “ver solo una cosa”, tu cerebro pasa al modo de búsqueda superficial.\nLa trampa de empezar sin preparación: sentarte sin toda la información hace que te atasques cada dos minutos."
+          "body": "¿Por qué tu concentración se rompe en segundos? En cuanto vas al navegador para «mirar una cosa», ya has cambiado de tarea; al volver, tu mente tiene que reajustarse al trabajo.\nLa trampa de empezar sin preparar: sentarte con información incompleta te obliga a parar una y otra vez durante la sesión para ir a buscar."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "Separa reunir de crear: mucho antes de escribir, Jules Verne guardaba recortes de periódico y notas científicas en cajas con más de 20.000 fichas.\nPonte en marcha con el material completo: con todo delante, se sentaba y solo construía la historia, sin buscar nada más."
+          "body": "Cada cambio tiene un precio: en los experimentos de Rubinstein, Meyer y Evans (2001), cada cambio entre dos tareas costó a los participantes un tiempo medible, y ese coste crecía cuanto más complejas eran las tareas.\nSepara reunir de producir: buscar fuentes y producir son dos trabajos distintos. Si reúnes el material antes en un solo lugar, no saltarás entre ambos durante la sesión y reducirás al mínimo el coste de cambiar."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -46,7 +46,7 @@
       "title": "La trampa de la atención parcial continua",
       "summary": "Date cuenta de cuándo estar pendiente de las notificaciones te aleja de lo que haces y devuelve tu mente a un solo centro.",
       "source": {
-        "note": "Think Differently, Live Well (p. 45) — Investigación de Linda Stone y la Universidad de Londres"
+        "note": "PNAS (2018) — Uncapher y Wagner: revisión sobre multitarea con medios, atención y memoria (Minds and brains of media multitaskers)"
       },
       "intents": [
         "las notificaciones me distraen",
@@ -57,11 +57,11 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué se te cansa tan rápido la mente? Sin notarlo, quizá estés vigilando tu entorno y la pantalla, pensando “¿me estaré perdiendo algo importante?”.\nEl costo de la atención dividida: las investigaciones muestran que el flujo constante de correos y mensajes puede reducir temporalmente la capacidad mental hasta 10 puntos de CI."
+          "body": "¿Por qué se te cansa tan rápido la mente? Sin notarlo, quizá estés vigilando tu entorno y la pantalla, pensando “¿me estaré perdiendo algo importante?”.\nEl costo de la atención dividida: revisar el correo y los mensajes todo el tiempo divide tu atención. Después de cada interrupción, cuesta tiempo volver a concentrarte."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "Pon una sola tarea en el centro: la verdadera maestría y las decisiones rápidas crecen cuando la mente conecta las piezas de un campo practicando sin interrupciones.\nApaga el impulso de estar disponible: en lugar de vigilar todos los canales a la vez, revísalos en bloque a horas fijas del día."
+          "body": "Qué dice la investigación: según una revisión de 2018 de Uncapher y Wagner, de la Universidad de Stanford, las personas que usan mucho varios medios a la vez rindieron peor en algunas pruebas de atención y memoria. La revisión señala también que muchos estudios no hallaron diferencias y que aún no está claro qué causa qué.\nUn canal, horas fijas: en lugar de vigilar todos los canales todo el día, revisarlos por tandas a horas fijas reduce los cambios en mitad del trabajo. (El término «atención parcial continua» es de la escritora Linda Stone.)"
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -82,7 +82,7 @@
       "title": "Ata tu concentración a un solo lugar",
       "summary": "Trabajar en la cama o en la mesa del comedor confunde las señales de descanso y concentración de tu cerebro; dale un único lugar de trabajo y sentarte ahí activará la concentración de forma automática.",
       "source": {
-        "note": "British Journal of Psychology — Prof. Alan D. Baddeley y Prof. Richard R. Bootzin (Memoria dependiente del contexto y control de estímulos)"
+        "note": "British Journal of Psychology (1975) — Godden y Baddeley: memoria dependiente del contexto, el experimento en tierra y bajo el agua (Context-dependent memory in two natural environments: on land and underwater)"
       },
       "intents": [
         "trabajar en la cama",
@@ -92,11 +92,11 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué te da sueño a los 10 minutos, o acabas en las redes sociales, cuando abres la computadora en la cama o en el sofá frente a la tele?\nTu cerebro crea vínculos fuertes entre los lugares físicos y los estados mentales; si intentas trabajar donde descansas, vuelve al hábito de siempre."
+          "body": "¿Por qué te entra sueño tan rápido, o se te va la mano a las redes, cuando abres el portátil en la cama o en el sofá frente a la tele?\nTu cerebro asocia los lugares con lo que haces en ellos; si intentas trabajar donde sueles descansar, se imponen los hábitos de ese lugar."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "Memoria dependiente del contexto y control de estímulos: las investigaciones de los psicólogos Alan Baddeley y Richard Bootzin muestran que el cerebro pasa automáticamente al modo “trabajo” o “descanso” según el entorno físico.\nUn lugar, una tarea: reserva una sola silla o una esquina de la mesa para el trabajo profundo y, al cabo de un tiempo, tu cerebro entrará en modo concentración en cuanto te sientes, sin negociar."
+          "body": "Memoria dependiente del contexto: en el experimento de Godden y Baddeley de 1975, unos buzos recordaron mejor listas de palabras cuando se les evaluó en el mismo entorno donde las aprendieron, en tierra o bajo el agua. El entorno funciona como una pista para la memoria.\nUn lugar, una tarea: las conductas que se repiten en el mismo sitio acaban ligadas a ese sitio. El tratamiento del insomnio se basa en esto al reservar la cama solo para dormir (el control de estímulos de Richard Bootzin). Si dedicas un rincón solo a trabajar, sentarte ahí puede hacer más fácil empezar."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -120,9 +120,9 @@
     },
     "gunun-ilk-isigiyla-biyolojik-odak-saatini-kur": {
       "title": "Ajusta tu reloj de concentración con la luz de la mañana",
-      "summary": "Salir a la luz del día durante la primera hora después de despertar ajusta el reloj biológico que marca tu pico de alerta diurno y la calidad de tu sueño nocturno.",
+      "summary": "Salir a la luz del día por la mañana es la señal más fuerte para ajustar tu reloj biológico; ayuda a ordenar tu estado de alerta durante el día y tu sueño por la noche.",
       "source": {
-        "note": "Neurobiología circadiana y Current Biology / Journal of Clinical Sleep Medicine — Prof. Till Roenneberg y Prof. Mariana Figueiro"
+        "note": "Somnologie (2019) — Blume, Garbazza y Spitschan: efectos de la luz sobre los ritmos circadianos, el sueño y el ánimo (Effects of light on human circadian rhythms, sleep and mood)"
       },
       "intents": [
         "rutina de la mañana",
@@ -132,11 +132,11 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué la niebla en tu cabeza dura hasta el mediodía, incluso después del café de la mañana?\nCuando te despiertas y pasas directo a la pantalla del teléfono en una habitación cerrada, tu cerebro cree que sigue siendo de noche y frena las hormonas que impulsan la concentración."
+          "body": "¿Por qué la niebla de tu cabeza no se despeja hasta el mediodía, incluso después del café?\nSi al despertar vas directo a la pantalla del teléfono y te quedas en una habitación en penumbra, te pierdes la luz del día, la señal más fuerte para ajustar tu reloj biológico."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "El interruptor de tu reloj interno: la cronobiología muestra que la luz natural que llega a las células fotosensibles de tus ojos (ipRGC) al aire libre, en los primeros 30–60 minutos de la mañana, reinicia el reloj maestro del cerebro (el núcleo supraquiasmático) y mejora directamente la atención durante el día.\nTambién duermes mejor: esa señal de luz facilita entrar en sueño profundo unas 14–16 horas después y protege la concentración de mañana."
+          "body": "El interruptor de luz de tu reloj: según una revisión de 2019 de Blume, Garbazza y Spitschan, la luz es la señal más fuerte para ajustar el reloj central del cerebro (el núcleo supraquiasmático). La transmiten sobre todo unas células del ojo sensibles a la luz (ipRGC). La luz también puede aumentar directamente el estado de alerta.\nMañanas luminosas, noches tenues: la luz intensa por la mañana adelanta el reloj, y por la noche lo retrasa. La luz exterior, incluso en un día nublado, es mucho más intensa que la de interior, así que salir por la mañana favorece un ritmo regular de sueño y vigilia."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -172,7 +172,7 @@
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "El mágico número 4: las investigaciones del psicólogo cognitivo Nelson Cowan, de la Universidad de Misuri, mostraron que la memoria de trabajo solo puede mantener activos 3 o 4 bloques de información a la vez.\nAligera la carga cognitiva: si divides una tarea grande en solo 3 partes concretas, tu mente suelta la sensación de amenaza y exceso, y empieza con la primera."
+          "body": "El número mágico 4: según una amplia revisión de 2001 del psicólogo cognitivo Nelson Cowan, de la Universidad de Misuri, la memoria de trabajo humana puede mantener activos a la vez unos 4 fragmentos de información de media.\nBaja la carga mental: si divides una tarea grande en solo 3 piezas concretas, la memoria de trabajo tiene menos que sostener a la vez y empezar la primera pieza resulta más fácil."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -196,9 +196,9 @@
     },
     "ates-citirtisiyla-sinir-sistemini-sakinlestir": {
       "title": "Calma tu sistema nervioso con el crepitar del fuego",
-      "summary": "El crepitar de una fogata o una chimenea reduce la sensación de amenaza del cerebro y activa el sistema nervioso parasimpático, aliviando la distracción causada por el estrés.",
+      "summary": "El crepitar de una fogata o una chimenea puede ayudarte a relajarte; en un estudio, ver un vídeo de fuego con sonido bajó la presión arterial.",
       "source": {
-        "note": "Evolutionary Psychology (2014) — Prof. Christopher D. Lynn (Universidad de Alabama, Departamento de Antropología — Influencia del fuego del hogar y la fogata en la presión arterial)"
+        "note": "Evolutionary Psychology (2014) — Christopher D. Lynn, Universidad de Alabama: efecto de la chimenea y la fogata sobre la presión arterial (Hearth and campfire influences on arterial blood pressure)"
       },
       "intents": [
         "trabajar con estrés",
@@ -208,11 +208,11 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué, cuando te sientas con tensión, estrés o la cabeza llena, lees las líneas sin entender nada?\nBajo estrés (en modo “lucha o huida”), tu cerebro baja el volumen de su centro de pensamiento profundo y sigue alerta a cada estímulo; forzar la concentración con el sistema nervioso tenso solo cansa más tu mente."
+          "body": "¿Por qué, cuando te sientas tenso o estresado y con la cabeza llena, lees las líneas y no entiendes nada?\nCon estrés cuesta más reunir la atención y sigues alerta a todo lo que te rodea; forzar la concentración con el cuerpo tenso solo te cansa más."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "La frecuencia calmante del fuego: en experimentos controlados con 226 participantes, el antropólogo Christopher D. Lynn, de la Universidad de Alabama, mostró que el sonido de un fuego real reduce la presión arterial y activa rápidamente el sistema nervioso parasimpático (el modo de descanso y concentración).\nUn lugar seguro para concentrarte: el crepitar rítmico pero variado suaviza los ruidos repentinos del exterior y le dice a tu mente “aquí estás a salvo, puedes mirar solo la tarea que tienes delante”."
+          "body": "El efecto calmante del fuego: en tres estudios con 226 adultos en total, el antropólogo Christopher D. Lynn, de la Universidad de Alabama, halló en 2014 que quienes veían un vídeo de chimenea con sonido tenían después la presión arterial más baja. El vídeo sin sonido no mostró la misma bajada constante, y el efecto crecía cuanto más largo era el visionado.\nConoce los límites: el estudio midió la presión arterial, no la atención ni el rendimiento. Usa el sonido del fuego como un fondo tranquilo para suavizar una mente tensa."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -220,7 +220,7 @@
         },
         "try": {
           "title": "¿Qué puedes hacer hoy?",
-          "body": "Ponte los auriculares, activa el crepitar del fuego de abajo y concéntrate en tu trabajo mientras tu sistema nervioso se calma.",
+          "body": "Ponte los auriculares, activa el crepitar del fuego de abajo y concéntrate en tu trabajo con este fondo tranquilo.",
           "actions": [
             {
               "label": "Activa el sonido de fuego"
@@ -231,9 +231,9 @@
     },
     "en-kuvvetli-aninda-hamle-yap": {
       "title": "Actúa en tu momento más fuerte (la regla del explorador)",
-      "summary": "En lugar de lanzarte con la mente cansada y sin preparación, primero explora cada detalle de la tarea y actúa cuando tu energía esté en su punto más alto.",
+      "summary": "En lugar de lanzarte con la mente cansada y sin preparar, revisa antes los detalles de la tarea y pon el trabajo más difícil a la hora en que tu mente está más despejada.",
       "source": {
-        "note": "Genios otomanos (Editorial Çamlıca, págs. 74–75) — La disciplina de campaña del sultán Mehmed el Conquistador"
+        "note": "Cognitive Neuropsychology (2007) — Schmidt, Collette, Cajochen y Peigneux: cómo cambia el rendimiento cognitivo según la hora del día (A time to think: Circadian rhythms in human cognition)"
       },
       "intents": [
         "prepararme",
@@ -247,7 +247,7 @@
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "Explora hasta el último detalle: antes de cada campaña, el sultán Mehmed el Conquistador planeaba minuciosamente el destino, los obstáculos y sus propias fuerzas.\nMuévete cuando llegue el momento: en lugar de apresurarse y dispersar sus fuerzas, dejaba madurar las condiciones y actuaba con decisión en su momento más fuerte."
+          "body": "La hora del día cambia el rendimiento: según una revisión de 2007 de Schmidt y sus colegas, la atención y las funciones ejecutivas suben y bajan a lo largo del día. Muchas personas rinden mejor en las horas que encajan con su cronotipo, sea matutino o vespertino.\nPrimero explora, luego actúa: pon tu trabajo más difícil a la hora en que tu mente está más despejada y repasa brevemente los obstáculos y lo que necesitas antes de empezar, para arrancar preparado."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -271,9 +271,9 @@
     },
     "bakisini-tek-bir-noktaya-kilitle-gorsel-odak": {
       "title": "Fija la mirada en un solo punto",
-      "summary": "La concentración mental empieza por los músculos de los ojos; mirar un punto fijo antes de trabajar activa la química de alerta del cerebro.",
+      "summary": "Estrechar la mirada hacia un solo objetivo puede hacer que la meta parezca más cerca y facilitar la acción; prueba un breve ritual de enfoque visual antes de empezar a trabajar.",
       "source": {
-        "note": "Investigación de la Universidad de Nueva York y Neurobiología de Stanford — Prof. Emily Balcetis y Prof. Andrew Huberman (Vergencia visual)"
+        "note": "Motivation and Emotion (2014) — Cole, Riccio y Balcetis, Universidad de Nueva York: la atención estrecha hace ver la meta más cerca y acelera la acción (Focused and fired up: Narrowed attention produces perceived proximity and increases goal-relevant action)"
       },
       "intents": [
         "se me va la mirada",
@@ -283,11 +283,11 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Puede tu mente quedarse en un tema mientras tus ojos saltan entre pestañas, notificaciones y la habitación?\nLos movimientos oculares y la atención mental comparten las mismas redes neuronales; si tu mirada está dispersa, tu mente también."
+          "body": "¿Puede tu mente fijarse en una sola cosa mientras tus ojos saltan entre pestañas, notificaciones y la habitación?\nLos movimientos de los ojos y la atención están muy ligados; cuando tu mirada no para de moverse, tu atención se mueve con ella."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "La mirada arrastra a la mente: las investigaciones de la psicóloga Emily Balcetis, de la Universidad de Nueva York, muestran que reducir la mirada a un solo punto envía al cerebro una orden directa: “ahora vamos a un único objetivo”.\nUna respuesta de alerta del tronco encefálico: fijar ambos ojos en un punto (vergencia) libera en segundos las sustancias de atención y alerta del cerebro (noradrenalina)."
+          "body": "Foco estrecho, meta cercana: en un estudio de 2014 de Emily Balcetis y sus colegas en la Universidad de Nueva York, quienes estrecharon la mirada hacia la línea de meta la juzgaron más cercana, dijeron esforzarse menos y terminaron más rápido una caminata con peso.\nPruébalo como ritual de inicio: el estudio midió una tarea física, no la concentración en el escritorio. Aun así, reunir la mirada en un solo punto puede ser un ritual sencillo para dirigir tu atención al trabajo."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -308,7 +308,7 @@
       "title": "Limpia los restos de atención y vuelve (la regla del cambio de contexto)",
       "summary": "Después de una pausa o de mirar un mensaje, evita que tu mente se quede pegada a lo anterior y vuelve a la concentración profunda con un solo ritual de transición.",
       "source": {
-        "note": "Deep Work (Céntrate) — Prof. Sophie Leroy y Cal Newport (Residuo de atención)"
+        "note": "Organizational Behavior and Human Decision Processes (2009) — Sophie Leroy: residuo de atención (Why is it so hard to do my work?). Además Leroy y Glomb (2018, Organization Science): el plan «listo para retomar»."
       },
       "intents": [
         "me cuesta retomar",
@@ -318,11 +318,11 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué una “miradita de 10 segundos a un mensaje” te cuesta 15 minutos para volver? Cuando cambias de tarea, no toda tu atención viene contigo; una parte se queda en lo anterior.\nLa trampa del residuo de atención: según las investigaciones de Sophie Leroy, ese resto reduce seriamente tu rendimiento cognitivo y te mantiene trabajando en la superficie."
+          "body": "¿Por qué no logras retomar el hilo después de mirar un mensaje «solo diez segundos»? Al pasar de una tarea a otra no toda tu atención viene contigo; una parte se queda atascada en lo anterior.\nLa trampa del residuo de atención: en los experimentos de Sophie Leroy de 2009, quienes cambiaban de tarea sin terminar la anterior seguían pensando en ella, y su rendimiento en la nueva tarea bajaba."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "Una frase de cierre que corta el residuo: al pasar de una tarea a otra o a una pausa, escribir en una línea cómo quedó todo evita que el tema siga abierto en tu cabeza.\nUn ritual de regreso: cuando tu atención se desvíe, en lugar de sentir culpa y dejar la mesa, puedes volver al centro con una respiración y un siguiente paso claro."
+          "body": "Una nota de cierre que reduce el residuo: en cuatro estudios publicados por Leroy y Glomb en 2018, quienes planearon brevemente cómo volverían al trabajo pendiente antes de una interrupción tuvieron menos residuo de atención, y su rendimiento en la tarea que interrumpía no empeoró.\nUn ritual de regreso: cuando tu atención se escape, en lugar de sentir culpa y levantarte, puedes traer tu mente de vuelta con una respiración y un siguiente paso claro."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -345,10 +345,10 @@
       }
     },
     "sureyi-sikistir-odagi-keskinlestir": {
-      "title": "Acorta el tiempo, afina la concentración (ley de Parkinson)",
-      "summary": "Si le das a una tarea más tiempo del necesario, tu mente se relaja y se entretiene; pon una meta artificial pero realista para activar la concentración profunda.",
+      "title": "Comprime el tiempo, afila el foco (una línea de meta clara)",
+      "summary": "Cuando le das a una tarea más tiempo del que necesita, tu mente se relaja y se distrae; ponle un final realista pero ajustado para afilar tu foco.",
       "source": {
-        "note": "Psicología del tiempo y de las organizaciones — Cyril Northcote Parkinson (1955)"
+        "note": "American Psychologist (2002) — Locke y Latham: resumen de 35 años de investigación sobre metas (Building a practically useful theory of goal setting and task motivation)"
       },
       "intents": [
         "las tareas se alargan",
@@ -362,15 +362,15 @@
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "La ley de Parkinson: el trabajo se expande hasta llenar todo el tiempo disponible para terminarlo.\nLa urgencia artificial crea concentración profunda: dale una meta firme de 60 minutos a una tarea a la que dedicarías 3 horas y tu cerebro recortará solo lo innecesario."
+          "body": "Metas concretas y exigentes: según el resumen de Locke y Latham de 2002 sobre décadas de investigación, las metas concretas y exigentes logran mejor rendimiento que las vagas como «haz lo que puedas». Los plazos ajustados también pueden acelerar el ritmo de trabajo.\nLímite realista, final claro: si das a la tarea una hora de fin clara en lugar de un tiempo abierto, sabrás qué priorizar. El límite debe ser exigente pero alcanzable. (La ley de Parkinson, «el trabajo se expande hasta llenar el tiempo disponible», es una observación; lo respaldado por la investigación es fijar metas.)"
         },
         "adapt": {
           "title": "Hazlo tuyo",
-          "body": "Reduce tu estimación a la mitad: toma el tiempo que pensabas dedicar a una tarea de hoy, divídelo entre dos y abre solo esa ventana en tu calendario.\nBloquea la meta: pon otra actividad o una pausa justo al final del bloque."
+          "body": "Ajusta un poco el tiempo: toma el tiempo que darías hoy a una tarea, recórtalo de forma realista (por ejemplo a tres cuartas partes) y abre solo esa ventana en tu calendario.\nFija la línea de meta: pon otra actividad o un descanso justo al final del bloque del calendario."
         },
         "try": {
           "title": "¿Qué puedes hacer hoy?",
-          "body": "Reserva en tu calendario una tarea que terminarás hoy, con la mitad del tiempo que le darías normalmente, y haz que la meta sea definitiva.",
+          "body": "Reserva en tu calendario una tarea que terminarás hoy, con tres cuartas partes del tiempo que le darías normalmente, y haz que la meta sea definitiva.",
           "actions": [
             {
               "label": "Añade un bloque comprimido",
@@ -382,9 +382,9 @@
     },
     "acik-donguleri-kapat-zeigarnik-etkisi": {
       "title": "Cierra tus ciclos abiertos (el efecto Zeigarnik)",
-      "summary": "Antes de sentarte, pasa al papel todo lo que tienes pendiente para que las tareas sin terminar dejen de ocupar tu mente y de gastar tu concentración.",
+      "summary": "Para que las tareas a medias no ocupen tu mente en segundo plano ni dividan tu atención, pasa tus asuntos abiertos al papel antes de sentarte y escribe un plan para cada uno.",
       "source": {
-        "note": "Literatura de psicología cognitiva — Bluma Zeigarnik y el experimento de los camareros de 1927"
+        "note": "Journal of Personality and Social Psychology (2011) — Masicampo y Baumeister: hacer un plan evita que las metas pendientes ocupen la mente (Consider it done!). Además Ghibellini y Meier (2025, Humanities and Social Sciences Communications): metaanálisis de los efectos Zeigarnik y Ovsiankina."
       },
       "intents": [
         "tengo la mente llena",
@@ -394,15 +394,15 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué te invaden otras tareas mientras trabajas? Que lo pendiente aparezca una y otra vez no es casualidad.\nUna fuga de memoria RAM mental: tu cerebro mantiene las tareas incompletas activas en segundo plano para no olvidarlas, y eso consume tu concentración."
+          "body": "¿Por qué se te cuelan tareas sin relación mientras trabajas? Que las tareas a medias reaparezcan una y otra vez no es casualidad.\nAsuntos abiertos: las metas sin terminar pueden seguir viniéndote a la mente aunque estés con otra cosa, y dividen tu atención."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "El experimento de los camareros: Bluma Zeigarnik descubrió que los camareros recordaban a la perfección los pedidos sin pagar y los borraban de su memoria en cuanto se pagaba la cuenta.\nDile a tu cerebro que está a salvo: escribe la tarea en un lugar claro, ponle una hora y tu cerebro cerrará ese ciclo."
+          "body": "La idea clásica y lo que sabemos hoy: en 1927 Bluma Zeigarnik propuso que las tareas inacabadas se recuerdan mejor. Un metaanálisis publicado en 2025 no confirmó esa ventaja de memoria, pero sí halló que las personas tienden a retomar las tareas interrumpidas.\nUn plan cierra el círculo: en los experimentos de Masicampo y Baumeister de 2011, cuando las personas escribían un plan concreto de cuándo y cómo terminarían una meta pendiente, esa meta dejaba de interferir en la siguiente tarea."
         },
         "adapt": {
           "title": "Hazlo tuyo",
-          "body": "Vacía tu mente durante 2 minutos antes de empezar: escribe en una sola hoja cada tarea a medias y cada pensamiento que te distrae.\nElige una sola tarea para la sesión: marca todo lo demás como “después de la sesión”."
+          "body": "Vacía la mente 2 minutos antes de empezar: escribe en una hoja todas las tareas a medias que te rondan y anota junto a cada una cuándo te ocuparás de ella.\nElige una sola tarea para la sesión: marca todo lo demás para después de la sesión."
         },
         "try": {
           "title": "¿Qué puedes hacer hoy?",
@@ -422,9 +422,9 @@
     },
     "dusunme-ve-uygulamayi-ayirma": {
       "title": "Separa pensar de hacer (la regla de la trama)",
-      "summary": "En lugar de planear y producir a la vez frente a la mesa, aléjate de las pantallas, resuélvelo primero en tu cabeza y luego ejecútalo.",
+      "summary": "En lugar de sentarte a planear y producir a la vez, primero piensa el trabajo y haz un esquema, y después pasa a ejecutarlo.",
       "source": {
-        "note": "Agatha Christie — Autobiografía y hábitos de trabajo"
+        "note": "Journal of Experimental Psychology: Learning, Memory, and Cognition (1988) — Ronald T. Kellogg: el efecto de hacer un esquema antes de escribir (Attentional overload and writing performance: Effects of rough draft and outline strategies)"
       },
       "intents": [
         "mirar una página en blanco",
@@ -438,7 +438,7 @@
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "Separa pensar de escribir: Agatha Christie no armaba la trama de sus novelas frente a la máquina de escribir; la resolvía por completo en su cabeza mientras caminaba.\nSiéntate cuando esté claro: solo cuando todos los nudos estaban resueltos iba a su mesa y pasaba al papel lo que ya estaba listo."
+          "body": "Primero el plan, luego el texto: en los experimentos de Kellogg de 1988, quienes hicieron un esquema antes de escribir produjeron textos de mejor calidad. Según la investigación, el esquema alivió la sobrecarga de atención durante la escritura.\nSiéntate cuando esté claro: si ya has pensado qué hacer, no tendrás que decidir y producir a la vez mientras trabajas."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -456,10 +456,10 @@
       }
     },
     "irade-enerjini-sabaha-sakla": {
-      "title": "Guarda tu fuerza de voluntad para la mañana (fatiga de decisión)",
-      "summary": "Las pequeñas decisiones del día, como qué ponerte, qué comer o qué mensaje responder, gastan tu batería mental; fija de antemano lo rutinario y reserva tu mente para el trabajo de verdad.",
+      "title": "Prepara tu mañana de antemano, deja que decida el hábito",
+      "summary": "En lugar de negociar cada mañana con tu fuerza de voluntad qué hacer, fija de antemano tus primeros pasos del día; la investigación muestra que quienes tienen buen autocontrol alcanzan sus metas sobre todo gracias a buenos hábitos.",
       "source": {
-        "note": "Psicología social y neuroeconomía — Roy Baumeister y Jonathan Levav"
+        "note": "Journal of Personality and Social Psychology (2015) — Galla y Duckworth: gran parte del beneficio del autocontrol viene de los buenos hábitos (More than resisting temptation). Además Hagger y cols. (2016, Perspectives on Psychological Science): replicación en 23 laboratorios."
       },
       "intents": [
         "fatiga de decisión",
@@ -469,24 +469,24 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué por la tarde no puedes empezar ni la tarea más simple? Cada pequeña decisión del día quema combustible de voluntad en el lóbulo frontal.\nLa fuga de la fatiga de decisión: cuando se agota tu batería mental, el cerebro evita el trabajo difícil y se refugia en postergar sin esfuerzo."
+          "body": "¿Por qué algunos días no puedes empezar ni la tarea más simple? Preguntarte cada vez «¿qué hago ahora?» convierte el empezar en una negociación.\nLa trampa de la fuerza de voluntad: si dejas el momento de empezar en manos de la voluntad, los días de cansancio o desgana te deslizas hacia lo más fácil."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "La fuerza de voluntad es un recurso limitado: los experimentos de Roy Baumeister mostraron que quienes toman una decisión tras otra pierden rápido el autocontrol y la capacidad de concentrarse.\nCongela antes las decisiones pequeñas: si decides la noche anterior cómo empieza tu día y cuál será tu primera tarea, por la mañana entrarás en el trabajo profundo sin gastar energía mental."
+          "body": "¿Es la voluntad una batería? La idea de que la fuerza de voluntad es un recurso que se agota durante el día fue popular durante años, pero en 2016 una gran replicación en 23 laboratorios no pudo confirmar el efecto.\nLo que de verdad ayuda es el hábito: en seis estudios con 2.274 personas en total, Galla y Duckworth (2015) hallaron que quienes tenían alto autocontrol luchaban menos contra sus impulsos y aun así avanzaban más en sus metas, y los buenos hábitos explicaban en gran parte la diferencia. Si tus primeros pasos del día están fijados de antemano, por la mañana no decides: simplemente empiezas."
         },
         "adapt": {
           "title": "Hazlo tuyo",
-          "body": "Deja los primeros 90 minutos sin decisiones: no te despiertes pensando “¿qué hago hoy?”; que la única tarea que elegiste la noche anterior te espere en la mesa.\nElimina la fricción de la mañana: despeja la mesa, abre el archivo y silencia el teléfono la noche anterior."
+          "body": "Elige la primera tarea la noche anterior: no te despiertes pensando «¿qué hago hoy?»; que la única tarea que elegiste la noche anterior te espere en la mesa.\nElimina la fricción de la mañana: despeja la mesa, abre el archivo y silencia el teléfono la noche anterior, y empieza cada mañana en el mismo orden para que se vuelva un hábito."
         },
         "try": {
           "title": "¿Qué puedes hacer hoy?",
           "body": "Antes de empezar tu sesión, hazte estas preguntas.",
           "actions": [
             {
-              "label": "Revisa tu tarjeta de decisiones",
+              "label": "Revisa tu tarjeta de preparación matutina",
               "prompts": [
-                "¿Qué pequeñas decisiones innecesarias me están quitando energía hoy sin que lo note?",
+                "¿Qué decisiones vuelvo a pensar cada mañana al empezar a trabajar que podría fijar de antemano?",
                 "¿Sé cuál es la única tarea que empezaré sin pensar en cuanto me siente mañana por la mañana?",
                 "¿Puedo dejar lista mi preparación (archivo, mesa, modo silencio) la noche anterior?"
               ]
@@ -496,10 +496,10 @@
       }
     },
     "dikkat-dagiticiya-20-saniye-engel-koy": {
-      "title": "Pon 20 segundos entre tú y la distracción (diseño de fricción)",
-      "summary": "En lugar de luchar con tu voluntad para soltar el teléfono, haz que la distracción esté al menos 20 segundos más lejos y tu cerebro irá solo hacia la concentración.",
+      "title": "Ponle un obstáculo a la distracción (diseño de fricción)",
+      "summary": "En lugar de luchar contigo para soltar el teléfono, haz que la distracción sea más difícil de alcanzar; incluso un pequeño esfuerzo extra puede reducir una conducta habitual.",
       "source": {
-        "note": "La felicidad como ventaja — Shawn Achor (La regla de los 20 segundos)"
+        "note": "Annual Review of Psychology (2016) — Wood y Rünger: la psicología del hábito, las señales del entorno y la fricción (Psychology of Habit)"
       },
       "intents": [
         "adicción al celular",
@@ -510,11 +510,11 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué no basta la fuerza de voluntad? Con el teléfono a mano y la pantalla hacia ti, resistir cada 3 minutos el impulso de “¿qué habrá pasado?” agota rápido tu combustible mental.\nEl cerebro toma el camino más fácil: si llegar a un hábito exige más de 20 segundos de esfuerzo, lo abandona automáticamente."
+          "body": "¿Por qué la fuerza de voluntad no basta por sí sola? Con el teléfono al alcance y la pantalla hacia ti, resistir una y otra vez el impulso de «¿qué habrá pasado?» te agota.\nLos hábitos dependen del entorno: si el teléfono está a la vista y al alcance, tomarlo se vuelve un gesto que haces sin pensar."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "Ponle fricción al mal hábito: el investigador de Harvard Shawn Achor mostró que dejar los objetos que distraen solo 20 segundos más lejos rompe el hábito de forma duradera.\nQuítale fricción al buen hábito: dejar abierto en el centro de la mesa el cuaderno, libro o archivo con el que trabajarás elimina la resistencia a empezar."
+          "body": "La fricción cambia los hábitos: según la revisión de Wood y Rünger de 2016, los hábitos se activan sobre todo por señales del entorno, y hasta pequeñas diferencias de esfuerzo pueden cambiar claramente la conducta: cuando algo cuesta un poco más alcanzarlo, se usa menos.\nQuita fricción a los buenos hábitos: dejar el cuaderno, el libro o el archivo abierto en el centro de la mesa hace más fácil empezar."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -522,7 +522,7 @@
         },
         "try": {
           "title": "¿Qué puedes hacer hoy?",
-          "body": "Activa No molestar ahora, deja el teléfono en un lugar al que tardes al menos 20 segundos en llegar y empieza una sesión de 30 minutos sin interrupciones.",
+          "body": "Activa No molestar ahora, deja el teléfono en un lugar incómodo de alcanzar (otra habitación, el fondo de un bolso) y empieza una sesión de 30 minutos sin interrupciones.",
           "actions": [
             {
               "label": "Añade fricción y empieza (30 min)"
@@ -532,10 +532,10 @@
       }
     },
     "uc-dakikalik-tempolu-hareketle-odak-yakiti-pompala": {
-      "title": "Lleva combustible a tu cerebro con 3 minutos de movimiento",
-      "summary": "Estar mucho tiempo sentado frena el flujo de sangre y las sustancias de alerta en el cerebro; 3 minutos de movimiento enérgico antes de empezar mejoran al instante tu química de concentración.",
+      "title": "Despierta tu mente con 3 minutos de movimiento enérgico",
+      "summary": "Tras mucho rato sentado, una pausa breve de movimiento enérgico puede animar tu humor y tu atención durante un tiempo.",
       "source": {
-        "note": "Centro de Neurociencia de la Universidad de Nueva York — Prof. Wendy Suzuki y Prof. Charles H. Hillman (Ejercicio agudo y corteza prefrontal)"
+        "note": "Brain Plasticity (2016) — Basso y Suzuki, Universidad de Nueva York: efectos de una sola sesión de ejercicio sobre el ánimo, la cognición y la química cerebral (The Effects of Acute Exercise on Mood, Cognition, Neurophysiology, and Neurochemical Pathways: A Review)"
       },
       "intents": [
         "niebla mental",
@@ -546,11 +546,11 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "Después de horas en la silla, ¿has notado el cerebro pesado y nublado, sin poder armar ni una frase sencilla?\nEn un cuerpo que no se mueve, la circulación se frena; el cerebro lo interpreta como “viene el descanso o el sueño” y apaga su centro de atención."
+          "body": "¿Has notado que tras horas en la silla tu mente se vuelve pesada y no logras armar ni una frase sencilla?\nCuando pasas mucho tiempo quieto, tu estado de alerta puede bajar y cuesta más reunir la atención."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "El movimiento alimenta la corteza prefrontal: los estudios de la neurocientífica Wendy Suzuki, de la Universidad de Nueva York, muestran que incluso unos minutos de movimiento enérgico liberan dopamina y noradrenalina y amplían directamente tu tiempo de concentración.\nMás rápido y limpio que el café: una breve descarga de actividad física lleva tu cerebro a la frecuencia del trabajo profundo sin nerviosismo."
+          "body": "Lo que hace una sola sesión de ejercicio: según una revisión de 2016 de Basso y Suzuki, de la Universidad de Nueva York, incluso una única sesión de ejercicio puede mejorar el ánimo y dar un impulso breve a la atención y a las funciones ejecutivas. Se cree que intervienen sustancias cerebrales como la dopamina y la noradrenalina.\nLevántate, aunque sea poco: los estudios revisados solían usar sesiones de ejercicio más largas; una pausa de 3 minutos es una versión pequeña. Aun así, ponerte de pie y subir un poco el pulso es mejor descanso que seguir mirando la pantalla."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -569,9 +569,9 @@
     },
     "zihnini-yoran-sesi-birak-isitsel-maskeleme": {
       "title": "Deja el ruido que te cansa y sintoniza tu concentración",
-      "summary": "Las voces y los sonidos repentinos activan sin parar el centro del lenguaje del cerebro; tapa el ruido exterior con una lluvia constante y protege tu concentración profunda.",
+      "summary": "Las conversaciones a tu alrededor pueden alterar tu memoria a corto plazo aunque no las escuches; suaviza los ruidos repentinos con un sonido de lluvia constante y sin palabras.",
       "source": {
-        "note": "Ergonomics y Journal of Environmental Psychology — Evans y Johnson / El efecto del habla irrelevante"
+        "note": "Journal of Verbal Learning and Verbal Behavior (1982) — Salamé y Baddeley: el habla no atendida altera la memoria a corto plazo (Disruption of short-term memory by unattended speech)"
       },
       "intents": [
         "lugar ruidoso",
@@ -581,11 +581,11 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué tienes que leer un párrafo tres veces en una cafetería o cuando llegan voces de la habitación de al lado?\nCuando tu cerebro oye voces o canciones con letra, intenta descifrar las palabras lo quieras o no, y eso divide tu memoria de trabajo."
+          "body": "¿Por qué tienes que leer tres veces el mismo párrafo cuando hay gente hablando en la cafetería o en la habitación de al lado?\nCuando oyes voces o canciones con letra, tu oído capta las palabras aunque no quieras, y se mezclan con lo que intentas retener."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "El efecto del habla irrelevante: la psicología cognitiva muestra que el cerebro no puede filtrar las voces comprensibles ni las canciones con letra, y que esos sonidos frenan directamente la lectura y la resolución de problemas.\nUn escudo acústico: una lluvia constante y sin palabras suaviza los picos de sonido a tu alrededor y levanta un muro seguro para tu mente."
+          "body": "El efecto del habla irrelevante: en los experimentos de Salamé y Baddeley de 1982, los participantes recordaban peor una serie de dígitos mientras sonaba de fondo un habla que debían ignorar. Las sílabas sin sentido tuvieron un efecto parecido; el ruido blanco no alteró la memoria.\nEnmascaramiento sonoro: un sonido de fondo constante y sin palabras, como la lluvia, puede hacer el habla menos distinguible y suavizar los picos de ruido. Por eso, al trabajar, mejor sonidos sin palabras que canciones con letra o podcasts."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -603,10 +603,10 @@
       }
     },
     "nefesle-zihinsel-daginikligi-sifirla-fizyolojik-ic-cekis": {
-      "title": "Reinicia tu mente dispersa en 60 segundos con la respiración",
-      "summary": "Dos inhalaciones seguidas por la nariz y una exhalación larga por la boca bajan tu ritmo cardíaco en segundos y devuelven la atención dispersa al centro.",
+      "title": "Calma la mente dispersa con la respiración (suspiro cíclico)",
+      "summary": "Inhalar dos veces por la nariz y soltar el aire despacio por la boca (suspiro cíclico), hecho con regularidad, puede ayudar a mejorar el ánimo y a reducir la tensión.",
       "source": {
-        "note": "Cell Reports Medicine (2023) — Laboratorio de Neurobiología de la Facultad de Medicina de Stanford (Prof. Andrew Huberman y Prof. David Spiegel)"
+        "note": "Cell Reports Medicine (2023) — Balban, Neri, Kogon y cols., Universidad de Stanford: efecto de prácticas breves de respiración sobre el ánimo y la activación fisiológica (Brief structured respiration practices enhance mood and reduce physiological arousal)"
       },
       "intents": [
         "ejercicio de respiración",
@@ -616,19 +616,19 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué no funciona obligarte a “concentrarte y ya” cuando tu atención se dispersa antes o en medio de una tarea?\nCuando tu mente va acelerada, no puedes frenar los pensamientos solo pensando; pero si cambias el ritmo de tu respiración, envías a tu sistema nervioso una orden física directa de frenar."
+          "body": "¿Por qué no funciona obligarte a «concentrarte» cuando tu atención se dispersa antes o durante una tarea?\nCuando tu mente se acelera, no puedes frenar los pensamientos solo pensando; cambiar el ritmo de la respiración, en cambio, puede influir en la activación de tu cuerpo. Alargar la exhalación es la forma más sencilla."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "El suspiro fisiológico (suspiro cíclico): en un estudio aleatorizado y controlado publicado en 2023 por la Facultad de Medicina de Stanford, llenar los pulmones por la nariz, añadir una segunda inhalación corta y vaciarlos despacio por la boca reabrió los alvéolos y bajó el ritmo cardíaco en segundos a través del nervio vago.\nUn reinicio mental al instante: incluso 3–5 rondas devuelven una mente dispersa a la mesa que tienes delante."
+          "body": "Suspiro cíclico: en un ensayo controlado aleatorizado publicado en 2023 por investigadores de la Universidad de Stanford, los participantes hicieron cada día durante un mes 5 minutos de ejercicios de respiración o de meditación de atención plena. El grupo de «suspiro cíclico», que inhalaba dos veces por la nariz y exhalaba despacio por la boca, mejoró su ánimo más que el de meditación, y su frecuencia respiratoria en reposo bajó.\nEl efecto llega con la práctica regular: el estudio midió una práctica diaria. Unas pocas rondas de respiración pueden servir como pausa breve cuando te sientas disperso, pero la ganancia real viene de dedicarle unos minutos cada día."
         },
         "adapt": {
           "title": "Hazlo tuyo",
-          "body": "Haz 3 rondas antes de tu sesión: antes de abrir la computadora, siéntate con la espalda recta; inhala profundo por la nariz, añade una inhalación corta encima y suelta el aire despacio por la boca.\nÚsalo en cuanto te distraigas, sin dejar la mesa: cada vez que notes que tu mente se va, haz un reinicio de respiración de 1 minuto."
+          "body": "Dedica 5 minutos al día: endereza la espalda; inhala hondo por la nariz, añade una segunda inhalación corta y suelta el aire despacio por la boca. Repite durante 5 minutos.\nÚsalo en cuanto te disperses, sin levantarte: cada vez que notes que tu mente se va, toma una pausa de respiración de 1 minuto."
         },
         "try": {
           "title": "¿Qué puedes hacer hoy?",
-          "body": "Completa las 3 tarjetas de abajo para reiniciar cuerpo y mente en 60 segundos.",
+          "body": "Haz unas rondas de suspiro cíclico y luego completa las 3 tarjetas de abajo.",
           "actions": [
             {
               "label": "Completa tus tarjetas de respiración",
@@ -646,7 +646,7 @@
       "title": "Crea un disparador “si… entonces” (intenciones de implementación)",
       "summary": "En lugar de intenciones vagas, une la tarea a una hora concreta y a un disparador físico, y dejarás de postergar.",
       "source": {
-        "note": "Investigación sobre planificación cognitiva — Prof. Peter Gollwitzer (Intenciones de implementación)"
+        "note": "Advances in Experimental Social Psychology (2006) — Gollwitzer y Sheeran: metaanálisis de 94 pruebas independientes (Implementation intentions and goal achievement: A meta-analysis of effects and processes)"
       },
       "intents": [
         "postergar",
@@ -661,7 +661,7 @@
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "Elimina la carga de decidir: las investigaciones de Peter Gollwitzer muestran que quienes planean sus metas como “Si pasa X, haré Y” tienen el doble de probabilidades de cumplirlas.\nUn disparador en piloto automático: si la hora y el lugar ya están fijados, tu cerebro pasa directo a la acción cuando llega el momento, sin negociar."
+          "body": "Aligera la carga de decidir: según el metaanálisis de Gollwitzer y Sheeran de 2006, que reúne 94 pruebas, quienes planificaron sus metas como «Si ocurre X, haré Y» las alcanzaron claramente más a menudo (un efecto de tamaño medio a grande, d = 0,65).\nUn disparador automático: cuando la hora y el lugar están fijados de antemano, no tienes que volver a decidir cuando llega el momento; el plan te lleva directo a la acción."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -681,9 +681,9 @@
     },
     "sesli-dusunerek-zihnindeki-sisi-dagit": {
       "title": "Piensa en voz alta para disipar la niebla",
-      "summary": "Cuando piensas un problema complejo en silencio, tu cerebro se queda dando vueltas; explicarlo en voz alta en 2 frases, como si tuvieras a alguien enfrente, muestra al instante los huecos de lógica y la dispersión.",
+      "summary": "Pensar en silencio un problema complejo puede dejarte atrapado en el mismo bucle; explicarlo en voz alta en 2 frases, como si alguien estuviera frente a ti, te ayuda a aclarar tu pensamiento y a ver los huecos.",
       "source": {
-        "note": "Cognitive Science (1994) — Prof. Michelene T. H. Chi (El efecto de la autoexplicación)"
+        "note": "Cognitive Science (1994) — Chi, De Leeuw, Chiu y LaVancher: explicarse a uno mismo profundiza la comprensión (Eliciting self-explanations improves understanding)"
       },
       "intents": [
         "dar vueltas a lo mismo",
@@ -698,7 +698,7 @@
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "El efecto de la autoexplicación: las investigaciones de la científica cognitiva Michelene Chi muestran que, cuando explicamos en voz alta lo que vamos a hacer o lo que aprendimos, el cerebro deja el pensamiento superficial y pasa al análisis profundo.\nLos pensamientos se aclaran al decirlos: en cuanto describes tu tarea en voz alta en 2 frases, la vaguedad desaparece."
+          "body": "El efecto de la autoexplicación: en un estudio de 1994 de la científica cognitiva Michelene Chi y sus colegas, los estudiantes a quienes se pidió explicarse cada parte de un texto de biología mientras leían comprendieron el tema más a fondo que quienes leyeron el texto dos veces.\nEl pensamiento dicho en voz alta se aclara: describir en voz alta en 2 frases lo que vas a hacer deja a la vista los huecos y las zonas borrosas de tu razonamiento."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -721,10 +721,10 @@
       }
     },
     "telefonun-sessiz-varligi-beyin-gocu-etkisi": {
-      "title": "Incluso en silencio, el teléfono divide tu atención",
-      "summary": "El teléfono gasta parte de tu capacidad mental solo por estar a la vista, aunque esté apagado o boca abajo; déjalo en otra habitación para tener la mente del todo clara.",
+      "title": "Aleja el teléfono de tu vista y de tu oído",
+      "summary": "Una notificación puede dividir tu atención aunque no la mires; silencia el teléfono y sácalo de tu vista para alejar a la vez los avisos y las ganas de mirarlo.",
       "source": {
-        "note": "Journal of the Association for Consumer Research (2017) — Prof. Adrian F. Ward y el experimento de la Universidad de Texas"
+        "note": "Journal of Experimental Psychology: Human Perception and Performance (2015) — Stothart, Mitchum y Yehnert, Universidad Estatal de Florida: el coste atencional de una notificación del teléfono (The attentional cost of receiving a cell phone notification)"
       },
       "intents": [
         "el celular en la mesa",
@@ -735,15 +735,15 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "Cuando silencias el teléfono y lo dejas boca abajo en la mesa, ¿de verdad estás a salvo?\nLas investigaciones muestran que tener el teléfono a la vista o al alcance consume en silencio tu memoria de trabajo, aunque no lo toques."
+          "body": "Cuando dejas el teléfono bocabajo sobre la mesa, ¿estás realmente a salvo?\nAunque la pantalla esté hacia abajo, el teléfono vibra o se ilumina con las notificaciones, y cada una puede sacarte del trabajo aunque no lo mires."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "El efecto de fuga cerebral: en un experimento con 800 personas, Adrian F. Ward, de la Universidad de Texas, mostró que quienes tenían el teléfono en silencio sobre la mesa rendían bastante menos en las pruebas de capacidad cognitiva que quienes lo habían dejado en otra habitación.\nOjos que no ven, mente que descansa: mientras el teléfono está en la mesa, una parte de tu cerebro gasta energía en pisar el freno de “no mires”; si lo dejas en otra habitación, esa guardia secreta termina."
+          "body": "Basta con la notificación: en un experimento de 2015 de Stothart y sus colegas en la Universidad Estatal de Florida, quienes recibían una notificación durante una tarea que exigía atención cometían más errores, aunque no la miraran. El tamaño del efecto era parecido al de usar de verdad el teléfono.\n¿Y su mera presencia? Un estudio de 2017 (Ward y cols.) sugirió que tener el teléfono sobre la mesa ya reduce la capacidad mental, pero intentos posteriores de replicarlo no hallaron el mismo resultado. Aun así, dejar el teléfono en otra habitación es la forma más fácil de eliminar a la vez las notificaciones y las ganas de mirarlo."
         },
         "adapt": {
           "title": "Hazlo tuyo",
-          "body": "Saca el teléfono de la habitación: para un trabajo que exija concentración profunda, siléncialo o ponlo en modo avión y déjalo totalmente fuera de la vista (en la habitación de al lado o en un bolso cerrado).\nPon un filtro de emergencia: usa un No molestar que solo deje pasar llamadas de 1 o 2 personas clave, para que “¿y si hay una emergencia?” no te haga volver.\n¿Por qué no bloqueamos apps? Incluso un teléfono bloqueado llama tu atención mientras está en la mesa; por eso, en lugar de bloquear apps, Taped In busca separar del todo el teléfono de tu mesa con No molestar, distancia física y un atajo de iOS."
+          "body": "Saca el teléfono de la habitación: para el trabajo de concentración profunda, pon el teléfono en silencio o en modo avión y déjalo fuera de tu vista, en otra habitación o en un bolso cerrado.\nPon un filtro de emergencias: activa un No molestar que solo deje pasar a 1 o 2 personas realmente importantes, para que la preocupación por una urgencia no te haga volver.\n¿Por qué no hay bloqueo de apps? Incluso un teléfono bloqueado atrae tu atención mientras vibre y se ilumine sobre la mesa; por eso Taped In no bloquea apps y busca separarte del teléfono por completo con No molestar, distancia física y un atajo de iOS."
         },
         "try": {
           "title": "¿Qué puedes hacer hoy?",
@@ -775,7 +775,7 @@
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "El contrato de Ulises (precompromiso): en un experimento en el MIT, Dan Ariely y Klaus Wertenbroch mostraron que quienes fijaron sus propios límites de antemano postergaron mucho menos y rindieron mejor.\nMenos opciones te liberan: si fijas antes tus horas de trabajo y las distracciones que estarán apagadas, cuando llegue el momento no quedará nada que negociar."
+          "body": "El contrato de Ulises (precompromiso): según una revisión de 2010 de Bryan, Karlan y Nelson, las personas usan voluntariamente «mecanismos de compromiso» que restringen de antemano las opciones que luego las tentarán. En experimentos de campo sobre ahorro y salud, estos mecanismos aumentaron la conducta deseada; la revisión señala también que no funcionan para todos.\nMenos opciones, más libertad: si fijas de antemano tu hora de trabajo y las distracciones que estarán apagadas durante ella, cuando llegue el momento no quedará nada que negociar."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -798,10 +798,10 @@
       }
     },
     "90-dakika-calis-20-dakika-dinlendir": {
-      "title": "Trabaja 90 minutos, descansa la mente 20 (ritmo ultradiano)",
-      "summary": "Pasar horas en la mesa sin parar no aumenta lo que produces; sigue la ola natural de energía de 90 minutos de tu cerebro y concéntrate sin agotarte.",
+      "title": "Trabaja 90 minutos y luego descansa la mente",
+      "summary": "Pasar horas en la mesa sin pausa no aumenta el rendimiento; pon descansos reales y sin pantallas entre los bloques largos de trabajo y trabaja sin agotarte.",
       "source": {
-        "note": "Investigación del sueño y los ritmos biológicos — Nathaniel Kleitman (Ritmos ultradianos)"
+        "note": "PLOS ONE (2022) — Albulescu y cols.: metaanálisis sobre el efecto de las pausas breves en el vigor, la fatiga y el rendimiento («Give me a break!» A systematic review and meta-analysis on the efficacy of micro-breaks)"
       },
       "intents": [
         "hacer pausas",
@@ -811,11 +811,11 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué pasas 4 horas en la mesa y no logras ni 1 hora de trabajo? Tu cerebro no está hecho para funcionar a alta frecuencia durante horas sin pausa.\nLa trampa de la falsa pausa: quedarte en la mesa mirando el teléfono o las noticias cuando te cansas no descansa tu cerebro; multiplica la fatiga mental."
+          "body": "¿Por qué pasas 4 horas en la mesa y apenas sacas una hora de trabajo? Cuanto más trabajas sin pausa, más se acumula la fatiga y más baja la atención.\nLa trampa del falso descanso: quedarte en la mesa cuando estás cansado y deslizar el teléfono o leer noticias puede no descansar de verdad tu mente."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "Una ola biológica de energía (ritmo ultradiano): Nathaniel Kleitman descubrió que, incluso en vigilia, el cerebro humano funciona en ciclos de 90 minutos de alta concentración y 20 minutos de recuperación.\nNo luches contra la ola, súbete a ella: al final de un pico de 90 minutos, aléjate de la pantalla 20 minutos para descansar de verdad y tu mente recuperará la claridad de la primera hora."
+          "body": "Lo que hacen las pausas: según un metaanálisis de 2022 de Albulescu y sus colegas, que combina 22 muestras de estudios, incluso pausas breves de hasta 10 minutos hicieron que las personas se sintieran con más vigor y menos fatiga; los efectos fueron pequeños pero significativos. El efecto sobre el rendimiento solo crecía con pausas más largas, y recuperarse de un trabajo agotador puede requerir más de 10 minutos.\n90 minutos es un marco, no una regla: el investigador del sueño Nathaniel Kleitman propuso que los ciclos de 90 minutos del sueño continúan durante el día, pero la investigación no ha confirmado un ritmo diurno estricto de 90/20. Noventa minutos es un bloque práctico: lo bastante largo para el trabajo profundo y lo bastante corto para terminar antes de agotarte."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -839,9 +839,9 @@
     },
     "zihnini-kagida-aktararak-gorsel-hafizani-devreye-sok": {
       "title": "Pasa tu mente al papel y activa tu memoria visual",
-      "summary": "En lugar de solo leer o pensar frente a la pantalla, dibujar a mano un tema enredado en 3 cajas sobre una hoja en blanco despierta los centros visoespaciales del cerebro.",
+      "summary": "En lugar de solo leer un tema en pantalla, pasarlo al papel como un dibujo sencillo o un esquema de 3 cajas refuerza el recuerdo y hace el trabajo más concreto.",
       "source": {
-        "note": "Psychological Science (2014) — Prof. Pam A. Mueller y Prof. Daniel M. Oppenheimer"
+        "note": "Quarterly Journal of Experimental Psychology (2016) — Wammes, Meade y Fernandes, Universidad de Waterloo: el efecto de dibujar sobre el recuerdo (The drawing effect). Además Morehead, Dunlosky y Rawson (2019, Educational Psychology Review): replicación del estudio sobre tomar apuntes a mano."
       },
       "intents": [
         "no entiendo el tema",
@@ -852,11 +852,11 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué un tema no se aclara aunque lleves minutos mirando un documento o una nota en la pantalla?\nEl teclado y la pantalla son un espacio pasivo de consumo; si tu mano no se mueve, tu mente se queda en modo de lectura superficial."
+          "body": "¿Por qué un tema no se aclara en tu mente aunque lleves minutos mirando un documento o una nota en pantalla?\nSolo leer es pasivo; si no reorganizas la información con tu propia mano, el tema puede quedarse disperso en tu cabeza."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "El bolígrafo procesa más a fondo que el teclado: las investigaciones de Pam Mueller y Daniel Oppenheimer, de la Universidad de Princeton, muestran que escribir y dibujar a mano obliga al cerebro a filtrar la información y a procesarla de forma activa.\nHaz concreto lo abstracto: en cuanto pasas el enredo de tu cabeza al papel en 3 cajas o un esquema simple de flechas, tu cerebro suelta el estrés de la incertidumbre y pasa directo a la acción."
+          "body": "Dibujar refuerza el recuerdo: en experimentos de 2016 de Wammes, Meade y Fernandes en la Universidad de Waterloo, quienes dibujaban palabras recordaron bastantes más que quienes las escribían. El dibujo une el significado, el movimiento de la mano y una imagen visual.\n¿Bolígrafo o teclado? Un estudio de 2014 (Mueller y Oppenheimer) que sugería que los apuntes a mano superan al teclado no se confirmó en una replicación de 2019. Lo importante no es la herramienta, sino convertir la información en tu propio esquema. Si pasas al papel la tarea dispersa en tu cabeza como 3 cajas y flechas, los pasos se vuelven visibles."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -880,9 +880,9 @@
     },
     "girdileri-kes-dusuncelerine-bosluk-ac-cevrimdisi-kurali": {
       "title": "Corta las entradas y haz espacio para tus propias ideas",
-      "summary": "El flujo constante de mensajes, noticias y notificaciones no deja sitio a tus ideas originales; corta las entradas externas y desconéctate para abrir espacio mental y crear a fondo.",
+      "summary": "Un flujo constante de mensajes, noticias y notificaciones divide tu atención y puede aumentar tu estrés; revisa lo que llega de fuera por tandas a horas fijas y abre tiempo sin interrupciones para tu propio pensamiento.",
       "source": {
-        "note": "Derek Sivers — Desconectado 23 horas al día y Disconnect (sive.rs/off23, sive.rs/dc)"
+        "note": "Computers in Human Behavior (2015) — Kushlev y Dunn, Universidad de Columbia Británica: revisar el correo con menos frecuencia reduce el estrés (Checking email less frequently reduces stress)"
       },
       "intents": [
         "desconectarme",
@@ -893,15 +893,15 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué cuesta tanto desarrollar ideas propias con el teléfono e internet encendidos todo el día?\nEl flujo constante de mensajes, notificaciones y contenido llena tu mente y no deja lugar para que tus propios pensamientos crezcan."
+          "body": "¿Por qué te cuesta desarrollar tus propias ideas cuando el teléfono e internet están encendidos todo el día?\nLos mensajes, notificaciones y contenidos que llegan sin parar llenan tu mente y dejan poco espacio para que tus pensamientos se profundicen."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "La regla del vacío: la regla básica que el escritor y emprendedor Derek Sivers practica desde hace años es simple: “Corta las entradas para crear un vacío y ampliar lo que produces”. El silencio de medios y notificaciones crea un vacío en tu mente, y tus ideas y soluciones se expanden para llenarlo.\nConéctate en bloque, no a trozos: en lugar de buscar al instante todo lo que se te ocurre o mirar mensajes todo el día, desconéctate y entra en el trabajo profundo; tu claridad mental se multiplica."
+          "body": "Revisar por tandas, menos estrés: en un experimento de 2015 de Kushlev y Dunn en la Universidad de Columbia Británica, quienes revisaron su correo solo tres veces al día durante una semana dijeron sentir menos estrés diario que quienes lo revisaban cuanto querían.\nCrea espacio: en lugar de buscar al instante todo lo que se te ocurre o mirar mensajes todo el día, desconectarte a horas fijas crea tiempo sin interrupciones para tu propio pensamiento."
         },
         "adapt": {
           "title": "Hazlo tuyo",
-          "body": "Crea bloques sin conexión: aunque no sean 23 horas al día, apaga internet y las notificaciones por completo 1 o 2 horas diarias y desconéctate del mundo exterior.\nAnota lo que te dé curiosidad, no lo busques enseguida: si surge una pregunta mientras trabajas, escríbela; revísalo todo junto en un rato corto que hayas fijado para conectarte."
+          "body": "Fija bloques sin conexión: cada día, apaga por completo internet y las notificaciones durante 1 o 2 horas y desconéctate del mundo exterior.\nAnota lo que te intriga, no lo busques ya: en lugar de buscar las preguntas que te surgen mientras trabajas, apúntalas y revísalas todas juntas en una breve ventana en línea que hayas fijado."
         },
         "try": {
           "title": "¿Qué puedes hacer hoy?",
@@ -915,10 +915,10 @@
       }
     },
     "iyi-giderken-durma-teknigi": {
-      "title": "Para cuando va bien (la regla de los dos minutos)",
-      "summary": "No esperes a que el trabajo se vuelva pesado; para justo cuando es agradable y dejarás a tu mente con ganas de empezar mañana.",
+      "title": "Para cuando va bien y deja una nota para volver",
+      "summary": "En lugar de trabajar hasta agotarte, detente cuando el siguiente paso está claro y anota dónde lo dejaste; al día siguiente empezar será más fácil.",
       "source": {
-        "note": "Hábitos atómicos (James Clear, p. 180 de la edición original) — Ernest Hemingway y Greg McKeown"
+        "note": "International Journal of Human-Computer Studies (2003) — Trafton, Altmann, Brock y Mintz: prepararse antes de una interrupción acelera la vuelta al trabajo (Preparing to resume an interrupted task)"
       },
       "intents": [
         "me cuesta empezar",
@@ -929,11 +929,11 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué cuesta volver a sentarse al día siguiente? Si sigues hasta agotarte, tu mente archiva la tarea como una carga pesada.\nLa trampa del perfeccionismo: lo que de verdad marca la diferencia no es perseguir grandes metas cada vez, sino dar un voto cada día, por pequeño que sea."
+          "body": "¿Por qué cuesta sentarse de nuevo al día siguiente? Si sigues con una tarea hasta agotarte, terminas cansado y al día siguiente tienes que averiguar otra vez por dónde empezar.\nPequeño pero constante: en lugar de perseguir grandes metas cada vez, sesiones cortas pero regulares pueden hacer más fácil empezar."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "Para cuando va bien: como hacía Ernest Hemingway, termina tu sesión antes de que empiece a parecer una obligación.\nHaz menos de lo que esperabas: como el consultor de liderazgo Greg McKeown, termina tu práctica diaria cuando aún te quede energía."
+          "body": "Prepárate antes de parar: en un experimento de 2003 de Trafton y sus colegas, quienes tuvieron unos segundos para repasar dónde estaban y qué harían después antes de una pausa retomaron el trabajo más rápido al volver.\nPara sabiendo el siguiente paso: si te detienes cuando el siguiente paso está claro y lo anotas, al sentarte al día siguiente no tendrás que pensar por dónde empezar."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -951,10 +951,10 @@
       }
     },
     "gozunu-uzaga-cevirerek-zihinsel-yorgunlugu-sifirla": {
-      "title": "Mira a lo lejos para reiniciar la fatiga mental",
-      "summary": "Mirar sin parar una pantalla cercana bloquea los músculos de los ojos y el sistema nervioso; levantar la cabeza y mirar a 6 metros o más durante 20 segundos alivia al instante la fatiga.",
+      "title": "Mira a lo lejos para aliviar la fatiga de pantalla",
+      "summary": "Mirar mucho tiempo una pantalla cercana cansa la vista; mirar a lo lejos 20 segundos cada 20 minutos, hecho con regularidad, puede reducir los síntomas de fatiga visual.",
       "source": {
-        "note": "Optometry and Vision Science y Academia Estadounidense de Oftalmología — Dr. Jeffrey Anshel (La regla 20-20-20)"
+        "note": "Contact Lens and Anterior Eye (2023) — Talens-Estarelles y cols.: efecto de la regla 20-20-20 sobre la fatiga visual digital, el ojo seco y la visión binocular (The effects of breaks on digital eye strain, dry eye and binocular vision: Testing the 20-20-20 rule)"
       },
       "intents": [
         "cansancio de ojos",
@@ -965,11 +965,11 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "Después de 40–50 minutos mirando la pantalla sin parar, ¿por qué te arden los ojos, te pesa la cabeza y te cuesta seguir la frase que lees?\nLos músculos de los ojos, bloqueados en la distancia corta, siguen contraídos y le repiten al cerebro “seguimos en alerta máxima”, lo que acelera la fatiga mental."
+          "body": "¿Por qué, tras 40 o 50 minutos mirando la pantalla, te arden los ojos, te pesa la cabeza y te cuesta seguir las frases?\nAl mirar de cerca, los músculos que enfocan el ojo trabajan sin parar y parpadeas menos, lo que produce sensación de cansancio y sequedad."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "Mirar de cerca tensa el sistema nervioso: la ergonomía visual y la neurociencia de la visión muestran que pasar la mirada de la pantalla a 6 metros o más, por la ventana o al rincón más lejano de la habitación, relaja los músculos de los ojos y la respuesta de estrés del cerebro.\nUna micropausa visual: una pausa mirando el teléfono mantiene tus ojos enfocados de cerca y no descansa tu cerebro; el descanso real empieza cuando miras lejos."
+          "body": "¿Cuánto funciona la regla 20-20-20? En un estudio de 2023 de Talens-Estarelles y sus colegas, se recordó a usuarios de computadora durante dos semanas que miraran a lo lejos 20 segundos cada 20 minutos, y bajaron sus síntomas de fatiga visual digital y de ojo seco. Pero una semana después de quitar los recordatorios la mejora había desaparecido, y las medidas de la lágrima y de la visión binocular no cambiaron.\nConvierte la regla en hábito: el efecto depende de la práctica regular. Pasar la pausa mirando el teléfono mantiene tus ojos enfocando de cerca."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -993,9 +993,9 @@
     },
     "gorevi-degil-zamanini-takvime-muhurle-zaman-bloklama": {
       "title": "Agenda el tiempo, no la tarea (bloques de tiempo)",
-      "summary": "Las listas de pendientes sin final mantienen tu mente en “¿y ahora qué?”; dale a tu trabajo clave una hora clara de inicio y de fin en el calendario y la carga de decidir desaparece.",
+      "summary": "Las listas de tareas abiertas mantienen tu mente atascada en «¿y ahora qué?»; da a tu tarea clave una hora de inicio y de fin en el calendario y aligera la carga de decidir.",
       "source": {
-        "note": "Psicología de la productividad y ciencia de la decisión — Prof. Daniel Kahneman (La falacia de la planificación) y Cal Newport (Timeboxing)"
+        "note": "Journal of Personality and Social Psychology (1994) — Buehler, Griffin y Ross: la falacia de la planificación (Exploring the «planning fallacy»: Why people underestimate their task completion times)"
       },
       "intents": [
         "lista de pendientes",
@@ -1007,11 +1007,11 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "¿Por qué, con 12 cosas en tu lista, terminas el día sin tocar la más importante?\nLas listas clásicas te dicen “qué hacer”, pero no “cuándo ni cuánto tiempo”; así el cerebro elige lo rápido y fácil, y aplaza siempre lo difícil."
+          "body": "¿Por qué, con 12 cosas en tu lista, terminas el día sin tocar la más importante?\nLas listas clásicas te dicen «qué» hacer, pero no «cuándo ni durante cuánto tiempo»; al final suelen ganar las tareas rápidas y fáciles, y la difícil se aplaza."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "De la lista al calendario: las investigaciones del psicólogo y premio Nobel Daniel Kahneman sobre cómo percibimos el tiempo, junto con la práctica del trabajo profundo, muestran que una tarea solo se vuelve un compromiso real cuando tiene un lugar y una hora de fin en tu calendario.\nUn escudo para tu tiempo: cuando reservas un espacio en el calendario, esa ventana queda cerrada a otras peticiones y al desorden."
+          "body": "La falacia de la planificación: en los estudios de Buehler, Griffin y Ross (1994), unos estudiantes predijeron cuándo terminarían su tesis, y la mayoría acabó mucho más tarde de lo previsto. Las personas subestimamos sistemáticamente cuánto durará una tarea.\nEl calendario muestra la realidad: si das a una tarea una hora de inicio y de fin en el calendario, ves cuántas horas tiene de verdad tu día y qué cabe y qué no. Además, ese hueco queda cerrado a otras peticiones."
         },
         "adapt": {
           "title": "Hazlo tuyo",
@@ -1031,9 +1031,9 @@
     },
     "yeni-bir-uyaran-geldiginde-bes-dakika-bekle": {
       "title": "Cuando llegue un nuevo impulso, espera 5 minutos",
-      "summary": "En lugar de ceder enseguida al “voy a ver esto un segundo” mientras trabajas, una simple espera de 5 minutos deja que la ola de dopamina del cerebro se apague sola.",
+      "summary": "En lugar de ceder enseguida al impulso de «voy a mirar una cosa» mientras trabajas, nótalo y aplázalo 5 minutos; observar un impulso sin luchar contra él puede hacer menos probable que actúes según él.",
       "source": {
-        "note": "Investigación en neurociencia y autocontrol — Prof. Walter Mischel y Dr. Judson Brewer (Surfear el impulso)"
+        "note": "Psychology of Addictive Behaviors (2009) — Bowen y Marlatt: surfear el impulso, una breve intervención de atención plena (Surfing the urge: Brief mindfulness-based intervention for college student smokers)"
       },
       "intents": [
         "impulsos",
@@ -1045,15 +1045,15 @@
       "steps": {
         "discover": {
           "title": "La idea central",
-          "body": "Justo en medio del trabajo, ¿por qué tu mano va en segundos a buscar cualquier pregunta o a mirar el teléfono?\nCuando se aburre o algo le cuesta, tu cerebro busca una recompensa rápida de dopamina; el impulso parece tan urgente como “mira ahora o nunca”, pero en realidad es una ola pasajera."
+          "body": "¿Por qué tu mano se mueve en segundos para buscar una pregunta sin relación o mirar el teléfono justo en mitad del trabajo?\nBuscar una recompensa rápida cuando te aburres o te atascas es natural; el impulso se siente urgente, como «tengo que mirarlo ya», pero suele pasar."
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "La ola del impulso se apaga sola: las investigaciones del neurocientífico Judson Brewer y del psicólogo Walter Mischel muestran que, en lugar de combatir el impulso con un “no”, darle tiempo con un “miraré en 5 minutos” reduce rápido su intensidad.\nAplaza en lugar de prohibir: si le dices a tu cerebro “no puedes mirar nunca”, la resistencia crece; si le dices “trabaja 5 minutos más y luego miras”, tu concentración sigue sin cortes."
+          "body": "Observa el impulso, no lo sigas: en un experimento de 2009 de Bowen y Marlatt, unos universitarios fumadores recibieron un breve entrenamiento para «surfear el impulso»: notar las ganas de fumar sin reprimirlas y observar cómo suben y bajan como una ola. Sus ganas no disminuyeron, pero fumaron menos cigarrillos en los días siguientes.\nAplazar en lugar de prohibir: el objetivo no es eliminar el impulso, sino no obedecerlo de inmediato. Decir «ahora no, dentro de 5 minutos» y anotarlo abre un pequeño espacio entre el impulso y tu reacción."
         },
         "adapt": {
           "title": "Hazlo tuyo",
-          "body": "Ten al lado una pequeña nota de “Ver después”: en lugar de abrir cada curiosidad o mensaje que te venga a la mente, apúntalo en una palabra y sigue trabajando 5 minutos más.\nAplica la regla de los 5 minutos: pasado ese tiempo, verás que las ganas de mirar casi han desaparecido."
+          "body": "Ten cerca una notita de «Mirar luego»: en lugar de abrir cada curiosidad o mensaje en el momento, escríbelo en una palabra y sigue trabajando 5 minutos más.\nAplica la regla de los 5 minutos: cuando pasen, quizá notes que las ganas de mirarlo a menudo han bajado o ya no parece importante."
         },
         "try": {
           "title": "¿Qué puedes hacer hoy?",
@@ -1073,9 +1073,9 @@
     },
     "dunya-uyanmadan-once-basla-sessiz-sabah-blogu": {
       "title": "Empieza antes de que el mundo despierte (el bloque de la mañana tranquila)",
-      "summary": "Reserva para ti la primera hora, antes de que nadie te pida nada. Un bloque matutino sin interrupciones inspirado en la rutina de las 4:00 de Qi Lu, sin recortar tu sueño.",
+      "summary": "Reserva para ti la primera hora, antes de que nadie te pida nada; crea un bloque de mañana en el que trabajar sin interrupciones, sin recortar tu sueño.",
       "source": {
-        "note": "Qi Lu — Informático; alto ejecutivo en Yahoo y Microsoft, ex director de operaciones (COO) de Baidu. Rutina matutina: perfil de The New York Times (2009), según Search Engine Land."
+        "note": "Conferencia CHI (2008) — Mark, Gudith y Klocke: el coste en estrés y presión de tiempo del trabajo interrumpido (The cost of interrupted work: More speed and stress). Duración del sueño: Watson y cols. (2015, SLEEP), declaración conjunta de la Academia Estadounidense de Medicina del Sueño y la Sleep Research Society."
       },
       "intents": [
         "empezar temprano",
@@ -1089,11 +1089,11 @@
         },
         "understand": {
           "title": "Por qué funciona",
-          "body": "Empezar antes de que el mundo despierte: El informático Qi Lu, que dirigió el lanzamiento de Bing, se levantaba hacia las 4:00 la mayoría de los días laborables en sus años en Microsoft, revisaba su correo y corría unos 6 kilómetros en la cinta. Cuando empezaba el día, su bandeja de entrada ya estaba vacía.\nNo menos sueño, sino una hora protegida: Se cuenta que Lu dormía de tres a cuatro horas por noche, pero eso no es sano para la mayoría; casi todos los adultos necesitan siete horas o más. Lo que vale la pena tomar no es dormir menos, sino reservar para ti el tramo tranquilo antes de que empiecen los demás."
+          "body": "El coste de las interrupciones: en un experimento de 2008 de Mark, Gudith y Klocke, quienes eran interrumpidos a menudo por correo y teléfono terminaban su trabajo más rápido, pero lo pagaban con más estrés, frustración y presión de tiempo. Una hora en la que nadie te interrumpe es un tramo en el que puedes trabajar sin esa carga.\nUna hora protegida, no menos sueño: recortar el sueño para madrugar anula la ganancia. Según una declaración conjunta de 2015 de la Academia Estadounidense de Medicina del Sueño y la Sleep Research Society, los adultos necesitan dormir 7 horas o más por noche de forma regular."
         },
         "adapt": {
           "title": "Hazlo tuyo",
-          "body": "Abre un bloque de mañana tranquila: Sin acortar tu sueño, reserva los 60 minutos antes de que la gente a tu alrededor empiece su día. Si para eso tienes que levantarte antes, adelanta también la hora de acostarte.\nLevanta primero la piedra más pesada: Lu dedicaba esa hora al correo; para ti, el mejor uso puede ser la única tarea del día que exige la concentración más profunda. Mira los mensajes cuando termine el bloque."
+          "body": "Abre un bloque de mañana tranquilo: sin recortar tu sueño, reserva para ti los 60 minutos antes de que la gente a tu alrededor empiece el día. Si tienes que levantarte antes, adelanta también la hora de acostarte lo mismo.\nQuita primero la piedra más pesada: dedica esta hora no a la bandeja de entrada, sino a la única tarea que exige tu concentración más profunda. Mira los mensajes después del bloque."
         },
         "try": {
           "title": "¿Qué puedes hacer hoy?",

@@ -11,10 +11,10 @@
       "accentColor": "#D97706",
       "summary": "Çalışma ortasında bilgi aramak için sekmeler arasında kaybolmak yerine, tüm kaynak ve notlarını önceden tek yerde topla.",
       "minutes": 1,
-      "person": "Jules Verne",
+      "person": "Joshua S. Rubinstein, David E. Meyer & Jeffrey E. Evans",
       "source": {
-        "note": "Jules Verne — Çalışma Disiplini & 20.000 Fişlik Bilimsel Arşiv Yöntemi",
-        "url": "https://www.britannica.com/biography/Jules-Verne"
+        "note": "Journal of Experimental Psychology: Human Perception and Performance (2001) — Rubinstein, Meyer & Evans: görevler arasında geçişin zaman maliyeti (Executive control of cognitive processes in task switching)",
+        "url": "https://doi.org/10.1037/0096-1523.27.4.763"
       },
       "intents": [
         "sekmeler arasında kaybolmak",
@@ -26,11 +26,11 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Odak akışın neden saniyeler içinde kopuyor? Üretmeye başladığın anda 'şuna da bir bakayım' diyerek tarayıcıya uzandığında beynin yüzeysel arama moduna geçer.\nHazırlıksız başlama tuzağı: Eksik veriyle masaya oturmak her iki dakikada bir duraksamana yol açar."
+          "body": "Odak akışın neden saniyeler içinde kopuyor? Üretmeye başladığın anda 'şuna da bir bakayım' diyerek tarayıcıya uzandığında aslında başka bir göreve geçmiş olursun; döndüğünde zihnin işe yeniden ayarlanmak zorunda kalır.\nHazırlıksız başlama tuzağı: Eksik veriyle masaya oturmak, oturum boyunca sık sık durup aramaya çıkmana yol açar."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Bilgiyi toplama ile üretimi ayır: Jules Verne, gazete kupürlerini ve bilimsel notlarını 20.000'den fazla fişten oluşan kutularda önceden biriktirirdi.\nMalzeme tamamlanınca yola çık: Tüm veriler önünde hazır olduğunda masaya geçer ve dışarıya bakmadan yalnızca kurgulardı."
+          "body": "Her geçişin bir bedeli var: Rubinstein, Meyer ve Evans'ın 2001'deki deneylerinde katılımcılar iki görev arasında her geçiş yaptığında ölçülebilir bir zaman kaybı ortaya çıktı; görevler karmaşıklaştıkça bu kayıp da büyüdü.\nToplamayı ve üretmeyi ayır: Kaynak aramak ile üretmek iki ayrı iştir. Malzemeyi önceden tek yerde topladığında oturum boyunca bu ikisi arasında gidip gelmezsin ve geçiş maliyetini en aza indirirsin."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -63,10 +63,10 @@
       "accentColor": "#2563EB",
       "summary": "Ekrandaki bildirimleri takip ederken elindeki işe odaklanamama halini fark et ve zihnini tek bir merkeze topla.",
       "minutes": 1,
-      "person": "Linda Stone",
+      "person": "Melina R. Uncapher & Anthony D. Wagner",
       "source": {
-        "note": "Farklı Düşün İyi Yaşa (İnsan ve Hayat Kitaplığı, s. 45) — Linda Stone & Londra Üniversitesi Araştırması",
-        "url": "https://scholar.google.com/scholar?q=%22continuous+partial+attention%22+Linda+Stone"
+        "note": "PNAS (2018) — Uncapher & Wagner: medyada çoklu görev yapma ile dikkat ve bellek arasındaki ilişki üzerine derleme (Minds and brains of media multitaskers)",
+        "url": "https://doi.org/10.1073/pnas.1611612115"
       },
       "intents": [
         "bildirimler dikkatimi dağıtıyor",
@@ -78,11 +78,11 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Zihnin neden çabuk yoruluyor? Farkında olmadan 'acaba önemli bir gelişme ya da mesaj kaçırıyor muyum' düşüncesiyle sürekli çevreni ve ekranını tarıyor olabilirsin.\nBölünmüş dikkatin bedeli: Araştırmalar, sürekli e-posta ve mesaj akışına maruz kalmanın zihinsel kapasiteyi geçici olarak 10 IQ puanına kadar düşürdüğünü gösteriyor."
+          "body": "Zihnin neden çabuk yoruluyor? Farkında olmadan 'acaba önemli bir gelişme ya da mesaj kaçırıyor muyum' düşüncesiyle sürekli çevreni ve ekranını tarıyor olabilirsin.\nBölünmüş dikkatin bedeli: Sürekli e-posta ve mesajlara bakmak dikkatini böler. Her bölünmeden sonra işe yeniden odaklanman zaman alır."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Tek bir işi merkeze al: Gerçek ustalık ve hızlı karar alma becerisi, zihnin o alandaki parçaları kesintisiz pratikle birleştirmesiyle gelişir.\nUlaşılabilirlik dürtüsünü kapat: İletişim kanallarını aynı anda takip etmek yerine günün belirli saatlerinde toplu olarak kontrol etmelisin."
+          "body": "Araştırmalar ne diyor: Stanford Üniversitesi'nden Uncapher ve Wagner'in 2018 tarihli derlemesine göre, birden fazla medyayı aynı anda yoğun kullanan kişiler bazı dikkat ve bellek testlerinde daha düşük performans gösterdi. Derleme, pek çok çalışmada fark bulunmadığını ve neyin neye yol açtığının henüz net olmadığını da not ediyor.\nTek kanal, belirli saat: İletişim kanallarını sürekli izlemek yerine günün belirli saatlerinde toplu kontrol etmek, iş ortasındaki geçişleri azaltır. ('Sürekli yarı dikkat' kavramı yazar Linda Stone'a aittir.)"
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -113,9 +113,9 @@
       "accentColor": "#3F6212",
       "summary": "Yatakta veya yemek masasında çalışmak beyninin dinlenme ve odak sinyallerini karıştırır; beynine tek bir çalışma köşesi tanımlayarak o noktaya oturduğun an otomatik odaklanmayı tetikle.",
       "minutes": 1,
-      "person": "Alan D. Baddeley & Richard R. Bootzin",
+      "person": "Duncan R. Godden & Alan D. Baddeley",
       "source": {
-        "note": "British Journal of Psychology — Prof. Alan D. Baddeley & Prof. Richard R. Bootzin (Context-Dependent Memory & Stimulus Control)",
+        "note": "British Journal of Psychology (1975) — Godden & Baddeley: bağlama bağlı bellek, karada ve su altında yapılan deney (Context-dependent memory in two natural environments: on land and underwater)",
         "url": "https://doi.org/10.1111/j.2044-8295.1975.tb01468.x"
       },
       "intents": [
@@ -128,11 +128,11 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Yatakta uzanırken veya televizyon karşısındaki koltukta dizüstü bilgisayarını açtığında neden 10 dakika içinde uykun geliyor ya da elin sosyal medyaya kayıyor?\nBeynin fiziksel mekânlarla zihinsel durumlar arasında güçlü bağlar kurar; dinlendiğin yerde çalışmaya kalkıştığında beynin eski alışkanlığını devreye sokar."
+          "body": "Yatakta uzanırken veya televizyon karşısındaki koltukta dizüstü bilgisayarını açtığında neden kısa sürede uykun geliyor ya da elin sosyal medyaya kayıyor?\nBeynin mekânlarla yaptığın işler arasında bağ kurar; dinlendiğin yerde çalışmaya kalkıştığında o yerin alışılmış davranışları kendiliğinden öne çıkar."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Bağlama Bağlı Bellek ve Uyaran Kontrolü: Psikolog Prof. Alan Baddeley ve Richard Bootzin'in araştırmaları, beynin bulunduğu fiziksel ortama göre otomatik olarak 'çalışma' ya da 'gevşeme' moduna geçtiğini gösteriyor.\nTek mekân, tek görev şartlanması: Sadece derin çalışma için ayırdığın tek bir sandalye veya masa köşesi belirlediğinde, bir süre sonra o noktaya oturduğun saniye beynin pazarlık etmeden odak moduna geçer."
+          "body": "Bağlama bağlı bellek: Godden ve Baddeley'in 1975'teki deneyinde dalgıçlar kelime listelerini, öğrendikleri ortamda (karada ya da su altında) test edildiklerinde daha iyi hatırladı. Ortam, bellekte bir ipucu gibi çalışır.\nTek mekân, tek görev: Aynı yerde tekrarlanan davranışlar zamanla o yerle eşleşir. Uykusuzluk tedavisinde yatağı yalnızca uykuya ayırmak (Richard Bootzin'in uyaran kontrolü yöntemi) bu ilkeye dayanır. Bir köşeyi yalnızca çalışmaya ayırdığında, oraya oturmak işe başlamayı kolaylaştırabilir."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -163,12 +163,12 @@
       "photo": { "src": "stratejiler/strateji-04-sabah-isigi.webp", "alt": "Sabah ışığında beyaz çarşaflar ve bir fincan" },
       "theme": "baslama",
       "accentColor": "#B45309",
-      "summary": "Sabah uyandıktan sonraki ilk saat içinde gün ışığına çıkmak, gün boyu uyanıklık sağlayan kortizol zirvesini ve gece uyku kalitesini yöneten biyolojik saatini kalibre eder.",
+      "summary": "Sabah gün ışığına çıkmak biyolojik saatin en güçlü ayar sinyalidir; gün içi uyanıklığını ve gece uykunu düzene sokmaya yardım eder.",
       "minutes": 1,
-      "person": "Till Roenneberg",
+      "person": "Christine Blume, Corrado Garbazza & Manuel Spitschan",
       "source": {
-        "note": "Sirkadiyen Nörobiyoloji & Current Biology / Journal of Clinical Sleep Medicine — Prof. Till Roenneberg & Prof. Mariana Figueiro",
-        "url": "https://doi.org/10.1177/0748730402239679"
+        "note": "Somnologie (2019) — Blume, Garbazza & Spitschan: ışığın insan biyolojik saati, uykusu ve ruh hali üzerindeki etkileri (Effects of light on human circadian rhythms, sleep and mood)",
+        "url": "https://doi.org/10.1007/s11818-019-00215-x"
       },
       "intents": [
         "sabah rutini",
@@ -180,11 +180,11 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Sabah kahveni içmene rağmen öğlene kadar zihnindeki o sis perdesi neden dağılmıyor?\nUyandıktan sonra doğrudan telefon ekranına bakıp kapalı odada kaldığında, beynin hâlâ gece modunda olduğunu sanır ve odaklanma hormonlarını tam kapasiteyle devreye sokmaz."
+          "body": "Sabah kahveni içmene rağmen öğlene kadar zihnindeki o sis perdesi neden dağılmıyor?\nUyandıktan sonra doğrudan telefon ekranına bakıp loş bir odada kaldığında, biyolojik saatinin en güçlü ayar sinyali olan gün ışığını kaçırırsın."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Biyolojik saatin ışık anahtarı: Kronobiyoloji araştırmaları, gözdeki ışığa duyarlı hücrelerin (ipRGC) sabah ilk 30–60 dakika içinde açık havada aldığı doğal gün ışığının beynin ana biyolojik saatini (suprakiazmatik çekirdek) sıfırladığını ve gün içi dikkat performansını doğrudan yükselttiğini kanıtlıyor.\nAkşam uykusunun da garantisi: Sabah alınan bu doğal ışık sinyali, yaklaşık 14–16 saat sonra gece derin uykuya geçişi de kolaylaştırarak ertesi günün odak enerjisini korur."
+          "body": "Biyolojik saatin ışık anahtarı: Blume, Garbazza ve Spitschan'ın 2019 tarihli derlemesine göre ışık, beyindeki ana biyolojik saati (suprakiazmatik çekirdek) ayarlayan en güçlü sinyaldir. Bu sinyali büyük ölçüde gözdeki ışığa duyarlı özel hücreler (ipRGC) taşır. Işık ayrıca uyanıklığı doğrudan artırabilir.\nSabah ışığı, akşam loşluğu: Sabah alınan parlak ışık biyolojik saati öne çeker, akşam alınan parlak ışık ise geriye iter. Dış mekândaki gün ışığı, bulutlu bir günde bile iç mekân aydınlatmasından çok daha parlaktır; bu yüzden sabah dışarı çıkmak düzenli bir uyku-uyanıklık ritmine katkı sağlar."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -235,7 +235,7 @@
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Sihirli 4 Sınırı: Missouri Üniversitesi'nden bilişsel psikolog Prof. Nelson Cowan'ın araştırmaları, insan çalışma belleğinin aynı anda aktif olarak en fazla 3 ila 4 bilgi parçasını (chunk) tutabildiğini kanıtladı.\nBilişsel yükü düşürmek: Büyük bir görevi yalnızca 3 somut parçaya böldüğünde zihnin tehdit ve tıkanma hissini bırakır, doğrudan ilk parçayı işlemeye başlar."
+          "body": "Sihirli 4 sınırı: Missouri Üniversitesi'nden bilişsel psikolog Prof. Nelson Cowan'ın 2001 tarihli kapsamlı incelemesine göre insanın çalışma belleği aynı anda ortalama yaklaşık 4 bilgi parçasını (chunk) etkin olarak tutabilir.\nBilişsel yükü düşürmek: Büyük bir görevi yalnızca 3 somut parçaya böldüğünde çalışma belleğine aynı anda daha az şey yüklenir; ilk parçaya başlamak kolaylaşır."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -266,11 +266,11 @@
       "photo": { "src": "stratejiler/strateji-06-ates.webp", "alt": "Gün batımında alevlerin önünde oturan biri" },
       "theme": "zihin",
       "accentColor": "#C2410C",
-      "summary": "Kamp ateşi veya şömine çıtırtısı beynin tehdit algısını düşürür ve parasempatik sinir sistemini devreye sokarak stres kaynaklı dikkat dağınıklığını yatıştırır.",
+      "summary": "Kamp ateşi veya şömine çıtırtısı rahatlamaya yardım edebilir; bir çalışmada sesli bir ateş videosu izlemek kan basıncını düşürdü.",
       "minutes": 1,
       "person": "Christopher D. Lynn",
       "source": {
-        "note": "Evolutionary Psychology Dergisi (2014) — Prof. Christopher D. Lynn (Alabama Üniversitesi Antropoloji Bölümü — Hearth and Campfire Influences on Arterial Blood Pressure)",
+        "note": "Evolutionary Psychology (2014) — Christopher D. Lynn, Alabama Üniversitesi: şömine ve kamp ateşinin kan basıncına etkisi (Hearth and campfire influences on arterial blood pressure)",
         "url": "https://doi.org/10.1177/147470491401200509"
       },
       "intents": [
@@ -283,11 +283,11 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Kafan yoğun, gergin veya stresliyken masanın başına oturduğunda neden satırları okuyup hiçbir şey anlamıyorsun?\nBeynin stres altındayken ('savaş ya da kaç' modunda) derin düşünme merkezini kısar ve çevredeki her uyarana karşı tetikte kalır; gergin bir sinir sistemiyle zorla odaklanmaya çalışmak zihni daha çok yorar."
+          "body": "Kafan yoğun, gergin veya stresliyken masanın başına oturduğunda neden satırları okuyup hiçbir şey anlamıyorsun?\nStres altındayken dikkatini toplamak zorlaşır ve çevredeki her uyarana karşı tetikte kalırsın; gergin bir bedenle zorla odaklanmaya çalışmak seni daha çok yorar."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Ateşin sinir sistemini yatıştıran frekansı: Alabama Üniversitesi'nden antropolog Prof. Christopher D. Lynn'in 226 katılımcıyla yaptığı kontrollü deneylerde, doğal ateş çıtırtısının kan basıncını düşürdüğü ve parasempatik sinir sistemini (dinlen ve odaklan modu) hızla devreye soktuğu kanıtlandı.\nGüvenli odak ortamı: Ritimli ama tekdüze olmayan çıtırtı sesleri, dış dünyadaki ani gürültüleri yumuşatırken zihne 'burası güvenli, sadece önündeki işe bakabilirsin' sinyali verir."
+          "body": "Ateşin yatıştırıcı etkisi: Alabama Üniversitesi'nden antropolog Christopher D. Lynn'in 2014'te üç çalışmada toplam 226 yetişkinle yaptığı araştırmada, sesli bir şömine ateşi videosu izleyen katılımcıların kan basıncı düştü. Sessiz videoda aynı tutarlı düşüş görülmedi; izleme süresi uzadıkça etki belirginleşti.\nSınırlarını bil: Çalışma kan basıncını ölçtü; dikkat ya da çalışma performansını ölçmedi. Ateş sesini, gergin bir zihni yumuşatmak için sakin bir arka plan olarak kullanabilirsin."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -295,7 +295,7 @@
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Kulaklığını tak, aşağıdan ateş çıtırtısını başlat ve sinir sistemin sakinleşirken işine odaklan.",
+          "body": "Kulaklığını tak, aşağıdan ateş çıtırtısını başlat ve bu sakin arka planla işine odaklan.",
           "actions": [
             {
               "type": "ambient",
@@ -314,12 +314,12 @@
       "photo": { "src": "stratejiler/strateji-07-hamle.webp", "alt": "Ormanlık tepenin üstünde bir kale" },
       "theme": "hazirlik",
       "accentColor": "#B91C1C",
-      "summary": "Hazırlıksız ve yorgun bir zihinle işe atılmak yerine, işin tüm detaylarını önceden tetkik et ve enerjinin en yüksek olduğu anda harekete geç.",
+      "summary": "Hazırlıksız ve yorgun bir zihinle işe atılmak yerine işin ayrıntılarını önceden gözden geçir ve en zor işi zihninin en berrak olduğu saate koy.",
       "minutes": 1,
-      "person": "Fatih Sultan Mehmed",
+      "person": "Christina Schmidt, Fabienne Collette, Christian Cajochen & Philippe Peigneux",
       "source": {
-        "note": "Osmanlı Dâhileri (Çamlıca Yayınları, s. 74–75) — Fatih Sultan Mehmed Han'ın Sefer Disiplini",
-        "url": "https://www.britannica.com/biography/Mehmed-II-Ottoman-sultan"
+        "note": "Cognitive Neuropsychology (2007) — Schmidt, Collette, Cajochen & Peigneux: günün saatine göre değişen bilişsel performans (A time to think: Circadian rhythms in human cognition)",
+        "url": "https://doi.org/10.1080/02643290701754158"
       },
       "intents": [
         "hazırlık yapmak",
@@ -335,7 +335,7 @@
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "En ince noktasına kadar tetkik et: Fatih Sultan Mehmed, gideceği yeri, engelleri ve kendi kuvvetini önceden en ince detayına kadar planlardı.\nTam zamanı gelince atıl: Aceleyle dağılmak yerine koşulları olgunlaştırır ve en kuvvetli olduğu anda kararlı hamle yapardı."
+          "body": "Günün saati performansı değiştirir: Schmidt ve arkadaşlarının 2007 tarihli derlemesine göre dikkat ve yürütücü işlevler gün içinde dalgalanır. Pek çok kişi, kendi kronotipine (sabahçıl ya da akşamcıl olmasına) uyan saatlerde daha iyi performans gösterir.\nÖnce keşif, sonra hamle: En zor işini zihninin en berrak olduğu saate koy ve başlamadan önce engelleri ve ihtiyaçlarını kısaca gözden geçir; böylece işe hazırlıklı başlarsın."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -366,11 +366,11 @@
       "photo": { "src": "stratejiler/strateji-08-tek-nokta.webp", "alt": "Gece mavisinde tek başına yanan deniz feneri" },
       "theme": "dikkat",
       "accentColor": "#15803D",
-      "summary": "Zihinsel odaklanma göz kaslarının odaklanmasıyla başlar; çalışmaya başlamadan önce tek bir sabit noktaya bakmak beyindeki uyanıklık kimyasallarını devreye sokar.",
+      "summary": "Bakışını tek bir hedefe daraltmak hedefi daha yakın gösterebilir ve harekete geçmeyi kolaylaştırabilir; çalışmaya başlamadan önce kısa bir görsel odak ritüeli dene.",
       "minutes": 1,
-      "person": "Emily Balcetis & Andrew Huberman",
+      "person": "Shana Cole, Matthew Riccio & Emily Balcetis",
       "source": {
-        "note": "New York Üniversitesi & Stanford Nörobiyoloji Araştırmaları — Prof. Emily Balcetis & Prof. Andrew Huberman (Visual Vergence)",
+        "note": "Motivation and Emotion (2014) — Cole, Riccio & Balcetis, New York Üniversitesi: dar dikkat odağının hedefi yakın gösterip eylemi hızlandırması (Focused and fired up: Narrowed attention produces perceived proximity and increases goal-relevant action)",
         "url": "https://doi.org/10.1007/s11031-014-9432-3"
       },
       "intents": [
@@ -383,11 +383,11 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Gözlerin ekranda sekmeler arasında, bildirimlerde veya odanın içinde sürekli gezerken zihninin tek bir konuya sabitlenmesi mümkün mü?\nGöz hareketleri ile zihinsel dikkat aynı sinir ağlarını kullanır; gözlerin dağınıksa zihnin de dağınık kalır."
+          "body": "Gözlerin ekranda sekmeler arasında, bildirimlerde veya odanın içinde sürekli gezerken zihninin tek bir konuya sabitlenmesi mümkün mü?\nGöz hareketleri ile dikkat sıkı sıkıya bağlıdır; bakışın sürekli yer değiştirdiğinde dikkatin de onunla birlikte kayar."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Görsel odak zihinsel odağı çeker: New York Üniversitesi'nden psikolog Prof. Emily Balcetis'in araştırmaları, bakışları daraltıp tek bir hedef noktaya sabitlemenin beyne doğrudan 'şu an tek bir hedefe kilitleniyoruz' komutu verdiğini kanıtlıyor.\nBeyin sapı uyanıklık tepkisi: İki gözün tek bir noktaya kilitlenmesi (vergence), beyindeki dikkat ve uyanıklık kimyasallarını (norepinefrin) saniyeler içinde devreye sokar."
+          "body": "Dar odak, yakın hedef: New York Üniversitesi'nden Emily Balcetis ve arkadaşlarının 2014'teki çalışmasında, bakışlarını bitiş çizgisine daraltan katılımcılar hedefi daha yakın algıladı, daha az zorlandığını bildirdi ve ağırlıkla yürüme görevini daha hızlı tamamladı.\nBir başlama ritüeli olarak dene: Bu çalışma masa başı odağı değil fiziksel bir görevi ölçtü. Yine de bakışını tek bir noktaya toplamak, dikkatini işe çevirmek için basit bir ritüel olabilir."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -417,7 +417,7 @@
       "minutes": 1,
       "person": "Sophie Leroy",
       "source": {
-        "note": "Pürdikkat (Deep Work) — Prof. Sophie Leroy & Cal Newport (Attention Residue)",
+        "note": "Organizational Behavior and Human Decision Processes (2009) — Sophie Leroy: dikkat kalıntısı (Why is it so hard to do my work?). Ayrıca Leroy & Glomb (2018, Organization Science): 'devam etmeye hazır' planı.",
         "url": "https://doi.org/10.1016/j.obhdp.2009.04.002"
       },
       "intents": [
@@ -430,11 +430,11 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "'Sadece 10 saniye mesaja baktım' dedikten sonra neden 15 dakika toparlanamıyorsun? Bir görevden diğerine geçtiğinde dikkatinin tamamı seninle gelmez; bir kısmı önceki uyarıcıda takılı kalır.\nDikkat kalıntısı tuzağı: Prof. Sophie Leroy'un araştırmalarına göre zihindeki bu 'dikkat kalıntısı', bilişsel performansını ciddi oranda düşürür ve yüzeysel kalmana yol açar."
+          "body": "'Sadece 10 saniye mesaja baktım' dedikten sonra neden toparlanamıyorsun? Bir görevden diğerine geçtiğinde dikkatinin tamamı seninle gelmez; bir kısmı önceki işte takılı kalır.\nDikkat kalıntısı tuzağı: Prof. Sophie Leroy'un 2009 deneylerinde, önceki görevi bitirmeden yeni göreve geçen katılımcıların aklı önceki işte kaldı ve yeni görevdeki performansları düştü."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Kalıntıyı kesen kapanış cümlesi: Bir işten başka bir işe veya molaya geçerken önceki konuyu zihninde açık bırakmamak için tek satırlık bir durum notu yazmak dikkat kalıntısını temizler.\nYeniden giriş ritüeli: Dikkatin dağıldığında suçluluk hissedip masadan kalkmak yerine, zihnini tek bir nefes ve net bir sonraki adımla yeniden merkeze çekebilirsin."
+          "body": "Kalıntıyı azaltan kapanış notu: Leroy ve Glomb'un 2018'de yayımlanan dört çalışmasında, bölünmeden önce yarım kalan işe nasıl döneceklerini kısaca planlayan katılımcılarda dikkat kalıntısı azaldı ve araya giren görevdeki performansları düşmedi.\nYeniden giriş ritüeli: Dikkatin dağıldığında suçluluk hissedip masadan kalkmak yerine, zihnini tek bir nefes ve net bir sonraki adımla yeniden işe çekebilirsin."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -460,17 +460,17 @@
     {
       "id": "sureyi-sikistir-odagi-keskinlestir",
       "slug": "sureyi-sikistir-odagi-keskinlestir",
-      "title": "Süreyi Sıkıştır, Odağı Keskinleştir (Parkinson Yasası)",
+      "title": "Süreyi Sıkıştır, Odağı Keskinleştir (Net Bitiş Çizgisi)",
       "category": "zaman-yonetimi",
       "photo": { "src": "stratejiler/strateji-10-parkinson.webp", "alt": "Masada duran analog bir çalar saat" },
       "theme": "planlama",
       "accentColor": "#E11D48",
-      "summary": "Bir işe gereğinden fazla zaman ayırdığında zihnin gevşer ve oyalanır; işe yapay ama gerçekçi bir bitiş sınırı koyarak derin odağı tetikle.",
+      "summary": "Bir işe gereğinden fazla zaman ayırdığında zihnin gevşer ve oyalanır; işe gerçekçi ama sıkı bir bitiş sınırı koyarak odağını keskinleştir.",
       "minutes": 1,
-      "person": "Cyril Northcote Parkinson",
+      "person": "Edwin A. Locke & Gary P. Latham",
       "source": {
-        "note": "Zaman ve Örgüt Psikolojisi — Cyril Northcote Parkinson (1955)",
-        "url": "https://www.economist.com/news/1955/11/19/parkinsons-law"
+        "note": "American Psychologist (2002) — Locke & Latham: 35 yıllık hedef belirleme araştırmalarının özeti (Building a practically useful theory of goal setting and task motivation)",
+        "url": "https://doi.org/10.1037/0003-066X.57.9.705"
       },
       "intents": [
         "işler uzuyor",
@@ -486,15 +486,15 @@
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Parkinson Yasası gerçeği: Bir iş, tamamlanması için ayrılan sürenin tamamını dolduracak şekilde genişler.\nYapay aciliyet derin odak yaratır: Normalde 3 saat ayırdığın bir işe 60 dakikalık kesin bir bitiş çizgisi koyduğunda beynin gereksiz pürüzleri otomatik olarak eler."
+          "body": "Belirli ve zorlayıcı hedefler: Locke ve Latham'ın onlarca yıllık araştırmayı özetleyen 2002 tarihli çalışmasına göre, belirli ve zorlayıcı hedefler 'elinden geleni yap' gibi belirsiz hedeflerden daha yüksek performans getiriyor. Sıkı süre sınırları da çalışma temposunu hızlandırabiliyor.\nGerçekçi sınır, net bitiş: Ucu açık süre yerine işe net bir bitiş saati koyduğunda neye öncelik vereceğin netleşir. Sınır zorlayıcı ama ulaşılabilir olmalı. ('İş, ayrılan süreyi doldurur' diyen Parkinson Yasası bir gözlemdir; araştırmayla desteklenen kısım hedef belirlemedir.)"
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Tahmin ettiğin süreyi yarıya indir: Bugün yapacağın bir iş için aklından geçen süreyi yarıya düşür ve takviminde yalnızca o kadarlık pencere aç.\nBitiş çizgisini kilitle: Takvim bloğunun bitiş saatine başka bir aktivite veya mola koy."
+          "body": "Süreyi biraz daralt: Bugün yapacağın bir iş için aklından geçen süreyi gerçekçi ölçüde kısalt (örneğin dörtte üçüne indir) ve takviminde yalnızca o kadarlık bir pencere aç.\nBitiş çizgisini kilitle: Takvim bloğunun bitiş saatine başka bir aktivite veya mola koy."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Bugün tamamlayacağın bir işi normalde ayıracağın sürenin yarısıyla takvimine blokla ve bitiş çizgisini kesinleştir.",
+          "body": "Bugün tamamlayacağın bir işi normalde ayıracağın sürenin dörtte üçüyle takvimine blokla ve bitiş çizgisini kesinleştir.",
           "actions": [
             {
               "type": "calendar",
@@ -516,12 +516,12 @@
       "photo": { "src": "stratejiler/strateji-11-acik-donguler.webp", "alt": "Ahşap zeminde daktilo, defterler ve gözlük" },
       "theme": "zihin",
       "accentColor": "#7C3AED",
-      "summary": "Yarım kalmış işlerin zihnini arka planda meşgul edip odak kapasiteni tüketmesini önlemek için, masaya oturmadan önce açık döngüleri kağıda dök.",
+      "summary": "Yarım kalmış işlerin zihnini arka planda meşgul edip dikkatini bölmesini önlemek için masaya oturmadan önce açık döngüleri kâğıda dök ve her biri için bir plan yaz.",
       "minutes": 1,
-      "person": "Bluma Zeigarnik",
+      "person": "E. J. Masicampo & Roy F. Baumeister",
       "source": {
-        "note": "Bilişsel Psikoloji Literatürü — Bluma Zeigarnik & 1927 Garson Deneyi",
-        "url": "https://doi.org/10.1007/BF02409755"
+        "note": "Journal of Personality and Social Psychology (2011) — Masicampo & Baumeister: plan yapmak tamamlanmamış hedeflerin zihni meşgul etmesini önlüyor (Consider it done!). Ayrıca Ghibellini & Meier (2025, Humanities and Social Sciences Communications): Zeigarnik ve Ovsiankina etkileri meta-analizi.",
+        "url": "https://doi.org/10.1037/a0024192"
       },
       "intents": [
         "aklım dağınık",
@@ -533,15 +533,15 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Çalışırken aklına neden alakasız işler üşüşüyor? Yarım kalmış görevlerin zihninde sürekli belirmesi tesadüf değildir.\nZihinsel RAM sızıntısı: Beynin, tamamlanmamış görevleri unutmamak için arka planda sürekli açık tutar ve odak enerjini tüketir."
+          "body": "Çalışırken aklına neden alakasız işler üşüşüyor? Yarım kalmış görevlerin zihninde sürekli belirmesi tesadüf değildir.\nAçık döngüler: Bitmemiş hedefler, sen başka bir işle uğraşırken de aklına gelmeye devam edebilir ve dikkatini böler."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Garson deneyi gerçeği: Bluma Zeigarnik, garsonların hesabı ödenmemiş siparişleri kusursuz hatırladığını, hesap kapandığı anda ise sildiğini keşfetti.\nBeyne güvende sinyali ver: Bir görevi net bir yere not edip zamanını belirlediğinde beynin o açık döngüyü kapatır."
+          "body": "Klasik gözlem ve bugünkü bilgi: Bluma Zeigarnik 1927'de yarım kalan işlerin daha iyi hatırlandığını öne sürdü. 2025'te yayımlanan bir meta-analiz bu bellek üstünlüğünü doğrulamadı, ama insanların yarım kalan işlere geri dönme eğilimi taşıdığını buldu.\nPlan yapmak döngüyü kapatır: Masicampo ve Baumeister'in 2011 deneylerinde, yarım kalan bir hedef için ne zaman ve nasıl yapılacağını belirten somut bir plan yazan katılımcılarda, o hedefin sonraki işe karışması ortadan kalktı."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Başlamadan önce 2 dakikalık zihin boşaltımı yap: Kafanda dönen tüm yarım işleri ve dikkat dağıtıcı düşünceleri tek bir kağıda yaz.\nOturum boyunca yalnızca tek görevi seç: Diğer her şeyi oturum sonrası olarak işaretle."
+          "body": "Başlamadan önce 2 dakikalık zihin boşaltımı yap: Kafanda dönen tüm yarım işleri tek bir kâğıda yaz ve her birinin yanına ne zaman ele alacağını not et.\nOturum boyunca yalnızca tek görevi seç: Diğer her şeyi oturum sonrası olarak işaretle."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
@@ -568,12 +568,12 @@
       "photo": { "src": "stratejiler/strateji-12-kurgu.webp", "alt": "Beyaz zeminde eski bir daktilo" },
       "theme": "hazirlik",
       "accentColor": "#059669",
-      "summary": "Masanın başına oturup hem plan yapmaya hem üretmeye çalışmak yerine, önce ekranlardan uzaklaşıp işi zihninde kurgula, sonra uygulamaya geç.",
+      "summary": "Masanın başına oturup hem plan yapmaya hem üretmeye çalışmak yerine önce işi kurgula ve ana hatlarını çıkar, sonra uygulamaya geç.",
       "minutes": 1,
-      "person": "Agatha Christie",
+      "person": "Ronald T. Kellogg",
       "source": {
-        "note": "Agatha Christie — Otobiyografi & Çalışma Alışkanlıkları",
-        "url": "https://www.britannica.com/biography/Agatha-Christie"
+        "note": "Journal of Experimental Psychology: Learning, Memory, and Cognition (1988) — Ronald T. Kellogg: yazmadan önce ana hat çıkarmanın etkisi (Attentional overload and writing performance: Effects of rough draft and outline strategies)",
+        "url": "https://doi.org/10.1037/0278-7393.14.2.355"
       },
       "intents": [
         "boş sayfaya bakmak",
@@ -589,7 +589,7 @@
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Düşünme ile yazmayı ayır: Agatha Christie, romanlarını daktilonun başında değil; yürüyüş yaparken zihninde tamamen kurgulardı.\nNetleşince masaya otur: Tüm düğümler zihninde çözüldükten sonra masaya geçer ve yalnızca hazır olanı kağıda dökerdi."
+          "body": "Önce plan, sonra metin: Kellogg'un 1988 deneylerinde yazmaya başlamadan önce ana hat çıkaran katılımcılar daha nitelikli metinler yazdı. Araştırmaya göre ana hat, yazma sırasında dikkatin aşırı yüklenmesini hafifletti.\nNetleşince masaya otur: Ne yapacağını önceden kurguladığında, uygulama sırasında aynı anda hem karar verip hem üretmek zorunda kalmazsın."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -613,17 +613,17 @@
     {
       "id": "irade-enerjini-sabaha-sakla",
       "slug": "irade-enerjini-sabaha-sakla",
-      "title": "İrade Enerjini Sabaha Sakla (Karar Yorgunluğu)",
+      "title": "Sabahı Önceden Kur, Kararı Alışkanlığa Bırak",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-13-sabah-iradesi.webp", "alt": "Örgü eldivenli ellerde bir fincan kahve" },
       "theme": "zihin",
       "accentColor": "#CA8A04",
-      "summary": "Gün içinde ne giyeceğin, ne yiyeceğin veya hangi mesaja döneceğin gibi küçük kararlar zihinsel pilini tüketir; rutin kararları sabitleyip zihnini asıl işine sakla.",
+      "summary": "Her sabah iradeyle 'ne yapsam?' pazarlığı yapmak yerine güne başlama adımlarını önceden sabitle; araştırmalar, özdenetimi güçlü kişilerin hedeflerine büyük ölçüde iyi alışkanlıklar sayesinde ulaştığını gösteriyor.",
       "minutes": 1,
-      "person": "Roy Baumeister",
+      "person": "Brian M. Galla & Angela L. Duckworth",
       "source": {
-        "note": "Sosyal Psikoloji & Nöroekonomi — Roy Baumeister & Jonathan Levav",
-        "url": "https://doi.org/10.1037/0022-3514.74.5.1252"
+        "note": "Journal of Personality and Social Psychology (2015) — Galla & Duckworth: özdenetimin faydası büyük ölçüde iyi alışkanlıklardan geliyor (More than resisting temptation). Ayrıca Hagger ve ark. (2016, Perspectives on Psychological Science): 23 laboratuvarlı tekrar çalışması.",
+        "url": "https://doi.org/10.1037/pspp0000026"
       },
       "intents": [
         "karar yorgunluğu",
@@ -635,15 +635,15 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Öğleden sonra neden en basit işe bile başlayamıyorsun? Gün içinde verdiğin her küçük karar beyninin ön lobundaki irade yakıtını tüketir.\nKarar yorgunluğu sızıntısı: Zihinsel pilin boşaldığında beynin zor işlerden kaçar, bunun yerine zahmetsiz olan ertelemeye sığınır."
+          "body": "Neden bazı günler en basit işe bile başlayamıyorsun? Her seferinde 'şimdi ne yapsam?' diye düşünmek, başlamayı bir pazarlığa çevirir.\nİradeye yaslanma tuzağı: Başlama anını iradeye bıraktığında, yorgun ya da isteksiz olduğun günlerde kolay olana kayarsın."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "İrade sınırlı bir kaynaktır: Roy Baumeister'in deneyleri, arka arkaya karar veren kişilerin özdenetim ve odaklanma gücünün hızla düştüğünü kanıtladı.\nKüçük kararları önceden dondur: Günün başlangıcını ve ilk yapacağın görevi bir gece önceden sabitlediğinde sabah zihnini hiç harcamadan derin çalışmaya girersin."
+          "body": "İrade bir pil mi? 'İrade gün içinde tükenen bir kaynaktır' fikri uzun süre popüler oldu; ancak 2016'da 23 laboratuvarda yapılan büyük bir tekrar çalışması bu etkiyi doğrulayamadı.\nAsıl yardımcı alışkanlık: Galla ve Duckworth'un 2015'te toplam 2.274 kişiyle yaptığı altı çalışmada, özdenetimi yüksek kişiler dürtülerle daha az savaşıyordu ve hedeflerinde daha çok ilerliyordu; aradaki farkı büyük ölçüde iyi alışkanlıkları açıkladı. Güne başlama adımlarını önceden sabitlediğinde sabah karar vermen gerekmez, yalnızca başlarsın."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "İlk 90 dakikayı kararsız bırak: Sabah uyandığında 'bugün ne yapsam?' diye düşünme; bir akşam önceden belirlediğin tek görevi masanda hazır beklet.\nSabah rutini sürtünmesini sıfırla: Masayı toplamak, dosyayı açmak ve telefonu sessize almak gibi hazırlıkları geceden tamamla."
+          "body": "İlk işi geceden seç: Sabah uyandığında 'bugün ne yapsam?' diye düşünme; bir akşam önceden belirlediğin tek görevi masanda hazır beklet.\nSabah sürtünmesini sıfırla: Masayı toplamak, dosyayı açmak ve telefonu sessize almak gibi hazırlıkları geceden tamamla; her sabah aynı sırayla başla ki zamanla alışkanlığa dönüşsün."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
@@ -651,9 +651,9 @@
           "actions": [
             {
               "type": "reflect",
-              "label": "Karar Yorgunluğu Kartını Gözden Geçir",
+              "label": "Sabah Hazırlık Kartını Gözden Geçir",
               "prompts": [
-                "Bugün gün içinde enerjimi gizlice tüketen gereksiz küçük kararlar neler?",
+                "Sabah işe başlarken her gün yeniden düşündüğüm, önceden sabitleyebileceğim kararlar neler?",
                 "Yarın sabah masaya oturduğum ilk saniyede hiç düşünmeden başlayacağım tek görev belli mi?",
                 "Çalışma öncesi hazırlıklarımı (dosya, masa, sessiz mod) bir gece önceden sabitleyebilir miyim?"
               ]
@@ -665,17 +665,17 @@
     {
       "id": "dikkat-dagiticiya-20-saniye-engel-koy",
       "slug": "dikkat-dagiticiya-20-saniye-engel-koy",
-      "title": "Dikkat Dağıtıcıya 20 Saniye Engel Koy (Sürtünme Tasarımı)",
+      "title": "Dikkat Dağıtıcıya Engel Koy (Sürtünme Tasarımı)",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-14-surtunme.webp", "alt": "Masada uzakta duran bir telefon" },
       "theme": "dikkat",
       "accentColor": "#EC4899",
-      "summary": "Telefonu bırakmak için iradenle savaşmak yerine, dikkat dağıtıcıya ulaşmayı en az 20 saniye zorlaştırarak beynini otomatik olarak odaklanmaya yönlendir.",
+      "summary": "Telefonu bırakmak için iradenle savaşmak yerine dikkat dağıtıcıya ulaşmayı zorlaştır; küçük bir ek zahmet bile alışkanlıkla yapılan davranışı azaltabilir.",
       "minutes": 1,
-      "person": "Shawn Achor",
+      "person": "Wendy Wood & Dennis Rünger",
       "source": {
-        "note": "Mutluluk Avantajı — Shawn Achor (20 Saniye Kuralı)",
-        "url": "https://scholar.google.com/scholar?q=%22The+Happiness+Advantage%22+Achor"
+        "note": "Annual Review of Psychology (2016) — Wood & Rünger: alışkanlıkların psikolojisi, ortam ipuçları ve sürtünme (Psychology of Habit)",
+        "url": "https://doi.org/10.1146/annurev-psych-122414-033417"
       },
       "intents": [
         "telefon bağımlılığı",
@@ -687,11 +687,11 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "İrade gücü neden tek başına yetmiyor? Telefonun tam elinin altındayken ve ekranı sana dönükken, her 3 dakikada bir 'acaba ne olmuş?' dürtüsüne karşı koymak zihinsel yakıtını hızla tüketir.\nBeyin en kolay yolu seçer: İnsan beyni, bir alışkanlığa ulaşmak 20 saniyeden daha zahmetli hale geldiğinde o davranışı yapmaktan otomatik olarak vazgeçer."
+          "body": "İrade gücü neden tek başına yetmiyor? Telefonun tam elinin altındayken ve ekranı sana dönükken, sık sık gelen 'acaba ne olmuş?' dürtüsüne her seferinde karşı koymak seni yorar.\nAlışkanlıklar ortama bağlıdır: Telefon görüş alanında ve elinin altındaysa, ona uzanmak düşünmeden yapılan bir harekete dönüşür."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Kötü alışkanlığa sürtünme ekle: Harvard araştırmacısı Shawn Achor, dikkat dağıtıcı nesneleri ulaşılması 20 saniye daha zor bir yere koymanın o alışkanlığı kalıcı olarak kırdığını gösterdi.\nİyi alışkanlığın sürtünmesini sıfırla: Çalışacağın defteri, kitabı veya dosyayı masanın tam ortasında açık bırakmak ise başlama direncini ortadan kaldırır."
+          "body": "Sürtünme alışkanlığı değiştirir: Wood ve Rünger'in 2016 tarihli derlemesine göre alışkanlıklar büyük ölçüde ortamdaki ipuçlarıyla tetiklenir ve küçük zahmet farkları bile davranışı belirgin biçimde değiştirebilir: Bir şeye ulaşmak biraz zorlaştığında daha az kullanılır.\nİyi alışkanlığın sürtünmesini azalt: Çalışacağın defteri, kitabı veya dosyayı masanın tam ortasında açık bırakmak başlamayı kolaylaştırır."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -699,7 +699,7 @@
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Telefonunu şimdi Rahatsız Etme moduna al, ulaşman en az 20 saniye sürecek bir yere koy ve 30 dakikalık kesintisiz odak oturumunu başlat.",
+          "body": "Telefonunu şimdi Rahatsız Etme moduna al, ulaşmanın zahmetli olacağı bir yere (yan oda, çantanın dibi) koy ve 30 dakikalık kesintisiz odak oturumunu başlat.",
           "actions": [
             {
               "type": "focus",
@@ -715,16 +715,16 @@
     {
       "id": "uc-dakikalik-tempolu-hareketle-odak-yakiti-pompala",
       "slug": "uc-dakikalik-tempolu-hareketle-odak-yakiti-pompala",
-      "title": "3 Dakikalık Tempolu Hareketle Beynine Odak Yakıtı Pompala",
+      "title": "3 Dakikalık Tempolu Hareketle Zihnini Canlandır",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-15-tempolu-hareket.webp", "alt": "Basamakları koşarak çıkan bacaklar" },
       "theme": "baslama",
       "accentColor": "#DC2626",
-      "summary": "Uzun süre hareketsiz oturmak beyne giden kan akışını ve uyanıklık kimyasallarını yavaşlatır; çalışmaya başlamadan önce 3 dakikalık kısa ve tempolu fiziksel hareket odak kimyasallarını anında yükseltir.",
+      "summary": "Uzun süre hareketsiz oturduktan sonra kısa ve tempolu bir hareket molası vermek, ruh halini ve dikkatini bir süreliğine canlandırabilir.",
       "minutes": 1,
-      "person": "Wendy Suzuki & Charles H. Hillman",
+      "person": "Julia C. Basso & Wendy A. Suzuki",
       "source": {
-        "note": "New York Üniversitesi Sinirbilim Merkezi — Prof. Wendy Suzuki & Prof. Charles H. Hillman (Acute Exercise & Prefrontal Cortex)",
+        "note": "Brain Plasticity (2016) — Basso & Suzuki, New York Üniversitesi: tek seferlik egzersizin ruh hali, biliş ve beyin kimyası üzerindeki etkileri (The Effects of Acute Exercise on Mood, Cognition, Neurophysiology, and Neurochemical Pathways: A Review)",
         "url": "https://doi.org/10.3233/BPL-160040"
       },
       "intents": [
@@ -738,11 +738,11 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Saatlerdir sandalyede otururken beyninin sislenmiş gibi ağırlaştığını ve basit bir cümleyi bile toparlayamadığını fark ettin mi?\nHareket etmeyen bir bedende kan dolaşımı yavaşlar; beyin bunu 'dinlenme/uyku yaklaşıyor' sinyali olarak algılayıp dikkat merkezini kısar."
+          "body": "Saatlerdir sandalyede otururken zihninin ağırlaştığını ve basit bir cümleyi bile toparlayamadığını fark ettin mi?\nUzun süre hareketsiz kaldığında uyanıklığın düşebilir ve dikkatini toplamak zorlaşır."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Prefrontal korteksin hareket yakıtı: New York Üniversitesi'nden sinirbilimci Prof. Wendy Suzuki'nin çalışmaları, yalnızca birkaç dakikalık tempolu hareketin bile beyindeki dopamin ve norepinefrin kimyasallarını tetikleyerek odaklanma süresini doğrudan uzattığını kanıtlıyor.\nKahveden daha hızlı ve temiz etki: Kısa fiziksel aktivite, sinir sistemini titretmeden beyni derin çalışma frekansına taşır."
+          "body": "Tek seferlik egzersizin etkisi: New York Üniversitesi'nden Basso ve Suzuki'nin 2016 tarihli derlemesine göre tek bir egzersiz seansı bile ruh halini iyileştirebilir ve dikkat ile yürütücü işlevlerde kısa süreli iyileşme sağlayabilir. Bu etkilerde dopamin ve noradrenalin gibi beyin kimyasallarının rol oynadığı düşünülüyor.\nKısa da olsa kalk: İncelenen çalışmalarda genellikle daha uzun egzersiz seansları kullanıldı; 3 dakikalık bir hareket molası bunun küçük bir versiyonudur. Yine de ayağa kalkıp kalp atışını hafifçe yükseltmek, ekrana bakmaya devam etmekten daha iyi bir moladır."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -770,12 +770,12 @@
       "photo": { "src": "stratejiler/strateji-16-ses.webp", "alt": "Çalışma masasında beyaz bir hoparlör" },
       "theme": "zihin",
       "accentColor": "#0F766E",
-      "summary": "İnsan konuşmaları ve ani ortam sesleri beynin dil merkezini sürekli tetikler; sabit frekanslı bir yağmur sesiyle dış gürültüyü maskeleyerek derin odağını koru.",
+      "summary": "Etraftaki konuşmalar, dinlemesen bile kısa süreli belleğini bozabilir; sözsüz ve sabit bir yağmur sesiyle ortamdaki ani sesleri yumuşat.",
       "minutes": 1,
-      "person": "Evans & Johnson",
+      "person": "Pierre Salamé & Alan Baddeley",
       "source": {
-        "note": "Ergonomics & Journal of Environmental Psychology — Evans & Johnson / Alakasız Konuşma Etkisi (Irrelevant Speech Effect)",
-        "url": "https://doi.org/10.1037/0021-9010.85.5.779"
+        "note": "Journal of Verbal Learning and Verbal Behavior (1982) — Salamé & Baddeley: dinlenmeyen konuşmanın kısa süreli belleği bozması (Disruption of short-term memory by unattended speech)",
+        "url": "https://doi.org/10.1016/S0022-5371(82)90521-7"
       },
       "intents": [
         "gürültülü ortam",
@@ -787,11 +787,11 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Kafe ortamında veya evde yan odadan gelen konuşmalar arasında neden bir paragrafı üç kez okumak zorunda kalıyorsun?\nBeynin insan sesini ve sözlü müzikleri duyduğunda, sen istemesen bile kelimeleri çözmeye çalışır ve çalışma belleğini böler."
+          "body": "Kafe ortamında veya evde yan odadan gelen konuşmalar arasında neden bir paragrafı üç kez okumak zorunda kalıyorsun?\nİnsan sesini ve sözlü şarkıları duyduğunda, sen istemesen bile kulağın kelimeleri yakalar ve bu, aklında tutmaya çalıştığın bilgiyle karışır."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Alakasız Konuşma Etkisi: Bilişsel psikoloji araştırmaları, beynin anlaşılır insan seslerini veya sözlü şarkıları filtreleyemediğini, bu seslerin okuma ve problem çözme hızını doğrudan düşürdüğünü kanıtlıyor.\nİşitsel maskeleme kalkanı: Sabit ritimli, sözsüz yağmur sesi çevredeki ani ses sıçramalarını yumuşatarak zihne güvenli bir ses duvarı örer."
+          "body": "Alakasız konuşma etkisi: Salamé ve Baddeley'in 1982 deneylerinde katılımcılar, görmezden gelmeleri istenen bir konuşma arka planda çalarken sırayla gösterilen rakamları daha kötü hatırladı. Anlamsız heceler de benzer bir etki yarattı; beyaz gürültü ise belleği bozmadı.\nİşitsel maskeleme: Sabit ve sözsüz bir arka plan sesi (yağmur gibi), konuşmayı daha az seçilebilir kılarak ani ses sıçramalarını yumuşatabilir. Bu yüzden çalışırken sözlü müzik ya da podcast yerine sözsüz sesler tercih et."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -813,16 +813,16 @@
     {
       "id": "nefesle-zihinsel-daginikligi-sifirla-fizyolojik-ic-cekis",
       "slug": "nefesle-zihinsel-daginikligi-sifirla-fizyolojik-ic-cekis",
-      "title": "Nefesle Zihinsel Dağınıklığı 60 Saniyede Sıfırla",
+      "title": "Nefesle Zihinsel Dağınıklığı Yatıştır (Döngüsel İç Çekiş)",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-17-nefes.webp", "alt": "Denize bakarak oturan bir kişi" },
       "theme": "dikkat",
       "accentColor": "#4338CA",
-      "summary": "Arka arkaya iki kez burundan nefes alıp ağızdan uzun sürede vermek, kalp atış hızını saniyeler içinde yavaşlatarak dağılan odağını yeniden merkeze çeker.",
+      "summary": "Arka arkaya iki kez burundan nefes alıp ağızdan uzun sürede vermek (döngüsel iç çekiş), düzenli yapıldığında ruh halini iyileştirmeye ve gerginliği azaltmaya yardım edebilir.",
       "minutes": 1,
-      "person": "Andrew Huberman & David Spiegel",
+      "person": "Melis Yilmaz Balban, David Spiegel & Andrew D. Huberman",
       "source": {
-        "note": "Cell Reports Medicine (2023) — Stanford Üniversitesi Tıp Fakültesi Nörobiyoloji Laboratuvarı (Prof. Andrew Huberman & Prof. David Spiegel)",
+        "note": "Cell Reports Medicine (2023) — Balban, Neri, Kogon ve ark., Stanford Üniversitesi: kısa nefes egzersizlerinin ruh hali ve fizyolojik uyarılma üzerindeki etkisi (Brief structured respiration practices enhance mood and reduce physiological arousal)",
         "url": "https://doi.org/10.1016/j.xcrm.2022.100895"
       },
       "intents": [
@@ -835,19 +835,19 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Bir işe başlamadan önce ya da ortasında dikkatin dağıldığında 'odaklanmalıyım' diye kendini zorlamak neden işe yaramıyor?\nZihin hızlandığında sadece düşünerek düşünceyi durduramazsın; ancak nefes ritmini değiştirerek sinir sistemine doğrudan fiziksel bir fren komutu gönderebilirsin."
+          "body": "Bir işe başlamadan önce ya da ortasında dikkatin dağıldığında 'odaklanmalıyım' diye kendini zorlamak neden işe yaramıyor?\nZihin hızlandığında yalnızca düşünerek düşünceyi durduramazsın; nefes ritmini değiştirmek ise bedenin uyarılma düzeyini etkileyebilir. Nefes vermeyi uzatmak bunun en basit yoludur."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Fizyolojik İç Çekiş (Cyclic Sighing): Stanford Üniversitesi Tıp Fakültesi'nin 2023'te yayınladığı randomize kontrollü araştırmada, burundan tam bir nefes aldıktan sonra hemen üstüne kısa bir ikinci nefes daha çekip ağızdan yavaşça boşaltmanın akciğer keseciklerini açtığı ve vagus siniri üzerinden kalp hızını saniyeler içinde düşürdüğü kanıtlandı.\nZihni anında sıfırlama: Yalnızca 3–5 tekrar bile dağınık zihni o anki masaya geri çağırır."
+          "body": "Döngüsel iç çekiş: Stanford Üniversitesi'nden araştırmacıların 2023'te yayımladığı randomize kontrollü çalışmada katılımcılar bir ay boyunca her gün 5 dakika nefes egzersizi ya da farkındalık meditasyonu yaptı. Burundan iki kez nefes alıp ağızdan uzun veren 'döngüsel iç çekiş' grubu ruh halinde meditasyondan daha fazla iyileşme gösterdi ve dinlenme halindeki solunum hızı düştü.\nEtki düzenli pratikle gelir: Çalışma günlük uygulamayı ölçtü. Birkaç tur nefes, dağınık bir anda kısa bir mola olarak yine de işe yarayabilir; ama asıl kazanç her gün birkaç dakika ayırmaktan gelir."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Oturuma başlamadan önce 3 tur uygula: Bilgisayar ekranını açmadan önce sırtını dikleştir; burundan derin al, üstüne kısa bir ek nefes daha çek ve ağızdan uzun sürede bırak.\nDağıldığın an masadan kalkmadan kullan: Zihninin kaydığını fark ettiğin her an 1 dakikalık nefes sıfırlaması yap."
+          "body": "Günde 5 dakika ayır: Sırtını dikleştir; burundan derin al, üstüne kısa bir ek nefes daha çek ve ağızdan uzun sürede bırak. Bunu 5 dakika boyunca tekrarla.\nDağıldığın an masadan kalkmadan kullan: Zihninin kaydığını fark ettiğin her an 1 dakikalık nefes molası ver."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Aşağıdaki 3 kartı doldurarak bedenini ve zihnini 60 saniyede sıfırla.",
+          "body": "Birkaç tur döngüsel iç çekiş yap, ardından aşağıdaki 3 kartı doldur.",
           "actions": [
             {
               "type": "reflect",
@@ -872,10 +872,10 @@
       "accentColor": "#0D9488",
       "summary": "Belirsiz niyetler yerine, görevi günün belirli bir saatine ve fiziksel bir tetikleyiciye bağlayarak ertelemeyi ortadan kaldır.",
       "minutes": 1,
-      "person": "Peter Gollwitzer",
+      "person": "Peter M. Gollwitzer & Paschal Sheeran",
       "source": {
-        "note": "Bilişsel Planlama Araştırmaları — Prof. Peter Gollwitzer (Implementation Intentions)",
-        "url": "https://doi.org/10.1037/0003-066X.54.7.493"
+        "note": "Advances in Experimental Social Psychology (2006) — Gollwitzer & Sheeran: 94 bağımsız testi birleştiren meta-analiz (Implementation intentions and goal achievement: A meta-analysis of effects and processes)",
+        "url": "https://doi.org/10.1016/S0065-2601(06)38002-1"
       },
       "intents": [
         "erteleme",
@@ -891,7 +891,7 @@
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Karar verme yükünü sıfırla: Prof. Peter Gollwitzer'in araştırmaları, hedeflerini 'Eğer X olursa, Y yapacağım' formülüyle planlayanların tamamlama oranının iki kat arttığını gösteriyor.\nOtomatik pilot tetikleyicisi: Zaman ve mekan önceden kilitlendiğinde o an geldiğinde beynin pazarlık etmeden doğrudan eyleme geçer."
+          "body": "Karar verme yükünü azalt: Gollwitzer ve Sheeran'ın 94 testi bir araya getiren 2006 tarihli meta-analizine göre, hedeflerini 'Eğer X olursa, Y yapacağım' biçiminde planlayanlar hedeflerine belirgin biçimde daha sık ulaştı (orta-büyük etki büyüklüğü, d = 0,65).\nOtomatik tetikleyici: Zaman ve mekân önceden belirlendiğinde, o an geldiğinde ne yapacağına yeniden karar vermen gerekmez; plan seni doğrudan eyleme götürür."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -921,11 +921,11 @@
       "photo": { "src": "stratejiler/strateji-19-sesli-dusunme.webp", "alt": "Pencere ışığında not yazan bir kadın" },
       "theme": "zihin",
       "accentColor": "#9333EA",
-      "summary": "Karmaşık bir sorunu içinden düşünürken beyin aynı döngüde sıkışıp kalır; problemi sanki karşında biri varmış gibi sesli olarak 2 cümlede açıklamak mantık hatalarını ve odak dağınıklığını anında çözer.",
+      "summary": "Karmaşık bir sorunu içinden düşünürken aynı döngüde sıkışabilirsin; problemi sanki karşında biri varmış gibi sesli olarak 2 cümlede açıklamak, düşünceni netleştirmeye ve boşlukları görmeye yardım eder.",
       "minutes": 1,
       "person": "Michelene T. H. Chi",
       "source": {
-        "note": "Cognitive Science Dergisi (1994) — Prof. Michelene T. H. Chi (Self-Explanation Effect)",
+        "note": "Cognitive Science (1994) — Chi, De Leeuw, Chiu & LaVancher: kendine açıklama yapmak anlamayı derinleştiriyor (Eliciting self-explanations improves understanding)",
         "url": "https://doi.org/10.1207/s15516709cog1803_3"
       },
       "intents": [
@@ -943,7 +943,7 @@
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Kendine Açıklama (Self-Explanation) Etkisi: Bilişsel bilimci Prof. Michelene Chi'nin araştırmaları, insanın ne yapacağını veya ne öğrendiğini yüksek sesle kendine anlattığında beynin yüzeysel düşünmeyi bırakıp derin analiz moduna geçtiğini gösteriyor.\nSese dökülen düşünce netleşir: Yapacağın işi odada yüksek sesle 2 cümlede tarif ettiğin an, belirsizlik ortadan kalkar."
+          "body": "Kendine açıklama etkisi: Bilişsel bilimci Michelene Chi ve arkadaşlarının 1994 çalışmasında, bir biyoloji metnini okurken her bölümü kendine açıklaması istenen öğrenciler, metni iki kez okuyan öğrencilere göre konuyu daha derin anladı.\nSese dökülen düşünce netleşir: Yapacağın işi yüksek sesle 2 cümlede tarif etmek, düşüncendeki boşlukları ve belirsizlikleri görünür kılar."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -969,17 +969,17 @@
     {
       "id": "telefonun-sessiz-varligi-beyin-gocu-etkisi",
       "slug": "telefonun-sessiz-varligi-beyin-gocu-etkisi",
-      "title": "Telefonun Sessiz Varlığı Bile Odağını Böler",
+      "title": "Telefonu Gözden ve Sesten Uzaklaştır",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-20-telefon.webp", "alt": "Karanlıkta elde tutulan bir telefon" },
       "theme": "dikkat",
       "accentColor": "#1D4ED8",
-      "summary": "Telefonun kapalı veya ters çevrilmiş halde bile görüş alanındayken zihinsel kapasitenin bir kısmını tüketir; onu başka bir odaya koyarak tam zihinsel berraklık kazan.",
+      "summary": "Bakmasan bile gelen bir bildirim dikkatini bölebilir; telefonu sessize alıp görüş alanından çıkararak bildirimleri ve bakma isteğini birlikte uzaklaştır.",
       "minutes": 1,
-      "person": "Adrian F. Ward",
+      "person": "Cary Stothart, Ainsley Mitchum & Courtney Yehnert",
       "source": {
-        "note": "Journal of the Association for Consumer Research (2017) — Prof. Adrian F. Ward & Teksas Üniversitesi Deneyi",
-        "url": "https://doi.org/10.1086/691462"
+        "note": "Journal of Experimental Psychology: Human Perception and Performance (2015) — Stothart, Mitchum & Yehnert, Florida State Üniversitesi: telefon bildiriminin dikkat maliyeti (The attentional cost of receiving a cell phone notification)",
+        "url": "https://doi.org/10.1037/xhp0000100"
       },
       "intents": [
         "telefon masada",
@@ -991,15 +991,15 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Telefonunu sessize alıp ekranını aşağı çevirerek masaya koyduğunda gerçekten güvende misin?\nAraştırmalar, telefonun sadece görüş alanında veya elinin uzanabileceği mesafede durmasının bile, ona dokunmasan dahi beyninin çalışma belleğini gizlice tükettiğini gösteriyor."
+          "body": "Telefonunu ekranı aşağı bakacak şekilde masaya koyduğunda gerçekten güvende misin?\nEkranı kapalı da olsa telefon gelen bildirimlerle titreşir ya da ışık verir; her biri, sen bakmasan bile dikkatini işten koparabilir."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Beyin Göçü (Brain Drain) Etkisi: Teksas Üniversitesi'nden Prof. Adrian F. Ward'ın 800 kişiyle yaptığı deneyde, telefonu sessizde masada duran kişilerin bilişsel kapasite testlerinde, telefonu başka bir odada olanlara kıyasla belirgin biçimde daha düşük puan aldığı kanıtlandı.\nGörüş alanından çıkan zihinden de çıkar: Telefon masadayken beynin bir kısmı sürekli 'bakma' frenine basmak için enerji harcar; başka bir odaya bıraktığında bu gizli nöbet biter."
+          "body": "Bildirim tek başına yeter: Florida State Üniversitesi'nden Stothart ve arkadaşlarının 2015 deneyinde, dikkat isteyen bir görev sırasında telefonuna bildirim gelen katılımcıların hataları arttı; bildirime bakmasalar bile. Etkinin büyüklüğü, telefonu gerçekten kullananlarınkine yakındı.\nYa varlığı? Telefonun yalnızca masada durmasının bile zihinsel kapasiteyi düşürdüğünü öne süren 2017 çalışması (Ward ve ark.) sonraki tekrar denemelerinde aynı sonucu vermedi. Yine de telefonu başka bir odaya bırakmak, bildirimleri ve bakma isteğini birlikte ortadan kaldırmanın en kolay yoludur."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Telefonu odadan çıkar: Derin odak gerektiren işlerde telefonunu sessize veya uçak moduna alıp görüş alanının tamamen dışına (yan odaya veya kapalı bir çantaya) bırak.\nAcil durum filtresi kur: Sadece çok kritik 1–2 kişinin aramasına izin veren Rahatsız Etme ayarını aç ki 'ya acil bir şey olursa?' endişesiyle geri dönme.\nNeden uygulama kilidi yok? Kilitli bir telefon bile masada durduğu sürece dikkatini çeker; bu yüzden Moda Gir uygulamaları kilitlemek yerine Rahatsız Etme modu, fiziksel uzaklaştırma ve iOS Kestirme kilidiyle telefonu masadan tamamen ayırmayı hedefler."
+          "body": "Telefonu odadan çıkar: Derin odak gerektiren işlerde telefonunu sessize veya uçak moduna alıp görüş alanının tamamen dışına (yan odaya veya kapalı bir çantaya) bırak.\nAcil durum filtresi kur: Sadece çok kritik 1–2 kişinin aramasına izin veren Rahatsız Etme ayarını aç ki 'ya acil bir şey olursa?' endişesiyle geri dönme.\nNeden uygulama kilidi yok? Kilitli bir telefon bile masada titreyip ışık verdiği sürece dikkatini çeker; bu yüzden Moda Gir uygulamaları kilitlemek yerine Rahatsız Etme modu, fiziksel uzaklaştırma ve iOS Kestirme kilidiyle telefonu masadan tamamen ayırmayı hedefler."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
@@ -1023,7 +1023,7 @@
       "accentColor": "#9D174D",
       "summary": "İrade gücüne en zayıf olduğun anda güvenmek yerine, henüz zihnin berrakken gelecekteki dikkat dağıtıcı yolları şimdiden kilitle.",
       "minutes": 1,
-      "person": "Dan Ariely",
+      "person": "Gharad Bryan, Dean Karlan & Scott Nelson",
       "source": {
         "note": "Annual Review of Economics (2010) — Gharad Bryan, Dean Karlan & Scott Nelson (Commitment Devices / Ön Taahhüt Araçları Derlemesi)",
         "url": "https://doi.org/10.1146/annurev.economics.102308.124324"
@@ -1042,7 +1042,7 @@
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Ulysses Sözleşmesi (Ön Taahhüt): MIT'de Prof. Dan Ariely ve Klaus Wertenbroch'un yaptığı deneyde, kendi sınırlarını önceden kilitleyen kişilerin çok daha az ertelediği ve daha yüksek performans gösterdiği kanıtlandı.\nSeçenekleri daraltmak özgürleştirir: Çalışma saatini ve o saatte kapalı olacak dikkat dağıtıcıları önceden kilitlediğinde, çalışma anı geldiğinde pazarlık yapacak alan kalmaz."
+          "body": "Ulysses sözleşmesi (ön taahhüt): Bryan, Karlan ve Nelson'ın 2010 tarihli derlemesine göre insanlar, ileride kendilerini zorlayacak seçenekleri önceden kısıtlayan 'taahhüt araçlarını' gönüllü olarak kullanıyor. Tasarruf ve sağlık gibi alanlardaki saha deneylerinde bu araçlar istenen davranışı artırdı; derleme, herkes için işe yaramadıklarını da not ediyor.\nSeçenekleri daraltmak özgürleştirir: Çalışma saatini ve o saatte kapalı olacak dikkat dağıtıcıları önceden kilitlediğinde, çalışma anı geldiğinde pazarlık yapacak alan kalmaz."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -1068,17 +1068,17 @@
     {
       "id": "90-dakika-calis-20-dakika-dinlendir",
       "slug": "90-dakika-calis-20-dakika-dinlendir",
-      "title": "90 Dakika Çalış, 20 Dakika Zihnini Dinlendir (Ultradian Ritim)",
+      "title": "90 Dakika Çalış, Ardından Zihnini Dinlendir",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-22-ultradian.webp", "alt": "Geniş bir arazide tek başına bir bank" },
       "theme": "zihin",
       "accentColor": "#0284C7",
-      "summary": "Saatlerce aralıksız masada oturmak verimi artırmaz; beynin doğal 90 dakikalık biyolojik enerji dalgasına uyum sağlayarak tükenmeden odaklan.",
+      "summary": "Saatlerce aralıksız masada oturmak verimi artırmaz; uzun çalışma bloklarının arasına ekransız, gerçek molalar koyarak tükenmeden çalış.",
       "minutes": 1,
-      "person": "Nathaniel Kleitman",
+      "person": "Patricia Albulescu, Irina Macsinga & Andrei Rusu",
       "source": {
-        "note": "Uyku ve Biyolojik Ritim Araştırmaları — Nathaniel Kleitman (Ultradian Ritimler)",
-        "url": "https://doi.org/10.1093/sleep/5.4.311"
+        "note": "PLOS ONE (2022) — Albulescu ve ark.: kısa molaların dinçlik, yorgunluk ve performans üzerindeki etkisine dair meta-analiz ('Give me a break!' A systematic review and meta-analysis on the efficacy of micro-breaks)",
+        "url": "https://doi.org/10.1371/journal.pone.0272460"
       },
       "intents": [
         "mola vermek",
@@ -1090,11 +1090,11 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Masada 4 saat oturup neden 1 saatlik bile iş çıkaramıyorsun? Beynin kesintisiz saatlerce yüksek frekansta çalışacak şekilde tasarlanmamıştır.\nSahte mola tuzağı: Yorulduğunda masadan kalkmayıp telefonda veya haber sitelerinde gezinmek beyni dinlendirmez; zihinsel yorgunluğu katlar."
+          "body": "Masada 4 saat oturup neden 1 saatlik bile iş çıkaramıyorsun? Uzun süre ara vermeden çalıştıkça yorgunluk birikir ve dikkat düşer.\nSahte mola tuzağı: Yorulduğunda masadan kalkmayıp telefonda veya haber sitelerinde gezinmek zihnini gerçekten dinlendirmeyebilir."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Biyolojik enerji dalgası (Ultradian Ritim): Nathaniel Kleitman, insan beyninin uyanıkken de 90 dakikalık yüksek odak ve 20 dakikalık yenilenme döngüleriyle çalıştığını keşfetti.\nDalgayla savaşma, ona uyum sağla: 90 dakikalık odak zirvesinin sonunda ekrandan uzaklaşıp 20 dakika gerçek bir dinlenme verdiğinde zihnin yeniden ilk saatteki berraklığına döner."
+          "body": "Molanın etkisi: Albulescu ve arkadaşlarının 22 çalışma grubunu birleştiren 2022 tarihli meta-analizine göre, 10 dakikaya kadar süren kısa molalar bile kişilerin kendini daha dinç hissetmesini sağladı ve yorgunluğu azalttı; etkiler küçük ama anlamlıydı. Performans üzerindeki etki ise ancak mola uzadıkça belirginleşti; yorucu işlerden toparlanmak için 10 dakikadan uzun molalar gerekebilir.\n90 dakika bir kural değil, bir çerçeve: Uyku araştırmacısı Nathaniel Kleitman, uykudaki 90 dakikalık döngülerin gündüz de sürdüğünü öne sürmüştü; ancak gündüz için katı bir 90/20 ritmi araştırmalarla doğrulanmadı. 90 dakika, derin işe yetecek kadar uzun, yorulmadan bitecek kadar kısa, pratik bir blok süresidir."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -1132,12 +1132,12 @@
       "photo": { "src": "stratejiler/strateji-23-kagida-aktar.webp", "alt": "Ahşap masada açık bir not defteri" },
       "theme": "planlama",
       "accentColor": "#475569",
-      "summary": "Ekranda sadece okumak veya düşünmek yerine, karmakarışık konuyu tek bir beyaz kağıda el yazısıyla 3 kutu halinde çizmek beynin görsel-mekânsal işleme merkezlerini uyandırır.",
+      "summary": "Konuyu ekranda yalnızca okumak yerine kâğıda basit bir çizim veya 3 kutuluk bir şema olarak dökmek, hatırlamayı güçlendirir ve işi somutlaştırır.",
       "minutes": 1,
-      "person": "Pam A. Mueller & Daniel M. Oppenheimer",
+      "person": "Jeffrey D. Wammes, Melissa E. Meade & Myra A. Fernandes",
       "source": {
-        "note": "Psychological Science (2014) — Prof. Pam A. Mueller & Prof. Daniel M. Oppenheimer",
-        "url": "https://doi.org/10.1177/0956797614524581"
+        "note": "Quarterly Journal of Experimental Psychology (2016) — Wammes, Meade & Fernandes, Waterloo Üniversitesi: çizmenin hatırlamaya etkisi (The drawing effect). Ayrıca Morehead, Dunlosky & Rawson (2019, Educational Psychology Review): el yazısıyla not alma çalışmasının tekrarı.",
+        "url": "https://doi.org/10.1080/17470218.2015.1094494"
       },
       "intents": [
         "konu netleşmiyor",
@@ -1150,11 +1150,11 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Ekranda açık duran bir dokümana veya nota dakikalarca bakmana rağmen konu zihninde neden bir türlü netleşmiyor?\nKlavye ve ekran pasif bir tüketim alanıdır; elin hareket etmediğinde zihnin de yüzeysel tarama modunda kalır."
+          "body": "Ekranda açık duran bir dokümana veya nota dakikalarca bakmana rağmen konu zihninde neden bir türlü netleşmiyor?\nYalnızca okumak pasif bir iştir; bilgiyi kendi elinle yeniden düzenlemediğinde konu zihninde dağınık kalabilir."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Kalem klavyeden daha derin işler: Princeton Üniversitesi'nden Prof. Pam Mueller ve Daniel Oppenheimer'ın araştırmaları, el yazısı ve çizimin beyni bilgiyi filtrelemeye ve aktif olarak işlemeye zorladığını ortaya koyuyor.\nSoyut olanı somutlaştırmak: Kafandaki dağınık işi 3 kutucuk veya basit bir ok şeması olarak kağıda döktüğün an, beynin belirsizlik stresini bırakır ve doğrudan uygulamaya geçer."
+          "body": "Çizmek hatırlamayı güçlendirir: Waterloo Üniversitesi'nden Wammes, Meade ve Fernandes'in 2016 deneylerinde, kelimeleri çizen katılımcılar onları yazanlara göre belirgin biçimde daha fazlasını hatırladı. Çizim; anlamı, el hareketini ve görsel imgeyi bir araya getirir.\nKalem mi klavye mi? El yazısıyla not almanın klavyeden üstün olduğunu öne süren 2014 çalışması (Mueller ve Oppenheimer) 2019'daki tekrar çalışmasında aynı sonucu vermedi. Önemli olan araç değil, bilgiyi kendi şemana dönüştürmek. Kafandaki dağınık işi 3 kutu ve oklarla kâğıda döktüğünde adımlar görünür hale gelir."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -1185,12 +1185,12 @@
       "photo": { "src": "stratejiler/strateji-24-girdileri-kes.webp", "alt": "Sisli tepede tek başına yürüyen biri" },
       "theme": "zihin",
       "accentColor": "#0F766E",
-      "summary": "Sürekli mesaj, haber ve bildirim akışı kendi özgün düşüncelerinin genişlemesini engeller; dış girdileri kesip çevrimdışı kalarak üretim için zihinsel bir boşluk yarat.",
+      "summary": "Sürekli mesaj, haber ve bildirim akışı dikkatini böler ve stresini artırabilir; dış girdileri belirli saatlerde toplu kontrol ederek kendi düşüncelerine kesintisiz zaman aç.",
       "minutes": 1,
-      "person": "Derek Sivers",
+      "person": "Kostadin Kushlev & Elizabeth W. Dunn",
       "source": {
-        "note": "Derek Sivers — Offline 23 hours a day & Disconnect (sive.rs/off23, sive.rs/dc)",
-        "url": "https://sive.rs/off23"
+        "note": "Computers in Human Behavior (2015) — Kushlev & Dunn, British Columbia Üniversitesi: e-postaya daha seyrek bakmak stresi azaltıyor (Checking email less frequently reduces stress)",
+        "url": "https://doi.org/10.1016/j.chb.2014.11.005"
       },
       "intents": [
         "internetten kopmak",
@@ -1203,15 +1203,15 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Telefonun ve internetin gün boyu açıkken kendi özgün fikirlerini geliştirmekte neden zorlanıyorsun?\nSürekli dışarıdan gelen mesajlar, bildirimler ve içerikler zihnini doldurur; kendi düşüncelerinin derinleşmesi ve genişlemesi için hiçbir boşluk bırakmaz."
+          "body": "Telefonun ve internetin gün boyu açıkken kendi fikirlerini geliştirmekte neden zorlanıyorsun?\nDışarıdan sürekli gelen mesajlar, bildirimler ve içerikler zihnini doldurur; kendi düşüncelerinin derinleşmesine az yer bırakır."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Boşluk yaratma kuralı: Yazar ve girişimci Derek Sivers'ın yıllardır uyguladığı temel odak kuralı çok net: 'Girdileri kes ve üretimini büyütmek için bir boşluk yarat.' Medya ve bildirim sessizliği zihinde bir vakum oluşturur; senin kendi fikirlerin ve çözümlerin o boşluğu doldurmak için genişler.\nParçalı değil, toplu bağlantı: Gün içinde her aklına geleni anında aratmak veya mesajlara bakmak yerine bağlantıyı kesip derin üretime geçmek zihinsel berraklığı katlar."
+          "body": "Toplu kontrol, daha az stres: British Columbia Üniversitesi'nden Kushlev ve Dunn'ın 2015 deneyinde, bir hafta boyunca e-postalarına günde yalnızca üç kez bakan katılımcılar, istedikleri kadar bakanlara göre daha az günlük stres bildirdi.\nBoşluk yarat: Gün içinde aklına gelen her şeyi anında aratmak veya mesajlara bakmak yerine bağlantıyı belirli saatlerde kesmek, kendi düşüncene ayırabileceğin kesintisiz zaman yaratır."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Çevrimdışı bloklar belirle: Günde 23 saat olmasa bile, her gün 1–2 saat interneti ve bildirimleri tamamen kapatıp dış dünyayla bağlantıyı kes.\nMerak ettiklerini not et, hemen aratma: Çalışırken aklına gelen soruları o an internette aratmak yerine bir kenara yaz; yalnızca belirlediğin kısa çevrimiçi pencerede toplu olarak bak."
+          "body": "Çevrimdışı bloklar belirle: Her gün 1–2 saat interneti ve bildirimleri tamamen kapatıp dış dünyayla bağlantıyı kes.\nMerak ettiklerini not et, hemen aratma: Çalışırken aklına gelen soruları o an internette aratmak yerine bir kenara yaz; yalnızca belirlediğin kısa çevrimiçi pencerede toplu olarak bak."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
@@ -1228,17 +1228,17 @@
     {
       "id": "iyi-giderken-durma-teknigi",
       "slug": "iyi-giderken-durma-teknigi",
-      "title": "İyi Giderken Durma Tekniği (İki Dakika Kuralı)",
+      "title": "İyi Giderken Dur, Dönüş Notu Bırak",
       "category": "disiplin",
       "photo": { "src": "stratejiler/strateji-25-iyi-giderken-dur.webp", "alt": "Masada not alan eller ve bir fincan kahve" },
       "theme": "baslama",
       "accentColor": "#F97316",
-      "summary": "İşin zahmetli ve sıkıcı hale gelmesini beklemeden, tam keyifli giderken durarak zihninde ertesi gün için başlama isteği bırak.",
+      "summary": "İşi tükenene kadar sürdürmek yerine sıradaki adım belliyken dur ve nerede kaldığını not et; ertesi gün başlamak kolaylaşır.",
       "minutes": 1,
-      "person": "Ernest Hemingway",
+      "person": "J. Gregory Trafton, Erik M. Altmann, Derek P. Brock & Farilee E. Mintz",
       "source": {
-        "note": "Atomik Alışkanlıklar (James Clear, s. 180) — Ernest Hemingway & Greg McKeown",
-        "url": "https://www.theparisreview.org/interviews/4825/the-art-of-fiction-no-21-ernest-hemingway"
+        "note": "International Journal of Human-Computer Studies (2003) — Trafton, Altmann, Brock & Mintz: bölünmeden önce hazırlık yapmak işe dönüşü hızlandırıyor (Preparing to resume an interrupted task)",
+        "url": "https://doi.org/10.1016/S1071-5819(03)00023-5"
       },
       "intents": [
         "başlamakta zorlanmak",
@@ -1250,11 +1250,11 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Neden ertesi gün masaya oturmak zor geliyor? Bir işi tükenene kadar sürdürdüğünde, zihnin o görevi zahmetli bir yük olarak kodlar.\nMükemmeliyetçilik tuzağı: Her seferinde büyük hedeflere ulaşmaya çalışmak yerine, her gün çok küçük de olsa oy kullanmak asıl farkı yaratır."
+          "body": "Neden ertesi gün masaya oturmak zor geliyor? Bir işi tükenene kadar sürdürdüğünde hem yorgun bitirirsin hem de ertesi gün nereden başlayacağını yeniden bulmak zorunda kalırsın.\nKüçük ama düzenli: Her seferinde büyük hedeflere ulaşmaya çalışmak yerine kısa ama düzenli oturumlar, başlamayı kolaylaştırabilir."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "İyi giderken dur: Ernest Hemingway'in de benimsediği gibi, çalışmaya iş zahmetli gelmeye başlamadan önce son ver.\nUmduğundan azını yap: Liderlik danışmanı Greg McKeown'ın yaptığı gibi, günlük pratiğini içinde enerjin varken bitir."
+          "body": "Bırakmadan önce hazırlan: Trafton ve arkadaşlarının 2003 deneyinde, işe ara vermeden önce birkaç saniye nerede kaldıklarını ve ne yapacaklarını gözden geçirme fırsatı bulan katılımcılar, işe döndüklerinde daha hızlı toparlandı.\nSıradaki adımı bilerek bırak: Bir sonraki adım netken durup onu not ettiğinde, ertesi gün masaya oturduğunda nereden başlayacağını düşünmen gerekmez."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -1278,16 +1278,16 @@
     {
       "id": "gozunu-uzaga-cevirerek-zihinsel-yorgunlugu-sifirla",
       "slug": "gozunu-uzaga-cevirerek-zihinsel-yorgunlugu-sifirla",
-      "title": "Gözünü Uzağa Çevirerek Zihinsel Yorgunluğu Sıfırla",
+      "title": "Gözünü Uzağa Çevirerek Ekran Yorgunluğunu Azalt",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-26-uzaga-bak.webp", "alt": "Dağlara ve göle uzanan ahşap iskele" },
       "theme": "dikkat",
       "accentColor": "#0284C7",
-      "summary": "Yakındaki bir ekrana kesintisiz odaklanmak göz kaslarını ve sinir sistemini kilitler; başını kaldırıp en az 6 metre uzağa 20 saniye bakmak odak yorgunluğunu anında gevşetir.",
+      "summary": "Yakındaki bir ekrana uzun süre bakmak gözlerini yorar; her 20 dakikada bir 20 saniye uzağa bakmak, düzenli yapıldığında göz yorgunluğu belirtilerini azaltabilir.",
       "minutes": 1,
-      "person": "Dr. Jeffrey Anshel",
+      "person": "Cristian Talens-Estarelles, Alejandro Cerviño & James S. Wolffsohn",
       "source": {
-        "note": "Optometry and Vision Science & Amerikan Oftalmoloji Akademisi — Dr. Jeffrey Anshel (20-20-20 Kuralı)",
+        "note": "Contact Lens and Anterior Eye (2023) — Talens-Estarelles ve ark.: 20-20-20 kuralının dijital göz yorgunluğu, kuru göz ve çift göz uyumu üzerindeki etkisi (The effects of breaks on digital eye strain, dry eye and binocular vision: Testing the 20-20-20 rule)",
         "url": "https://doi.org/10.1016/j.clae.2022.101744"
       },
       "intents": [
@@ -1301,11 +1301,11 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Bilgisayar ekranına 40–50 dakika aralıksız baktıktan sonra neden gözlerin yanıyor, başın ağırlaşıyor ve okuduğun cümleyi anlamak zorlaşıyor?\nYakın mesafeye kilitlenen göz kasları sürekli kasılı kalır ve beyne 'hâlâ yüksek alarm durumundayız' sinyali göndererek zihinsel yorgunluğu hızlandırır."
+          "body": "Bilgisayar ekranına 40–50 dakika aralıksız baktıktan sonra neden gözlerin yanıyor, başın ağırlaşıyor ve okuduğun cümleyi anlamak zorlaşıyor?\nYakına bakarken gözün odaklama kasları sürekli çalışır ve daha seyrek göz kırparsın; bu da yorgunluk ve kuruluk hissine yol açar."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Yakın odak sinir sistemini gerer: Göz ergonomisi ve görsel sinirbilim araştırmaları, bakışı yakın bir ekrandan kaldırıp en az 6 metre uzağa (pencereden dışarıya veya odanın en uzak köşesine) çevirmenin hem göz kaslarını hem de beyindeki stres tepkisini gevşettiğini kanıtlıyor.\nMikro görsel mola: Telefona bakarak verilen mola gözü yakın odakta tuttuğu için beyni dinlendirmez; gerçek dinlenme yalnızca uzağa bakmakla başlar."
+          "body": "20-20-20 kuralı ne kadar işe yarıyor? Talens-Estarelles ve arkadaşlarının 2023 çalışmasında, bilgisayar kullanıcılarına iki hafta boyunca her 20 dakikada bir 20 saniye uzağa bakmaları hatırlatıldı; dijital göz yorgunluğu ve kuru göz belirtileri azaldı. Ancak hatırlatmalar kesildikten bir hafta sonra bu kazanç kayboldu, gözyaşı ve çift göz uyumu ölçümlerinde ise değişim görülmedi.\nKuralı alışkanlık haline getir: Etki düzenli uygulamaya bağlıdır. Molayı yakındaki telefon ekranına bakarak geçirmek ise gözünü yine yakın odakta tutar."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -1336,11 +1336,11 @@
       "photo": { "src": "stratejiler/strateji-27-takvim.webp", "alt": "Siyah beyaz bir saat kadranı" },
       "theme": "planlama",
       "accentColor": "#0D9488",
-      "summary": "Ucu açık yapılacaklar listeleri zihni sürekli 'sıradaki ne?' kararsızlığına iter; kritik işine takvimde net başlangıç ve bitiş saati ayırarak karar yükünü sıfırla.",
+      "summary": "Ucu açık yapılacaklar listeleri zihni sürekli 'sıradaki ne?' kararsızlığına iter; kritik işine takvimde net başlangıç ve bitiş saati ayırarak karar yükünü azalt.",
       "minutes": 1,
-      "person": "Daniel Kahneman & Cal Newport",
+      "person": "Roger Buehler, Dale Griffin & Michael Ross",
       "source": {
-        "note": "Üretkenlik Psikolojisi & Karar Bilimi — Prof. Daniel Kahneman (Planlama Yanılgısı) & Cal Newport (Timeboxing)",
+        "note": "Journal of Personality and Social Psychology (1994) — Buehler, Griffin & Ross: planlama yanılgısı (Exploring the 'planning fallacy': Why people underestimate their task completion times)",
         "url": "https://doi.org/10.1037/0022-3514.67.3.366"
       },
       "intents": [
@@ -1354,11 +1354,11 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Yapılacaklar listende 12 madde yazılı olmasına rağmen gün sonunda neden en önemli işine hiç dokunmamış oluyorsun?\nKlasik listeler sana 'ne yapacağını' söyler ama 'ne zaman ve ne kadar süre yapacağını' söylemez; beyin de kolay ve hızlı maddeleri seçip zor olanı sürekli erteler."
+          "body": "Yapılacaklar listende 12 madde yazılı olmasına rağmen gün sonunda neden en önemli işine hiç dokunmamış oluyorsun?\nKlasik listeler sana 'ne yapacağını' söyler ama 'ne zaman ve ne kadar süre yapacağını' söylemez; sonunda çoğu zaman kolay ve hızlı maddeler seçilir, zor olan ertelenir."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Listeden takvime geçiş: Nobel ödüllü psikolog Daniel Kahneman'ın zaman algısı araştırmaları ve derin çalışma pratikleri, bir işin yalnızca takvimde yeri ve bitiş saati belli olduğunda gerçek bir taahhüde dönüştüğünü gösteriyor.\nZamanı koruma kalkanı: Takvimde kapalı bir blok oluşturduğunda o saat aralığı başka taleplere ve dağınıklığa kapanır."
+          "body": "Planlama yanılgısı: Buehler, Griffin ve Ross'un 1994 çalışmalarında öğrenciler bitirme tezlerini ne zaman tamamlayacaklarını tahmin etti; çoğu kendi tahmininden çok daha geç bitirdi. İnsanlar bir işin ne kadar süreceğini sistematik olarak olduğundan kısa tahmin eder.\nTakvim gerçeği gösterir: Bir işe takvimde başlangıç ve bitiş saati ayırdığında, günde gerçekte kaç saatin olduğunu ve neyin sığıp neyin sığmadığını görürsün. O saat aralığı da başka taleplere kapanır."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
@@ -1388,11 +1388,11 @@
       "photo": { "src": "stratejiler/strateji-28-bekle.webp", "alt": "Sakin denizde uzaktaki küçük bir ada" },
       "theme": "dikkat",
       "accentColor": "#E11D48",
-      "summary": "Çalışırken aklına gelen 'şuna bir bakayım' dürtüsüne anında teslim olmak yerine yalnızca 5 dakika erteleme kuralı koymak, beynin dopamin dalgasının kendiliğinden sönmesini sağlar.",
+      "summary": "Çalışırken gelen 'şuna bir bakayım' dürtüsüne hemen uymak yerine onu fark et ve 5 dakika ertele; dürtüyü bastırmadan izlemek, ona göre davranma ihtimalini azaltabilir.",
       "minutes": 1,
-      "person": "Walter Mischel & Judson Brewer",
+      "person": "Sarah Bowen & G. Alan Marlatt",
       "source": {
-        "note": "Nörobilim & Özdenetim Araştırmaları — Prof. Walter Mischel & Dr. Judson Brewer (Dürtü Sörfü)",
+        "note": "Psychology of Addictive Behaviors (2009) — Bowen & Marlatt: dürtü sörfü, kısa bir farkındalık müdahalesi (Surfing the urge: Brief mindfulness-based intervention for college student smokers)",
         "url": "https://doi.org/10.1037/a0017127"
       },
       "intents": [
@@ -1406,15 +1406,15 @@
       "steps": {
         "discover": {
           "title": "Yöntemin özü",
-          "body": "Tam işin ortasındayken aklına gelen alakasız bir soruyu aratmak veya telefona bakmak için elin neden saniyeler içinde hareket ediyor?\nBeynin sıkılma veya zorlanma anında hızlı bir dopamin ödülü arar; o anki dürtü sana 'şimdi bakmazsan olmaz' gibi acil hissettirir ama aslında geçici bir dalgadır."
+          "body": "Tam işin ortasındayken aklına gelen alakasız bir soruyu aratmak veya telefona bakmak için elin neden saniyeler içinde hareket ediyor?\nSıkılma ya da zorlanma anında hızlı bir ödül aramak doğaldır; o anki dürtü 'şimdi bakmazsan olmaz' gibi acil hissettirir ama çoğu zaman geçicidir."
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Dürtü dalgası kendiliğinden söner: Sinirbilimci Dr. Judson Brewer ve psikolog Walter Mischel'in araştırmaları, dikkat dağıtıcı bir dürtüye 'hayır' diye savaşmak yerine '5 dakika sonra bakacağım' diyerek zaman tanımanın dürtünün şiddetini hızla düşürdüğünü gösteriyor.\nYasaklamak yerine ertelemek: Beynine 'asla bakamazsın' dediğinde direnç artar; '5 dakika daha çalış, sonra bak' dediğinde odak kesintisiz devam eder."
+          "body": "Dürtüyü izle, peşinden gitme: Bowen ve Marlatt'ın 2009 deneyinde sigara içen üniversite öğrencilerine kısa bir 'dürtü sörfü' eğitimi verildi: İçme isteğini bastırmadan fark etmek ve bir dalga gibi yükselip alçalmasını izlemek. Bu öğrencilerin istekleri azalmadı, ama sonraki günlerde daha az sigara içtiler.\nYasaklamak yerine ertelemek: Amaç dürtüyü yok etmek değil, ona hemen uymamaktır. 'Şimdi değil, 5 dakika sonra' demek ve isteği bir kâğıda not etmek, dürtü ile tepkin arasında küçük bir boşluk açar."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Yanına küçük bir 'Sonra Bak' kağıdı koy: Çalışırken aklına gelen her merakı veya mesajı o an açmak yerine kağıda tek kelimeyle yaz ve 5 dakika daha işine devam et.\n5 dakika kuralını işlet: 5 dakika geçtiğinde o şeye bakma isteğinin büyük oranda kaybolduğunu göreceksin."
+          "body": "Yanına küçük bir 'Sonra Bak' kâğıdı koy: Çalışırken aklına gelen her merakı veya mesajı o an açmak yerine kâğıda tek kelimeyle yaz ve 5 dakika daha işine devam et.\n5 dakika kuralını işlet: 5 dakika geçtiğinde, o şeye bakma isteğinin çoğu zaman azaldığını ya da önemini yitirdiğini fark edebilirsin."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
@@ -1441,12 +1441,12 @@
       "photo": { "src": "stratejiler/strateji-29-sessiz-sabah.webp", "alt": "Şafak öncesi pencerenin önünde yanan bir masa lambası ve ters duran telefon" },
       "theme": "baslama",
       "accentColor": "#1D4ED8",
-      "summary": "Kimse senden bir şey istemeden önceki ilk saati kendine ayır. Qi Lu'nun sabah 04:00 rutininden, uykundan kısmadan uygulayabileceğin kesintisiz bir sabah bloğu.",
+      "summary": "Kimse senden bir şey istemeden önceki ilk saati kendine ayır; uykundan kısmadan, bölünmeden çalışabileceğin bir sabah bloğu kur.",
       "minutes": 2,
-      "person": "Qi Lu",
+      "person": "Gloria Mark, Daniela Gudith & Ulrich Klocke",
       "source": {
-        "note": "Qi Lu — Bilgisayar bilimci; Yahoo ve Microsoft'ta üst düzey yönetici, Baidu'nun eski COO'su. Sabah rutini: The New York Times profili (2009), Search Engine Land aktarımıyla.",
-        "url": "https://searchengineland.com/microsofts-lu-a-formidable-search-foe-for-google-24812"
+        "note": "CHI Konferansı (2008) — Mark, Gudith & Klocke: bölünen işin stres ve zaman baskısı bedeli (The cost of interrupted work: More speed and stress). Uyku süresi: Watson ve ark. (2015, SLEEP), Amerikan Uyku Tıbbı Akademisi ve Uyku Araştırmaları Derneği ortak bildirgesi.",
+        "url": "https://doi.org/10.1145/1357054.1357072"
       },
       "intents": [
         "sabah erken başlamak",
@@ -1462,11 +1462,11 @@
         },
         "understand": {
           "title": "Neden işe yarar?",
-          "body": "Dünya uyanmadan başlamak: Bing'in çıkışını yöneten bilgisayar bilimci Qi Lu, Microsoft yıllarında hafta içi çoğu sabah 04:00 civarında kalkar, e-postalarını bitirir ve koşu bandında yaklaşık 6 kilometre koşardı. Gün başladığında gelen kutusu çoktan temizlenmiş olurdu.\nAz uyku değil, korunan saat: Lu'nun gecede 3–4 saat uyuduğu anlatılır, ama bu çoğu insan için sağlıklı değildir; yetişkinlerin büyük kısmı 7 saat ve üzeri uykuya ihtiyaç duyar. Taşınabilir olan kısım uykudan kısmak değil, başkaları başlamadan önceki sessiz dilimi kendine ayırmaktır."
+          "body": "Bölünmenin bedeli: Mark, Gudith ve Klocke'nin 2008 deneyinde, e-posta ve telefonla sık sık bölünen katılımcılar işlerini daha hızlı bitirdi, ama bunun bedelini daha fazla stres, hayal kırıklığı ve zaman baskısıyla ödedi. Kimsenin seni bölmediği bir saat, bu yükü taşımadan çalışabileceğin dilimdir.\nAz uyku değil, korunan saat: Erken kalkmak için uykudan kısmak bu kazancı siler. Amerikan Uyku Tıbbı Akademisi ve Uyku Araştırmaları Derneği'nin 2015 ortak bildirgesine göre yetişkinlerin düzenli olarak gecede 7 saat ya da daha fazla uyuması gerekir."
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Sessiz sabah bloğunu aç: Uyku süreni kısaltmadan, çevrendekiler güne başlamadan önceki 60 dakikayı kendine ayır. Erken kalkman gerekiyorsa yatış saatini de aynı kadar öne çek.\nEn ağır taşı ilk saatte kaldır: Lu bu saati gelen kutusuna ayırırdı; senin için en değerli kullanım, günün en derin odak isteyen tek görevi olabilir. Mesajlara blok bittikten sonra bak."
+          "body": "Sessiz sabah bloğunu aç: Uyku süreni kısaltmadan, çevrendekiler güne başlamadan önceki 60 dakikayı kendine ayır. Erken kalkman gerekiyorsa yatış saatini de aynı kadar öne çek.\nEn ağır taşı ilk saatte kaldır: Bu saati gelen kutusuna değil, günün en derin odak isteyen tek görevine ayır. Mesajlara blok bittikten sonra bak."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",

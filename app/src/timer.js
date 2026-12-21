@@ -7,7 +7,7 @@ import { cancelFocusEnd, scheduleFocusEnd } from "./device.js";
 import { silenceOff, silenceOn } from "./silence.js";
 
 function remind(session) {
-  if (session.stopwatch) return; // a stopwatch has no end to announce
+  if (session.stopwatch || session.open) return; // a stopwatch or an emergency session has no end to announce
   const title = sessionOrigin(session)?.title;
   const text = t("Your {n}-minute tape is done. You crossed the threshold.", { n: session.minutes });
   scheduleFocusEnd(session.endAt, title ? `${title} · ${text}` : text);
@@ -15,12 +15,13 @@ function remind(session) {
 
 export const currentSession = () => getState().session;
 
-/** An emergency session ("Acil Durum") counts up, has no length and is never paused. */
+/** An emergency session ("Acil Durum") counts up and has no length; like a stopwatch, it can be paused. */
 export const isOpen = (session = currentSession()) => Boolean(session?.open);
 
 /**
  * A stopwatch session counts up from 0 until the user says "done"; it can be paused. Its clock runs
  * from `runFrom` (moved forward by every pause) and stands at `pausedElapsed` while paused.
+ * An emergency session counts the same way; one started before it could pause has no `runFrom` and counts from `startedAt`.
  */
 export const isStopwatch = (session = currentSession()) => Boolean(session?.stopwatch);
 
@@ -29,7 +30,7 @@ const OPEN_MAX_MS = 8 * 60 * 60_000;
 
 export function elapsedMs(session = currentSession(), now = Date.now()) {
   if (!session) return 0;
-  const ms = session.stopwatch ? session.pausedElapsed ?? now - session.runFrom : now - session.startedAt;
+  const ms = countsUp(session) ? session.pausedElapsed ?? now - (session.runFrom ?? session.startedAt) : now - session.startedAt;
   return Math.min(OPEN_MAX_MS, Math.max(0, ms));
 }
 
@@ -39,6 +40,9 @@ export function remainingMs(session = currentSession(), now = Date.now()) {
   if (session.open || session.stopwatch) return OPEN_MAX_MS - elapsedMs(session, now);
   return session.pausedRemaining ?? Math.max(0, session.endAt - now);
 }
+
+/** Counts up until the user ends it: a stopwatch or an emergency session. */
+const countsUp = session => Boolean(session.stopwatch || session.open);
 
 export const isPaused = (session = currentSession()) => session?.pausedRemaining != null || session?.pausedElapsed != null;
 
@@ -65,7 +69,7 @@ export function startEmergency() {
   update(s => {
     s.session = {
       open: true, strategyId: null, articleSlug: null, minutes: 0, silence: true, keepAwake: true,
-      startedAt: now, endAt: null, pausedRemaining: null, activeSince: now,
+      startedAt: now, endAt: null, pausedRemaining: null, activeSince: now, runFrom: now, pausedElapsed: null,
       silenceState: null, silenceSeen: false,
     };
   });
@@ -76,7 +80,7 @@ export function startEmergency() {
 export function pauseSession() {
   update(s => {
     if (!s.session || isPaused(s.session)) return;
-    if (s.session.stopwatch) s.session.pausedElapsed = elapsedMs(s.session);
+    if (countsUp(s.session)) s.session.pausedElapsed = elapsedMs(s.session);
     else s.session.pausedRemaining = remainingMs(s.session);
   });
   cancelFocusEnd();
@@ -86,7 +90,7 @@ export function pauseSession() {
 export function resumeSession() {
   update(s => {
     if (!isPaused(s.session)) return;
-    if (s.session.stopwatch) {
+    if (countsUp(s.session)) {
       s.session.runFrom = Date.now() - s.session.pausedElapsed;
       s.session.pausedElapsed = null;
     } else {
@@ -123,7 +127,7 @@ export function finishSession(completed) {
     place: session.place ?? null,
     startedAt: session.startedAt,
     // A session that ran out while the app was closed ended back then, not now.
-    endedAt: Math.min(Date.now(), session.stopwatch ? Date.now() : session.open ? session.startedAt + focusedMs : completed ? session.endAt ?? Date.now() : Date.now()),
+    endedAt: Math.min(Date.now(), session.stopwatch ? Date.now() : session.open ? (session.runFrom ?? session.startedAt) + focusedMs : completed ? session.endAt ?? Date.now() : Date.now()),
   };
   update(s => {
     s.history.unshift(entry);
