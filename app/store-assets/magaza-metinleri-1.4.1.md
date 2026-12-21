@@ -13,10 +13,10 @@ Konum: önce **eğitim** (odaklanmayı okuyarak öğrenmek), sonra **üretkenlik
 2. **Secondary Category:** Productivity
 3. Name ve Subtitle aşağıda; üçü de App Information sayfasında, her dil için ayrı.
 
-Görseller: her dilde `iphone-6.3` ve `ipad-13` klasörlerindeki 8 görseli **sırayla** yükle; eskilerin hepsini sil.
+Görseller: 3. görsel (yol) ve tanıtım afişi yenilendi. Her dilde `iphone-6.3` ve `ipad-13` klasörlerindeki 8 görseli **sırayla** yükle; eskilerin hepsini sil.
 `apple-watch-46mm` klasörlerini yükleme. `launch-banner-16x9.png` mağazaya yüklenmez; tanıtım ve sosyal medya için.
 
-Sıra: 1 ana ekran · 2 stratejiler · 3 Sınırlarımı zorluyorum · 4 adımlar · 5 özgün içerikler · 6 kartlar · 7 Acil Durum · 8 ateş başında
+Sıra: 1 ana ekran · 2 stratejiler · 3 Sınırlarımı zorluyorum (yol) · 4 adımlar · 5 özgün içerikler · 6 kartlar · 7 Acil Durum · 8 ateş başında
 
 ---
 
@@ -39,7 +39,7 @@ ders,çalışma,pomodoro,erteleme,konsantrasyon,dikkat,sınav,yks,kpss,verimlili
 
 ### Promotional Text
 ```
-Yeni: Sınırlarımı zorluyorum. 21 gün boyunca her gün biraz daha uzun odaklan; kurucunun notları ve günün sorusu yanında. Ücretsiz, reklamsız, hesap açmadan.
+Yeni: Sınırlarımı zorluyorum. Kaç gün süreceğini sen seç, her gün hedefini yaz, yaptıkça yolda bir durak ilerle. Ücretsiz, reklamsız, hesap açmadan.
 ```
 
 ### Description
@@ -56,7 +56,7 @@ Moda Gir bir odaklanma rehberi. Araştırmalara ve gerçek deneyimlere dayanan o
 NELER VAR
 
 • Strateji kütüphanesi: Ertelemeyi bırakmak, ders çalışmak, karar vermek, üretmek ve zamanını yönetmek için. Her stratejinin kaynağı yanında; yenileri düzenli olarak ekleniyor.
-• Sınırlarımı zorluyorum: 21 günlük seri. Kolay ya da zor planı seç veya kendi sınırını belirle; her gün biraz daha uzun odaklan. Kurucunun notları ve günün sorusu yanında.
+• Sınırlarımı zorluyorum: geceden gün doğumuna uzanan bir yol, her gün bir durak. 3 ile 365 gün arasında kendi sınırını seç, her gün hedefini yaz, yapınca "Yaptım" de ve bir durak ilerle. İstersen sayaçla yap. Ya da kurucunun 21 günlük kolay veya zor planını seç. Yaptığın günler takvimde kalır.
 • Özgün içerikler: Yazarların, akademisyenlerin ve farklı alanlardan isimlerin çalışma alışkanlıkları, kısa okumalarla.
 • Çalışma kartları: Aklındakileri dışarı çıkar, ilk adımı seç.
 • Kaset sayacı: Okuduğunu hemen dene. Acil Durum ile tek dokunuşta, süre seçmeden başla.
@@ -73,8 +73,9 @@ Oku, anla, dene: kendi moduna gir.
 
 ### What's New
 ```
-• Yeni: Sınırlarımı zorluyorum. 21 gün boyunca her gün biraz daha uzun odaklan. Kolay ya da zor planı seç veya kendi sınırını belirle.
-• Haftanın başında kurucunun notu, öteki günlerde günün sorusu.
+• Yeni: Sınırlarımı zorluyorum. Geceden gün doğumuna uzanan bir yol, her gün bir durak.
+• Kaç gün süreceğini sen seç (3 ile 365 gün arası), her gün hedefini yaz, yapınca "Yaptım" de.
+• Yaptığın günler takvimde. İstersen kurucunun 21 günlük kolay ya da zor planını seç.
 • Yeni strateji: Dünya Uyanmadan Önce Başla (Sessiz Sabah Bloğu).
 • Küçük iyileştirmeler ve düzeltmeler.
 ```
@@ -100,7 +101,7 @@ study,procrastination,pomodoro,concentration,attention,habits,exam,productivity,
 
 ### Promotional Text
 ```
-New: Pushing my limits. Focus a little longer each day for 21 days, with the founder's notes and a daily question. Free, no ads, no account.
+New: Pushing my limits. Choose how many days, write a goal each day, and move one stop along the road each time you do it. Free, no ads, no account.
 ```
 
 ### Description
@@ -117,7 +118,7 @@ Taped In is a guide to focus. It turns methods based on research and real experi
 WHAT'S INSIDE
 
 • A strategy library: for procrastination, studying, decisions, creative work and managing your time. Every strategy shows its source, and new ones are added regularly.
-• Pushing my limits: a 21-day series. Pick the easy or hard plan, or set your own limit, and focus a little longer each day. With the founder's notes and a daily question.
+• Pushing my limits: a road from night to sunrise, one stop a day. Set your own limit from 3 to 365 days, write your goal each day, tap "I did it" and move one stop. Use a timer if you like. Or pick the founder's 21-day easy or hard plan. The days you did stay in your calendar.
 • Originals: how writers, academics and makers really work, in short reads.
 • Worksheet cards: get your thoughts out of your head and pick the first step.
 • Cassette timer: try what you just read. With Emergency, start in one tap, no time to choose.
@@ -134,8 +135,9 @@ Read it, try it, and get taped in.
 
 ### What's New
 ```
-• New: Pushing my limits. Focus a little longer each day for 21 days. Pick the easy or hard plan, or set your own limit.
-• A note from the founder at the start of each week, and a question on the other days.
+• New: Pushing my limits. A road from night to sunrise, one stop a day.
+• Choose how many days (3 to 365), write your goal each day, and tap "I did it" when it's done.
+• See the days you did in a calendar. Or pick the founder's 21-day easy or hard plan.
 • New strategy: Start Before the World Wakes (The Quiet Morning Block).
 • Small improvements and fixes.
 ```
@@ -161,7 +163,7 @@ estudiar,procrastinar,pomodoro,concentración,atención,hábitos,examen,producti
 
 ### Promotional Text
 ```
-Nuevo: Forzando mis límites. Concéntrate un poco más cada día durante 21 días, con notas personales y una pregunta diaria. Gratis, sin anuncios y sin cuenta.
+Nuevo: Forzando mis límites. Elige cuántos días, escribe tu meta cada día y avanza una parada del camino cada vez que la cumplas. Gratis, sin anuncios y sin cuenta.
 ```
 
 ### Description
@@ -178,7 +180,7 @@ Taped In es una guía de concentración. Convierte métodos basados en investiga
 QUÉ ENCONTRARÁS
 
 • Una biblioteca de estrategias: para dejar de postergar, estudiar, decidir, crear y organizar tu tiempo. Cada estrategia muestra su fuente y añadimos nuevas con regularidad.
-• Forzando mis límites: una serie de 21 días. Elige el plan fácil o difícil, o marca tu propio límite, y concéntrate un poco más cada día. Con notas personales y una pregunta diaria.
+• Forzando mis límites: un camino de la noche al amanecer, una parada al día. Marca tu propio límite de 3 a 365 días, escribe tu meta cada día, toca "Lo hice" y avanza una parada. Usa el temporizador si quieres. O elige el plan guiado de 21 días, fácil o difícil. Los días que hiciste quedan en tu calendario.
 • Originales: hábitos de trabajo de escritores, académicos y creadores, contados en lecturas cortas.
 • Tarjetas de trabajo: saca tus ideas de la cabeza y elige el primer paso.
 • Temporizador de casete: prueba enseguida lo que leíste. Con Emergencia, empieza con un solo toque, sin elegir tiempo.
@@ -195,8 +197,9 @@ Lee, entiende, prueba: entra en modo.
 
 ### What's New
 ```
-• Nuevo: Forzando mis límites. Concéntrate un poco más cada día durante 21 días. Elige el plan fácil o difícil, o marca tu propio límite.
-• Una nota personal al inicio de cada semana y una pregunta los demás días.
+• Nuevo: Forzando mis límites. Un camino de la noche al amanecer, una parada al día.
+• Elige cuántos días (de 3 a 365), escribe tu meta cada día y toca "Lo hice" cuando la cumplas.
+• Mira en un calendario los días que hiciste. O elige el plan guiado de 21 días, fácil o difícil.
 • Nueva estrategia: Empieza antes de que el mundo despierte (el bloque de la mañana tranquila).
 • Pequeñas mejoras y correcciones.
 ```
@@ -207,7 +210,7 @@ Lee, entiende, prueba: entra en modo.
 ```
 No account or login is needed; all features are free.
 
-New in 1.4.1: "Pushing my limits", a 21-day series. Home screen > "Pushing my limits" card. The user picks a plan, reads a short note, and starts a focus session of the planned length; after the session they rate how it felt and can answer a short question. Progress and answers are stored only on the device.
+New in 1.4.1: "Pushing my limits". Home screen > "Pushing my limits" card > Start. The user picks "My own limit" (3 to 365 days) or the founder's 21-day plan. The series is shown as a road with one stop per day. Tap today's stop to write the day's goal; tap it again later and choose "I did it" or "Not yet". "I did it" moves the traveller one stop. A timer is optional ("Use a timer"). The calendar icon shows the days done. The series sends one local reminder a day, at the time the user picks, only while the day is open. Progress, goals and answers are stored only on the device.
 
 The "Write to the founder" button on the finish screen opens a pre-addressed email to our support address (iletisim@modagir.app).
 
