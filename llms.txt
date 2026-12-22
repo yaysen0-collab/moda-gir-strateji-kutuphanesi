@@ -3,7 +3,7 @@
 > Moda Gir, odaklanma üzerine hakemli araştırmaları dört adımda (Keşfet • Anla • Kendine Uyarla • Dene) kısa okumalara ve günlük hayatta denenebilir adımlara dönüştüren bir odaklanma bilimi uygulamasıdır: modagir.app'te Türkçe bir strateji kütüphanesi ve özgün konuk hikâyeleri, iOS'ta aynı içerikle çalışan bir uygulama.
 
 - Dil: Türkçe (İngilizce tanıtım: https://modagir.app/en)
-- 29 strateji, 9 özgün konuk hikâyesi. Her strateji hakemli bir araştırmaya dayanır ve kaynağını (DOI) gösterir.
+- 30 strateji, 10 özgün konuk hikâyesi. Her strateji hakemli bir araştırmaya dayanır ve kaynağını (DOI) gösterir.
 - Her stratejinin dört adımı: Keşfet (yöntemin özü), Anla (neden işe yarar), Kendine Uyarla (kendi hayatına taşı), Dene (bugün atılacak somut adım).
 - iOS uygulaması (iPhone ve iPad, ücretsiz; İngilizce adı Taped In): https://apps.apple.com/app/id6837970093
 - İletişim: iletisim@modagir.app
@@ -11,7 +11,7 @@
 ## Ana sayfalar
 
 - [Ana sayfa](https://modagir.app/): Moda Gir'in tanıtımı, öne çıkan stratejiler ve konuk hikâyeleri
-- [Stratejiler](https://modagir.app/stratejiler): 29 stratejinin tamamı, kategori ve arama ile
+- [Stratejiler](https://modagir.app/stratejiler): 30 stratejinin tamamı, kategori ve arama ile
 - [Özgün içerikler](https://modagir.app/icerikler): başarılı isimlerle yapılmış özgün odaklanma röportajları
 - [Kategoriler](https://modagir.app/kategoriler): stratejilerin konulara göre dağılımı
 - [Odak Sayacı](https://modagir.app/odak): süre seçmeden başlayan, ileri sayan ücretsiz tam ekran web sayacı
@@ -54,6 +54,7 @@
 - [Görevi Değil, Zamanını Takvime Mühürle](https://modagir.app/stratejiler/gorevi-degil-zamanini-takvime-muhurle-zaman-bloklama): Ucu açık yapılacaklar listeleri zihni sürekli 'sıradaki ne?' kararsızlığına iter; kritik işine takvimde net başlangıç ve bitiş saati ayırarak karar yükünü azalt. (Zaman Yönetimi · Roger Buehler, Dale Griffin & Michael Ross)
 - [Yeni Bir Uyaran Geldiğinde 5 Dakika Bekle](https://modagir.app/stratejiler/yeni-bir-uyaran-geldiginde-bes-dakika-bekle): Çalışırken gelen 'şuna bir bakayım' dürtüsüne hemen uymak yerine onu fark et ve 5 dakika ertele; dürtüyü bastırmadan izlemek, ona göre davranma ihtimalini azaltabilir. (Disiplin · Sarah Bowen & G. Alan Marlatt)
 - [Dünya Uyanmadan Önce Başla (Sessiz Sabah Bloğu)](https://modagir.app/stratejiler/dunya-uyanmadan-once-basla-sessiz-sabah-blogu): Kimse senden bir şey istemeden önceki ilk saati kendine ayır; uykundan kısmadan, bölünmeden çalışabileceğin bir sabah bloğu kur. (Zaman Yönetimi · Gloria Mark, Daniela Gudith & Ulrich Klocke)
+- [Tek İş, Tek Seferde (Görev Değiştirme Bedeli)](https://modagir.app/stratejiler/tek-is-tek-seferde-gorev-degistirme-bedeli): İki işi aynı anda yaptığını sandığında aslında ikisi arasında gidip geliyorsun; her geçişin küçük bir bedeli var. Bir blokta tek bir işe kal, gerisini sonraya not et. (Odaklanma · Stephen Monsell)
 
 ## Özgün içerikler
 
@@ -66,6 +67,7 @@
 - [Günde 23 Saat Çevrimdışı: Girdileri Kes, Düşüncelerine Yer Aç](https://modagir.app/icerikler/derek-sivers-gunde-23-saat-cevrimdisi-odak): Dikkat dağınıklığını yenmek için dış dünyadan gelen mesaj ve bilgi akışını kesip zihinde bir vakum yaratarak yalnızca 'Kesinlikle Evet!' dediğin az sayıda işe odaklanma yaklaşımı. (Derek Sivers, Yazar, Müzisyen & Girişimci)
 - [Tik Tak Çapası: Düzensizleşen Ritmi Yakalayarak Dikkati Sabitlemek](https://modagir.app/icerikler/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak): Bilişsel sinirbilim ve nörofizyoloji perspektifiyle; mekanik bir 'tik tak' sesini dikkat çapası olarak kullanıp düzenli ve rastgele değişen ritimlere dokunuşla eşlik etme yöntemi. (Prof. Dr. Sultan Tarlacı, Nöroloji & Nörobilim, Üsküdar Üniversitesi Tıp Fakültesi)
 - [Telefonu Kapat, Özel Köşene Çekil: Çevreyi Duymadan Üretmek](https://modagir.app/icerikler/ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec): Kitap yazarken cep telefonunu tamamen kapatıp kafe, kütüphane veya bahçe gibi sevdiği birkaç özel mekâna çekilerek dış dünyayı tamamen susturma ritüeli. (Ahmet Şerif İzgören, Yazar, Eğitmen & Girişimci)
+- [Sessiz Bir Yer, Tek Bir İş ve Başka Odadaki Telefon](https://modagir.app/icerikler/peter-salovey-sessiz-bir-yer-tek-is): Duygusal zekâ kuramının kurucularından Peter Salovey'e derin odak için ne yaptığını sorduk. Cevabı üç basit koşuldan oluşuyor: sessiz bir yer, tek bir iş ve başka bir odada bırakılan telefon. (Peter Salovey, Yale Üniversitesi Emeritus Rektörü, Psikoloji Profesörü)
 
 ## Optional
 

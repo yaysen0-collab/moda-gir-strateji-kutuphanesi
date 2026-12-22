@@ -1101,6 +1101,42 @@
           ]
         }
       }
+    },
+    "tek-is-tek-seferde-gorev-degistirme-bedeli": {
+      "title": "One Task at a Time (The Cost of Switching)",
+      "summary": "When you think you're doing two things at once, you're really switching back and forth, and every switch has a small cost. Stay with one task per block and note the rest for later.",
+      "source": {
+        "note": "Trends in Cognitive Sciences (2003) — Monsell, University of Exeter: a review of the cost of switching between tasks (Task switching)"
+      },
+      "intents": [
+        "multitasking",
+        "doing several things at once",
+        "switching between tasks",
+        "focusing on one task"
+      ],
+      "steps": {
+        "discover": {
+          "title": "The core idea",
+          "body": "Why does answering emails while writing a report make you feel you're doing both by halves?\nMost of the time we aren't doing two things at once; we're switching quickly between them. With every switch, the mind has to drop the rules of one task and set up the rules of the other."
+        },
+        "understand": {
+          "title": "Why it works",
+          "body": "Switching has a cost: according to a 2003 review by Stephen Monsell of the University of Exeter, when people switch from one task to another they respond more slowly and make more errors than when they repeat the same task.\nPreparing isn't enough: given time to prepare for the switch, the cost shrinks but doesn't disappear.\nWhat it doesn't show: these findings come from simple lab tasks measured in fractions of a second. They don't directly measure the overall effect of frequent switching on a working day; still, switching less is the easiest way not to pile up these small costs."
+        },
+        "adapt": {
+          "title": "Make it yours",
+          "body": "One block, one task: at the start of a work block, pick one task and don't switch until the block ends. Jot down any other tasks that come to mind.\nBatch similar tasks: instead of spreading emails, messages and quick replies across the day, gather them into one slot so you switch less.\nSimplify your space: open tabs, nearby conversations and the phone on your desk pull you toward other tasks without your noticing. If you can, work in a quiet corner with only that task open on your screen."
+        },
+        "try": {
+          "title": "What can you do today?",
+          "body": "Pick the one task you'll do now, close the tabs that have nothing to do with it and work only on it for 25 minutes. If another task comes to mind, note it and go back to your work.",
+          "actions": [
+            {
+              "label": "Start One Task (25 min)"
+            }
+          ]
+        }
+      }
     }
   }
 }

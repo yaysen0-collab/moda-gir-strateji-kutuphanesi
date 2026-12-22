@@ -267,6 +267,37 @@
           }
         ]
       }
+    },
+    "peter-salovey-sessiz-bir-yer-tek-is": {
+      "title": "A Quiet Place, One Task and a Phone in Another Room",
+      "role": "President Emeritus of Yale University, Psychology Professor",
+      "summary": "We asked Peter Salovey, one of the founders of emotional intelligence theory, what he does to focus deeply. His answer comes down to three simple conditions: a quiet place, one task and a phone left in another room.",
+      "sections": [
+        {
+          "heading": "Discover",
+          "body": "Peter Salovey is a psychology professor at Yale University and was its president from 2013 to 2024. In 1990, with John D. Mayer, he was among the researchers who set out emotional intelligence as a scientific theory. When we asked him what he does to focus deeply, his answer was short and clear.\n“Mostly, I need to be in a quiet place and not multitask. So maybe the most important thing I do to focus deeply is put my cell phone in a different room.” — Peter Salovey"
+        },
+        {
+          "heading": "Understand",
+          "body": "Three simple conditions: Salovey's answer has three parts: a quiet setting, one task at a time and a phone that is physically far away. All three remove distractions from the setting instead of leaving them to willpower.\nWhat research says: switching between tasks has a cost; when people move from one task to another they respond more slowly and make more errors (Monsell, 2003). A 2017 study suggesting that a phone merely nearby reduces mental capacity, however, did not give the same result in later replication attempts. Even so, putting the phone in another room takes away both the notifications and the urge to check it."
+        },
+        {
+          "heading": "Adapt",
+          "body": "Choose a place for your phone: during a work block, leave your phone on silent in another room. If you don't have another room, put it in your bag or a drawer.\nStick to one task: before you start, write down the one task you'll do; note any other tasks that come to mind and leave them for later.\nSet up your quiet: find a corner where you can't hear conversations. If you can't, use a steady background sound without words."
+        }
+      ],
+      "try": {
+        "title": "Leave your phone in another room and start one task",
+        "body": "Start the timer, leave your phone in another room with Do Not Disturb on and give the next 45 minutes to a single task.",
+        "actions": [
+          {
+            "label": "Start Focusing (45 min)"
+          }
+        ]
+      },
+      "source": {
+        "note": "Peter Salovey — Sterling Professor of Psychology at Yale University and its 23rd president (2013–2024); one of the founders of emotional intelligence theory. Quoted with Peter Salovey's permission."
+      }
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "en.html": {
-    "hash": "7191253c352a5111",
+    "hash": "076cf609a723f0ce",
     "date": "2026-12-22"
   },
   "en/about.html": {
@@ -47,6 +47,10 @@
     "hash": "cb73b333977b14ba",
     "date": "2026-12-22"
   },
+  "en/stories/peter-salovey-sessiz-bir-yer-tek-is.html": {
+    "hash": "e16253f784064f0f",
+    "date": "2026-12-22"
+  },
   "en/stories/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak.html": {
     "hash": "7f3d2233e98ca499",
     "date": "2026-12-22"
@@ -56,7 +60,7 @@
     "date": "2026-12-22"
   },
   "en/strategies.html": {
-    "hash": "14f934a6f3819b01",
+    "hash": "c042e18d6ec93d04",
     "date": "2026-12-22"
   },
   "en/strategies/90-dakika-calis-20-dakika-dinlendir.html": {
@@ -151,6 +155,10 @@
     "hash": "d0bc58ce41442de0",
     "date": "2026-12-22"
   },
+  "en/strategies/tek-is-tek-seferde-gorev-degistirme-bedeli.html": {
+    "hash": "a469c39849ca5ba6",
+    "date": "2026-12-22"
+  },
   "en/strategies/telefonun-sessiz-varligi-beyin-gocu-etkisi.html": {
     "hash": "293b838ca9d09127",
     "date": "2026-12-22"
@@ -196,7 +204,7 @@
     "date": "2026-12-22"
   },
   "icerikler.html": {
-    "hash": "9e7e1531b3ed460e",
+    "hash": "2ae841b767686963",
     "date": "2026-12-22"
   },
   "icerikler/10-ay-tukenmeden-uretmenin-sirri-2-aylik-kapanis.html": {
@@ -227,6 +235,10 @@
     "hash": "752db42a37b80199",
     "date": "2026-12-22"
   },
+  "icerikler/peter-salovey-sessiz-bir-yer-tek-is.html": {
+    "hash": "128925a6bf3f48bf",
+    "date": "2026-12-22"
+  },
   "icerikler/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak.html": {
     "hash": "c5aebc3c11f89f6e",
     "date": "2026-12-22"
@@ -240,11 +252,11 @@
     "date": "2026-12-22"
   },
   "index.html": {
-    "hash": "035475b4b9a6fad1",
+    "hash": "a8765bcb2f0c38de",
     "date": "2026-12-22"
   },
   "kategoriler.html": {
-    "hash": "cab3d3b99453a83e",
+    "hash": "235568f0d5e6cfa1",
     "date": "2026-12-22"
   },
   "kullanim-kosullari.html": {
@@ -256,7 +268,7 @@
     "date": "2026-12-22"
   },
   "stratejiler.html": {
-    "hash": "55e06430fdbf0864",
+    "hash": "6641cbbd98b0f3f7",
     "date": "2026-12-22"
   },
   "stratejiler/90-dakika-calis-20-dakika-dinlendir.html": {
@@ -349,6 +361,10 @@
   },
   "stratejiler/sureyi-sikistir-odagi-keskinlestir.html": {
     "hash": "76c2481ef00a0568",
+    "date": "2026-12-22"
+  },
+  "stratejiler/tek-is-tek-seferde-gorev-degistirme-bedeli.html": {
+    "hash": "cba343faeed6346c",
     "date": "2026-12-22"
   },
   "stratejiler/telefonun-sessiz-varligi-beyin-gocu-etkisi.html": {

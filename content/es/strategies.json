@@ -1109,6 +1109,42 @@
           ]
         }
       }
+    },
+    "tek-is-tek-seferde-gorev-degistirme-bedeli": {
+      "title": "Una tarea a la vez (el costo de cambiar)",
+      "summary": "Cuando crees que haces dos cosas a la vez, en realidad vas y vienes entre ellas, y cada cambio tiene un pequeño costo. Quédate con una sola tarea en cada bloque y anota el resto para después.",
+      "source": {
+        "note": "Trends in Cognitive Sciences (2003) — Monsell, Universidad de Exeter: revisión sobre el costo de cambiar de una tarea a otra (Task switching)"
+      },
+      "intents": [
+        "multitarea",
+        "hacer varias cosas a la vez",
+        "cambiar de tarea",
+        "concentrarme en una tarea"
+      ],
+      "steps": {
+        "discover": {
+          "title": "La idea central",
+          "body": "¿Por qué, cuando contestas correos mientras escribes un informe, sientes que haces las dos cosas a medias?\nCasi siempre no hacemos dos cosas a la vez: vamos y venimos rápido entre ellas. Con cada cambio, la mente tiene que soltar las reglas de una tarea y volver a montar las de la otra."
+        },
+        "understand": {
+          "title": "Por qué funciona",
+          "body": "Cambiar tiene un costo: según una revisión de 2003 de Stephen Monsell, de la Universidad de Exeter, cuando las personas pasan de una tarea a otra responden más despacio y cometen más errores que cuando repiten la misma tarea.\nPrepararse no basta: si hay tiempo para prepararse antes del cambio, el costo se reduce, pero no desaparece.\nLo que no muestra: estos resultados vienen de tareas sencillas de laboratorio medidas en fracciones de segundo. No miden directamente el efecto total de cambiar de tarea a menudo durante una jornada; aun así, cambiar menos es la forma más fácil de no acumular estos pequeños costos."
+        },
+        "adapt": {
+          "title": "Hazlo tuyo",
+          "body": "Un bloque, una tarea: al empezar un bloque de trabajo, elige una sola tarea y no cambies hasta que termine. Anota las demás tareas que se te ocurran.\nAgrupa las tareas parecidas: en lugar de repartir correos, mensajes y respuestas rápidas a lo largo del día, júntalos en un solo momento para cambiar menos.\nSimplifica tu espacio: las pestañas abiertas, las conversaciones cercanas y el teléfono en la mesa te llevan hacia otras tareas sin que lo notes. Si puedes, trabaja en un rincón tranquilo y deja abierta en la pantalla solo esa tarea."
+        },
+        "try": {
+          "title": "¿Qué puedes hacer hoy?",
+          "body": "Elige la única tarea que harás ahora, cierra las pestañas que no tienen que ver con ella y trabaja solo en ella durante 25 minutos. Si se te ocurre otra tarea, anótala y vuelve a lo tuyo.",
+          "actions": [
+            {
+              "label": "Empezar una sola tarea (25 min)"
+            }
+          ]
+        }
+      }
     }
   }
 }
