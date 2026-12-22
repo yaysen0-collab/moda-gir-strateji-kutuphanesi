@@ -396,6 +396,54 @@
       },
       "relatedStrategy": "odagini-tek-bir-mekana-muhurle-baglama-bagli-bellek",
       "sample": false
+    },
+    {
+      "id": "peter-salovey-sessiz-bir-yer-tek-is",
+      "slug": "peter-salovey-sessiz-bir-yer-tek-is",
+      "kind": "hikaye",
+      "title": "Sessiz Bir Yer, Tek Bir İş ve Başka Odadaki Telefon",
+      "person": "Peter Salovey",
+      "role": "Yale Üniversitesi Emeritus Rektörü, Psikoloji Profesörü",
+      "summary": "Duygusal zekâ kuramının kurucularından Peter Salovey'e derin odak için ne yaptığını sorduk. Cevabı üç basit koşuldan oluşuyor: sessiz bir yer, tek bir iş ve başka bir odada bırakılan telefon.",
+      "minutes": 2,
+      "accentColor": "#1E40AF",
+      "cover": {
+        "src": "kapaklar/hikaye-sessiz-bank.webp",
+        "alt": "Ahşap bir kulübenin açıklığından denize bakan boş bir bank"
+      },
+      "sections": [
+        {
+          "heading": "Keşfet",
+          "body": "Peter Salovey, Yale Üniversitesi'nde psikoloji profesörü ve 2013–2024 yılları arasında üniversitenin rektörü. 1990'da John D. Mayer'le birlikte duygusal zekâ kavramını bilimsel bir kuram olarak ortaya koyan araştırmacılardan biri. Derin odak için ne yaptığını sorduğumuzda cevabı kısa ve netti.\n“Çoğunlukla sessiz bir yerde olmaya ve aynı anda birden fazla iş yapmamaya ihtiyacım var. Bu yüzden derin odaklanmak için yaptığım belki de en önemli şey, cep telefonumu başka bir odaya koymak.” — Peter Salovey"
+        },
+        {
+          "heading": "Anla",
+          "body": "Üç basit koşul: Salovey'in cevabı üç şeyden oluşuyor: sessiz bir ortam, tek seferde tek iş ve fiziksel olarak uzakta duran bir telefon. Üçü de dikkat dağıtan şeyleri iradeye bırakmak yerine ortamdan çıkarmaya dayanıyor.\nAraştırmalar ne diyor: İşler arasında gidip gelmenin bir bedeli var; insanlar bir görevden diğerine geçtiklerinde daha yavaş tepki veriyor ve daha çok hata yapıyor (Monsell, 2003). Telefonun yalnızca yakında durmasının bile zihinsel kapasiteyi düşürdüğünü öne süren 2017 çalışması ise sonraki tekrar denemelerinde aynı sonucu vermedi. Yine de telefonu başka odaya koymak, bildirimleri de bakma isteğini de birlikte uzaklaştırıyor."
+        },
+        {
+          "heading": "Kendine Uyarla",
+          "body": "Telefonuna bir yer seç: Çalışma bloğu boyunca telefonunu sessizde, başka bir odada bırak. Başka bir odan yoksa çantana ya da bir çekmeceye koy.\nTek işe in: Başlamadan önce yapacağın tek işi yaz; aklına gelen diğer işleri not alıp sonraya bırak.\nSessizliğini kur: Konuşmaların duyulmadığı bir köşe bul. Bulamıyorsan sözsüz ve sabit bir arka plan sesi kullan."
+        }
+      ],
+      "try": {
+        "title": "Telefonu başka odaya bırak, tek işe başla",
+        "body": "Sayacı başlat, telefonunu Rahatsız Etme modunda başka bir odaya bırak ve önümüzdeki 45 dakikayı yalnızca tek bir işe ayır.",
+        "actions": [
+          {
+            "type": "focus",
+            "label": "Odaklanmaya Başla (45 dk)",
+            "minutes": 45,
+            "silence": true,
+            "keepAwake": true
+          }
+        ]
+      },
+      "source": {
+        "note": "Peter Salovey — Yale Üniversitesi Sterling Psikoloji Profesörü, üniversitenin 23. rektörü (2013–2024); duygusal zekâ kuramının kurucularından. Alıntı Peter Salovey'in izniyle paylaşılmıştır.",
+        "url": "https://psychology.yale.edu/people/peter-salovey"
+      },
+      "relatedStrategy": "tek-is-tek-seferde-gorev-degistirme-bedeli",
+      "sample": false
     }
   ]
 }

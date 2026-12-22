@@ -3,7 +3,7 @@
 > Moda Gir, odaklanma üzerine hakemli araştırmaları dört adımda (Keşfet • Anla • Kendine Uyarla • Dene) kısa okumalara ve günlük hayatta denenebilir adımlara dönüştüren bir odaklanma bilimi uygulamasıdır: modagir.app'te Türkçe bir strateji kütüphanesi ve özgün konuk hikâyeleri, iOS'ta aynı içerikle çalışan bir uygulama.
 
 - Dil: Türkçe (İngilizce tanıtım: https://modagir.app/en)
-- 29 strateji, 9 özgün konuk hikâyesi. Her strateji hakemli bir araştırmaya dayanır ve kaynağını (DOI) gösterir.
+- 30 strateji, 10 özgün konuk hikâyesi. Her strateji hakemli bir araştırmaya dayanır ve kaynağını (DOI) gösterir.
 - Her stratejinin dört adımı: Keşfet (yöntemin özü), Anla (neden işe yarar), Kendine Uyarla (kendi hayatına taşı), Dene (bugün atılacak somut adım).
 - iOS uygulaması (iPhone ve iPad, ücretsiz; İngilizce adı Taped In): https://apps.apple.com/app/id6837970093
 - İletişim: iletisim@modagir.app
@@ -962,6 +962,38 @@ Yarın sabahki sessiz bloğunu şimdi takvimine koy ya da hemen 45 dakikalık ke
 
 **Kaynak:** CHI Konferansı (2008) — Mark, Gudith & Klocke: bölünen işin stres ve zaman baskısı bedeli (The cost of interrupted work: More speed and stress). Uyku süresi: Watson ve ark. (2015, SLEEP), Amerikan Uyku Tıbbı Akademisi ve Uyku Araştırmaları Derneği ortak bildirgesi. (https://doi.org/10.1145/1357054.1357072)
 
+## Tek İş, Tek Seferde (Görev Değiştirme Bedeli)
+
+- Adres: https://modagir.app/stratejiler/tek-is-tek-seferde-gorev-degistirme-bedeli
+- Kategori: Odaklanma
+- Kaynak kişi: Stephen Monsell
+- Aranan ihtiyaçlar: çoklu görev, aynı anda birden fazla iş, işler arasında gidip gelmek, tek işe odaklanmak
+
+**Özet:** İki işi aynı anda yaptığını sandığında aslında ikisi arasında gidip geliyorsun; her geçişin küçük bir bedeli var. Bir blokta tek bir işe kal, gerisini sonraya not et.
+
+### Keşfet: Yöntemin özü
+
+Bir yandan e-postalara cevap verip bir yandan rapor yazarken neden ikisini de yarım yapıyormuş gibi hissediyorsun?
+Çoğu zaman yaptığımız şey aynı anda iki iş değil, iki iş arasında hızla gidip gelmek. Her geçişte zihin bir işin kurallarını bırakıp diğerininkini yeniden kurmak zorunda kalır.
+
+### Anla: Neden işe yarar?
+
+Geçişin bir bedeli var: Exeter Üniversitesi'nden Stephen Monsell'in 2003 tarihli derlemesine göre, insanlar bir görevden başka bir göreve geçtiklerinde, aynı görevi sürdürdükleri duruma göre daha yavaş tepki veriyor ve daha çok hata yapıyor.
+Hazırlık yetmiyor: Geçişe hazırlanmak için zaman verildiğinde bu bedel küçülüyor ama tamamen kaybolmuyor.
+Neyi göstermiyor: Bu bulgular saniyelerle ölçülen basit laboratuvar görevlerinden geliyor. Gün boyu sık sık iş değiştirmenin verime toplam etkisini doğrudan ölçmüyor; yine de geçiş sayısını azaltmak bu küçük bedelleri biriktirmemenin en kolay yolu.
+
+### Kendine Uyarla: Kendi hayatına taşı
+
+Bir blok, bir iş: Çalışma bloğunun başında tek bir iş seç ve blok bitene kadar başka işe geçme. Aklına gelen diğer işleri bir kenara not et.
+Benzer işleri bir araya topla: E-posta, mesaj ve kısa cevapları gün içine dağıtmak yerine tek bir zaman dilimine topla; böylece geçiş sayısı azalır.
+Ortamı sadeleştir: Açık sekmeler, konuşma sesleri ve masadaki telefon seni farkında olmadan başka işe çeker. Mümkünse sessiz bir köşede, yalnızca o işin açık olduğu bir ekranla çalış.
+
+### Dene: Bugün ne yapabilirsin?
+
+Şimdi yapacağın tek işi seç, onunla ilgisi olmayan sekmeleri kapat ve 25 dakika boyunca yalnızca ona çalış. Aklına başka bir iş gelirse not al ve işine dön.
+
+**Kaynak:** Trends in Cognitive Sciences (2003) — Monsell, Exeter Üniversitesi: görevler arasında geçiş yapmanın bedeli üzerine derleme (Task switching) (https://doi.org/10.1016/S1364-6613(03)00028-7)
+
 # Özgün içerikler (konuk röportajları)
 
 ## Ritüelsiz Derin Odak: İçsel ve Dışsal Motivasyon Dengesi
@@ -1214,3 +1246,32 @@ Eşikten geçerken telefonu kapat: O mekâna oturduğun an telefonu uçak moduna
 Telefonu kapat, özel köşene çekil ve çevreyi duymadan sadece tek bir işe odaklan. Sayacı bu telefonda başlatacaksan onu Rahatsız Etme moduna al, yüzüstü bırak ve 45 dakika boyunca eline alma.
 
 **Kaynak:** Ahmet Şerif İzgören — Yazar, Eğitmen & Girişimci. Alıntı Ahmet Şerif İzgören'in onayıyla paylaşılmıştır.
+
+## Sessiz Bir Yer, Tek Bir İş ve Başka Odadaki Telefon
+
+- Adres: https://modagir.app/icerikler/peter-salovey-sessiz-bir-yer-tek-is
+- Konuk: Peter Salovey (Yale Üniversitesi Emeritus Rektörü, Psikoloji Profesörü)
+
+**Özet:** Duygusal zekâ kuramının kurucularından Peter Salovey'e derin odak için ne yaptığını sorduk. Cevabı üç basit koşuldan oluşuyor: sessiz bir yer, tek bir iş ve başka bir odada bırakılan telefon.
+
+### Keşfet
+
+Peter Salovey, Yale Üniversitesi'nde psikoloji profesörü ve 2013–2024 yılları arasında üniversitenin rektörü. 1990'da John D. Mayer'le birlikte duygusal zekâ kavramını bilimsel bir kuram olarak ortaya koyan araştırmacılardan biri. Derin odak için ne yaptığını sorduğumuzda cevabı kısa ve netti.
+“Çoğunlukla sessiz bir yerde olmaya ve aynı anda birden fazla iş yapmamaya ihtiyacım var. Bu yüzden derin odaklanmak için yaptığım belki de en önemli şey, cep telefonumu başka bir odaya koymak.” — Peter Salovey
+
+### Anla
+
+Üç basit koşul: Salovey'in cevabı üç şeyden oluşuyor: sessiz bir ortam, tek seferde tek iş ve fiziksel olarak uzakta duran bir telefon. Üçü de dikkat dağıtan şeyleri iradeye bırakmak yerine ortamdan çıkarmaya dayanıyor.
+Araştırmalar ne diyor: İşler arasında gidip gelmenin bir bedeli var; insanlar bir görevden diğerine geçtiklerinde daha yavaş tepki veriyor ve daha çok hata yapıyor (Monsell, 2003). Telefonun yalnızca yakında durmasının bile zihinsel kapasiteyi düşürdüğünü öne süren 2017 çalışması ise sonraki tekrar denemelerinde aynı sonucu vermedi. Yine de telefonu başka odaya koymak, bildirimleri de bakma isteğini de birlikte uzaklaştırıyor.
+
+### Kendine Uyarla
+
+Telefonuna bir yer seç: Çalışma bloğu boyunca telefonunu sessizde, başka bir odada bırak. Başka bir odan yoksa çantana ya da bir çekmeceye koy.
+Tek işe in: Başlamadan önce yapacağın tek işi yaz; aklına gelen diğer işleri not alıp sonraya bırak.
+Sessizliğini kur: Konuşmaların duyulmadığı bir köşe bul. Bulamıyorsan sözsüz ve sabit bir arka plan sesi kullan.
+
+### Telefonu başka odaya bırak, tek işe başla
+
+Sayacı başlat, telefonunu Rahatsız Etme modunda başka bir odaya bırak ve önümüzdeki 45 dakikayı yalnızca tek bir işe ayır.
+
+**Kaynak:** Peter Salovey — Yale Üniversitesi Sterling Psikoloji Profesörü, üniversitenin 23. rektörü (2013–2024); duygusal zekâ kuramının kurucularından. Alıntı Peter Salovey'in izniyle paylaşılmıştır. (https://psychology.yale.edu/people/peter-salovey)

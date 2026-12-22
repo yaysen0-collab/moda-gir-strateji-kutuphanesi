@@ -545,6 +545,11 @@ EN_ARTICLES = {
         'quote': '…I write there without hearing my surroundings at all.',
         'summary': 'Shutting off the phone completely and retreating to a few favorite spots—a café, library, or garden—to tune out the surrounding world while writing.',
     },
+    'peter-salovey-sessiz-bir-yer-tek-is': {
+        'role': 'President Emeritus of Yale University, Psychology Professor',
+        'quote': 'Maybe the most important thing I do to focus deeply is put my cell phone in a different room.',
+        'summary': 'Three simple conditions for deep focus: a quiet place, one task at a time and a phone left in another room.',
+    },
 }
 EN_STEP_NAMES = ['Discover', 'Understand', 'Adapt', 'Try']
 

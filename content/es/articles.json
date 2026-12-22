@@ -267,6 +267,37 @@
           }
         ]
       }
+    },
+    "peter-salovey-sessiz-bir-yer-tek-is": {
+      "title": "Un lugar tranquilo, una sola tarea y el teléfono en otra habitación",
+      "role": "Rector emérito de la Universidad de Yale, profesor de psicología",
+      "summary": "Le preguntamos a Peter Salovey, uno de los fundadores de la teoría de la inteligencia emocional, qué hace para concentrarse a fondo. Su respuesta se reduce a tres condiciones sencillas: un lugar tranquilo, una sola tarea y el teléfono en otra habitación.",
+      "sections": [
+        {
+          "heading": "Descubre",
+          "body": "Peter Salovey es profesor de psicología en la Universidad de Yale y fue su rector entre 2013 y 2024. En 1990, junto con John D. Mayer, fue uno de los investigadores que plantearon la inteligencia emocional como una teoría científica. Cuando le preguntamos qué hace para concentrarse a fondo, su respuesta fue breve y clara.\n“Sobre todo, necesito estar en un lugar tranquilo y no hacer varias cosas a la vez. Así que quizá lo más importante que hago para concentrarme a fondo es dejar mi teléfono en otra habitación”. — Peter Salovey"
+        },
+        {
+          "heading": "Comprende",
+          "body": "Tres condiciones sencillas: la respuesta de Salovey tiene tres partes: un entorno tranquilo, una sola tarea a la vez y un teléfono físicamente lejos. Las tres quitan las distracciones del entorno en lugar de dejarlas en manos de la fuerza de voluntad.\nLo que dice la investigación: cambiar de una tarea a otra tiene un costo; al pasar de una tarea a otra, las personas responden más despacio y cometen más errores (Monsell, 2003). En cambio, un estudio de 2017 que sugería que tener el teléfono cerca ya reduce la capacidad mental no dio el mismo resultado en intentos posteriores de replicarlo. Aun así, dejar el teléfono en otra habitación aleja a la vez las notificaciones y las ganas de mirarlo."
+        },
+        {
+          "heading": "Adapta",
+          "body": "Elige un lugar para tu teléfono: durante un bloque de trabajo, déjalo en silencio en otra habitación. Si no tienes otra habitación, guárdalo en tu bolso o en un cajón.\nQuédate con una tarea: antes de empezar, escribe la única tarea que vas a hacer; anota las demás que se te ocurran y déjalas para después.\nCrea tu silencio: busca un rincón donde no se oigan conversaciones. Si no lo encuentras, usa un sonido de fondo constante y sin palabras."
+        }
+      ],
+      "try": {
+        "title": "Deja el teléfono en otra habitación y empieza una sola tarea",
+        "body": "Inicia el temporizador, deja el teléfono con No molestar en otra habitación y dedica los próximos 45 minutos a una sola tarea.",
+        "actions": [
+          {
+            "label": "Empieza a concentrarte (45 min)"
+          }
+        ]
+      },
+      "source": {
+        "note": "Peter Salovey — Profesor Sterling de Psicología en la Universidad de Yale y su 23.º rector (2013–2024); uno de los fundadores de la teoría de la inteligencia emocional. Cita compartida con permiso de Peter Salovey."
+      }
     }
   }
 }

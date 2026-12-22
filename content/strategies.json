@@ -1490,6 +1490,57 @@
           ]
         }
       }
+    },
+    {
+      "id": "tek-is-tek-seferde-gorev-degistirme-bedeli",
+      "slug": "tek-is-tek-seferde-gorev-degistirme-bedeli",
+      "title": "Tek İş, Tek Seferde (Görev Değiştirme Bedeli)",
+      "category": "odaklanma",
+      "photo": { "src": "stratejiler/strateji-30-tek-is.webp", "alt": "Koyu ahşap masada açık bir defter ve üzerinde tek bir kalem" },
+      "theme": "dikkat",
+      "accentColor": "#9A3412",
+      "summary": "İki işi aynı anda yaptığını sandığında aslında ikisi arasında gidip geliyorsun; her geçişin küçük bir bedeli var. Bir blokta tek bir işe kal, gerisini sonraya not et.",
+      "minutes": 1,
+      "person": "Stephen Monsell",
+      "source": {
+        "note": "Trends in Cognitive Sciences (2003) — Monsell, Exeter Üniversitesi: görevler arasında geçiş yapmanın bedeli üzerine derleme (Task switching)",
+        "url": "https://doi.org/10.1016/S1364-6613(03)00028-7"
+      },
+      "intents": [
+        "çoklu görev",
+        "aynı anda birden fazla iş",
+        "işler arasında gidip gelmek",
+        "tek işe odaklanmak"
+      ],
+      "cover": null,
+      "sample": false,
+      "steps": {
+        "discover": {
+          "title": "Yöntemin özü",
+          "body": "Bir yandan e-postalara cevap verip bir yandan rapor yazarken neden ikisini de yarım yapıyormuş gibi hissediyorsun?\nÇoğu zaman yaptığımız şey aynı anda iki iş değil, iki iş arasında hızla gidip gelmek. Her geçişte zihin bir işin kurallarını bırakıp diğerininkini yeniden kurmak zorunda kalır."
+        },
+        "understand": {
+          "title": "Neden işe yarar?",
+          "body": "Geçişin bir bedeli var: Exeter Üniversitesi'nden Stephen Monsell'in 2003 tarihli derlemesine göre, insanlar bir görevden başka bir göreve geçtiklerinde, aynı görevi sürdürdükleri duruma göre daha yavaş tepki veriyor ve daha çok hata yapıyor.\nHazırlık yetmiyor: Geçişe hazırlanmak için zaman verildiğinde bu bedel küçülüyor ama tamamen kaybolmuyor.\nNeyi göstermiyor: Bu bulgular saniyelerle ölçülen basit laboratuvar görevlerinden geliyor. Gün boyu sık sık iş değiştirmenin verime toplam etkisini doğrudan ölçmüyor; yine de geçiş sayısını azaltmak bu küçük bedelleri biriktirmemenin en kolay yolu."
+        },
+        "adapt": {
+          "title": "Kendi hayatına taşı",
+          "body": "Bir blok, bir iş: Çalışma bloğunun başında tek bir iş seç ve blok bitene kadar başka işe geçme. Aklına gelen diğer işleri bir kenara not et.\nBenzer işleri bir araya topla: E-posta, mesaj ve kısa cevapları gün içine dağıtmak yerine tek bir zaman dilimine topla; böylece geçiş sayısı azalır.\nOrtamı sadeleştir: Açık sekmeler, konuşma sesleri ve masadaki telefon seni farkında olmadan başka işe çeker. Mümkünse sessiz bir köşede, yalnızca o işin açık olduğu bir ekranla çalış."
+        },
+        "try": {
+          "title": "Bugün ne yapabilirsin?",
+          "body": "Şimdi yapacağın tek işi seç, onunla ilgisi olmayan sekmeleri kapat ve 25 dakika boyunca yalnızca ona çalış. Aklına başka bir iş gelirse not al ve işine dön.",
+          "actions": [
+            {
+              "type": "focus",
+              "label": "Tek İşe Başla (25 dk)",
+              "minutes": 25,
+              "silence": true,
+              "keepAwake": true
+            }
+          ]
+        }
+      }
     }
   ]
 }
