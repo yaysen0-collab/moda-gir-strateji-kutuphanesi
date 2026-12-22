@@ -4,10 +4,10 @@
 
 export default {
   // ---------------------------------------------------------------- brand, welcome, privacy (app-info.js)
-  "Get in the mode · Focus station": "Odaklanma & Başlama İstasyonu",
+  "The science of focus · Read and try": "Odaklanma Bilimi · Oku ve Dene",
   "Ordinary timers (Pomodoro / Forest)": "Sıradan sayaçlar (Pomodoro / Forest)",
   "They keep time once you're already at your desk. If getting started is the hard part, they don't help.": "Zaten masaya oturmuşken süre tutar; başlamakta zorlanıyorsan işe yaramaz.",
-  "Not a stopwatch running in the background: a focus station that breaks the first 30 seconds of resistance before you sit down, turns on Do Not Disturb in one tap and builds your own starting ritual from 27+ science-backed strategies.": "Çalışırken açık duran bir kronometre değil: masaya oturamadığın o ilk 30 saniyelik direnci kıran, tek tuşla Rahatsız Etme'yi açan ve 27+ bilimsel stratejiyle sana özel başlama ritüeli kuran bir odak istasyonu.",
+  "Not just a timer: short reads on focus research, each with its peer-reviewed source, and a station that turns on Do Not Disturb in one tap so you can try what you read right away.": "Yalnızca bir sayaç değil: odaklanma araştırmalarını hakemli kaynağıyla anlatan kısa okumalar ve okuduğunu hemen denemen için tek tuşla Rahatsız Etme'yi açan bir odak istasyonu.",
   "We don't technically lock other apps. Instead, Do Not Disturb, physical distance and an iOS Shortcut help you get your phone off the desk entirely.": "Diğer uygulamaları teknik olarak kilitlemeyiz; Rahatsız Etme modu, fiziksel uzaklaştırma ve iOS Kestirme kilidiyle telefonu masadan tamamen ayırmayı hedefleriz.",
   "Taped In needs no account or sign-in. Every note you write on your cards, your focus history and your preferences stay on your own device; nothing is sent to a server or shared with third parties.": "Moda Gir hesap veya giriş gerektirmez. Çalışma kartlarına yazdığınız tüm notlar, odak geçmişiniz ve tercihleriniz yalnızca kendi cihazınızda saklanır; hiçbir sunucuya gönderilmez ve üçüncü taraflarla paylaşılmaz.",
   "Summary": "Özet",
@@ -89,7 +89,6 @@ export default {
   "View": "Görünüm",
   "List view": "Liste görünümü",
   "Grid view": "Izgara görünümü",
-  "Coming soon": "Yakında",
   "Which mode are you in today?": "Bugün hangi moda giriyorsun?",
   "Good night": "İyi geceler",
   "Good morning": "Günaydın",
@@ -175,7 +174,6 @@ export default {
   "You crossed the threshold: you sat down and got started.": "Eşiği geçtin: masaya oturdun ve işe başladın.",
   "You sat down, and that's a start. Next time, let the tape play to the end.": "Masaya oturdun, bu da bir başlangıç. Bir dahaki sefere kaseti sonuna kadar dinle.",
   "Keep the session running and go back": "Oturumu arka planda sürdür ve geri dön",
-  "{n}-minute tape": "{n} dakikalık kaset",
   "Eject the tape and end the session": "Kasedi çıkar ve oturumu bitir",
   "Tape paused": "Kaset duraklatıldı",
   "Tape playing": "Kaset çalıyor",
@@ -242,8 +240,8 @@ export default {
   "The “{name}” shortcut you already set up keeps working; you don't need a new one.": "Daha önce kurduğun “{name}” kestirmesi çalışmaya devam eder; yenisini kurman gerekmez.",
   // ---------------------------------------------------------------- home (views/station.js)
   "Real focus stories from accomplished people, and strategies for everyday life.": "Başarılı isimlerden alınan gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.",
-  "This isn't a stopwatch. It's a station for breaking that first moment when you can't sit down and your hand keeps reaching for your phone.": "Bu bir kronometre değil; masaya oturamadığın, elinin sürekli telefona gittiği o ilk anı kırma istasyonu.",
-  "Mind all over the place? Pick a strategy that fits, get the idea in 2 minutes, then silence notifications and insert the tape in one tap. Leave the rest to the app.": "Kafan mı dağınık? Sana uyan stratejiyi seç, 2 dakikada mantığını çöz ve tek tuşla bildirimleri susturup kasedi tak. Gerisini uygulamaya bırak.",
+  "What does research say about focus? Read it in short pieces, each with its source, and try it at your desk.": "Araştırmalar odaklanma hakkında ne diyor? Kısa okumalarla, kaynağıyla öğren ve masanda dene.",
+  "Every strategy rests on peer-reviewed studies and tells you what they found, and what they didn't. Get the idea in 2 minutes, then silence notifications and insert the tape in one tap.": "Her strateji hakemli çalışmalara dayanır; araştırmanın ne bulduğunu da, neyi bulamadığını da söyler. Fikri 2 dakikada kavra, sonra tek tuşla bildirimleri susturup kaseti tak.",
   "Set up →": "Kur →",
   "Do Not Disturb On · Turn Off": "Rahatsız Etme Aktif · Kapat",
   "How Taped In differs from ordinary timers": "Moda Gir ile sıradan sayaçların farkı",
@@ -257,7 +255,7 @@ export default {
   "Put me in a random mode today": "Bugün beni rastgele bir moda sok",
   "What do you want to do right now?": "Şu an ne yapmak istiyorsun?",
   "Explore strategies": "Stratejileri keşfet",
-  "Step-by-step focus techniques you can actually use.": "Adım adım uygulanabilir odaklanma teknikleri.",
+  "Research-based focus techniques, each with its source.": "Araştırmaya dayanan odak teknikleri, her biri kaynağıyla.",
   "{n} strategies": "{n} strateji",
   "{n} reads": "{n} okuma",
   "Founder's picks": "Kurucunun seçkisinden",
@@ -266,7 +264,7 @@ export default {
   "Full privacy policy ›": "Gizlilik politikasının tamamı ›",
   "Support": "Destek",
   // ---------------------------------------------------------------- strategy list (views/strategies.js)
-  "Step-by-step focus techniques. Once you've read one, start it in a single tap with Try.": "Adım adım uygulanabilir odaklanma teknikleri. Okuduktan sonra Dene ile tek dokunuşla başla.",
+  "Research-based focus techniques, each with its source. Once you've read one, start it in a single tap with Try.": "Araştırmaya dayanan odak teknikleri, her biri kaynağıyla. Okuduktan sonra Dene ile tek dokunuşla başla.",
   "Search strategies": "Strateji ara",
   "What do you need? e.g. focus": "Ne istiyorsun? Örn. odaklanmak",
   "Filter by topic": "Konuya göre süz",

@@ -22,13 +22,13 @@ export const APP_WAITLIST_URL = "";
 export const PRIVACY_URL = `https://modagir.app/${{ tr: "gizlilik", es: "es/privacidad" }[lang] ?? "en/privacy"}`;
 export const TERMS_URL = lang === "tr" ? "https://modagir.app/kullanim-kosullari" : "https://modagir.app/en/terms";
 
-export const TAGLINE = t("Get in the mode · Focus station");
+export const TAGLINE = t("The science of focus · Read and try");
 
 // First-launch card (views/station.js): how Moda Gir differs from a timer, and why it doesn't
 // lock other apps. The website's "How it works" says the same (web_templates.py, build-web-pages.py).
 export const WELCOME_COMPARE = [
   { name: t("Ordinary timers (Pomodoro / Forest)"), text: t("They keep time once you're already at your desk. If getting started is the hard part, they don't help.") },
-  { name: BRAND, us: true, text: t("Not a stopwatch running in the background: a focus station that breaks the first 30 seconds of resistance before you sit down, turns on Do Not Disturb in one tap and builds your own starting ritual from 27+ science-backed strategies.") },
+  { name: BRAND, us: true, text: t("Not just a timer: short reads on focus research, each with its peer-reviewed source, and a station that turns on Do Not Disturb in one tap so you can try what you read right away.") },
 ];
 export const WELCOME_NO_LOCK =
   t("We don't technically lock other apps. Instead, Do Not Disturb, physical distance and an iOS Shortcut help you get your phone off the desk entirely.");

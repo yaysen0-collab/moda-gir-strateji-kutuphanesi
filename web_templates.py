@@ -81,12 +81,12 @@ NAV = {
            ('en/about.html', 'About'), ('en/contact.html', 'Contact'), ('en.html#newsletter', 'Newsletter')],
 }
 COPY = {
-    'tr': {'home': 'index.html', 'home_label': 'Moda Gir ana sayfa', 'library': 'STRATEJİ KÜTÜPHANESİ', 'menu': 'Menü',
+    'tr': {'home': 'index.html', 'home_label': 'Moda Gir ana sayfa', 'library': 'ODAKLANMA BİLİMİ', 'menu': 'Menü',
            'nav_label': 'Ana menü', 'cta': 'Kütüphaneye Git', 'skip': 'İçeriğe geç', 'lang_group': 'Dil',
            'tagline': 'Güçlü fikirleri keşfet, özünü anla<br>ve kendi hayatında dene.',
            'explore': 'Keşfet', 'all': 'Tüm Stratejiler', 'cats': 'Kategoriler', 'how': 'Nasıl Çalışır?',
            'about': 'Hakkımızda', 'contact': 'İletişim', 'copyright': '© 2026 Moda Gir. Tüm hakları saklıdır.', 'top': 'Yukarı dön ↑'},
-    'en': {'home': 'en.html', 'home_label': 'Moda Gir home', 'library': 'STRATEGY LIBRARY', 'menu': 'Menu',
+    'en': {'home': 'en.html', 'home_label': 'Moda Gir home', 'library': 'THE SCIENCE OF FOCUS', 'menu': 'Menu',
            'nav_label': 'Main menu', 'cta': 'Go to the library', 'skip': 'Skip to content', 'lang_group': 'Language',
            'tagline': 'Discover powerful ideas, grasp their essence<br>and try them in your own life.',
            'explore': 'Explore', 'all': 'All strategies', 'cats': 'Stories', 'how': 'How it works',
@@ -260,11 +260,11 @@ def replace_example_cards(html, articles):
 HOW_COMPARE = {
     "tr": ("Sayaçtan farkı ne?", [
         ("Sıradan sayaçlar (Pomodoro / Forest)", "Zaten masaya oturmuşken süre tutar; başlamakta zorlanıyorsan işe yaramaz.", False),
-        ("Moda Gir", "Çalışırken açık duran bir kronometre değil: masaya oturamadığın o ilk 30 saniyelik direnci kıran, tek tuşla Rahatsız Etme'yi açan ve 27+ bilimsel stratejiyle sana özel başlama ritüeli kuran bir odak istasyonu.", True),
+        ("Moda Gir", "Yalnızca bir sayaç değil: odaklanma araştırmalarını hakemli kaynağıyla anlatan kısa okumalar ve okuduğunu hemen denemen için tek tuşla Rahatsız Etme'yi açan bir odak istasyonu.", True),
     ], "Diğer uygulamaları teknik olarak kilitlemeyiz; Rahatsız Etme modu, fiziksel uzaklaştırma ve iOS Kestirme kilidiyle telefonu masadan tamamen ayırmayı hedefleriz."),
     "en": ("How is it different from a timer?", [
         ("Ordinary timers (Pomodoro / Forest)", "They time you once you’re already at your desk; if starting is the hard part, they don’t help.", False),
-        ("Moda Gir", "Not a stopwatch that runs while you work: a focus station that breaks the first 30 seconds of resistance before you sit down, turns on Do Not Disturb in one tap and builds a starting ritual for you from 27+ research-backed strategies.", True),
+        ("Moda Gir", "Not just a timer: short reads on focus research, each with its peer-reviewed source, and a station that turns on Do Not Disturb in one tap so you can try what you read right away.", True),
     ], "We don’t technically lock other apps; we aim to get the phone off your desk entirely with Do Not Disturb, physical distance and an iOS Shortcut lock."),
 }
 

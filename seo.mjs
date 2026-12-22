@@ -307,7 +307,7 @@ writeFileSync(new URL(FEED, root), [
   "    <title>Moda Gir · stratejiler ve hikâyeler</title>",
   `    <link>${xml(absolute("./"))}</link>`,
   `    <atom:link href="${xml(absolute(FEED))}" rel="self" type="application/rss+xml"/>`,
-  "    <description>Başarılı insanların odaklanma ve başlama yöntemleri: Keşfet • Anla • Kendine Uyarla • Dene. Yeni stratejiler ve özgün konuk hikâyeleri.</description>",
+  "    <description>Odaklanma bilimi: hakemli araştırmalara dayanan stratejiler, kaynağıyla. Keşfet • Anla • Kendine Uyarla • Dene. Yeni stratejiler ve özgün konuk hikâyeleri.</description>",
   "    <language>tr</language>",
   ...(newest ? [`    <lastBuildDate>${rfc822(newest)}</lastBuildDate>`] : []),
   ...feedItems.map(({ kind, item, url, dates }) => [
@@ -346,10 +346,10 @@ const email = setting("CONTACT_EMAIL");
 const intro = [
   "# Moda Gir",
   "",
-  "> Moda Gir, başarılı insanların odaklanma ve başlama yöntemlerini dört adımda (Keşfet • Anla • Kendine Uyarla • Dene) günlük hayatta denenebilir hâle getiren bir odaklanma istasyonudur: modagir.app'te Türkçe bir strateji kütüphanesi ve özgün konuk hikâyeleri, iOS'ta aynı içerikle çalışan bir uygulama.",
+  "> Moda Gir, odaklanma üzerine hakemli araştırmaları dört adımda (Keşfet • Anla • Kendine Uyarla • Dene) kısa okumalara ve günlük hayatta denenebilir adımlara dönüştüren bir odaklanma bilimi uygulamasıdır: modagir.app'te Türkçe bir strateji kütüphanesi ve özgün konuk hikâyeleri, iOS'ta aynı içerikle çalışan bir uygulama.",
   "",
   "- Dil: Türkçe (İngilizce tanıtım: https://modagir.app/en)",
-  `- ${strategies.length} strateji, ${articles.length} özgün konuk hikâyesi. Her strateji bir kaynağa (kişi, kitap ya da araştırma) dayanır.`,
+  `- ${strategies.length} strateji, ${articles.length} özgün konuk hikâyesi. Her strateji hakemli bir araştırmaya dayanır ve kaynağını (DOI) gösterir.`,
   "- Her stratejinin dört adımı: Keşfet (yöntemin özü), Anla (neden işe yarar), Kendine Uyarla (kendi hayatına taşı), Dene (bugün atılacak somut adım).",
   ...(APP_STORE_URL ? [`- iOS uygulaması (iPhone ve iPad, ücretsiz; İngilizce adı Taped In): ${APP_STORE_URL}`] : []),
   ...(email ? [`- İletişim: ${email}`] : []),
