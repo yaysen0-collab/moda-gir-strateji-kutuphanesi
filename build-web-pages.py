@@ -157,10 +157,10 @@ def about_page_en():
   <div class="wrap about-story-grid">
     <h2 id="founder-title">Why I built Moda Gir</h2>
     <div class="about-letter">
-      <p>I built Moda Gir while thinking about what we can carry over from successful people’s experience into our own lives. Over time, I came to see the value of understanding what someone did when facing a particular problem. We can take the method that works and shape it around our own time, resources and priorities.</p>
-      <p>Someone who starts their day early to write is a good example. When I adapt that method to my own day, I might set aside fifteen minutes for writing at the time I’m calmest. The hour changes to fit my life; the idea of making room for writing in advance stays.</p>
+      <p>Every day we hear new advice about focus: get up early, put your phone in another room, work for 25 minutes, rest for 5. At some point I started asking myself: which of these does research actually support?</p>
+      <p>When I went back to the sources, the picture changed. Some advice rests on solid studies that confirm one another. Some rests on a single small experiment or a weak source. That’s why every strategy in Moda Gir rests on a peer-reviewed study and shows its source. When I describe what the research found, I also write what it didn’t.</p>
       <p>So much of our daily life happens on screens. Still, underlining a sentence in a book, writing a question in the margin and coming back to that page days later has a value of its own for me. Pen and paper slow my thoughts down and let me see them in front of me. While building Moda Gir, I wanted to make room for that experience too. You can discover a method on screen, then open your notebook and write, in your own words, how you’ll try it.</p>
-      <p>That’s why, for every strategy, I try to explain where the method comes from, when it might work and how you can try it today. If the source of an approach attributed to someone is uncertain, I mark it as an example. At the end of your experiment, you can ask yourself one question: Do I want to keep this in my life?</p>
+      <p>A research finding describes an average, not your day. Someone who starts their day early to write is a good example. When I adapt that method to my own day, I might set aside fifteen minutes for writing at the time I’m calmest. The hour changes to fit my life; the idea of making room for writing in advance stays. That’s why I turn every strategy into a step you can adapt to your own hours, resources and priorities. At the end of your experiment, you can ask yourself one question: Do I want to keep this in my life?</p>
       <div class="about-signoff"><strong>Moda Gir</strong><span>Founder and developer of Moda Gir</span></div>
     </div>
   </div>
