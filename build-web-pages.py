@@ -144,7 +144,7 @@ def about_page_en():
     <div>
       <p class="eyebrow">About</p>
       <h1 id="about-title">What do you do with <em>an idea you read?</em></h1>
-      <p>Taped In is a strategy library that turns methods we learn from books and from other people’s experience into steps you can try in everyday life. In Turkish, it goes by <span lang="tr">Moda Gir</span>.</p>
+      <p>Taped In is a science-of-focus app: it turns peer-reviewed research into short reads and steps you can try in everyday life. In Turkish, it goes by <span lang="tr">Moda Gir</span>.</p>
     </div>
     <a class="about-founder-link" href="#founders-note">
       <span class="eyebrow">Founder’s note</span>
@@ -186,10 +186,10 @@ def about_page_en():
 <section class="manifesto" id="manifesto" aria-label="Manifesto">
   <div class="wrap manifesto-inner">
     <p class="eyebrow">Manifesto</p>
-    <blockquote>“You can’t live the lives of successful people. But you can try <em>one method</em> from their experience in your own life.”</blockquote>
+    <blockquote>“There’s plenty of advice about focus. We tell you what the research shows, <em>and what it doesn’t</em>.”</blockquote>
   </div>
 </section>"""
-    return web.page('en', 'About Taped In: A Library of Focus Strategies',
+    return web.page('en', 'About Taped In: The Science of Focus',
                     'Where Taped In comes from, and our approach to trying what we read in our own lives.',
                     body, prefix='../', current='en/about.html', alternate='hakkimizda.html', body_class='')
 
@@ -592,9 +592,9 @@ def en_home(strategies, articles):
         promo = promo.replace(a, b, 1)
     cards = ''.join(quote_card(a, n, 'en') for n, a in enumerate(stories, 1))
     body = f"""<section class="hero-stage" aria-labelledby="hero-title"><div class="wrap hero-grid">
-<div class="hero-copy"><p class="eyebrow issue">Moda Gir strategy library</p>
+<div class="hero-copy"><p class="eyebrow issue">Moda Gir · the science of focus</p>
 <h1 id="hero-title">Small ideas. <em>Real experiments.</em></h1>
-<p>Explore the methods successful people use. Pick one, adapt it to your life and try it today with one small step.</p>
+<p>Explore peer-reviewed research on focus in short reads. Pick one method, adapt it to your life and try it today with one small step.</p>
 <div class="hero-actions"><a class="action button" href="stratejiler.html" hreflang="tr">Explore strategies<span aria-hidden="true">→</span></a><a class="action under" href="#how-it-works">How it works</a></div>
 </div>
 {hero}
@@ -607,7 +607,7 @@ def en_home(strategies, articles):
 <section class="section paper how" id="how-it-works"><div class="wrap how-layout">
 <div class="how-intro"><p class="eyebrow">How it works</p><h2>Put an idea <em>into action.</em></h2><p>See the four steps through {e(first_en["title"])}.</p>{web.how_compare("en")}</div><ol class="steps">{steps}</ol>
 </div></section>
-<section class="manifesto" id="manifesto" aria-label="Manifesto"><div class="wrap manifesto-inner"><p class="eyebrow">Manifesto</p><blockquote>“You can’t live the lives of successful people. But you can try <em>one method</em> from their experience in your own life.”</blockquote>
+<section class="manifesto" id="manifesto" aria-label="Manifesto"><div class="wrap manifesto-inner"><p class="eyebrow">Manifesto</p><blockquote>“There’s plenty of advice about focus. We tell you what the research shows, <em>and what it doesn’t</em>.”</blockquote>
 </div></section>
 <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
   <div class="wrap newsletter-grid">
@@ -632,7 +632,7 @@ def en_home(strategies, articles):
 </section>
 {promo}"""
     body = add_hero_badge(body, 'en')
-    return web.page('en', 'Moda Gir · Strategy Library', 'Discover the concrete methods successful people use, adapt them to yourself and try them in your own life.',
+    return web.page('en', 'Moda Gir · The Science of Focus', 'Learn what peer-reviewed research says about focus, in short reads with their sources; adapt one method to your life and try it today.',
                     body, current='en.html', alternate='index.html')
 
 # ---------------------------------------------------------------- contact pages (iletisim.html, en/contact.html)
@@ -1235,8 +1235,8 @@ def en_list_page(strategies_en):
             + f'<a class="action" href="strategies/{s["slug"]}.html" aria-label="Explore {e(s["title"])}">Explore the strategy<span aria-hidden="true">↗</span></a></div></article>'
             for s in items)
         groups.append(f'<div class="section-head" id="{key}"><h2>{label}</h2></div><div class="cards">{cards}</div>')
-    intro = f'{len(strategies_en)} step-by-step focus strategies. Read one, adapt it to your life and try it today.'
-    body = (f'<section class="section paper"><div class="wrap"><div class="page-intro"><p class="eyebrow">Strategy library</p>'
+    intro = f'{len(strategies_en)} research-based focus strategies, each with its source. Read one, adapt it to your life and try it today.'
+    body = (f'<section class="section paper"><div class="wrap"><div class="page-intro"><p class="eyebrow">The science of focus</p>'
             f'<h1>Explore the strategies</h1><p>{intro}</p></div>{"".join(groups)}</div></section>')
     return web.page('en', 'Focus Strategies Library · Taped In', intro, body, prefix=p, current='en/strategies.html',
                     alternate='stratejiler.html', body_class='')

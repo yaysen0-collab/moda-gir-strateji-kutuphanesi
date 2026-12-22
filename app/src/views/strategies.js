@@ -34,7 +34,7 @@ export function strategiesView(params) {
         ${tabBar({ title: t("Strategies") })}
         <header class="list-head">
           ${largeTitle(t("Strategies"))}
-          <p class="hint">${t("Step-by-step focus techniques. Once you've read one, start it in a single tap with Try.")}</p>
+          <p class="hint">${t("Research-based focus techniques, each with its source. Once you've read one, start it in a single tap with Try.")}</p>
         </header>
         <div class="search">
           <label class="visually-hidden" for="arama">${t("Search strategies")}</label>

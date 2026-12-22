@@ -8,7 +8,7 @@ import { BRAND, BRAND_MARK, LOCALE, t } from "../i18n.js";
 import { articles, randomStrategy, sessionOrigin, strategies } from "../content.js";
 import { getState, setSetting } from "../store.js";
 import { currentSession, isPaused, sessionClock, startEmergency } from "../timer.js";
-import { haptic, platform } from "../device.js";
+import { haptic } from "../device.js";
 import { PRIVACY_SHORT, WELCOME_COMPARE, WELCOME_NO_LOCK } from "../app-info.js";
 import { dndActive, dndOff } from "../silence.js";
 import { deck, deckState, isAmbience, playTapeSound, setAmbience, toggleAmbience } from "../cassette.js";
@@ -59,8 +59,8 @@ export function todayLabel(date = new Date()) {
 export const ARTICLES_INTRO =
   t("Real focus stories from accomplished people, and strategies for everyday life.");
 
-const PITCH_TITLE = t("This isn't a stopwatch. It's a station for breaking that first moment when you can't sit down and your hand keeps reaching for your phone.");
-const PITCH_TEXT = t("Mind all over the place? Pick a strategy that fits, get the idea in 2 minutes, then silence notifications and insert the tape in one tap. Leave the rest to the app.");
+const PITCH_TITLE = t("What does research say about focus? Read it in short pieces, each with its source, and try it at your desk.");
+const PITCH_TEXT = t("Every strategy rests on peer-reviewed studies and tells you what they found, and what they didn't. Get the idea in 2 minutes, then silence notifications and insert the tape in one tap.");
 
 /** Only while the app itself has Do Not Disturb on: one tap switches it off again. Otherwise nothing. */
 function silenceRow() {
@@ -162,7 +162,7 @@ export function stationView() {
               ${doorPhoto ? html`<span class="cover-media"><img class="cover-photo" src="${doorPhoto}" alt="" decoding="async"></span>` : pattern("reels")}
               <span class="door-icon">${icon("cassette")}</span>
               <strong>${t("Explore strategies")}</strong>
-              <small>${t("Step-by-step focus techniques you can actually use.")}</small>
+              <small>${t("Research-based focus techniques, each with its source.")}</small>
               <span class="door-meta">${t("{n} strategies", { n: strategies.length })} ${icon("arrow", "dnd-arrow")}</span>
             </a>
             <a class="door door-articles${articles[0]?.coverUrl ? " has-photo" : ""}" href="#/icerikler" style="${articles[0] ? `--accent-c:${articles[0].accentColor ?? "#4936b9"}` : ""}">

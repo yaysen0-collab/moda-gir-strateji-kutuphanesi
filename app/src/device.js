@@ -1,7 +1,6 @@
 // Device features behind one interface: Capacitor plugins inside the iOS
 // app, browser APIs when running as a web page (npm run dev).
 import { Capacitor, SystemBars, SystemBarsStyle } from "@capacitor/core";
-import { App } from "@capacitor/app";
 import { Haptics, ImpactStyle, NotificationType } from "@capacitor/haptics";
 import { KeepAwake } from "@capacitor-community/keep-awake";
 import { LocalNotifications } from "@capacitor/local-notifications";

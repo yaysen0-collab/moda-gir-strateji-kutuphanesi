@@ -1127,7 +1127,7 @@
     {
       "id": "zihnini-kagida-aktararak-gorsel-hafizani-devreye-sok",
       "slug": "zihnini-kagida-aktararak-gorsel-hafizani-devreye-sok",
-      "title": "Zihnini Kağıda Aktararak Görsel Hafızanı Devreye Sok",
+      "title": "Zihnini Kâğıda Aktararak Görsel Hafızanı Devreye Sok",
       "category": "ogrenme",
       "photo": { "src": "stratejiler/strateji-23-kagida-aktar.webp", "alt": "Ahşap masada açık bir not defteri" },
       "theme": "planlama",
@@ -1141,7 +1141,7 @@
       },
       "intents": [
         "konu netleşmiyor",
-        "kağıda çizmek",
+        "kâğıda çizmek",
         "el yazısı",
         "şema"
       ],
@@ -1158,19 +1158,19 @@
         },
         "adapt": {
           "title": "Kendi hayatına taşı",
-          "body": "Ekranı 3 dakikalığına kapat: Yanına düz bir kağıt ve kalem al; yapacağın işin iskeletini yalnızca 3 kutu ve oklarla çiz.\nElini hareket ettirerek kilidi aç: Tıkandığın her an ekrana bakmak yerine kağıda şema çizme refleksini kullan."
+          "body": "Ekranı 3 dakikalığına kapat: Yanına düz bir kâğıt ve kalem al; yapacağın işin iskeletini yalnızca 3 kutu ve oklarla çiz.\nElini hareket ettirerek kilidi aç: Tıkandığın her an ekrana bakmak yerine kâğıda şema çizme refleksini kullan."
         },
         "try": {
           "title": "Bugün ne yapabilirsin?",
-          "body": "Şimdi ekranı bırak, eline bir kağıt kalem al ve önündeki işi sadece 3 kutucuk halinde çiz; ardından aşağıdaki kartlara o 3 kutuyu özetle.",
+          "body": "Şimdi ekranı bırak, eline bir kâğıt kalem al ve önündeki işi sadece 3 kutucuk halinde çiz; ardından aşağıdaki kartlara o 3 kutuyu özetle.",
           "actions": [
             {
               "type": "reflect",
               "label": "3 Kutu Kartını Doldur",
               "prompts": [
-                "Kağıda çizdiğim 1. kutuda (ilk somut adım) ne yazıyor?",
-                "Kağıda çizdiğim 2. ve 3. kutularda hangi adımlar var?",
-                "Şimdi kağıttaki hangi tek kutuyu uygulamaya başlıyorum?"
+                "Kâğıda çizdiğim 1. kutuda (ilk somut adım) ne yazıyor?",
+                "Kâğıda çizdiğim 2. ve 3. kutularda hangi adımlar var?",
+                "Şimdi kâğıttaki hangi tek kutuyu uygulamaya başlıyorum?"
               ]
             }
           ]
@@ -1425,7 +1425,7 @@
               "label": "5 Dakika Bekle Kartını Doldur",
               "prompts": [
                 "Çalışırken beni en sık bölen otomatik dürtü (mesaj kontrolü, sekme açma, sosyal medya vb.) hangisi?",
-                "Bu dürtü geldiğinde hemen açmak yerine not alacağım 'Sonra Bak' kağıdım veya alanım neresi?",
+                "Bu dürtü geldiğinde hemen açmak yerine not alacağım 'Sonra Bak' kâğıdım veya alanım neresi?",
                 "Dürtüyü 5 dakika erteledikten sonra bile hâlâ gerçekten bakmam gereken bir şey var mı?"
               ]
             }

@@ -9,10 +9,10 @@ const plural = (n, one, many) => (Number(n) === 1 ? one : many);
 
 export default {
   // ---------------------------------------------------------------- brand, welcome, privacy (app-info.js)
-  "Get in the mode · Focus station": "Entra en modo · Estación de concentración",
+  "The science of focus · Read and try": "La ciencia del foco · Lee y prueba",
   "Ordinary timers (Pomodoro / Forest)": "Temporizadores comunes (Pomodoro / Forest)",
   "They keep time once you're already at your desk. If getting started is the hard part, they don't help.": "Miden el tiempo cuando ya estás en la mesa. Si lo difícil es empezar, no ayudan.",
-  "Not a stopwatch running in the background: a focus station that breaks the first 30 seconds of resistance before you sit down, turns on Do Not Disturb in one tap and builds your own starting ritual from 27+ science-backed strategies.": "No es un cronómetro de fondo: es una estación que rompe los primeros 30 segundos de resistencia antes de sentarte, activa No molestar con un toque y crea tu propio ritual de inicio con más de 27 estrategias basadas en la ciencia.",
+  "Not just a timer: short reads on focus research, each with its peer-reviewed source, and a station that turns on Do Not Disturb in one tap so you can try what you read right away.": "No es solo un temporizador: lecturas breves sobre la investigación de la concentración, cada una con su fuente revisada por pares, y una estación que activa No molestar con un toque para que pruebes enseguida lo que leíste.",
   "We don't technically lock other apps. Instead, Do Not Disturb, physical distance and an iOS Shortcut help you get your phone off the desk entirely.": "No bloqueamos técnicamente otras apps. Con No molestar, distancia física y un atajo de iOS, buscamos separar del todo el teléfono de tu mesa.",
   "Taped In needs no account or sign-in. Every note you write on your cards, your focus history and your preferences stay on your own device; nothing is sent to a server or shared with third parties.": "Taped In no necesita cuenta ni inicio de sesión. Todas las notas de tus tarjetas, tu historial de concentración y tus preferencias se guardan solo en tu dispositivo; no se envían a ningún servidor ni se comparten con terceros.",
   "Summary": "Resumen",
@@ -94,7 +94,6 @@ export default {
   "View": "Vista",
   "List view": "Vista de lista",
   "Grid view": "Vista de cuadrícula",
-  "Coming soon": "Próximamente",
   "Which mode are you in today?": "¿En qué modo entras hoy?",
   "Good night": "Buenas noches",
   "Good morning": "Buenos días",
@@ -180,7 +179,6 @@ export default {
   "You crossed the threshold: you sat down and got started.": "Cruzaste el umbral: te sentaste y empezaste.",
   "You sat down, and that's a start. Next time, let the tape play to the end.": "Te sentaste, y eso ya es un comienzo. La próxima vez, deja que la cinta llegue al final.",
   "Keep the session running and go back": "Mantener la sesión en segundo plano y volver",
-  "{n}-minute tape": "Cinta de {n} minutos",
   "Eject the tape and end the session": "Sacar la cinta y terminar la sesión",
   "Tape paused": "Cinta en pausa",
   "Tape playing": "Cinta en marcha",
@@ -247,8 +245,8 @@ export default {
   "The “{name}” shortcut you already set up keeps working; you don't need a new one.": "El atajo “{name}” que ya creaste sigue funcionando; no necesitas otro.",
   // ---------------------------------------------------------------- home (views/station.js)
   "Real focus stories from accomplished people, and strategies for everyday life.": "Historias reales de concentración de personas destacadas y estrategias para la vida diaria.",
-  "This isn't a stopwatch. It's a station for breaking that first moment when you can't sit down and your hand keeps reaching for your phone.": "Esto no es un cronómetro. Es una estación para romper ese primer momento en que no logras sentarte y tu mano va una y otra vez al teléfono.",
-  "Mind all over the place? Pick a strategy that fits, get the idea in 2 minutes, then silence notifications and insert the tape in one tap. Leave the rest to the app.": "¿Tienes la mente dispersa? Elige la estrategia que va contigo, entiéndela en 2 minutos y, con un toque, silencia las notificaciones y pon la cinta. Deja el resto a la app.",
+  "What does research say about focus? Read it in short pieces, each with its source, and try it at your desk.": "¿Qué dice la investigación sobre la concentración? Léelo en piezas breves, cada una con su fuente, y pruébalo en tu mesa.",
+  "Every strategy rests on peer-reviewed studies and tells you what they found, and what they didn't. Get the idea in 2 minutes, then silence notifications and insert the tape in one tap.": "Cada estrategia se apoya en estudios revisados por pares y te cuenta lo que encontraron y lo que no. Entiende la idea en 2 minutos y, con un toque, silencia las notificaciones y pon la cinta.",
   "Set up →": "Crear →",
   "Do Not Disturb On · Turn Off": "No molestar activo · Apagar",
   "How Taped In differs from ordinary timers": "En qué se diferencia Taped In de un temporizador común",
@@ -262,7 +260,7 @@ export default {
   "Put me in a random mode today": "Ponme hoy en un modo al azar",
   "What do you want to do right now?": "¿Qué quieres hacer ahora?",
   "Explore strategies": "Explora estrategias",
-  "Step-by-step focus techniques you can actually use.": "Técnicas de concentración paso a paso.",
+  "Research-based focus techniques, each with its source.": "Técnicas de concentración basadas en la investigación, cada una con su fuente.",
   "{n} strategies": ({ n }) => `${n} ${plural(n, "estrategia", "estrategias")}`,
   "{n} reads": ({ n }) => `${n} ${plural(n, "lectura", "lecturas")}`,
   "Founder's picks": "Selección del fundador",
@@ -271,7 +269,7 @@ export default {
   "Full privacy policy ›": "Política de privacidad completa ›",
   "Support": "Ayuda",
   // ---------------------------------------------------------------- strategy list (views/strategies.js)
-  "Step-by-step focus techniques. Once you've read one, start it in a single tap with Try.": "Técnicas de concentración paso a paso. Después de leer una, empiézala con un toque en Prueba.",
+  "Research-based focus techniques, each with its source. Once you've read one, start it in a single tap with Try.": "Técnicas de concentración basadas en la investigación, cada una con su fuente. Después de leer una, empiézala con un toque en Prueba.",
   "Search strategies": "Buscar estrategias",
   "What do you need? e.g. focus": "¿Qué necesitas? Ej.: teléfono",
   "Filter by topic": "Filtrar por tema",
