@@ -24,6 +24,9 @@ export function wrap(ctx, text, width) {
 
 /** Fills the card with a photo under an even veil of `shade` (an rgba colour). False if it can't be loaded. */
 export async function drawPhoto(ctx, src, shade) {
+  // A photo from another address (the site fallback for photos this build lacks) would taint the canvas
+  // and block saving the card, so the card is drawn without it.
+  if (new URL(src, location.href).origin !== location.origin) return false;
   const image = new Image();
   image.src = src;
   try { await image.decode(); } catch { return false; }

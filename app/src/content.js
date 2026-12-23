@@ -75,17 +75,24 @@ const strategyPhotoFiles = import.meta.glob("../assets/stratejiler/*.{jpg,png,we
 const strategyPhotoUrls = Object.fromEntries(
   Object.entries(strategyPhotoFiles).map(([path, url]) => [path.split("/").pop(), url]),
 );
+// A photo this build does not ship (content added after the release) is loaded from the site,
+// which publishes the same file under assets/images/<folder>/. Offline it simply stays empty.
+const SITE_IMAGES = "https://modagir.app/assets/images";
+const photoFrom = (bundled, src, folder) => {
+  const name = src.split("/").pop();
+  return bundled[name] ?? (/^[a-z0-9-]+\.(webp|jpg|png)$/.test(name) ? `${SITE_IMAGES}/${folder}/${name}` : null);
+};
 const bundledStrategyPhotos = new Map(trData.strategies.filter(s => s?.photo?.src).map(s => [s.id, s.photo.src]));
 const strategyPhotoOf = item => {
   const src = typeof item.photo?.src === "string" ? item.photo.src : bundledStrategyPhotos.get(item.id);
-  return src ? strategyPhotoUrls[src.split("/").pop()] ?? null : null;
+  return src ? photoFrom(strategyPhotoUrls, src, "stratejiler") : null;
 };
 
 // Downloaded content made before an article had a photo keeps the photo this app ships for it.
 const bundledCovers = new Map(articleData.articles.filter(a => a?.cover?.src).map(a => [a.id, a.cover.src]));
 const photoUrlOf = item => {
   const src = typeof item.cover?.src === "string" ? item.cover.src : bundledCovers.get(item.id);
-  return src ? photoUrls[src.split("/").pop()] ?? null : null;
+  return src ? photoFrom(photoUrls, src, "hikayeler") : null;
 };
 
 export const STEPS = [

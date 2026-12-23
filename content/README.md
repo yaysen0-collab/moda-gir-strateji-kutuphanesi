@@ -28,6 +28,7 @@ breaks and the person's notes disappear. Titles, texts and the other fields can 
 | `source` | `{note, url}` or `null` | `url` is `https://` only, or `null`. The research's DOI (`https://doi.org/…`), PubMed or Google Scholar link. In the app and on the web the link reads “Araştırmayı İncele ↗” (DOI, Scholar, journal) or “Kaynağı İncele ↗” (biography, essay, interview), depending on the address. |
 | `intents` | list of text | Search phrases |
 | `cover` | `{src, alt}` or `null` | `src` → `kapaklar/…` |
+| `photo` | `{src, alt}`, optional | The app's cover photo, `src` → `stratejiler/<name>.webp` under `app/assets/`. A photo the installed app does not ship is loaded from the site (`https://modagir.app/assets/images/stratejiler/`). |
 | `sample` | true/false | Marks sample content |
 | `steps` | object | `discover` (01 Keşfet), `understand` (02 Anla), `adapt` (03 Kendine Uyarla), `try` (04 Dene). Each is `{title, body}`. Every line in `body` is a paragraph. |
 
