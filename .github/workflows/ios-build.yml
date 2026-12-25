@@ -32,6 +32,10 @@ on:
         description: "Upload to TestFlight (when off, only the build is tried; the repo is public, so the .ipa is never kept as an artifact)"
         type: boolean
         default: true
+      filming:
+        description: "Filming mode: skip days of the series (TestFlight only, never submit this build to the App Store)"
+        type: boolean
+        default: false
   push:
     tags:
       - "v*"
@@ -95,6 +99,8 @@ jobs:
 
       - name: Build web layer
         working-directory: ${{ env.APP_DIR }}
+        env:
+          VITE_FILMING: ${{ inputs.filming && '1' || '' }}
         run: npm run build
 
       # Rain and fire are played with the app's own code in real WebKit, with files served the way

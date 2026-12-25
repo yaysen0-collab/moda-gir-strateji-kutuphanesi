@@ -2,6 +2,7 @@
 // Tapping one shows what was done that day. Days without an entry stay plain: a missed day is no failure.
 import { ask } from "./ask.js";
 import { haptic } from "./device.js";
+import { seriesNow } from "./filming.js";
 import { html, raw } from "./html.js";
 import { LOCALE, lang } from "./i18n.js";
 import { L, askOf, closedDays, pushOf } from "./series.js";
@@ -23,7 +24,7 @@ const arrow = (step, label, path, off) => html`
 
 /** One month. `month`: its first day. */
 function monthHtml(month) {
-  const now = new Date();
+  const now = new Date(seriesNow());
   const first = Math.min(now.getTime(), ...closedDays().map(e => e.at));
   const cells = [];
   for (let i = 0; i < 7; i++) {
@@ -58,11 +59,11 @@ const entryHtml = entry => html`
     ${entry.answer ? html`<p class="scal-entry-answer"><small>${askOf(entry.day, entry)}</small>${entry.answer}</p>` : ""}
   </div>`;
 
-export const calendar = () => html`<section class="scal" data-calendar>${monthHtml(monthOf(Date.now()))}</section>`;
+export const calendar = () => html`<section class="scal" data-calendar>${monthHtml(monthOf(seriesNow()))}</section>`;
 
 export function mountCalendar(root) {
   const box = root.querySelector("[data-calendar]");
-  let month = monthOf(Date.now());
+  let month = monthOf(seriesNow());
   box?.addEventListener("click", event => {
     const step = event.target.closest("[data-month]")?.dataset.month;
     const day = event.target.closest("[data-date]")?.dataset.date;

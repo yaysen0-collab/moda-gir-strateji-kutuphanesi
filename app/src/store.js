@@ -13,6 +13,7 @@ const empty = () => ({
   answers: {},    // strategy slug -> worksheet answers, one string per "Kendine sor" prompt
   session: null,  // the running focus session, see timer.js
   series: null,   // the "Pushing my limits" series (series.js)
+  filming: null,  // filming mode: the days skipped and the real series (filming.js)
   seriesPast: [], // closed days of earlier series, oldest first; the calendar shows them (series.js)
   settings: {
     iosShortcut: false, sound: true, tapeMode: false, // see silence.js, cassette.js
@@ -34,6 +35,10 @@ const parse = text => {
     const base = empty();
     // Keep only fields this version knows (older builds also stored notes and favourites).
     const known = Object.fromEntries(Object.keys(base).filter(key => key in stored).map(key => [key, stored[key]]));
+    // A build without filming mode after one with it: back to the real series.
+    if (known.filming && import.meta.env.VITE_FILMING !== "1") {
+      Object.assign(known, { series: known.filming.series, seriesPast: known.filming.seriesPast, filming: null });
+    }
     return { ...base, ...known, settings: { ...base.settings, ...stored.settings } };
   } catch {
     return empty();

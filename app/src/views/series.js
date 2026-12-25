@@ -12,13 +12,14 @@ import { bySlug } from "../content.js";
 import { currentSession, startSession } from "../timer.js";
 import { ask, closeAsk, endRunningSession } from "../ask.js";
 import { haptic } from "../device.js";
+import { endFilming, isFilming } from "../filming.js";
 import { calendar, mountCalendar } from "../series-calendar.js";
 import { openGoalOnArrival, roadView, walkOnArrival } from "../series-road.js";
 import { SUPPORT_EMAIL } from "../app-info.js";
 import {
   CLOSING_NOTE, DAYS, DEFAULT_REMIND, KICKER, NOTES, OWN_DAYS, PLANS, SIGNATURE, TITLE, L, askOf, clampDays,
   clearPending, closedDays, doneForToday, easierMinutes, isRestDay, markNoteSeen, noteDue, planDay, planName,
-  planRange, plannedMinutes, pushOf, recordDay, resetSeries, series, seriesDays, setDoneByHand, startSeries,
+  planRange, plannedMinutes, pushOf, recordDay, resetSeries, series, seriesDays, setDoneByHand, startSeries, syncReminder,
   summary, tape, todayMinutes,
 } from "../series.js";
 
@@ -88,9 +89,16 @@ export function calendarView() {
       ${calendar()}
       <div class="series-actions">
         <button type="button" class="series-link" data-reset>${L({ tr: "Seriyi baştan başlat", en: "Start the series over", es: "Empezar la serie de nuevo" })}</button>
+        ${isFilming() ? html`<button type="button" class="series-link" data-end-filming>${L({ tr: "Çekimi bitir, kendi serime dön", en: "End filming, back to my series", es: "Terminar la grabación, volver a mi serie" })}</button>` : ""}
       </div>`, { fallback: "/seri" }),
     mount(root, app) {
       mountCalendar(root);
+      root.querySelector("[data-end-filming]")?.addEventListener("click", () => {
+        endFilming();
+        syncReminder();
+        haptic("success");
+        app.navigate("/seri", { replace: true });
+      });
       root.querySelector("[data-reset]").addEventListener("click", async () => {
         const sure = await ask({
           title: L({ tr: "Seriyi baştan başlatmak istiyor musun? Yaptığın günler takvimde kalır.", en: "Start the series over? The days you did stay in the calendar.", es: "¿Empezar la serie de nuevo? Los días que hiciste se quedan en el calendario." }),

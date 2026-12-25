@@ -8,6 +8,7 @@
 import { currentSession, startSession } from "./timer.js";
 import { endRunningSession } from "./ask.js";
 import { haptic } from "./device.js";
+import { FILMING, nextFilmingDay, onHold } from "./filming.js";
 import { html, raw } from "./html.js";
 import { detailBar } from "./navbar.js";
 import {
@@ -475,6 +476,15 @@ export function roadView() {
         map.scrollTop = topFor(.5);
       });
       resized.observe(map);
+
+      if (FILMING) onHold(find(".detail-title"), () => {
+        if (walking || noteFor || !doneForToday(st())) return haptic("warning");
+        nextFilmingDay();
+        haptic("success");
+        open = 0;
+        show("");
+        centre();
+      });
 
       // ---- first frame
       const arriving = walkDay && walkDay === closedDay() ? walkDay : 0;

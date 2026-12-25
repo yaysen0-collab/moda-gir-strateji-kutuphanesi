@@ -10,6 +10,7 @@ import { html, raw } from "./html.js";
 import { lang } from "./i18n.js";
 import { getState, update } from "./store.js";
 import { cancelSeriesReminder, scheduleSeriesReminder } from "./device.js";
+import { isFilming, seriesNow } from "./filming.js";
 
 /** The text of this language from { tr, en, es }. */
 export const L = values => values[lang] ?? values.en;
@@ -175,7 +176,7 @@ export const series = () => getState().series ?? null;
  */
 export function startSeries(plan, own = {}) {
   update(s => {
-    s.series = { plan, day: 1, bonus: 0, log: {}, notesSeen: [], pending: null, startedAt: Date.now(), doneAt: null };
+    s.series = { plan, day: 1, bonus: 0, log: {}, notesSeen: [], pending: null, startedAt: seriesNow(), doneAt: null };
     if (plan === "own") Object.assign(s.series, { days: clampDays(own.days), goal: "", goalDay: 0, minutes: OWN_MINUTES.first, mode: "timer", remindAt: validTime(own.remindAt) });
   });
   syncReminder();
@@ -253,7 +254,7 @@ const dayKey = time => new Date(time).toDateString();
 export function doneForToday(state = series()) {
   if (!state) return false;
   const last = state.log[state.day - 1];
-  return Boolean(last && last.feel !== "missed" && dayKey(last.at) === dayKey(Date.now()));
+  return Boolean(last && last.feel !== "missed" && dayKey(last.at) === dayKey(seriesNow()));
 }
 
 /** A finished series session waiting for "how did it feel?" (views/series.js afterView). */
@@ -268,7 +269,7 @@ export function setPending(result) {
 export function setDoneByHand() {
   update(s => {
     if (!s.series || s.series.doneAt) return;
-    s.series.pending = { day: s.series.day, minutes: 0, byHand: true, at: Date.now() };
+    s.series.pending = { day: s.series.day, minutes: 0, byHand: true, at: seriesNow() };
   });
 }
 
@@ -294,10 +295,10 @@ export function recordDay(feel, answer) {
       st.bonus = 0;
       return;
     }
-    st.log[day] = { minutes, feel, answer: String(answer ?? "").slice(0, 600), at: Date.now() };
+    st.log[day] = { minutes, feel, answer: String(answer ?? "").slice(0, 600), at: seriesNow() };
     if (st.plan === "own" && feel !== "rest" && st.goal) st.log[day].goal = st.goal;
     st.bonus = feel === "easy" && st.plan !== "own" ? 5 : 0;
-    if (day >= seriesDays(st)) { st.doneAt = Date.now(); finished = true; } else st.day = day + 1;
+    if (day >= seriesDays(st)) { st.doneAt = seriesNow(); finished = true; } else st.day = day + 1;
   });
   syncReminder();
   return finished;
@@ -341,12 +342,12 @@ export const goalSet = (state = series()) => Boolean(state?.goal && state.goalDa
 
 /** When the goal reminder goes off next: today at the chosen hour, or tomorrow if that has passed or today is closed. */
 export function reminderTime(state = series()) {
-  if (!state || state.plan !== "own" || state.doneAt || !state.goal) return null;
+  if (!state || state.plan !== "own" || state.doneAt || !state.goal || isFilming()) return null;
   if (isRestDay(state.day, state)) return null;
   const [hour, minute] = validTime(state.remindAt).split(":").map(Number);
-  const at = new Date();
+  const at = new Date(seriesNow());
   at.setHours(hour, minute, 0, 0);
-  if (doneForToday(state) || at.getTime() <= Date.now()) at.setDate(at.getDate() + 1);
+  if (doneForToday(state) || at.getTime() <= seriesNow()) at.setDate(at.getDate() + 1);
   return at.getTime();
 }
 
