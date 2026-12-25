@@ -12,9 +12,9 @@ window.MODA_GIR_SETTINGS = {
   CONTACT_EMAIL: "iletisim@modagir.app",
 
   // Official accounts (https://…). A link left empty is not shown on the page.
-  INSTAGRAM_URL: "https://www.instagram.com/modagir0/",
-  YOUTUBE_URL: "https://www.youtube.com/@modagir0",
-  TIKTOK_URL: "https://www.tiktok.com/@ayvarseng",
+  INSTAGRAM_URL: "https://www.instagram.com/modagir1/",
+  YOUTUBE_URL: "https://www.youtube.com/@ModaGir-1",
+  TIKTOK_URL: "https://www.tiktok.com/@modagir1",
 
   // Umami Analytics (cookieless, anonymous visit statistics). Until the visitor taps "Kabul Et" in the cookie
   // notice, the script is not loaded and no request is sent. With no site id it never loads.
