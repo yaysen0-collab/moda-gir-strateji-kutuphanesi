@@ -6,13 +6,13 @@
 //   #/seri/gun     founder's plan: today's push, its strategy and the start button (or a rest day)
 //   #/seri/sonra   founder's plan, after the session: how did the limit feel, and today's question
 //   #/seri/bitti   the finish: the numbers, the founder's closing note and "write to me"
-import { html } from "../html.js";
+import { html, raw } from "../html.js";
 import { detailBar } from "../navbar.js";
 import { bySlug } from "../content.js";
 import { currentSession, startSession } from "../timer.js";
 import { ask, closeAsk, endRunningSession } from "../ask.js";
 import { haptic } from "../device.js";
-import { endFilming, isFilming } from "../filming.js";
+import { FILMING, endFilming, isFilming, nextFilmingDay } from "../filming.js";
 import { calendar, mountCalendar } from "../series-calendar.js";
 import { openGoalOnArrival, roadView, walkOnArrival } from "../series-road.js";
 import { SUPPORT_EMAIL } from "../app-info.js";
@@ -88,11 +88,19 @@ export function calendarView() {
       <h1 class="series-title" tabindex="-1" data-autofocus>${L({ tr: "Takvim", en: "Calendar", es: "Calendario" })}</h1>
       ${calendar()}
       <div class="series-actions">
+        ${FILMING && !series().doneAt ? html`<button type="button" class="button big ${doneForToday() ? "series-go" : ""}" data-next-day ${doneForToday() ? "" : raw("disabled")}>${doneForToday()
+          ? L({ tr: "Çekim: sonraki güne geç", en: "Filming: go to the next day", es: "Grabación: pasar al día siguiente" })
+          : L({ tr: "Çekim: önce bu günü bitir", en: "Filming: finish this day first", es: "Grabación: termina antes este día" })}</button>` : ""}
         <button type="button" class="series-link" data-reset>${L({ tr: "Seriyi baştan başlat", en: "Start the series over", es: "Empezar la serie de nuevo" })}</button>
         ${isFilming() ? html`<button type="button" class="series-link" data-end-filming>${L({ tr: "Çekimi bitir, kendi serime dön", en: "End filming, back to my series", es: "Terminar la grabación, volver a mi serie" })}</button>` : ""}
       </div>`, { fallback: "/seri" }),
     mount(root, app) {
       mountCalendar(root);
+      root.querySelector("[data-next-day]")?.addEventListener("click", () => {
+        nextFilmingDay();
+        haptic("success");
+        app.navigate("/seri", { replace: true });
+      });
       root.querySelector("[data-end-filming]")?.addEventListener("click", () => {
         endFilming();
         syncReminder();
