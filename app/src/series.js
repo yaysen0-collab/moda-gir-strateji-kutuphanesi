@@ -170,7 +170,7 @@ export const series = () => getState().series ?? null;
  * Starts a new series. plan: "easy" | "hard" | "own"; own: { days, remindAt: "HH:MM" }.
  * State: { plan, day (the next day to do, from 1), bonus (minutes added to the next day),
  *          log: { [day]: { minutes, feel, answer, goal?, at } }, notesSeen: [week], pending, startedAt, doneAt }
- *   own only: days (length of the series), goal (carried over as tomorrow's starting point),
+ *   own only: days (length of the series), goal (the last one written; a new day starts with an empty box),
  *   goalDay (the day the goal was written for), missedDay (the day last answered "not yet"), minutes,
  *   mode ("timer": counts down from minutes | "stopwatch": counts up until "done"), remindAt.
  */

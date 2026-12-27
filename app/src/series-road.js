@@ -324,7 +324,7 @@ export function roadView() {
       const PANELS = {
         goal: state => html`<form class="road-panel">
           <h2>${L({ tr: "{d}. gün ne yapacaksın?", en: "What will you do on day {d}?", es: "¿Qué harás el día {d}?" }).replace("{d}", state.day)}</h2>
-          ${ROW("road-goal", L({ tr: "Bugünkü hedefin", en: "Today's goal", es: "Tu meta de hoy" }), L({ tr: "15 sayfa kitap okuyacağım", en: "I'll read 15 pages", es: "Leeré 15 páginas" }), state.goal, L({ tr: "Kaydet", en: "Save", es: "Guardar" }), "M12 19V5M6 11l6-6 6 6", GOAL_MAX)}
+          ${ROW("road-goal", L({ tr: "Bugünkü hedefin", en: "Today's goal", es: "Tu meta de hoy" }), L({ tr: "15 sayfa kitap okuyacağım", en: "I'll read 15 pages", es: "Leeré 15 páginas" }), goalSet(state) ? state.goal : "", L({ tr: "Kaydet", en: "Save", es: "Guardar" }), "M12 19V5M6 11l6-6 6 6", GOAL_MAX)}
           <label class="series-remind"><strong>${L({ tr: "Hatırlatma", en: "Reminder", es: "Recordatorio" })}</strong><input type="time" value="${state.remindAt || DEFAULT_REMIND}" data-remind required></label>
         </form>`,
         ask: state => html`<div class="road-panel" role="group" aria-label="${state.goal}">
