@@ -54,7 +54,7 @@ function corner() {
   return html`
     <section class="station-section">
       <h2>${t("Your corner")}</h2>
-      <div class="mine${week ? "" : " is-single"}">
+      <div class="mine">
         <a class="mine-card" href="#/kaydettiklerim">${icon("heart", "mine-icon")}<strong>${t("Saved")}</strong><span>${count ? t("Items: {n}", { n: count }) : t("Keep what you like with the heart")}</span></a>
         ${week ? html`<a class="mine-card" href="${week.href}">${icon("week", "mine-icon")}<strong>${t("The week's tape")}</strong><span>${week.text}</span></a>` : ""}
       </div>

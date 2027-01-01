@@ -10,10 +10,10 @@
 .detail-bar .detail-side { grid-column: 3; grid-row: 1; justify-self: end; }
 .detail-bar .save-heart { background: rgba(18, 12, 31, .45); color: #fff; }
 
-.mine { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.mine.is-single { grid-template-columns: minmax(0, 1fr); }
+/* Side by side; one under the other when a word wouldn't fit in half the width. */
+.mine { display: flex; flex-wrap: wrap; gap: 12px; }
 .mine-card {
-  display: grid; align-content: start; gap: 4px; padding: 16px; border-radius: var(--radius);
+  flex: 1 1 calc(50% - 6px); min-width: min-content; display: grid; align-content: start; gap: 4px; padding: 16px; border-radius: var(--radius);
   background: var(--surface); border: 1px solid var(--card-border); color: var(--ink); text-decoration: none;
 }
 .mine-card:active { transform: scale(.98); }

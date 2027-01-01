@@ -58,7 +58,8 @@ export function connectBars(root) {
     const title = scroller?.querySelector("[data-large-title]");
     if (!title) continue;
     watch(scroller, () => {
-      bar.classList.toggle("is-collapsed", title.getBoundingClientRect().bottom <= bar.getBoundingClientRect().bottom + 2);
+      // Never at the very top: a short title (phones up to 375 px wide) already ends inside the bar's height.
+      bar.classList.toggle("is-collapsed", scroller.scrollTop > 2 && title.getBoundingClientRect().bottom <= bar.getBoundingClientRect().bottom + 2);
     });
   }
   for (const bar of root.querySelectorAll("[data-detail-bar]")) {

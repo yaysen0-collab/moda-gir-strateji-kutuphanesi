@@ -2,10 +2,13 @@ package com.modagir.app;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.webkit.WebSettings;
 import androidx.core.splashscreen.SplashScreen;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+
+    private static final int MAX_TEXT_ZOOM = 150;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -20,5 +23,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(OrientationPlugin.class);
         registerPlugin(WidgetPlugin.class);
         super.onCreate(savedInstanceState);
+        // The pages follow the phone's text size up to 150 %; beyond that, buttons and bars would no longer fit on a phone.
+        WebSettings settings = getBridge().getWebView().getSettings();
+        settings.setTextZoom(Math.min(settings.getTextZoom(), MAX_TEXT_ZOOM));
     }
 }

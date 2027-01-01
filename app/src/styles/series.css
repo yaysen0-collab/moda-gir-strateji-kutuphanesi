@@ -287,14 +287,14 @@
 
 /* ---------------------------------------------------------------- home screen card (views/station.js) */
 .series-door {
-  display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: var(--radius);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 16px; border-radius: var(--radius);
   background: radial-gradient(140% 120% at 0% 0%, #3b2370 0%, #1b1427 70%); color: #fff; text-decoration: none;
   box-shadow: 0 12px 28px -16px #1b1427aa;
 }
 .series-door-tape { flex: none; transform: rotate(-6deg); }
 .series-door-tape .stape { --w: 92px; filter: drop-shadow(0 6px 10px #0008); }
 .series-door-tape .stape-top { top: 9%; font-size: 12px; }
-.series-door-text { display: grid; gap: 4px; min-width: 0; flex: 1; }
+.series-door-text { display: grid; gap: 4px; max-width: 100%; flex: 1 1 0; }
 .series-door-text small { font-size: .76rem; font-weight: 700; color: #c3b4ff; }
 .series-door-text strong { font-family: var(--display); font-size: 1.25rem; font-weight: 800; line-height: 1.05; letter-spacing: -.03em; }
 .series-door-text > span { font-size: .84rem; line-height: 1.35; color: #e9e2ff; }
