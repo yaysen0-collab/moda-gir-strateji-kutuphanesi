@@ -361,9 +361,9 @@ const tapeStory = document.querySelector("[data-tape-story]");
 if (tapeHome || tapeIntro || tapeStory) {
   const english = document.documentElement.lang === "en";
   const words = english
-    ? { insert: "Insert the tape", eject: "Eject the tape", back: "Back to the standard view", home: "Turn on reading mode", strategy: "Enter strategy mode", deck: "Tape deck",
+    ? { insert: "Insert the tape", eject: "Eject the tape", back: "Back to the standard view", home: "Play the reading music", strategy: "Enter strategy mode", deck: "Tape deck",
         keys: { back: "Rewind", stop: "Stop", play: "Play", forward: "Fast forward", pause: "Pause", left: "Left volume", right: "Right volume", mute: "Mute", unmute: "Unmute" } }
-    : { insert: "Kaseti tak", eject: "Kaseti çıkar", back: "Standart görünüme dön", home: "Okuma modunu aç", strategy: "Strateji moduna gir", deck: "Kaset çalar",
+    : { insert: "Kaseti tak", eject: "Kaseti çıkar", back: "Standart görünüme dön", home: "Okuma müziğini aç", strategy: "Strateji moduna gir", deck: "Kaset çalar",
         keys: { back: "Başa sar", stop: "Durdur", play: "Çal", forward: "İleri sar", pause: "Duraklat", left: "Sol ses seviyesi", right: "Sağ ses seviyesi", mute: "Sesi kapat", unmute: "Sesi aç" } };
   const modeClass = tapeHome ? "home-strategy-mode" : "strategy-mode";
   const invitation = tapeHome ? words.home : tapeStory?.dataset.invitation || words.strategy;
@@ -503,8 +503,8 @@ if (tapeHome || tapeIntro || tapeStory) {
   const KEY = "modagir:cerez-izni"; // "kabul" | "ret"
   const english = document.documentElement.lang === "en";
   const text = english
-    ? { label: "Cookie preferences", body: "We’d like to use Umami, a privacy-friendly analytics tool whose servers are outside Türkiye (USA), to see anonymous visit statistics and improve the site. Nothing is measured unless you accept.", accept: "Accept", reject: "Decline", more: "Privacy & cookies", page: "en/privacy.html#website-and-cookies" }
-    : { label: "Çerez tercihleri", body: "Siteyi geliştirmek için sunucuları yurt dışında (ABD) bulunan gizlilik dostu Umami ile anonim ziyaret istatistikleri tutmak istiyoruz. Kabul etmezsen hiçbir ölçüm yapılmaz ve veri aktarılmaz.", accept: "Kabul Et", reject: "Reddet", more: "Gizlilik ve çerezler", page: "gizlilik.html#web-ve-cerezler" };
+    ? { label: "Cookie preferences", body: "May we count visits anonymously? We use Umami (servers in the EU). Nothing is measured unless you accept.", accept: "Accept", reject: "Decline", more: "Details", page: "en/privacy.html#website-and-cookies" }
+    : { label: "Çerez tercihleri", body: "Ziyaretleri anonim saymamıza izin verir misin? Umami’yi kullanıyoruz (sunucuları Avrupa’da). Kabul etmezsen hiçbir ölçüm yapılmaz.", accept: "Kabul Et", reject: "Reddet", more: "Ayrıntılar", page: "gizlilik.html#web-ve-cerezler" };
   // Site root from this script’s own address, so the policy link works from any folder depth.
   const siteRoot = (document.querySelector('script[src*="assets/js/site.js"]')?.src || location.href).replace(/assets\/js\/site\.js.*$/, "");
   const storage = {
@@ -564,7 +564,19 @@ if (tapeHome || tapeIntro || tapeStory) {
 
   const saved = storage.get(KEY);
   if (saved === "kabul") loadUmami();
-  else if (saved !== "ret") open();
+  else if (saved !== "ret") {
+    // On a phone the magazine fills the first screen: there the notice waits until the visitor has scrolled past it.
+    const magazine = matchMedia("(max-width: 1060px)").matches && document.querySelector("[data-intro]");
+    if (!magazine) open();
+    else {
+      const watcher = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top > 0) return;
+        watcher.disconnect();
+        open();
+      });
+      watcher.observe(magazine);
+    }
+  }
   document.querySelectorAll("[data-cookie-prefs]").forEach(button =>
     button.addEventListener("click", () => open({ focus: true })));
 })();
@@ -573,3 +585,58 @@ if (tapeHome || tapeIntro || tapeStory) {
 document.querySelectorAll("[data-until]").forEach(link => {
   link.hidden = !(Date.now() < Date.parse(link.dataset.until));
 });
+
+// ---------------------------------------------------------------- top menu (nav_html in build-web-pages.py)
+// The links are plain links; only the phone menu is a <details>. This adds Esc, outside clicks and hiding on scroll.
+(() => {
+  const bar = document.querySelector(".nav-bar");
+  if (!bar) return;
+  const all = [...bar.querySelectorAll("details")];
+  const close = () => { for (const item of all) item.open = false; };
+  document.addEventListener("keydown", event => {
+    const open = event.key === "Escape" && all.find(item => item.open);
+    if (open) { close(); open.querySelector("summary").focus(); }
+  });
+  document.addEventListener("pointerdown", event => { if (!bar.contains(event.target)) close(); });
+  bar.addEventListener("click", event => { if (event.target.closest("a")) close(); });
+  // Scrolling down puts the menu away, scrolling up brings it back. (On the home page home.js also keeps it away while
+  // the magazine is on the screen.)
+  let last = scrollY;
+  addEventListener("scroll", () => {
+    const moved = scrollY - last;
+    if (Math.abs(moved) < 6 && scrollY > 80) return;
+    last = scrollY;
+    bar.parentElement.classList.toggle("is-away", moved > 0 && scrollY > 80 && !all.some(item => item.open));
+  }, { passive: true });
+})();
+
+// ---------------------------------------------------------------- guests on the home page (home_tales in build-web-pages.py)
+// Wide screens: the list of names changes the large photo, by pointer, keyboard, or by itself while nobody touches it.
+// On phones the cards are a row to swipe and nothing here matters.
+for (const row of document.querySelectorAll("[data-tales]")) {
+  const cards = [...row.querySelectorAll(".tales li")], names = [...row.querySelectorAll(".tale-name")];
+  const stage = row.querySelector(".tales-stage"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let at = 0, timer = 0, visible = false, touched = still;
+  const show = index => {
+    at = index;
+    cards.forEach((card, i) => card.classList.toggle("is-on", i === index));
+    names.forEach((name, i) => name.classList.toggle("is-on", i === index));
+    const next = cards[(index + 1) % cards.length].querySelector("img");
+    next.loading = "eager";
+  };
+  const plan = () => {
+    clearTimeout(timer);
+    const runs = visible && !touched && !document.hidden;
+    stage.classList.toggle("is-running", runs);
+    if (runs) timer = setTimeout(() => { show((at + 1) % cards.length); plan(); }, 6000);
+  };
+  names.forEach((name, i) => {
+    const pick = () => { touched = true; show(i); plan(); };
+    name.addEventListener("pointerenter", pick);
+    name.addEventListener("focus", pick);
+  });
+  stage.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") { touched = true; plan(); } });
+  stage.addEventListener("focusin", () => { touched = true; plan(); });
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; plan(); }, { threshold: .4 }).observe(stage);
+  document.addEventListener("visibilitychange", plan);
+}

@@ -1,4 +1,5 @@
 """Read-only mobile content import. Writes only web HTML and web manifest."""
+import functools
 import colorsys
 import json
 import math
@@ -136,62 +137,115 @@ def worksheet_page(s, item):
 <span class="ws-progress" aria-hidden="true">{steps}</span></div><ol class="ws-questions">{rows}</ol></section>{app_try_card(s['slug'], s.get('photo'))}</div></div></section>""", worksheet=True)
 
 # ---------------------------------------------------------------- English About (en/about.html)
-# Same sections, classes and order as hakkimizda.html (kept by hand), so both share one design.
-def about_page_en():
-    """The English counterpart of hakkimizda.html. In English the app is called Taped In."""
-    body = """<section class="about-hero" aria-labelledby="about-title">
-  <div class="wrap about-hero-grid">
-    <div>
-      <p class="eyebrow">About</p>
-      <h1 id="about-title">What do you do with <em>an idea you read?</em></h1>
-      <p>Taped In is a science-of-focus app: it turns peer-reviewed research into short reads and steps you can try in everyday life. In Turkish, it goes by <span lang="tr">Moda Gir</span>.</p>
-    </div>
-    <a class="about-founder-link" href="#founders-note">
-      <span class="eyebrow">Founder’s note</span>
-      <span class="action">Why I built Moda Gir <span aria-hidden="true">↘</span></span>
-    </a>
-  </div>
-</section>
+# ---------------------------------------------------------------- About (hakkimizda.html, en/about.html). Styles: assets/css/pages.css
+ABOUT = {
+    'tr': {
+        'path': 'hakkimizda.html', 'other': 'en/about.html', 'name': 'Hakkımızda: Moda Gir · Odaklanma Bilimi',
+        'description': 'Moda Gir’in nereden doğduğu ve okuduklarımızı kendi hayatımızda deneme yaklaşımımız.',
+        'h1': 'Okuduğun bir fikirle <em>ne yaparsın?</em>',
+        'intro': 'Moda Gir, odaklanma üzerine hakemli araştırmaları kısa okumalara ve günlük hayatta deneyebileceğin adımlara dönüştüren bir odaklanma bilimi uygulaması.',
+        'note': 'Kurucunun notunu oku', 'note_id': 'kurucu-notu', 'photo': 'Sarmaşıkla kaplı bir duvarda açık duran kapı; basamaklar ışıklı bir avluya çıkıyor.',
+        'facts': [('{s}', 'strateji, her biri kaynağıyla'), ('{a}', 'konuk, kendi cümleleriyle'), ('3', 'dilde uygulama: Türkçe, İngilizce, İspanyolca'), ('0', 'reklam ve zorunlu hesap')],
+        'why': 'Moda Gir’i neden kurdum?', 'sign': 'Moda Gir’in kurucusu ve geliştiricisi',
+        'pull': 'Araştırmanın ne bulduğunu anlatırken neyi bulamadığını da yazıyorum.',
+        'letter': [
+            'Odaklanma hakkında her gün yeni bir tavsiye duyuyoruz: Sabah erken kalk, telefonu başka odaya koy, 25 dakika çalış, 5 dakika dinlen. Bir noktada kendime şunu sormaya başladım: Bunların hangisini gerçekten bir araştırma destekliyor?',
+            'Kaynağına indiğimde tablo değişti. Bazı tavsiyelerin arkasında birbirini doğrulayan sağlam çalışmalar var. Bazıları ise tek bir küçük deneye ya da zayıf bir kaynağa dayanıyor. Bu yüzden Moda Gir’deki her strateji hakemli bir çalışmaya dayanıyor ve kaynağını gösteriyor. Araştırmanın ne bulduğunu anlatırken neyi bulamadığını da yazıyorum.',
+            'Günlük hayatımızın büyük bir kısmı ekranda geçiyor. Yine de kitapta bir cümlenin altını çizmenin, kenarına bir soru yazmanın ve o sayfaya günler sonra geri dönmenin benim için ayrı bir değeri var. Kalem ve kâğıt, düşüncelerimi yavaşlatıp önümde görmemi sağlıyor. Moda Gir’i geliştirirken bu deneyime de yer vermek istedim. Bir yöntemi ekranda keşfedebilir, ardından defterini açıp onu nasıl deneyeceğini kendi cümlelerinle yazabilirsin.',
+            'Bir araştırma bulgusu bir ortalamayı anlatır, senin gününü anlatmaz. Birinin güne erken başlayarak yazması buna iyi bir örnek. Bu yöntemi kendi günüme uyarladığımda yazıya en sakin olduğum anda on beş dakika ayırabilirim. Saat benim hayatıma göre değişir, yazıya önceden yer açma fikri ise kalır. Bu yüzden her stratejiyi kendi saatine, imkânlarına ve önceliklerine göre uyarlayabileceğin bir adıma dönüştürüyorum. Denemenin sonunda kendine bir soru sorabilirsin: Bunu kendi hayatımda sürdürmek ister miyim?',
+        ],
+        'steps_title': 'Her strateji dört adım', 'steps': [('Keşfet', 'Seni durduran tuzağı tanı.'), ('Anla', 'Araştırma ne buldu, sınırı ne?'), ('Uyarla', 'Bulguyu kendi masana taşı.'), ('Dene', 'Kaseti tak, hemen uygula.')],
+        'practice': 'Bir yöntemi kendi hayatına nasıl taşırsın?',
+        'ways': [('Okurken bir soru seç.', 'Bir kitapta ya da strateji yazısında ilgini çeken bir yöntem bulduğunda, hangi işini kolaylaştırabileceğini düşün.'),
+                 ('Kâğıda ilk adımı yaz.', 'Yöntemi ne zaman ve nerede deneyeceğini yaz. Sonra neyin işe yaradığını ve bir dahaki sefere neyi değiştireceğini not et.')],
+        'go': 'Stratejileri keşfet', 'list': 'stratejiler.html',
+        'manifesto': '“Odaklanma hakkında çok tavsiye var. Biz araştırmanın ne gösterdiğini anlatıyoruz, <em>ne gösteremediğini de</em>.”',
+    },
+    'en': {
+        'path': 'en/about.html', 'other': 'hakkimizda.html', 'name': 'About Taped In: The Science of Focus',
+        'description': 'Where Taped In comes from, and our approach to trying what we read in our own lives.',
+        'h1': 'What do you do with <em>an idea you read?</em>',
+        'intro': 'Taped In is a science-of-focus app: it turns peer-reviewed research into short reads and steps you can try in everyday life. In Turkish, it goes by <span lang="tr">Moda Gir</span>.',
+        'note': 'Read the founder’s note', 'note_id': 'founders-note', 'photo': 'An open door in a wall covered with ivy; steps lead up to a bright courtyard.',
+        'facts': [('{s}', 'strategies, each with its source'), ('{a}', 'guests, in their own words'), ('3', 'languages in the app: Turkish, English, Spanish'), ('0', 'ads, and no account needed')],
+        'why': 'Why I built Moda Gir', 'sign': 'Founder and developer of Moda Gir',
+        'pull': 'When I describe what the research found, I also write what it didn’t.',
+        'letter': [
+            'Every day we hear new advice about focus: get up early, put your phone in another room, work for 25 minutes, rest for 5. At some point I started asking myself: which of these does research actually support?',
+            'When I went back to the sources, the picture changed. Some advice rests on solid studies that confirm one another. Some rests on a single small experiment or a weak source. That’s why every strategy in Moda Gir rests on a peer-reviewed study and shows its source. When I describe what the research found, I also write what it didn’t.',
+            'So much of our daily life happens on screens. Still, underlining a sentence in a book, writing a question in the margin and coming back to that page days later has a value of its own for me. Pen and paper slow my thoughts down and let me see them in front of me. While building Moda Gir, I wanted to make room for that experience too. You can discover a method on screen, then open your notebook and write, in your own words, how you’ll try it.',
+            'A research finding describes an average, not your day. Someone who starts their day early to write is a good example. When I adapt that method to my own day, I might set aside fifteen minutes for writing at the time I’m calmest. The hour changes to fit my life; the idea of making room for writing in advance stays. That’s why I turn every strategy into a step you can adapt to your own hours, resources and priorities. At the end of your experiment, you can ask yourself one question: Do I want to keep this in my life?',
+        ],
+        'steps_title': 'Every strategy has four steps', 'steps': [('Discover', 'Spot the trap that stops you.'), ('Understand', 'What did the study find, and where does it end?'), ('Adapt', 'Bring the finding to your own desk.'), ('Try', 'Insert the tape and start.')],
+        'practice': 'How do you bring a method into your own life?',
+        'ways': [('Pick a question as you read.', 'When a method in a book or a strategy article catches your eye, think about which part of your work it could make easier.'),
+                 ('Write the first step on paper.', 'Write down when and where you’ll try the method. Then note what worked and what you’d change next time.')],
+        'go': 'Explore the strategies', 'list': 'en/strategies.html',
+        'manifesto': '“There’s plenty of advice about focus. We tell you what the research shows, <em>and what it doesn’t</em>.”',
+    },
+}
+PAGES_CSS = '<link rel="stylesheet" href="{up}assets/css/pages.css">'
 
-<section class="about-story" id="founders-note" aria-labelledby="founder-title">
-  <div class="wrap about-story-grid">
-    <h2 id="founder-title">Why I built Moda Gir</h2>
-    <div class="about-letter">
-      <p>Every day we hear new advice about focus: get up early, put your phone in another room, work for 25 minutes, rest for 5. At some point I started asking myself: which of these does research actually support?</p>
-      <p>When I went back to the sources, the picture changed. Some advice rests on solid studies that confirm one another. Some rests on a single small experiment or a weak source. That’s why every strategy in Moda Gir rests on a peer-reviewed study and shows its source. When I describe what the research found, I also write what it didn’t.</p>
-      <p>So much of our daily life happens on screens. Still, underlining a sentence in a book, writing a question in the margin and coming back to that page days later has a value of its own for me. Pen and paper slow my thoughts down and let me see them in front of me. While building Moda Gir, I wanted to make room for that experience too. You can discover a method on screen, then open your notebook and write, in your own words, how you’ll try it.</p>
-      <p>A research finding describes an average, not your day. Someone who starts their day early to write is a good example. When I adapt that method to my own day, I might set aside fifteen minutes for writing at the time I’m calmest. The hour changes to fit my life; the idea of making room for writing in advance stays. That’s why I turn every strategy into a step you can adapt to your own hours, resources and priorities. At the end of your experiment, you can ask yourself one question: Do I want to keep this in my life?</p>
-      <div class="about-signoff"><strong>Moda Gir</strong><span>Founder and developer of Moda Gir</span></div>
-    </div>
-  </div>
-</section>
+def about_page(lang):
+    c = ABOUT[lang]
+    up = '../' * c['path'].count('/')
+    strategies, articles = site_content(lang)
+    facts = ''.join(f'<div><dt>{number.format(s=len(strategies), a=len(articles))}</dt><dd>{text}</dd></div>' for number, text in c['facts'])
+    letter = [f'<p>{text}</p>' for text in c['letter']]
+    letter.insert(2, f'<p class="about-pull" aria-hidden="true">{c["pull"]}</p>')
+    steps = ''.join(f'<li><strong>{name}</strong><span>{text}</span></li>' for name, text in c['steps'])
+    ways = ''.join(f'<div><h3>{name}</h3><p>{text}</p></div>' for name, text in c['ways'])
+    body = f"""<section class="about-open" aria-labelledby="about-title"><div class="about-open-copy"><h1 id="about-title">{c['h1']}</h1><p>{c['intro']}</p>
+<a class="action button" href="#{c['note_id']}">{c['note']} <span aria-hidden="true">↓</span></a></div>
+<img src="{up}assets/images/sayfalar/kapi.webp" width="1067" height="1600" alt="{c['photo']}" fetchpriority="high"></section>
+<section class="about-facts"><div class="wrap"><dl>{facts}</dl></div></section>
+<section class="about-note" id="{c['note_id']}" aria-labelledby="founder-title"><div class="wrap"><div class="about-note-head"><h2 id="founder-title">{c['why']}</h2><p class="about-sign"><strong>Moda Gir</strong><span>{c['sign']}</span></p></div>
+<div class="about-letter">{''.join(letter)}</div></div></section>
+<section class="about-steps" aria-labelledby="steps-title"><div class="wrap"><h2 id="steps-title">{c['steps_title']}</h2><ol role="list">{steps}</ol></div></section>
+<section class="about-ways" aria-labelledby="practice-title"><div class="wrap"><img src="{up}assets/images/sayfalar/agac-isigi.webp" width="1067" height="1600" alt="" loading="lazy" decoding="async"><div><h2 id="practice-title">{c['practice']}</h2>{ways}
+<a class="action button" href="{up}{c['list']}">{c['go']} <span aria-hidden="true">→</span></a></div></div></section>
+<section class="manifesto" id="manifesto" aria-label="Manifesto"><div class="wrap manifesto-inner"><p class="eyebrow">Manifesto</p><blockquote>{c['manifesto']}</blockquote></div></section>"""
+    html = web.page(lang, c['name'], c['description'], body, prefix=up, current=c['path'], alternate=c['other'], body_class='')
+    return html.replace('</head>', PAGES_CSS.format(up=up) + '</head>', 1)
 
-<section class="about-practice" aria-labelledby="practice-title">
-  <div class="wrap">
-    <h2 id="practice-title">How do you bring a method into your own life?</h2>
-    <div class="about-practice-grid">
-      <article class="about-practice-card">
-        <h3>Pick a question as you read.</h3>
-        <p>When a method in a book or a strategy article catches your eye, think about which part of your work it could make easier.</p>
-        <a class="action" href="../stratejiler.html" hreflang="tr">Explore the strategies <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="about-practice-card">
-        <h3>Write the first step on paper.</h3>
-        <p>Write down when and where you’ll try the method. Then note what worked and what you’d change next time.</p>
-        <a class="action" href="../en.html#how-it-works">How it works <span aria-hidden="true">→</span></a>
-      </article>
-    </div>
-  </div>
-</section>
-<section class="manifesto" id="manifesto" aria-label="Manifesto">
-  <div class="wrap manifesto-inner">
-    <p class="eyebrow">Manifesto</p>
-    <blockquote>“There’s plenty of advice about focus. We tell you what the research shows, <em>and what it doesn’t</em>.”</blockquote>
-  </div>
-</section>"""
-    return web.page('en', 'About Taped In: The Science of Focus',
-                    'Where Taped In comes from, and our approach to trying what we read in our own lives.',
-                    body, prefix='../', current='en/about.html', alternate='hakkimizda.html', body_class='')
+# ---------------------------------------------------------------- the magazine page (dergi.html, en/magazine.html)
+ISSUE = {
+    'tr': {
+        'path': 'dergi.html', 'other': 'en/magazine.html', 'name': 'Moda Gir Dergisi: birinci sayı yolda · Moda Gir',
+        'description': 'Moda Gir Dergisi’nin birinci sayısı yolda. Tanıtım sayısını şimdi oku, birinci sayı çıkınca haberin olsun.',
+        'h1': 'Birinci sayı yolda.', 'intro': 'Moda Gir Dergisi, odaklanma bilimini elinde tutup yavaş yavaş okuyabileceğin sayfalara taşıyor. Çıktığı gün haberin olsun.',
+        'covers': 'Sayılar', 'first': 'Birinci sayı', 'soon': 'Yakında', 'preview': 'Tanıtım sayısı', 'read': 'Şimdi oku', 'preview_alt': 'Tanıtım sayısının kapağı: sisin içinde penceresi yanan taş bir ev.',
+        'every': 'Her sayıda', 'parts': [('konuk', 'Bir konuk', 'Kapısını aralayıp nasıl çalıştığını kendi cümleleriyle anlatan biri.'),
+            ('arastirma', 'Bir araştırma', 'Hakemli bir çalışma ne buldu, neyi bulamadı? Kaynağıyla birlikte.'), ('yontem-tr', 'Bir yöntem', 'Sayfayı kapatınca, o gün deneyebileceğin birkaç adım.')],
+        'write': 'Bana yaz.', 'write_text': 'Bir konuda desteğe ihtiyacın varsa bana yaz, en yakın zamanda dönüş yapacağım. Kendi cümlelerin olsun yeter.', 'home': 'index.html',
+    },
+    'en': {
+        'path': 'en/magazine.html', 'other': 'dergi.html', 'name': 'The Taped In magazine: issue one is on its way · Taped In',
+        'description': 'Issue one of the Taped In magazine is on its way. Read the preview issue now and hear from us when issue one is out.',
+        'h1': 'Issue one is on its way.', 'intro': 'The Taped In magazine brings the science of focus to pages you can read slowly. Be told the day it comes out.',
+        'covers': 'Issues', 'first': 'Issue one', 'soon': 'Coming soon', 'preview': 'Preview issue', 'read': 'Read it now', 'preview_alt': 'The cover of the preview issue: a stone hut in the fog with one lit window.',
+        'every': 'In every issue', 'parts': [('konuk', 'One guest', 'Someone who opens the door and tells you, in their own words, how they work.'),
+            ('arastirma', 'One study', 'What did a peer-reviewed study find, and what didn’t it? With the source.'), ('yontem-en', 'One method', 'A few steps to try that same day, once you close the page.')],
+        'write': 'Write to me.', 'write_text': 'If you need support with something, write to me and I’ll get back to you as soon as I can. All I ask is that the words are your own.', 'home': 'en.html',
+    },
+}
+def issue_page(lang, home):
+    """home: the finished home page in the same language; its newsletter form is used here too."""
+    c, m = ISSUE[lang], MAGAZINE[lang]
+    up = '../' * c['path'].count('/')
+    form = re.search(r'<form class="newsletter-form"[\s\S]*?</form>\s*<p class="newsletter-status"[\s\S]*?</p>', home)[0]
+    form = re.sub(r'href="(?!https?:|#)', f'href="{up}', form)
+    email = app_config()[2]
+    parts = ''.join(f'<li><img src="{up}assets/images/dergi/her-sayida/{photo}.webp" width="1200" height="1500" alt="" loading="lazy" decoding="async"><strong>{name}</strong><span>{text}</span></li>' for photo, name, text in c['parts'])
+    body = f"""<section class="issue" id="{m['news'][1:]}" aria-labelledby="issue-title"><img class="issue-photo" src="{up}assets/images/sayfalar/gun-batimi.webp" width="2000" height="1333" alt="" fetchpriority="high"><div class="wrap">
+<div class="issue-copy"><h1 id="issue-title">{c['h1']}</h1><p>{c['intro']}</p>{form}</div>
+<ol class="issue-covers" role="list" aria-label="{c['covers']}"><li class="is-soon"><div class="issue-blank" aria-hidden="true"><b>1</b></div><strong>{c['first']}</strong><span>{c['soon']}</span></li>
+<li><a href="#{m['id']}"><img src="{up}{m['folder']}{m['pages'][0][0]}.webp" width="1620" height="2292" alt="{c['preview_alt']}"><strong>{c['preview']}</strong><span>{c['read']}</span></a></li></ol></div></section>
+{magazine_html(lang, own_page=True)}
+<section class="issue-parts" aria-labelledby="parts-title"><div class="wrap"><h2 id="parts-title">{c['every']}</h2><ol role="list">{parts}</ol></div></section>
+<section class="issue-write" aria-labelledby="write-title"><div class="wrap"><h2 id="write-title">{c['write']}</h2><div><p>{c['write_text']}</p><a href="mailto:{email}">{email}</a></div></div></section>"""
+    html = web.page(lang, c['name'], c['description'], body, prefix=up, current=c['path'], alternate=c['other'], body_class='issue-page')
+    return html.replace('</head>', f'<link rel="stylesheet" href="{up}assets/css/home.css">' + PAGES_CSS.format(up=up) + f'<script defer src="{up}assets/js/home.js"></script></head>', 1)
 
 def decorate(html, nested=False, current=""):
     prefix = '../' * current.count('/') if current else ('../' if nested else '')
@@ -199,10 +253,12 @@ def decorate(html, nested=False, current=""):
     html = re.sub(r'<script defer src="(?:\.\./)?assets/js/web-content\.js"></script>', '', html)
     if 'assets/css/web-content.css' not in html:
         html = html.replace('</head>', f'<link rel="stylesheet" href="{prefix}assets/css/web-content.css"></head>')
-    links = web.NAV['tr']
-    nav = ''.join(f'<a href="{prefix}{href}"'+(' aria-current="page"' if current==href else '')+f'>{label}</a>' for href,label in links)
-    html = re.sub(r'<nav aria-label="Ana menü">[\s\S]*?</nav>',lambda _: '<nav aria-label="Ana menü">'+nav+'</nav>',html,count=1)
     english = '<html lang="en"' in html
+    # The shared top menu; the language switch keeps the link the page set for itself.
+    switch = re.search(r'<div class="language-switch"[\s\S]*?</div>', html)
+    html = re.sub(r'<header id="ust"[\s\S]*?</header>', lambda _: nav_html('en' if english else 'tr', prefix, current, switch[0]), html, count=1)
+    if 'assets/css/nav.css' not in html:
+        html = html.replace('</head>', f'<link rel="stylesheet" href="{prefix}assets/css/nav.css"></head>', 1)
     # Site settings (form addresses, social accounts, Umami) load before site.js on every page.
     if 'assets/js/settings.js' not in html:
         html = re.sub(r'(<script defer src="((?:\.\./)*)assets/js/site\.js"></script>)',
@@ -220,13 +276,9 @@ def decorate(html, nested=False, current=""):
     icons = footer_social('en' if '<html lang="en"' in html else 'tr')
     if icons:
         html = re.sub(r'(<div class="footer-brand">[\s\S]*?</p>)', lambda m: m.group(1) + icons, html, count=1)
-    # Top menu: the red Emergency button next to "Kütüphaneye Git" (except on the timer page itself). seo.mjs
-    # ignores this link when it works out a page's date, so pages are not marked "updated today".
-    html = re.sub(r'<a [^>]*class="header-emergency"[\s\S]*?</a>', '', html)
-    key = TIMER_COPY['en' if english else 'tr']
-    if current not in ('odak.html', 'en/focus.html'):
-        link = f'<a href="{prefix}{key["path"]}" class="header-emergency">{SIREN}<span>{key["key"]}<small>{key["key_small"]}</small></span></a>'
-        html = re.sub(r'(<a class="action header-cta"[\s\S]*?</a>)', lambda m: m.group(1) + link, html, count=1)
+    # Footer: the magazine page, also on the pages whose footer is read from disk.
+    if not english and '>Dergi</a>' not in html[html.find('<footer'):]:
+        html = re.sub(r'(<footer[\s\S]*?)(<a href="[^"]*hakkimizda\.html">)', lambda m: f'{m[1]}<a href="{prefix}dergi.html">Dergi</a>{m[2]}', html, count=1)
     # Footer, first link column: the focus timer. Only on the main pages: added to strategies and stories,
     # it would make seo.mjs count all of them as "updated today".
     html = re.sub(r'<a class="footer-timer"[^>]*>[^<]*</a>', '', html)
@@ -407,6 +459,7 @@ QUOTES = {
     'turker-kilic-zorluk-denizlerinden-inci': 'Ben kendimi üretirken Beethoven’ın stiline yakın görüyorum; uğraşarak derinlerden ‘zorluk denizlerinden’ inci çıkaranlara...',
     'prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak': 'Bu ritmi bir dikkat çapası olarak kullanıp zihnin başka düşüncelere kaydığını fark ettiklerinde yeniden sese dönmelerini öneriyorum.',
     'ahmet-serif-izgoren-telefonu-kapat-ozel-kosene-gec': '…orada yazarım, çevreyi hiç duymam.',
+    'peter-salovey-sessiz-bir-yer-tek-is': 'Derin odaklanmak için yaptığım belki de en önemli şey, cep telefonumu başka bir odaya koymak.',
 }
 
 
@@ -433,17 +486,17 @@ def en_text(kind, item_id):
 def quote_card(article, number, lang='tr'):
     """Original card: the photo on top with no text or shade over it; below it the person's quote, name and
     "Stratejiyi Oku". The first card is wide. lang='en': the EN_ARTICLES translation."""
-    href = f'icerikler/{article["slug"]}.html'
+    href = f'icerikler/{article["slug"]}.html' if lang == 'tr' else f'stories/{article["slug"]}.html'
     if lang == 'en':
         tr = EN_ARTICLES[article['slug']]
         en = en_text('articles', article['id'])
         quote, role_text, summary = tr['quote'], en.get('role') or tr['role'], en.get('summary') or tr['summary']
-        read, extra = 'Read the strategy', ' hreflang="tr"'
+        read, extra = 'Read the story', ''
     else:
         quote, role_text, summary = story_quote(article), article.get('role'), article['summary']
-        read, extra = 'Stratejiyi Oku', ''
+        read, extra = 'Hikâyesini oku', ''
     role = f'<small>{e(role_text)}</small>' if role_text else ''
-    photo = photo_path(article.get('cover'))  # cards are on pages in the root folder (index.html, en.html, icerikler.html)
+    photo = photo_path(article.get('cover'), '' if lang == 'tr' else '../')  # on icerikler.html and en/stories.html
     # width/height: the photos' real size (1400×1050, 4:3); the browser reserves the space in advance.
     media = (f'<img src="{photo}" width="1400" height="1050" alt="" loading="lazy" decoding="async">' if photo
              else f'<span style="background:{palette(article.get("accentColor") or "#4936B9")["mid"]}"></span>')
@@ -455,25 +508,16 @@ def quote_card(article, number, lang='tr'):
 
 APPLE_LOGO = ('<svg aria-hidden="true" viewBox="0 0 24 28" fill="currentColor"><path d="M17 6c1-1 2-3 2-5-2 0-4 1-5 2-1 1-2 3-2 5 2 0 4-1 5-2ZM21 16c0-3 2-5 3-5-1-2-3-3-5-3-2 0-3 1-5 1s-3-1-5-1c-3 0-6 3-6 7 0 3 1 7 3 10 1 2 2 3 4 3s3-1 5-1 3 1 5 1c2 0 3-2 4-4 1-2 2-4 2-4-3-1-5-2-5-4Z"/></svg>')
 
-def hero_app_badge(lang='tr'):
-    """The App Store badge at the top of the home page (hero); goes straight to the store when there is a store address."""
-    store = app_config()[0]
-    if store:
-        href, attrs = e(store), ' target="_blank" rel="noopener"'
-        small, strong = ('Şimdi indir', 'App Store’da') if lang == 'tr' else ('Download now', 'on the App Store')
-    else:
-        href, attrs = ('#uygulama' if lang == 'tr' else '#app'), ''
-        small, strong = ('Moda Gir iOS uygulaması', 'App Store’da') if lang == 'tr' else ('Moda Gir for iOS', 'On the App Store')
-    return (f'<a class="hero-app-soon" href="{href}"{attrs}>{APPLE_LOGO}<span><small>{small}</small>'
-            f'<strong>{strong}</strong></span><i class="soon-dot" aria-hidden="true"></i></a>')
+APP_COPY = {
+    'tr': {'name': 'Moda Gir uygulaması', 'note': 'Ücretsiz<span>, iPhone için</span>', 'get': 'App Store’dan indir'},
+    'en': {'name': 'The Taped In app', 'note': 'Free<span>, for iPhone</span>', 'get': 'Get it on the App Store'},
+}
 
-def add_hero_badge(html, lang):
-    html = re.sub(r'<a class="hero-app-soon"[\s\S]*?</a>', '', html)
-    return re.sub(r'(<div class="hero-actions">[\s\S]*?</div>)', lambda m: m.group(1) + hero_app_badge(lang), html, count=1)
-
-def app_promo():
-    return '''<section class="section app-launch" id="uygulama" aria-labelledby="app-launch-title"><div class="wrap"><div class="app-launch-panel"><div class="app-launch-copy"><p class="eyebrow">Moda Gir · iOS</p><h2 id="app-launch-title">Biraz daha az gürültü.<br><em>Biraz daha sen.</em></h2><p>Sevdiğin stratejiler ve kendi odak alanın artık cebinde. Moda Gir uygulamasını iPhone’una indir.</p><div class="app-store-soon"><svg aria-hidden="true" viewBox="0 0 24 28" fill="currentColor"><path d="M17 6c1-1 2-3 2-5-2 0-4 1-5 2-1 1-2 3-2 5 2 0 4-1 5-2ZM21 16c0-3 2-5 3-5-1-2-3-3-5-3-2 0-3 1-5 1s-3-1-5-1c-3 0-6 3-6 7 0 3 1 7 3 10 1 2 2 3 4 3s3-1 5-1 3 1 5 1c2 0 3-2 4-4 1-2 2-4 2-4-3-1-5-2-5-4Z"/></svg><span><small>Şimdi indir</small><strong>App Store’da</strong></span><span class="soon-dot" aria-hidden="true"></span></div></div><div class="app-launch-visual"><span class="app-orbit app-orbit--one" aria-hidden="true"></span><span class="app-orbit app-orbit--two" aria-hidden="true"></span><span class="app-spark" aria-hidden="true">✦</span><img src="assets/images/moda-gir-app-icon-512.png" srcset="assets/images/moda-gir-app-icon-512.png 512w, assets/images/moda-gir-app-icon-1024.png 1024w" sizes="(max-width:700px) 138px, 158px" width="512" height="512" alt="Moda Gir uygulama logosu" loading="lazy" decoding="async"><span class="app-icon-caption">Kendi moduna geç.</span></div></div></div></section>'''
-
+def store_card(lang='tr'):
+    """First screen of the home page: says that this is also an app, and leads to the App Store."""
+    c = APP_COPY[lang]
+    return (f'<a class="store-card" href="{e(app_config()[0] or "#")}" target="_blank" rel="noopener"><img src="assets/images/moda-gir-app-icon-512.png" width="512" height="512" alt="">'
+            f'<span><strong>{c["name"]}</strong><small>{c["note"]}</small></span><b>{APPLE_LOGO}<em>{c["get"]}</em><em class="is-short">App Store</em></b></a>')
 
 # ---------------------------------------------------------------- English home page (en.html)
 # The content is Turkish; the English page is a showcase. Featured strategies and stories show these translations,
@@ -481,24 +525,6 @@ def app_promo():
 # on the English page (with a warning). Quotes are translated from Turkish; the section intro says so.
 CATEGORY_EN = {'odaklanma': 'Focus', 'karar-verme': 'Decision-making', 'ogrenme': 'Learning',
                'zaman-yonetimi': 'Time management', 'disiplin': 'Discipline', 'yaraticilik': 'Creativity'}
-EN_STRATEGIES = {
-    'once-malzemeyi-topla-sonra-yola-cik': {
-        'title': 'Gather Your Material First, Then Set Off (The Archive Rule)',
-        'summary': 'Instead of getting lost between tabs looking things up mid-task, gather all your sources and notes in one place beforehand.',
-        'steps': ["Why does your focus break within seconds? The moment you start producing and reach for the browser to ‘just check something’, your brain switches into shallow search mode.",
-                  "Separate gathering from producing: Jules Verne collected newspaper clippings and scientific notes in boxes of more than 20,000 index cards in advance.",
-                  "Set up a materials desk before you work: prepare every document, link and note you need side by side in a single folder.",
-                  "Before you start a session, ask yourself the questions below."],
-    },
-    'surekli-yari-dikkat-tuzagi': {
-        'title': 'Win Your Attention Back',
-        'summary': 'Notice when following on-screen notifications keeps you from focusing on the task in front of you, and bring your mind back to a single centre.',
-    },
-    'odagini-tek-bir-mekana-muhurle-baglama-bagli-bellek': {
-        'title': 'Seal Your Focus to a Single Place',
-        'summary': 'Working in bed or at the dinner table mixes up your brain’s rest and focus signals; give it one dedicated work corner and sitting there will trigger focus automatically.',
-    },
-}
 EN_ARTICLES = {
     'derek-sivers-gunde-23-saat-cevrimdisi-odak': {
         'role': 'Author, Musician & Entrepreneur',
@@ -551,75 +577,76 @@ EN_ARTICLES = {
         'summary': 'Three simple conditions for deep focus: a quiet place, one task at a time and a phone left in another room.',
     },
 }
-EN_STEP_NAMES = ['Discover', 'Understand', 'Adapt', 'Try']
-
-def en_card(strategy):
-    tr = en_text('strategies', strategy['id'])
-    href = f'stratejiler/{strategy["slug"]}.html'
-    title = e(tr['title'])
-    credit = f'<p class="credit">{e(strategy["person"])}</p>' if strategy.get('person') else ''
-    return (f'<article class="card" data-category="{strategy["category"]}"><div class="generated-card-cover">{card_art(strategy)}</div>'
-            f'<div class="card-body"><p class="label">{CATEGORY_EN[strategy["category"]]} · {strategy["minutes"]} min</p>'
-            f'<h3><a href="{href}" hreflang="tr">{title}</a></h3><p>{e(tr["summary"])}</p>{credit}'
-            f'<a class="action" href="{href}" hreflang="tr" aria-label="Explore {title} (in Turkish)">Explore the strategy<span aria-hidden="true">↗</span></a></div></article>')
+# ---------------------------------------------------------------- the first screen of both home pages: the magazine (assets/js/home.js turns the pages)
+MAGAZINE = {
+    'tr': {'id': 'dergi', 'news': '#bulten', 'title': ('Moda Gir', 'dergi oluyor'), 'text': 'Odaklanma bilimi artık bir dergide. Tanıtım sayısını şimdi oku, birinci sayı yolda.',
+           'open': 'Dergiyi aç', 'tell': 'Birinci sayıyı haber ver', 'button': 'Çıkınca haber ver', 'look': 'Sayfayı büyüt', 'previous': 'Önceki sayfa', 'next': 'Sonraki sayfa', 'mute': 'Sayfa sesini kapat', 'pdf': 'PDF<span> olarak oku</span>', 'app': 'App Store’da aç',
+           'page_title': ('Tanıtım sayısı', 'elinin altında'), 'page_text': 'Kapağa dokun, sayfaları çevir. Yazıyı yakından okumak için büyütece bas.', 'page_second': 'PDF olarak oku',
+           'file': 'assets/dergi/moda-gir-tanitim-sayisi.pdf', 'folder': 'assets/images/dergi/', 'contents': 'Bu sayıda', 'list': [
+        (2, 'Bir kişi bile okusa', 'Ayşen Yeşil, Moda Gir’i neden kurdu?'), (3, 'Oku, anla, masanda dene', 'Bir araştırmadan bir denemeye'),
+        (4, 'Pes etmek üzereysen', 'Ayşen’den bir mektup'), (6, 'Tek iş', 'Görev değiştirmenin bedeli')], 'pages': [
+        ('kapak', 'Kapak: sisin içinde penceresi yanan taş bir ev. Tek bir ışık yeter.'),
+        ('kurucudan', '2. sayfa: Bir kişi bile okusa. Ayşen Yeşil, Moda Gir’i neden kurduğunu anlatıyor.'),
+        ('uygulama', '3. sayfa: Oku, anla, masanda dene. Uygulamadaki dört adım: Keşfet, Anla, Uyarla, Dene.'),
+        ('mektup', '4. sayfa: Pes etmek üzereysen. Ayşen’den bir mektup: bir konuda desteğe ihtiyacın varsa bana yaz, en yakın zamanda dönüş yapacağım.'),
+        ('bana-yaz', '5. sayfa: Bana yaz, iletisim@modagir.app. Kendi cümlelerin olsun yeter.'),
+        ('tek-is', '6. sayfa: Tek iş. Görev değiştirmenin bedeli ve bugün yirmi beş dakika denemek için üç adım.'),
+        ('arka-kapak', '7. sayfa: Birinci sayı yolda. Her sayıda bir konuk, bir araştırma ve o gün deneyebileceğin bir yöntem.'),
+        ('uygulama-reklami', 'Arka kapak: Her gün bir durak. Telefonda Moda Gir uygulamasının yürüyüş yolu. Moda Gir App Store’da; ücretsiz, reklamsız, hesapsız.')]},
+    'en': {'id': 'magazine', 'news': '#newsletter', 'title': ('Taped In is', 'becoming', 'a magazine'), 'text': 'The science of focus, now in a magazine. Read the preview issue today; issue one is on its way.',
+           'open': 'Open the magazine', 'tell': 'Tell me when it’s out', 'button': 'Tell me when it’s out', 'look': 'Enlarge the page', 'previous': 'Previous page', 'next': 'Next page', 'mute': 'Turn off the page sound', 'pdf': '<span>Read as </span>PDF', 'app': 'Get the app',
+           'page_title': ('The preview issue,', 'yours to read'), 'page_text': 'Tap the cover and turn the pages. Use the magnifier to bring the text closer.', 'page_second': 'Read as PDF',
+           'file': 'assets/dergi/taped-in-preview-issue.pdf', 'folder': 'assets/images/dergi/en/', 'contents': 'In this issue', 'list': [
+        (2, 'If even one person reads it', 'Why Ayşen Yeşil built Taped In'), (3, 'Read it, then try it at your desk', 'From a study to an experiment'),
+        (4, 'If you’re about to give up', 'A letter from Ayşen'), (6, 'One task', 'What switching tasks costs')], 'pages': [
+        ('cover', 'Cover: a stone hut in the fog with one lit window. One light is enough.'),
+        ('founder', 'Page 2: If even one person reads it. Ayşen Yeşil on why she built Taped In.'),
+        ('app', 'Page 3: Read it, then try it at your desk. The four steps in the app: Discover, Understand, Adapt, Try.'),
+        ('letter', 'Page 4: If you’re about to give up. A letter from Ayşen: if you need support with something, write to me and I’ll get back to you as soon as I can.'),
+        ('write-to-me', 'Page 5: Write to me, iletisim@modagir.app. All I ask is that the words are your own.'),
+        ('one-task', 'Page 6: One task. What switching tasks costs, and three steps to try for twenty-five minutes today.'),
+        ('back-cover', 'Page 7: Issue one is on its way. In every issue: one guest, one study and one method you can try that day.'),
+        ('app-ad', 'Back cover: One stop a day. A phone with the walking road of the Taped In app. Taped In is on the App Store; free, no ads, no account.')]},
+}
+def magazine_html(lang, own_page=False):
+    """The magazine that opens and turns its pages (assets/js/home.js): the first screen of the home page, and the reader
+    on the magazine page (own_page), where the issue on its way comes first."""
+    c = MAGAZINE[lang]
+    up = '../' if own_page and lang == 'en' else ''
+    heading = 'h2' if own_page else 'h1'
+    title_id = 'reader-title' if own_page else 'hero-title'
+    text = c['page_text'] if own_page else c['text']
+    second = (f'<a class="action button is-quiet" href="{up}{c["file"]}" target="_blank" rel="noopener">{c["page_second"]}</a>' if own_page
+              else f'<a class="action button is-quiet" href="{c["news"]}">{c["tell"]}</a>')
+    pages = ''.join(f'<img src="{up}{c["folder"]}{name}.webp" width="1620" height="2292" alt="{e(alt)}" loading="lazy" decoding="async">' for name, alt in c['pages'])
+    title = ' '.join(f'<span>{line}</span>' for line in c['page_title' if own_page else 'title'])
+    rows = ''.join(f'<li><a href="#{c["id"]}" data-page="{page}"><b>{page}</b><span><strong>{name}</strong><small>{about}</small></span></a></li>' for page, name, about in c['list'])
+    return f"""<section class="intro" data-intro aria-labelledby="{title_id}"><div class="intro-view"><div class="intro-hero"><div class="wrap">
+<div class="intro-copy"><{heading} class="intro-title" id="{title_id}">{title}</{heading}><p>{text}</p><div class="intro-buttons"><div class="hero-actions"><a class="action button" href="#{c['id']}" data-page="2">{c['open']}</a>{second}</div>{'' if own_page else store_card(lang)}</div></div>
+<div class="cover"><img src="{up}{c['folder']}{c['pages'][0][0]}.webp" width="1620" height="2292" alt=""{'' if own_page else ' fetchpriority="high"'}></div>
+<div class="intro-list"><h2>{c['contents']}</h2><ol>{rows}</ol></div></div></div>
+<div class="mag-pages">{pages}</div>
+<div class="mag-bar"><button type="button" data-leaf="-1" aria-label="{c['previous']}">←</button><button type="button" data-leaf="1" aria-label="{c['next']}">→</button><button type="button" data-look aria-pressed="false" aria-label="{c['look']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0zM20 20l-4.3-4.3M8.5 11h5"/><path class="on" d="M11 8.5v5"/></svg></button><button type="button" data-quiet aria-pressed="false" aria-label="{c['mute']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button><a href="{up}{c['file']}" target="_blank" rel="noopener">{c['pdf']}</a><a class="mag-news" href="{c['news']}">{c['button']}</a><a class="mag-app" href="{e(app_config()[0] or '#')}" target="_blank" rel="noopener">{c['app']}</a></div>
+</div><span class="intro-anchor" id="{c['id']}"></span></section>"""
 
 def en_home(strategies, articles):
-    featured = [x for x in strategies if x['slug'] in EN_STRATEGIES][:3]
     stories = [a for a in articles if a['slug'] in EN_ARTICLES]
     for missing in [a['title'] for a in articles if a['slug'] not in EN_ARTICLES]:
         print(f'WARNING · story without a translation skipped on the English page: {missing}')
-    first = featured[0]
-    first_en = {**EN_STRATEGIES[first['slug']], **{k: v for k, v in en_text('strategies', first['id']).items() if k in ('title', 'summary')}}
-    hero = (f'<a class="hero-figure strategy-preview" href="stratejiler/{first["slug"]}.html" hreflang="tr"><div class="strategy-sheet">'
-            f'<p class="eyebrow">{CATEGORY_EN[first["category"]]} · {first["minutes"]} min</p><h2>{e(first_en["title"])}</h2>'
-            f'<p>{e(first_en["summary"])}</p><span class="action">Explore the strategy <span aria-hidden="true">↗</span></span></div></a>')
     # Only topics that have strategies (an empty one would lead nowhere).
     present = {s['category'] for s in strategies}
     topics = ''.join(f'<a href="stratejiler.html?kategori={key}" hreflang="tr">{label}</a>' for key, label in CATEGORY_EN.items() if key in present)
-    steps = ''.join(
-        f'<li class="step"><details name="how"{" open" if n == 0 else ""}><summary><span class="num" aria-hidden="true">{n + 1:02}</span>{EN_STEP_NAMES[n]}</summary>'
-        f'<div class="step-copy"><p>{e(text)}</p><a href="stratejiler/{first["slug"]}.html" hreflang="tr">Open the strategy →</a></div></details></li>'
-        for n, text in enumerate(first_en.get('steps', [])))
-    link = app_link()
-    store = app_config()[0]
-    promo = app_promo().replace('<div class="app-store-soon">', f'<a class="app-store-soon" href="{e(link["href"])}"{link_attrs(link)}>', 1)
-    promo = promo.replace('<span class="soon-dot" aria-hidden="true"></span></div>', '<span class="soon-dot" aria-hidden="true"></span></a>', 1)
-    for a, b in [('Moda Gir · iOS', 'Moda Gir · iOS'),
-                 ('Biraz daha az gürültü.<br><em>Biraz daha sen.</em>', 'A little less noise.<br><em>A little more you.</em>'),
-                 ('Sevdiğin stratejiler ve kendi odak alanın artık cebinde. Moda Gir uygulamasını iPhone’una indir.',
-                  'Your favorite strategies and your own focus space, now in your pocket. Get the Taped In app on your iPhone.'),
-                 ('<small>Şimdi indir</small>', '<small>Download now</small>'),
-                 ('<strong>App Store’da</strong>', '<strong>on the App Store</strong>'),
-                 ('alt="Moda Gir uygulama logosu"', 'alt="Moda Gir app icon"'),
-                 ('Kendi moduna geç.', 'Switch into your mode.'),
-                 ('id="uygulama"', 'id="app"')]:
-        assert a in promo, a
-        promo = promo.replace(a, b, 1)
-    cards = ''.join(quote_card(a, n, 'en') for n, a in enumerate(stories, 1))
-    body = f"""<section class="hero-stage" aria-labelledby="hero-title"><div class="wrap hero-grid">
-<div class="hero-copy"><p class="eyebrow issue">Moda Gir · the science of focus</p>
-<h1 id="hero-title">Small ideas. <em>Real experiments.</em></h1>
-<p>Explore peer-reviewed research on focus in short reads. Pick one method, adapt it to your life and try it today with one small step.</p>
-<div class="hero-actions"><a class="action button" href="stratejiler.html" hreflang="tr">Explore strategies<span aria-hidden="true">→</span></a><a class="action under" href="#how-it-works">How it works</a></div>
-</div>
-{hero}
-<div data-tape-home hidden></div>
-</div></section>
+    body = f"""{magazine_html('en')}
 <div class="topic-band"><div class="wrap"><strong>Explore by topic</strong>
 <div class="topic-links">{topics}</div></div></div>
-<section class="section dark featured"><div class="wrap"><p class="eyebrow">Editor’s picks</p><div class="section-head"><h2>Featured strategies</h2><a class="action under" href="stratejiler.html" hreflang="tr">See all strategies<span aria-hidden="true">→</span></a></div><div class="cards">{''.join(en_card(x) for x in featured)}</div><p class="en-note">The full strategy library and the stories are in Turkish.</p></div></section>
-<section class="section paper" id="ozgun-icerikler"><div class="wrap"><div class="page-intro"><p class="eyebrow" id="stories">From the founder’s selection · Original stories</p><h2>Real names,<br>real stories.</h2><p>Real focus stories and everyday strategies that our founder gathered directly from accomplished people by email. Quotes are translated from Turkish.</p></div><div class="quote-list">{cards}</div></div></section>
-<section class="section paper how" id="how-it-works"><div class="wrap how-layout">
-<div class="how-intro"><p class="eyebrow">How it works</p><h2>Put an idea <em>into action.</em></h2><p>See the four steps through {e(first_en["title"])}.</p>{web.how_compare("en")}</div><ol class="steps">{steps}</ol>
-</div></section>
+{home_picks('en')}
+{home_tales('en')}
 <section class="manifesto" id="manifesto" aria-label="Manifesto"><div class="wrap manifesto-inner"><p class="eyebrow">Manifesto</p><blockquote>“There’s plenty of advice about focus. We tell you what the research shows, <em>and what it doesn’t</em>.”</blockquote>
 </div></section>
 <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
   <div class="wrap newsletter-grid">
     <div>
-      <p class="eyebrow">Moda Gir newsletter</p>
-      <h2 id="newsletter-title">One person,<br> <span>one method, every week.</span></h2>
-      <p>We’ll email you one person’s approach, a small step you can try and a link to read more.</p>
+      <h2 id="newsletter-title">One person, one method, every week</h2>
       <form class="newsletter-form" method="post" data-newsletter-form novalidate
         data-msg-invalid="Please enter a valid email address." data-msg-consent="Please tick the consent box to subscribe." data-msg-ok="Subscribed, thank you!"
         data-msg-mail="Your email app has opened with your request ready. Tap Send and your subscription request will reach us."
@@ -628,15 +655,13 @@ def en_home(strategies, articles):
         <label for="newsletter-email">Your email address</label>
         <div><input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="action button" type="submit">Subscribe <span aria-hidden="true">→</span></button></div>
         <input type="hidden" name="embed" value="1">
-        <label class="newsletter-consent"><input type="checkbox" name="consent" value="1"><span>I consent to my email address being processed to receive the Moda Gir newsletter and stored in Google Sheets (Google LLC, USA), and therefore transferred abroad, as described in the <a href="en/privacy.html#international-transfers">Privacy Policy</a>.</span></label>
-        <small>The newsletter sends content only. You can unsubscribe at any time.</small>
+        <label class="newsletter-consent"><input type="checkbox" name="consent" value="1"><span>I consent to my email address being used for the newsletter and transferred abroad.</span></label>
+        <small>Details are in the <a href="en/privacy.html#international-transfers">Privacy Policy</a>. Unsubscribe at any time.</small>
       </form>
       <p class="newsletter-status" data-newsletter-status role="status" aria-live="polite" tabindex="-1" hidden></p>
     </div>
   </div>
-</section>
-{promo}"""
-    body = add_hero_badge(body, 'en')
+</section>"""
     return web.page('en', 'Moda Gir · The Science of Focus', 'Learn what peer-reviewed research says about focus, in short reads with their sources; adapt one method to your life and try it today.',
                     body, current='en.html', alternate='index.html')
 
@@ -745,7 +770,7 @@ TIMER_COPY = {
     'tr': {
         'path': 'odak.html', 'other': 'en/focus.html', 'title': 'Odak Sayacı: süre seçmeden hemen başla · Moda Gir',
         'description': 'Süre seçmeden tek dokunuşla başlayan, ileri sayan tam ekran dijital odak sayacı. Ücretsiz, üyeliksiz, tarayıcında çalışır.',
-        'h1': 'Süre seçme. Hemen başla.', 'key': 'Acil Durum', 'key_small': 'Hemen odaklan', 'start': 'Başla', 'elapsed': 'Geçen süre',
+        'h1': 'Süre seçme. Hemen başla.', 'key': 'Acil Odaklan', 'key_small': 'Süre seçmeden hemen başla', 'start': 'Başla', 'elapsed': 'Geçen süre',
         'hint': 'Telefonu uzağa bırak, önündeki işe geç.', 'finish': 'Bitir', 'full': 'Tam ekran',
         'ask': 'Bitiriyor musun?', 'ask_text': 'İşin bittiyse harika. Bitmediyse bu yalnızca erteleme refleksi olabilir.',
         'stay': 'Odakta Kal', 'leave': 'Evet, bitir',
@@ -761,7 +786,7 @@ TIMER_COPY = {
     'en': {
         'path': 'en/focus.html', 'other': 'odak.html', 'title': 'Focus Timer: start now, no minutes to pick · Moda Gir',
         'description': 'A full-screen digital focus timer that counts up and starts in one tap, with no length to choose. Free, no account, runs in your browser.',
-        'h1': 'Don’t pick a time. Just start.', 'key': 'Emergency', 'key_small': 'Focus now', 'start': 'Start', 'elapsed': 'Time passed',
+        'h1': 'Don’t pick a time. Just start.', 'key': 'Focus Now', 'key_small': 'Start without picking a time', 'start': 'Start', 'elapsed': 'Time passed',
         'hint': 'Put your phone out of reach and start what’s in front of you.', 'finish': 'Finish', 'full': 'Full screen',
         'ask': 'Finishing up?', 'ask_text': 'If you’re done, great. If not, this may just be the urge to put it off.',
         'stay': 'Stay Focused', 'leave': 'Yes, finish',
@@ -806,7 +831,7 @@ def timer_page(lang):
                         f'<script type="module" src="{prefix}assets/js/focus/timer.js"></script></head>', 1)
 
 def add_hero_timer(html, lang):
-    '''The home page's first button on phones: the red "Acil Durum" (on computers it sits in the top menu; focus.css hides this one).'''
+    '''The home page's first button on phones: the red "Acil Odaklan" (on computers it sits in the top menu; focus.css hides this one).'''
     c = TIMER_COPY[lang]
     html = re.sub(r'<a [^>]*class="hero-emergency"[\s\S]*?</a>', '', html)
     key = timer_key(c, 'a', f'href="{c["path"]}"', 'hero-emergency')
@@ -815,10 +840,119 @@ def add_hero_timer(html, lang):
         html = html.replace('</head>', '<link rel="stylesheet" href="assets/css/focus.css"></head>', 1)
     return html
 
+# ---------------------------------------------------------------- home page: two short rows
+# Web presentation titles remain independent from protected mobile content.
+SHORT_TITLES = {
+    'surekli-yari-dikkat-tuzagi':'Dikkatini geri kazan',
+    'iyi-giderken-durma-teknigi':'Yarına başlama isteği bırak',
+    'en-kuvvetli-aninda-hamle-yap':'Hazırlan, sonra harekete geç',
+}
+HOME_COPY = {
+    'tr': {'picks': 'Öne çıkan stratejiler', 'all': 'Tümünü gör', 'list': 'stratejiler.html', 'tales': 'Gerçek isimler, gerçek hikâyeler',
+           'intro': 'Kurucumuzun e-postayla bizzat sorduğu isimler, kendi cümleleriyle.', 'stories': 'icerikler.html', 'fresh': 'En yeni', 'read': 'Hikâyesini oku', 'people': 'Konuklar'},
+    'en': {'picks': 'Featured strategies', 'all': 'See all', 'list': 'en/strategies.html', 'tales': 'Real names, real stories',
+           'intro': 'People our founder wrote to personally, in their own words. Translated from Turkish.', 'stories': 'en/stories.html', 'fresh': 'Newest', 'read': 'Read the story', 'people': 'Guests'},
+}
+
+def site_content(lang):
+    strategies, articles = load()
+    return (strategies, articles) if lang == 'tr' else load_en(strategies, articles)
+
+def home_picks(lang):
+    """Five photo strips; the one under the pointer opens (home.css). On phones they are swiped sideways."""
+    c = HOME_COPY[lang]
+    labels = web.CATEGORIES if lang == 'tr' else CATEGORY_EN
+    folder = 'stratejiler/' if lang == 'tr' else 'en/strategies/'
+    picks = ''.join(
+        f'<a class="pick" href="{folder}{s["slug"]}.html"><img src="{photo_path(s["photo"])}" width="1200" height="900" alt="" loading="lazy" decoding="async">'
+        f'<small>{labels[s["category"]]}</small><span class="pick-copy">'
+        f'<strong>{e(SHORT_TITLES.get(s["slug"], s["title"]) if lang == "tr" else s["title"])}</strong><span>{e(s["summary"])}</span></span></a>'
+        for s in [x for x in site_content(lang)[0] if photo_path(x.get('photo'))][:5])
+    return (f'<section class="section dark featured picks"><div class="wrap"><div class="row-head"><h2>{c["picks"]}</h2>'
+            f'<a class="row-all" href="{c["list"]}">{c["all"]} <span aria-hidden="true">→</span></a></div><div class="picks-row">{picks}</div></div></section>')
+
+def newest_first(lang):
+    """Stories in the order they were added, the last one first (content/articles.json is in that order)."""
+    return [a for a in reversed(site_content(lang)[1]) if lang == 'tr' or a['slug'] in EN_ARTICLES]
+
+def home_tales(lang):
+    """The guests, newest first. Wide screens: one large photo with the guest's sentence and the list of names that
+    changes it (site.js); phones: the same cards side by side."""
+    c = HOME_COPY[lang]
+    folder = 'icerikler/' if lang == 'tr' else 'en/stories/'
+    cards, names = [], []
+    for i, a in enumerate(newest_first(lang)):
+        quote = story_quote(a) if lang == 'tr' else EN_ARTICLES[a['slug']]['quote']
+        role = f'<small>{e(a["role"])}</small>' if a.get('role') else ''
+        fresh = '' if i else f'<i>{c["fresh"]}</i>'
+        href = f'{folder}{a["slug"]}.html'
+        on = ' is-on' if not i else ''
+        cards.append(f'<li class="{on.strip()}"><a class="tale" href="{href}"><img src="{photo_path(a.get("cover"))}" width="1400" height="1050" alt="" loading="lazy" decoding="async">'
+                     f'<span>{fresh}<q{" class=is-long" if len(quote) > 95 else ""}>{e(quote)}</q><strong>{e(a["person"])}</strong>{role}<b>{c["read"]} <span aria-hidden="true">→</span></b></span></a></li>')
+        names.append(f'<li><a class="tale-name{on}" href="{href}"><strong>{e(a["person"])}</strong>{role}</a></li>')
+    anchor = '' if lang == 'tr' else '<span id="stories"></span>'
+    return (f'<section class="section paper" id="ozgun-icerikler">{anchor}<div class="wrap" data-tales><div class="row-head"><div><h2>{c["tales"]}</h2><p>{c["intro"]}</p></div>'
+            f'<a class="row-all" href="{c["stories"]}">{c["all"]} <span aria-hidden="true">→</span></a></div>'
+            f'<div class="tales-stage"><ul class="tales" role="list">{"".join(cards)}</ul><ol class="tale-names" role="list">{"".join(names)}</ol></div></div></section>')
+
+def stories_page(lang):
+    """The list of all guests, newest first; the newest one fills the top of the page."""
+    c = HOME_COPY[lang]
+    up = '' if lang == 'tr' else '../'
+    people = newest_first(lang)
+    cards = ''.join(quote_card(a, i + 1, lang) for i, a in enumerate(people))
+    h1 = 'Gerçek isimler,<br>gerçek hikâyeler.' if lang == 'tr' else 'Real names,<br>real stories.'
+    intro = ('Kurucunun bizzat iletişime geçerek başarılı isimlerden e-posta yoluyla aldığı gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.' if lang == 'tr'
+             else 'Focus stories and everyday strategies from people our founder wrote to personally. Translated from Turkish.')
+    names = ''.join(f'<a href="{up}{"icerikler" if lang == "tr" else "en/stories"}/{a["slug"]}.html">{e(a["person"])}</a>' for a in people)
+    body = (f'<section class="section paper stories"><div class="wrap"><div class="page-intro"><div><h1>{h1}</h1><p>{intro}</p></div><nav class="story-names" aria-label="{c["people"]}">{names}</nav></div>'
+            f'<div class="quote-list">{cards}</div></div></section>')
+    if lang == 'en':
+        return web.page('en', 'Real Names, Real Stories · Taped In', intro, body, prefix=up, current='en/stories.html', alternate='icerikler.html', body_class='')
+    html = re.sub(r'(href|src)="\.\./', r'\1="', web.shell('Özgün İçerikler', intro, body))
+    return re.sub(r'<a href="[^"]*" lang="en" hreflang="en" aria-label="English">EN</a>', '<a href="en/stories.html" lang="en" hreflang="en" aria-label="English">EN</a>', html, count=1)
+
+# ---------------------------------------------------------------- top menu (every Turkish and English page)
+# A floating dark bar; every item is one plain link. On phones the links are in a <details> sheet.
+# assets/js/site.js adds Esc, closing and hiding while scrolling down. Styles: assets/css/nav.css.
+NAV_COPY = {
+    'tr': {'strategies': 'Stratejiler', 'stories': 'Hikâyeler', 
+           'menu': 'Menü', 'label': 'Ana menü', 'list': 'stratejiler.html', 'topic': 'stratejiler.html?kategori=', 'story_list': 'icerikler.html',
+           'links': [('dergi.html', 'Dergi'), ('hakkimizda.html', 'Hakkımızda')], 'more': [('iletisim.html', 'İletişim'), ('index.html#bulten', 'Bülten')]},
+    'en': {'strategies': 'Strategies', 'stories': 'Stories', 
+           'menu': 'Menu', 'label': 'Main menu', 'list': 'en/strategies.html', 'topic': 'en/strategies.html#', 'story_list': 'en/stories.html',
+           'links': [('en/magazine.html', 'Magazine'), ('en/about.html', 'About')], 'more': [('en/contact.html', 'Contact'), ('en.html#newsletter', 'Newsletter')]},
+}
+
+@functools.lru_cache(maxsize=None)
+def nav_topics(lang, prefix):
+    """The topics in the phone menu, with the number of strategies in each."""
+    c = NAV_COPY[lang]
+    strategies = site_content(lang)[0]
+    labels = web.CATEGORIES if lang == 'tr' else CATEGORY_EN
+    counts = {key: sum(s['category'] == key for s in strategies) for key in labels}
+    return ''.join(f'<a href="{prefix}{c["topic"]}{key}">{label}<small>{counts[key]}</small></a>' for key, label in labels.items() if counts[key])
+
+def nav_html(lang, prefix, current, switch):
+    c = NAV_COPY[lang]
+    here = lambda href: ' aria-current="page"' if href == current else ''
+    link = lambda item: f'<a href="{prefix}{item[0]}"{here(item[0])}>{item[1]}</a>'
+    main = [(c['list'], c['strategies']), (c['story_list'], c['stories']), *c['links']]
+    timer = TIMER_COPY[lang]
+    on_timer = current in ('odak.html', 'en/focus.html')
+    key = ('' if on_timer else
+           f'<a href="{prefix}{timer["path"]}" class="header-emergency" title="{timer["key_small"]}">{SIREN}<span>{timer["key"]}</span></a>')
+    sheet_key = '' if on_timer else timer_key(timer, 'a', f'href="{prefix}{timer["path"]}"', 'nav-emergency')
+    return (f'<header id="ust" class="nav"><div class="nav-bar">{web.brand(lang, prefix)}<nav class="nav-links" aria-label="{c["label"]}">'
+            f'{"".join(map(link, main))}</nav><div class="nav-tools">{key}{switch}'
+            f'<details class="nav-menu"><summary>{c["menu"]}</summary><div class="nav-sheet"><nav aria-label="{c["label"]}">'
+            f'{"".join(map(link, [*main, *c["more"]]))}</nav>{sheet_key}'
+            f'<div class="nav-topics">{nav_topics(lang, prefix)}</div></div></details></div></div></header>')
+
 # ---------------------------------------------------------------- privacy and cookie policy (gizlilik.html, en/privacy.html)
 # The app section is read from the app's own policy (app/src/app-info.js PRIVACY_POLICY), so the
 # two texts never drift apart. The "Web Sitesi ve Çerez Tercihleri" section applies only to modagir.app.
-PRIVACY_UPDATED = {'tr': '12 Aralık 2026', 'en': '12 December 2026', 'es': '13 de diciembre de 2026'}
+PRIVACY_UPDATED = {'tr': '1 Ocak 2027', 'en': '1 January 2027', 'es': '1 de enero de 2027'}
 TERMS_UPDATED = {'tr': '21 Kasım 2026', 'en': '21 November 2026'}  # the terms of use are updated separately
 CONTROLLER = {'place_tr': 'Adapazarı / Sakarya, Türkiye', 'place_en': 'Adapazarı, Sakarya, Türkiye', 'place_es': 'Adapazarı, Sakarya, Turquía'}
 
@@ -843,7 +977,7 @@ PRIVACY = {
         'data_head': ('Süreç', 'Veri', 'Amaç', 'Hukuki sebep', 'Aktarılan taraf', 'Saklama süresi'),
         'data_rows': [
             ('Bülten aboneliği', 'E-posta adresi; aboneliğin geldiği sayfa ve dil', 'Moda Gir bültenini göndermek', 'Açık rıza (KVKK md. 5/1)', 'Google LLC (Google E-Tablolar, ABD)', 'Abonelikten çıkana ya da açık rızanı geri alana kadar'),
-            ('Ziyaret istatistiği', 'Kişiyi tanımlamayan toplu kullanım bilgisi (sayfa, yönlendiren site, tarayıcı, cihaz türü, dil, ülke)', 'Siteyi geliştirmek', 'Açık rıza (KVKK md. 5/1)', 'Umami Software, Inc. (Umami Cloud, ABD)', 'Toplu ve anonim olarak tutulur'),
+            ('Ziyaret istatistiği', 'Kişiyi tanımlamayan toplu kullanım bilgisi (sayfa, yönlendiren site, tarayıcı, cihaz türü, dil, ülke)', 'Siteyi geliştirmek', 'Açık rıza (KVKK md. 5/1)', 'Umami Software, Inc. (Umami Cloud, sunucular Avrupa Birliği’nde)', 'Toplu ve anonim olarak tutulur'),
             ('İletişim', 'Ad, e-posta adresi, mesaj içeriği', 'Soru ve talepleri yanıtlamak', 'Bir hakkın tesisi ve meşru menfaat (KVKK md. 5/2-e, f)', 'Porkbun LLC (e-posta yönlendirme, ABD); Google LLC (Gmail, ABD)', 'Talebin sonuçlanmasından itibaren 1 yıl'),
             ('Yeni strateji bildirimleri (iOS uygulaması, açarsan)', 'Rastgele bildirim anahtarı, seçilen dil', 'Yeni strateji eklendiğinde bildirim göndermek', 'Açık rıza (KVKK md. 5/1)', 'Google LLC (Firebase Cloud Messaging, ABD); Apple Inc. (ABD)', 'Bildirimleri kapatana kadar'),
             ('Siteyi barındırma', 'IP adresi, tarayıcı bilgisi, istek zamanı (sunucu kayıtları)', 'Siteyi güvenli ve kesintisiz sunmak', 'Meşru menfaat (KVKK md. 5/2-f)', 'Google LLC (Firebase Hosting, ABD)', 'Barındırma sağlayıcısının kayıt süreleri boyunca'),
@@ -854,7 +988,7 @@ PRIVACY = {
         'transfer_head': ('Alıcı', 'Ülke', 'Hizmet', 'Aktarılan veri', 'Dayanak'),
         'transfer_rows': [
             ('Google LLC', 'ABD', 'Google E-Tablolar · bülten listesi', 'E-posta adresi; aboneliğin geldiği sayfa ve dil', 'Açık rıza (bülten onay kutusu)'),
-            ('Umami Software, Inc.', 'ABD', 'Umami Cloud · ziyaret istatistiği', 'Kişiyi tanımlamayan kullanım bilgisi', 'Açık rıza (çerez bildiriminde “Kabul Et”)'),
+            ('Umami Software, Inc.', 'Avrupa Birliği (şirket ABD’de)', 'Umami Cloud · ziyaret istatistiği', 'Kişiyi tanımlamayan kullanım bilgisi', 'Açık rıza (çerez bildiriminde “Kabul Et”)'),
             ('Google LLC; Apple Inc.', 'ABD', 'Firebase Cloud Messaging ve Apple bildirim hizmeti · yeni strateji bildirimleri', 'Rastgele bildirim anahtarı, seçilen dil', 'Açık rıza (uygulamada bildirimi açman)'),
             ('Google LLC', 'ABD', 'Firebase Hosting · sitenin barındırılması', 'IP adresi, tarayıcı bilgisi, istek zamanı', 'Hizmetin sunulması'),
             ('Porkbun LLC', 'ABD', 'Alan adı ve iletisim@modagir.app e-posta yönlendirmesi', 'Ad, e-posta adresi, mesaj içeriği', 'Talebin yanıtlanması'),
@@ -897,7 +1031,7 @@ PRIVACY = {
         'data_head': ('Activity', 'Data', 'Purpose', 'Legal basis', 'Recipient', 'Retention'),
         'data_rows': [
             ('Newsletter', 'Email address; page and language of the sign-up', 'Sending the Moda Gir newsletter', 'Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1)', 'Google LLC (Google Sheets, USA)', 'Until you unsubscribe or withdraw consent'),
-            ('Visit statistics', 'Aggregate usage data that does not identify you (page, referrer, browser, device type, language, country)', 'Improving the site', 'Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1)', 'Umami Software, Inc. (Umami Cloud, USA)', 'Kept in aggregate, anonymous form'),
+            ('Visit statistics', 'Aggregate usage data that does not identify you (page, referrer, browser, device type, language, country)', 'Improving the site', 'Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1)', 'Umami Software, Inc. (Umami Cloud, servers in the European Union)', 'Kept in aggregate, anonymous form'),
             ('Contact', 'Name, email address, message', 'Answering your questions and requests', 'Legitimate interest (GDPR Art. 6(1)(f); KVKK Art. 5/2-e, f)', 'Porkbun LLC (email forwarding, USA); Google LLC (Gmail, USA)', '1 year after your request is resolved'),
             ('New strategy notifications (iOS app, if turned on)', 'Random notification token, chosen language', 'Notifying you when a strategy is added', 'Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1)', 'Google LLC (Firebase Cloud Messaging, USA); Apple Inc. (USA)', 'Until you turn the notifications off'),
             ('Hosting', 'IP address, browser information, request time (server logs)', 'Serving the site securely and reliably', 'Legitimate interest (GDPR Art. 6(1)(f); KVKK Art. 5/2-f)', 'Google LLC (Firebase Hosting, USA)', 'For the hosting provider’s log retention period'),
@@ -908,7 +1042,7 @@ PRIVACY = {
         'transfer_head': ('Recipient', 'Country', 'Service', 'Data transferred', 'Basis'),
         'transfer_rows': [
             ('Google LLC', 'USA', 'Google Sheets · newsletter list', 'Email address; page and language of the sign-up', 'Consent (newsletter consent box)'),
-            ('Umami Software, Inc.', 'USA', 'Umami Cloud · visit statistics', 'Usage data that does not identify you', 'Consent (“Accept” in the cookie notice)'),
+            ('Umami Software, Inc.', 'European Union (company in the USA)', 'Umami Cloud · visit statistics', 'Usage data that does not identify you', 'Consent (“Accept” in the cookie notice)'),
             ('Google LLC; Apple Inc.', 'USA', 'Firebase Cloud Messaging and Apple push service · new strategy notifications', 'Random notification token, chosen language', 'Consent (turning notifications on in the app)'),
             ('Google LLC', 'USA', 'Firebase Hosting · hosting the site', 'IP address, browser information, request time', 'Providing the service'),
             ('Porkbun LLC', 'USA', 'Domain and iletisim@modagir.app email forwarding', 'Name, email address, message', 'Answering your request'),
@@ -993,7 +1127,7 @@ PRIVACY['es'] = {
     'data_head': ('Actividad', 'Datos', 'Fin', 'Base legal', 'Destinatario', 'Conservación'),
     'data_rows': [
         ('Boletín', 'Correo electrónico; página e idioma del registro', 'Enviar el boletín de Moda Gir', 'Consentimiento (RGPD art. 6.1.a; KVKK art. 5/1)', 'Google LLC (Google Sheets, EE. UU.)', 'Hasta que te des de baja o retires el consentimiento'),
-        ('Estadísticas de visitas', 'Datos de uso agregados que no te identifican (página, procedencia, navegador, tipo de dispositivo, idioma, país)', 'Mejorar el sitio', 'Consentimiento (RGPD art. 6.1.a; KVKK art. 5/1)', 'Umami Software, Inc. (Umami Cloud, EE. UU.)', 'Se conservan de forma agregada y anónima'),
+        ('Estadísticas de visitas', 'Datos de uso agregados que no te identifican (página, procedencia, navegador, tipo de dispositivo, idioma, país)', 'Mejorar el sitio', 'Consentimiento (RGPD art. 6.1.a; KVKK art. 5/1)', 'Umami Software, Inc. (Umami Cloud, servidores en la Unión Europea)', 'Se conservan de forma agregada y anónima'),
         ('Contacto', 'Nombre, correo electrónico, mensaje', 'Responder a tus preguntas y solicitudes', 'Interés legítimo (RGPD art. 6.1.f; KVKK art. 5/2-e, f)', 'Porkbun LLC (reenvío de correo, EE. UU.); Google LLC (Gmail, EE. UU.)', '1 año después de resolver tu solicitud'),
         ('Avisos de nuevas estrategias (app para iOS, si los activas)', 'Clave de notificaciones aleatoria, idioma elegido', 'Avisarte cuando se añade una estrategia', 'Consentimiento (RGPD art. 6.1.a; KVKK art. 5/1)', 'Google LLC (Firebase Cloud Messaging, EE. UU.); Apple Inc. (EE. UU.)', 'Hasta que desactives los avisos'),
         ('Alojamiento', 'Dirección IP, información del navegador, hora de la solicitud (registros del servidor)', 'Servir el sitio de forma segura y fiable', 'Interés legítimo (RGPD art. 6.1.f; KVKK art. 5/2-f)', 'Google LLC (Firebase Hosting, EE. UU.)', 'Durante el plazo de conservación de registros del proveedor'),
@@ -1004,7 +1138,7 @@ PRIVACY['es'] = {
     'transfer_head': ('Destinatario', 'País', 'Servicio', 'Datos transferidos', 'Base'),
     'transfer_rows': [
         ('Google LLC', 'EE. UU.', 'Google Sheets · lista del boletín', 'Correo electrónico; página e idioma del registro', 'Consentimiento (casilla del boletín)'),
-        ('Umami Software, Inc.', 'EE. UU.', 'Umami Cloud · estadísticas de visitas', 'Datos de uso que no te identifican', 'Consentimiento (aceptar el aviso de cookies)'),
+        ('Umami Software, Inc.', 'Unión Europea (empresa en EE. UU.)', 'Umami Cloud · estadísticas de visitas', 'Datos de uso que no te identifican', 'Consentimiento (aceptar el aviso de cookies)'),
         ('Google LLC; Apple Inc.', 'EE. UU.', 'Firebase Cloud Messaging y servicio de notificaciones de Apple · avisos de nuevas estrategias', 'Clave de notificaciones aleatoria, idioma elegido', 'Consentimiento (activar los avisos en la app)'),
         ('Google LLC', 'EE. UU.', 'Firebase Hosting · alojamiento del sitio', 'Dirección IP, información del navegador, hora de la solicitud', 'Prestación del servicio'),
         ('Porkbun LLC', 'EE. UU.', 'Dominio y reenvío de correo de iletisim@modagir.app', 'Nombre, correo electrónico, mensaje', 'Responder a tu solicitud'),
@@ -1226,6 +1360,9 @@ def en_story_page(a, strategies_en):
     return web.page('en', f'{a["title"]} · Taped In', a['summary'], body, prefix=p,
                     current='en.html#stories', alternate=f'icerikler/{a["slug"]}.html', body_class='')
 
+# The cassette player beside the title of the strategy lists (site.js fills it in).
+LIBRARY_DECK = '<div class="library-deck" data-tape-home hidden></div>\n  '
+
 def en_list_page(strategies_en):
     p = '../'
     groups = []
@@ -1241,8 +1378,10 @@ def en_list_page(strategies_en):
             for s in items)
         groups.append(f'<div class="section-head" id="{key}"><h2>{label}</h2></div><div class="cards">{cards}</div>')
     intro = f'{len(strategies_en)} research-based focus strategies, each with its source. Read one, adapt it to your life and try it today.'
-    body = (f'<section class="section paper"><div class="wrap"><div class="page-intro"><p class="eyebrow">The science of focus</p>'
-            f'<h1>Explore the strategies</h1><p>{intro}</p></div>{"".join(groups)}</div></section>')
+    topics = ''.join(f'<a href="#{key}">{label}</a>' for key, label in CATEGORY_EN.items() if any(s['category'] == key for s in strategies_en))
+    body = (f'<section class="library-hero" aria-labelledby="library-title"><div class="wrap library-hero-grid"><div class="library-intro"><h1 id="library-title">Explore the <em>strategies.</em></h1><p>{intro}</p></div>'
+            f'<nav class="library-topics" aria-label="Topics">{topics}</nav>{LIBRARY_DECK}</div></section>'
+            f'<section class="section paper"><div class="wrap">{"".join(groups)}</div></section>')
     return web.page('en', 'Focus Strategies Library · Taped In', intro, body, prefix=p, current='en/strategies.html',
                     alternate='stratejiler.html', body_class='')
 
@@ -1273,10 +1412,8 @@ def pages():
         output[f'stratejiler/{s["slug"]}.html'] = html
         if item['worksheet']:
             output[f'calisma-kartlari/{s["slug"]}.html'] = worksheet_page(s, item)
-    cards=[]
     for a in articles:
         href=f'icerikler/{a["slug"]}.html'
-        cards.append(quote_card(a, len(cards) + 1))
         sections=''.join(f'<section class="strategy-step"><h2>{e(s["heading"])}</h2>{web.paragraphs(s["body"])}</section>' for s in a['sections'])
         related=next((s for s in strategies if s['slug']==a.get('relatedStrategy')),None)
         cta=f'<a class="action" href="../stratejiler/{related["slug"]}.html">İlgili strateji: {e(related["title"])} →</a>' if related else ''
@@ -1287,12 +1424,10 @@ def pages():
         body=f'<section class="section paper"><div class="wrap strategy-read story-read"><a href="../icerikler.html" class="action back">← Özgün içerikler</a><div class="page-intro"><p class="eyebrow">{a["minutes"]} dk · {e(a["person"])}</p><h1>{e(a["title"])}</h1><p>{e(a["summary"])}</p></div><div class="story-tape" data-tape-story data-invitation="Strateji moduna gir" hidden></div><div class="article-content"><div class="strategy-flow">{sections}</div><section><h2>Kaynak</h2>{web.paragraphs(a["source"]["note"])}</section>{cta}</div></div></section>'
         body=photo_hero(body, a.get('cover'), '../', (a.get('cover') or {}).get('alt') or '')
         output[href]=web.shell(a['title'],a['summary'],body)
-    intro='Kurucunun bizzat iletişime geçerek başarılı isimlerden e-posta yoluyla aldığı gerçek odaklanma hikâyeleri ve günlük hayat stratejileri.'
-    listing=f'<section class="section paper"><div class="wrap"><div class="page-intro"><p class="eyebrow">Kurucunun seçkisinden · Özgün içerikler</p><h1>Gerçek isimler,<br>gerçek hikâyeler.</h1><p>{intro}</p></div><div class="quote-list">{"".join(cards)}</div></div></section>'
-    root_shell=web.shell('Özgün İçerikler',intro,listing)
-    root_shell=re.sub(r'(href|src)="\.\./',r'\1="',root_shell)
-    output['icerikler.html']=root_shell
-    output['en/about.html']=about_page_en()
+    output['icerikler.html']=stories_page('tr')
+    output['en/stories.html']=stories_page('en')
+    output['hakkimizda.html']=about_page('tr')
+    output['en/about.html']=about_page('en')
     output['iletisim.html']=contact_page('tr')
     output['en/contact.html']=contact_page('en')
     output['gizlilik.html']=privacy_page('tr')
@@ -1301,25 +1436,25 @@ def pages():
     output['es/contacto.html']=contact_page_es()
     output['kullanim-kosullari.html']=terms_page('tr')
     output['en/terms.html']=terms_page('en')
-    # The list of originals on the home page; the id lets a rebuild find and refresh the section.
-    home_listing = listing.replace('<h1>', '<h2>').replace('</h1>', '</h2>').replace('<section class="section paper">', '<section class="section paper" id="ozgun-icerikler">', 1)
-    # The home "App Store'da" badge follows the same link as the app card.
-    link=app_link(); store=app_config()[0]
-    promo=app_promo().replace('<div class="app-store-soon">', f'<a class="app-store-soon" href="{e(link["href"])}"{link_attrs(link)}>',1)
-    promo=promo.replace('<span class="soon-dot" aria-hidden="true"></span></div>', '<span class="soon-dot" aria-hidden="true"></span></a>',1)
-    additions=promo
     home=output['index.html']
-    home=re.sub(r'<section class="section app-launch"[\s\S]*?</section>', '', home)
-    # Remove the home page additions left by the previous build: the old "Sana uyan ilk adımı bul" (up to </main>)
-    # and the list of originals.
-    home=re.sub(r'<section class="section paper" id="nereden-baslasam">[\s\S]*?(?=</main>)','',home,count=1)
-    home=re.sub(r'<section class="section paper" id="ozgun-icerikler">[\s\S]*?</section>','',home,count=1)
-    featured_end=re.search(r'<section class="section dark featured">[\s\S]*?</section>',home)
-    if not featured_end:
+    # The two short rows are rebuilt each time: the picks replace the old section, the stories follow them.
+    home=re.sub(r'<section class="section paper" id="ozgun-icerikler">[\s\S]*?</section>\s*','',home,count=1)
+    home,found=re.subn(r'<section class="section dark featured[^"]*">[\s\S]*?</section>',lambda _:home_picks('tr')+'\n'+home_tales('tr'),home,count=1)
+    if not found:
         raise SystemExit('The "Öne çıkan stratejiler" section was not found on the home page.')
-    home=home[:featured_end.end()]+home_listing+home[featured_end.end():]
-    output['index.html']=add_hero_timer(add_hero_badge(home.replace('</main>',additions+'</main>'), 'tr'), 'tr')
+    home,found=re.subn(r'<section class="intro[^>]*>[\s\S]*?<span class="intro-anchor"[^>]*></span></section>',lambda _:magazine_html('tr'),home,count=1)
+    if not found:
+        raise SystemExit('The magazine was not found on the home page.')
+    home=re.sub(r'<section class="(?:app-scene|deck-stage)"[\s\S]*?</section>\s*','',home)
+    output['index.html']=add_hero_timer(home, 'tr')
     output['en.html']=add_hero_timer(en_links(en_home(strategies, articles)), 'en')
+    # The live hero (index.html, read from disk, already links these two files).
+    output['en.html']=output['en.html'].replace('</head>', '<link rel="stylesheet" href="assets/css/home.css"><script defer src="assets/js/home.js"></script></head>', 1)
+    for path in ('index.html', 'en.html'):
+        if 'assets/css/pages.css' not in output[path]:
+            output[path] = output[path].replace('</head>', PAGES_CSS.format(up='') + '</head>', 1)
+    output['dergi.html'] = issue_page('tr', output['index.html'])
+    output['en/magazine.html'] = issue_page('en', output['en.html'])
     output['odak.html']=timer_page('tr')
     output['en/focus.html']=timer_page('en')
     strategies_en, articles_en = load_en(strategies, articles)
@@ -1335,22 +1470,18 @@ def pages():
             en_path = ('en/strategies/' if m[1] == 'stratejiler' else 'en/stories/') + m[2] + '.html'
             output[path] = re.sub(r'<a href="[^"]*" lang="en" hreflang="en" aria-label="English">EN</a>',
                                   f'<a href="../{en_path}" lang="en" hreflang="en" aria-label="English">EN</a>', output[path], count=1)
+    listing = re.sub(r'<div class="library-deck"[^>]*></div>\s*', '', output['stratejiler.html'])
+    listing, found = re.subn(r'(<div class="library-search" data-search-tools hidden>[\s\S]*?</div>\s*</div>\s*)(</div>\s*</section>)', lambda m: m[1] + LIBRARY_DECK + m[2], listing, count=1)
+    if not found:
+        raise SystemExit('The search box was not found on stratejiler.html.')
+    output['stratejiler.html'] = listing
     output['stratejiler.html'] = re.sub(r'<a href="[^"]*" lang="en" hreflang="en" aria-label="English">EN</a>',
                                         '<a href="en/strategies.html" lang="en" hreflang="en" aria-label="English">EN</a>', output['stratejiler.html'], count=1)
-    # Web presentation titles remain independent from protected mobile content.
-    short_titles = {
-        'surekli-yari-dikkat-tuzagi':'Dikkatini geri kazan',
-        'iyi-giderken-durma-teknigi':'Yarına başlama isteği bırak',
-        'en-kuvvetli-aninda-hamle-yap':'Hazırlan, sonra harekete geç',
-    }
     for path, html in output.items():
         for number, strategy in enumerate(strategies,1):
             search = e(" ".join((strategy['title'],web.CATEGORIES[strategy['category']],strategy['summary'],strategy['person'])))
             pattern = r'(<article class="card"[^>]*data-search="' + re.escape(search) + r'"[^>]*><div class="generated-card-cover">)<span class="generated-cover" aria-hidden="true"></span>'
             html = re.sub(pattern, lambda match: match[1]+card_art(strategy, '../' if '/' in path else ''), html)
-            if path=='index.html' and strategy['slug'] in short_titles:
-                original=f'<h3><a href="stratejiler/{strategy["slug"]}.html">{e(strategy["title"])}</a></h3>'
-                html=html.replace(original,f'<h3><a href="stratejiler/{strategy["slug"]}.html">{short_titles[strategy["slug"]]}</a></h3>')
         output[path] = html
     return {p:h if p.startswith('es/') else decorate(h,'/' in p,p) for p,h in output.items()}
 

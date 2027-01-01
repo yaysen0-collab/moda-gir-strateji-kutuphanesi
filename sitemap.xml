@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://modagir.app/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/"/>
   </url>
   <url>
     <loc>https://modagir.app/stratejiler</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/stratejiler"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/strategies"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/stratejiler"/>
@@ -20,14 +20,14 @@
   </url>
   <url>
     <loc>https://modagir.app/hakkimizda</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/hakkimizda"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/hakkimizda"/>
   </url>
   <url>
     <loc>https://modagir.app/en</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/"/>
@@ -293,7 +293,7 @@
   </url>
   <url>
     <loc>https://modagir.app/icerikler/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/icerikler/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/stories/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/icerikler/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak"/>
@@ -314,11 +314,21 @@
   </url>
   <url>
     <loc>https://modagir.app/icerikler</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/icerikler"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/stories"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/icerikler"/>
+  </url>
+  <url>
+    <loc>https://modagir.app/en/stories</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/stories"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/icerikler"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/icerikler"/>
   </url>
   <url>
     <loc>https://modagir.app/en/about</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/about"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/hakkimizda"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/hakkimizda"/>
@@ -341,7 +351,7 @@
   </url>
   <url>
     <loc>https://modagir.app/gizlilik</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/gizlilik"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://modagir.app/es/privacidad"/>
@@ -349,7 +359,7 @@
   </url>
   <url>
     <loc>https://modagir.app/en/privacy</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/gizlilik"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://modagir.app/es/privacidad"/>
@@ -357,7 +367,7 @@
   </url>
   <url>
     <loc>https://modagir.app/es/privacidad</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://modagir.app/es/privacidad"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/gizlilik"/>
@@ -384,6 +394,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/terms"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/kullanim-kosullari"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/kullanim-kosullari"/>
+  </url>
+  <url>
+    <loc>https://modagir.app/dergi</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/dergi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/magazine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/dergi"/>
+  </url>
+  <url>
+    <loc>https://modagir.app/en/magazine</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/magazine"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/dergi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/dergi"/>
   </url>
   <url>
     <loc>https://modagir.app/odak</loc>
@@ -660,7 +684,7 @@
   </url>
   <url>
     <loc>https://modagir.app/en/stories/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/stories/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/icerikler/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/icerikler/prof-dr-sultan-tarlaci-tik-tak-capasi-isitsel-taktil-odak"/>
@@ -681,7 +705,7 @@
   </url>
   <url>
     <loc>https://modagir.app/en/strategies</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://modagir.app/en/strategies"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://modagir.app/stratejiler"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://modagir.app/stratejiler"/>

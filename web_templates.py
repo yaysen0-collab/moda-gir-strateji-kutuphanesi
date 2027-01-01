@@ -77,19 +77,19 @@ NAV = {
     'tr': [('index.html', 'Ana Sayfa'), ('stratejiler.html', 'Stratejileri Keşfet'), ('icerikler.html', 'Özgün İçerikler'),
            ('kategoriler.html', 'Kategoriler'), ('hakkimizda.html', 'Hakkımızda'), ('iletisim.html', 'İletişim'),
            ('index.html#bulten', 'Bülten')],
-    'en': [('en.html', 'Home'), ('en/strategies.html', 'Strategies'), ('en.html#stories', 'Stories'),
+    'en': [('en.html', 'Home'), ('en/strategies.html', 'Strategies'), ('en/stories.html', 'Stories'),
            ('en/about.html', 'About'), ('en/contact.html', 'Contact'), ('en.html#newsletter', 'Newsletter')],
 }
 COPY = {
     'tr': {'home': 'index.html', 'home_label': 'Moda Gir ana sayfa', 'library': 'ODAKLANMA BİLİMİ', 'menu': 'Menü',
            'nav_label': 'Ana menü', 'cta': 'Kütüphaneye Git', 'skip': 'İçeriğe geç', 'lang_group': 'Dil',
            'tagline': 'Güçlü fikirleri keşfet, özünü anla<br>ve kendi hayatında dene.',
-           'explore': 'Keşfet', 'all': 'Tüm Stratejiler', 'cats': 'Kategoriler', 'how': 'Nasıl Çalışır?',
+           'explore': 'Keşfet', 'all': 'Tüm Stratejiler', 'cats': 'Kategoriler',
            'about': 'Hakkımızda', 'contact': 'İletişim', 'copyright': '© 2026 Moda Gir. Tüm hakları saklıdır.', 'top': 'Yukarı dön ↑'},
     'en': {'home': 'en.html', 'home_label': 'Moda Gir home', 'library': 'THE SCIENCE OF FOCUS', 'menu': 'Menu',
            'nav_label': 'Main menu', 'cta': 'Go to the library', 'skip': 'Skip to content', 'lang_group': 'Language',
            'tagline': 'Discover powerful ideas, grasp their essence<br>and try them in your own life.',
-           'explore': 'Explore', 'all': 'All strategies', 'cats': 'Stories', 'how': 'How it works',
+           'explore': 'Explore', 'all': 'All strategies', 'cats': 'Stories',
            'about': 'About', 'contact': 'Contact', 'copyright': '© 2026 Moda Gir. All rights reserved.', 'top': 'Back to top ↑'},
 }
 
@@ -124,15 +124,13 @@ def header_html(lang, prefix='', current='', alternate=''):
 def footer_html(lang, prefix=''):
     c = COPY[lang]
     if lang == 'tr':
-        explore = (f'<a href="{prefix}stratejiler.html">{c["all"]}</a><a href="{prefix}kategoriler.html">{c["cats"]}</a>'
-                   f'<a href="{prefix}index.html#nasil-calisir">{c["how"]}</a>')
-        about = (f'<a href="{prefix}hakkimizda.html">{c["about"]}</a><a href="{prefix}iletisim.html">{c["contact"]}</a>'
+        explore = (f'<a href="{prefix}stratejiler.html">{c["all"]}</a><a href="{prefix}kategoriler.html">{c["cats"]}</a>')
+        about = (f'<a href="{prefix}dergi.html">Dergi</a><a href="{prefix}hakkimizda.html">{c["about"]}</a><a href="{prefix}iletisim.html">{c["contact"]}</a>'
                  f'<a href="{prefix}index.html#manifesto">Manifesto</a>')
         weekly = WEEKLY.format(prefix=prefix)
     else:
-        explore = (f'<a href="{prefix}en/strategies.html">{c["all"]}</a><a href="{prefix}en.html#stories">{c["cats"]}</a>'
-                   f'<a href="{prefix}en.html#how-it-works">{c["how"]}</a>')
-        about = (f'<a href="{prefix}en/about.html">{c["about"]}</a><a href="{prefix}en/contact.html">{c["contact"]}</a>'
+        explore = (f'<a href="{prefix}en/strategies.html">{c["all"]}</a><a href="{prefix}en/stories.html">{c["cats"]}</a>')
+        about = (f'<a href="{prefix}en/magazine.html">Magazine</a><a href="{prefix}en/about.html">{c["about"]}</a><a href="{prefix}en/contact.html">{c["contact"]}</a>'
                  f'<a href="{prefix}en.html#manifesto">Manifesto</a>')
         weekly = ('<div class="weekly"><p class="label">Moda Gir newsletter</p>'
                   f'<a class="action" href="{prefix}en.html#newsletter">Get the newsletter <span aria-hidden="true">→</span></a></div>')
@@ -255,41 +253,6 @@ def replace_example_cards(html, articles):
     return re.sub(r'<div class="cards">[\s\S]*?</article></div>', lambda _: f'<div class="cards">{articles}</div>', html, count=1)
 
 
-# An at-a-glance answer to "How is it different from Forest / Pomodoro?" (the same text as the app's
-# first-launch card: WELCOME_COMPARE in app/src/app-info.js). The English is in build-web-pages.py.
-HOW_COMPARE = {
-    "tr": ("Sayaçtan farkı ne?", [
-        ("Sıradan sayaçlar (Pomodoro / Forest)", "Zaten masaya oturmuşken süre tutar; başlamakta zorlanıyorsan işe yaramaz.", False),
-        ("Moda Gir", "Yalnızca bir sayaç değil: odaklanma araştırmalarını hakemli kaynağıyla anlatan kısa okumalar ve okuduğunu hemen denemen için tek tuşla Rahatsız Etme'yi açan bir odak istasyonu.", True),
-    ], "Diğer uygulamaları teknik olarak kilitlemeyiz; Rahatsız Etme modu, fiziksel uzaklaştırma ve iOS Kestirme kilidiyle telefonu masadan tamamen ayırmayı hedefleriz."),
-    "en": ("How is it different from a timer?", [
-        ("Ordinary timers (Pomodoro / Forest)", "They time you once you’re already at your desk; if starting is the hard part, they don’t help.", False),
-        ("Moda Gir", "Not just a timer: short reads on focus research, each with its peer-reviewed source, and a station that turns on Do Not Disturb in one tap so you can try what you read right away.", True),
-    ], "We don’t technically lock other apps; we aim to get the phone off your desk entirely with Do Not Disturb, physical distance and an iOS Shortcut lock."),
-}
-
-
-def how_compare(lang="tr"):
-    title, rows, note = HOW_COMPARE[lang]
-    items = "".join(
-        f'<div class="how-compare-row{" is-us" if us else ""}"><dt>{escape(name)}</dt><dd>{escape(text)}</dd></div>'
-        for name, text, us in rows)
-    return (f'<div class="how-compare"><p class="how-compare-title">{escape(title)}</p>'
-            f'<dl>{items}</dl><p class="how-compare-note">{escape(note)}</p></div>')
-
-
-def how_it_works(item):
-    intro = f'<div class="how-intro"><p class="eyebrow">Nasıl çalışır?</p><h2>Bir fikri <em>harekete geçir.</em></h2><p>{escape(item["title"])} üzerinden dört adımı gör.</p>{how_compare("tr")}</div>'
-    rows = []
-    for number, (key, label) in enumerate(STEPS.items(), 1):
-        opened = " open" if number == 1 else ""
-        excerpt = item[key].splitlines()[0]
-        if len(excerpt) > 250:
-            excerpt = excerpt[:247].rsplit(" ", 1)[0] + "…"
-        rows.append(f'<li class="step"><details name="uygulama"{opened}><summary><span class="num" aria-hidden="true">{number:02}</span>{label}</summary><div class="step-copy"><p>{escape(excerpt)}</p><a href="stratejiler/{item["slug"]}.html">Stratejiyi aç →</a></div></details></li>')
-    return intro + '<ol class="steps">' + "".join(rows) + "</ol>"
-
-
 def category_index(items):
     """The bottom of the categories page: each category's strategies with name, source and link."""
     groups = []
@@ -323,19 +286,12 @@ def public_page(path, items):
         html = re.sub(r'<div class="library-prompts"[\s\S]*?</div>', lambda _: replacement, html, count=1)
         html = re.sub(r'placeholder="Örn\.[^"]+"', 'placeholder="Örn. bir konu veya strateji adı"', html, count=1)
     if path == "index.html":
-        first = items[0]
-        title = escape(first["title"])
-        html = replace_example_cards(html, "".join(map(card, items[:3])))
-        hero = f'<a class="hero-figure strategy-preview" href="stratejiler/{first["slug"]}.html"><div class="strategy-sheet"><p class="eyebrow">{CATEGORIES[first["category"]]} · {first["minutes"]} dk</p><h2>{title}</h2><p>{escape(first["summary"])}</p><span class="action">Stratejiyi keşfet <span aria-hidden="true">↗</span></span></div></a>'
-        html = re.sub(r'<a class="hero-figure strategy-preview"[\s\S]*?</a>', lambda _: hero, html, count=1)
-        html = re.sub(r'<div class="how-intro">[\s\S]*?</ol>', lambda _: how_it_works(first), html, count=1)
         html = re.sub(r'<div class="manifesto-experiment">[\s\S]*?</div></div></section>', '</div></section>', html, count=1)
         html = re.sub(r'<article class="newsletter-issue"[\s\S]*?</article>', '', html, count=1)
     if path == "kategoriler.html":
         html = re.sub(r'<section class="section paper category-index"[\s\S]*?</section>\s*', '', html)
         html = html.replace("</main>", category_index(items) + "\n</main>", 1)
     if path == "hakkimizda.html":
-        html = html.replace('href="calisma-karti.html">Çalışma kartını aç', 'href="index.html#nasil-calisir">Nasıl çalışır?')
         # The EN switch leads to the English About page (en/about.html), not the English home page.
         html = re.sub(r'<a href="[^"]*" lang="en" hreflang="en" aria-label="English">EN</a>',
                       '<a href="en/about.html" lang="en" hreflang="en" aria-label="English">EN</a>', html, count=1)

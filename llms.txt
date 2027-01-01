@@ -15,6 +15,7 @@
 - [Özgün içerikler](https://modagir.app/icerikler): başarılı isimlerle yapılmış özgün odaklanma röportajları
 - [Kategoriler](https://modagir.app/kategoriler): stratejilerin konulara göre dağılımı
 - [Odak Sayacı](https://modagir.app/odak): süre seçmeden başlayan, ileri sayan ücretsiz tam ekran web sayacı
+- [Dergi](https://modagir.app/dergi): Moda Gir Dergisi: tanıtım sayısı okunabilir, birinci sayı yolda
 - [Hakkımızda](https://modagir.app/hakkimizda): Moda Gir'in neden kurulduğu
 - [İletişim](https://modagir.app/iletisim): destek, iş birliği ve röportaj talepleri
 - [English](https://modagir.app/en): English overview (the app is called Taped In in English)

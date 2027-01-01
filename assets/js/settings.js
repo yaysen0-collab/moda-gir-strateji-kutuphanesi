@@ -18,6 +18,6 @@ window.MODA_GIR_SETTINGS = {
 
   // Umami Analytics (cookieless, anonymous visit statistics). Until the visitor taps "Kabul Et" in the cookie
   // notice, the script is not loaded and no request is sent. With no site id it never loads.
-  umamiWebsiteId: "b8a89073-a61d-47d1-8131-1342042ed238",
+  umamiWebsiteId: "e35174c3-2ccf-427a-94dc-caccb22bd011",
   umamiScriptUrl: "https://cloud.umami.is/script.js",
 };

@@ -45,7 +45,7 @@ const isEnglish = path => path === "en.html" || path.startsWith("en/");
 const SPANISH = { "es/privacidad.html": "gizlilik.html", "es/contacto.html": "iletisim.html" };
 const langOf = path => SPANISH[path] ? "es" : isEnglish(path) ? "en" : "tr";
 // The same page in both languages (only pages that have a translation).
-const PAIRS = { "index.html": "en.html", "hakkimizda.html": "en/about.html", "iletisim.html": "en/contact.html", "odak.html": "en/focus.html", "gizlilik.html": "en/privacy.html", "kullanim-kosullari.html": "en/terms.html" };
+const PAIRS = { "index.html": "en.html", "hakkimizda.html": "en/about.html", "dergi.html": "en/magazine.html", "icerikler.html": "en/stories.html", "iletisim.html": "en/contact.html", "odak.html": "en/focus.html", "gizlilik.html": "en/privacy.html", "kullanim-kosullari.html": "en/terms.html" };
 // Strategy and story pages pair by slug: stratejiler/x ↔ en/strategies/x, icerikler/x ↔ en/stories/x.
 const SLUG_PAIRS = [["stratejiler/", "en/strategies/"], ["icerikler/", "en/stories/"]];
 const counterpart = path => {
@@ -64,8 +64,8 @@ const HOST_BLOCK = /[ \t]*<!-- seo-host -->[\s\S]*?<!-- \/seo-host -->\r?\n?/g;
 // The visible date (top line of strategy and story pages). Removed before hashing: otherwise the date
 // itself would "change" the content and lastmod would move to today on every build.
 const DATE_BLOCK = /<!-- seo-date -->[\s\S]*?<!-- \/seo-date -->/g;
-// The Emergency link in the top menu is not content: it does not affect the page's updated date.
-const TIMER_LINK = /<a [^>]*class="header-emergency"[\s\S]*?<\/a>/;
+// The shared top menu and footer are not content: changing them does not affect the pages' updated dates.
+const PAGE_FRAME = /<header[\s\S]*?<\/header>|<footer[\s\S]*?<\/footer>/g;
 const strip = html => html.replace(SEO_BLOCK, "").replace(LD_JSON, "").replace(HOST_BLOCK, "").replace(DATE_BLOCK, "");
 
 // ---------------------------------------------------------------- Firebase default addresses
@@ -232,7 +232,7 @@ for (const file of pages) {
   const target = new URL(file, root);
   const html = strip(readFileSync(target, "utf8"));
   // Only visible content (<body>): shortening the <title> or description for search does not "update" the page.
-  const hash = createHash("sha256").update(html.replace(/<head>[\s\S]*?<\/head>/, "").replace(TIMER_LINK, "")).digest("hex").slice(0, 16);
+  const hash = createHash("sha256").update(html.replace(/<head>[\s\S]*?<\/head>/, "").replace(PAGE_FRAME, "")).digest("hex").slice(0, 16);
   const entry = lastmod[file];
   const modified = entry?.hash === hash ? entry.date : today;
   lastmod[file] = { hash, date: modified };
@@ -366,6 +366,7 @@ writeFileSync(new URL("llms.txt", root), [
   `- [Özgün içerikler](${canonical("icerikler.html")}): başarılı isimlerle yapılmış özgün odaklanma röportajları`,
   `- [Kategoriler](${canonical("kategoriler.html")}): stratejilerin konulara göre dağılımı`,
   `- [Odak Sayacı](${canonical("odak.html")}): süre seçmeden başlayan, ileri sayan ücretsiz tam ekran web sayacı`,
+  `- [Dergi](${canonical("dergi.html")}): Moda Gir Dergisi: tanıtım sayısı okunabilir, birinci sayı yolda`,
   `- [Hakkımızda](${canonical("hakkimizda.html")}): Moda Gir'in neden kurulduğu`,
   `- [İletişim](${canonical("iletisim.html")}): destek, iş birliği ve röportaj talepleri`,
   `- [English](${canonical("en.html")}): English overview (the app is called Taped In in English)`,

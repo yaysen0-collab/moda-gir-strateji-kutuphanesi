@@ -127,20 +127,18 @@
 .story-tape .strategy-tape{margin:0}
 /* Cassette player (strategy and story pages): the title stays in the right panel. It used to be forced onto one line
    with white-space:nowrap; "Kaseti tak" fit, but the English "Insert the tape" was cut off at the card's right edge. */
-/* Cookie notice: a slim card on the bottom edge that never covers the screen (anthracite, lime accent). */
-.cookie-banner{position:fixed;z-index:60;left:50%;bottom:clamp(12px,2vw,20px);transform:translateX(-50%);display:flex;align-items:center;gap:clamp(12px,2vw,20px);width:min(760px,calc(100% - 24px));box-sizing:border-box;padding:14px 16px 14px 20px;border-radius:18px;background:#16141d;color:#f3f0fa;border:1px solid #bef26459;box-shadow:0 16px 40px #0b081659}
-.cookie-text{margin:0;flex:1;font-size:.86rem;line-height:1.5}
-.cookie-actions{display:flex;flex:none;gap:8px}
-.cookie-actions button{min-height:40px;padding:8px 16px;border-radius:10px;font:600 .84rem/1 var(--sans);letter-spacing:0;cursor:pointer}
-.cookie-accept{border:1px solid #bef264;background:#bef264;color:#16141d}
-.cookie-reject{border:1px solid #ffffff4d;background:transparent;color:#f3f0fa}
-.cookie-reject:hover{border-color:#f3f0fa}.cookie-accept:hover{background:#d4f78f}
-.cookie-actions button:focus-visible{outline:2px solid #bef264;outline-offset:3px}
+/* Consent notice: a small card in the corner, like a browser's own permission box. Both answers look the same. */
+.cookie-banner{position:fixed;z-index:60;right:20px;bottom:20px;width:min(330px,calc(100% - 24px));box-sizing:border-box;padding:16px;border-radius:18px;background:#fff;color:#1c1830;box-shadow:0 0 0 1px #1c18301a,0 14px 40px #0b081638}
+.cookie-text{margin:0;font-size:.86rem;line-height:1.45}
+.cookie-actions{display:flex;gap:8px;margin-top:12px}
+.cookie-actions button{flex:1;min-height:42px;padding:8px 12px;border:0;border-radius:11px;background:#ece8f7;color:#1c1830;font:600 .88rem/1 var(--sans);cursor:pointer}
+.cookie-actions button:hover{background:#ddd6f1}
+.cookie-actions button:focus-visible{outline:2px solid #5a45cf;outline-offset:2px}
 .cookie-prefs{margin-right:24px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media(max-width:640px){.cookie-banner{flex-direction:column;align-items:stretch;padding:16px}.cookie-actions button{flex:1}.cookie-prefs{margin:0}}
-.cookie-more{color:#bef264;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:640px){.cookie-banner{left:12px;right:12px;bottom:12px;width:auto;padding:12px 14px}.cookie-text{font-size:.82rem}.cookie-actions{margin-top:10px}.cookie-prefs{margin:0}}
+.cookie-more{color:#4936b9;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .footer-privacy{margin-left:auto;color:inherit}
-.footer-privacy + .cookie-prefs{margin-left:18px}
+.footer-bottom a + .cookie-prefs{margin-left:18px}
 /* Privacy and cookie policy */
 .policy-section .page-read{display:grid;gap:clamp(16px,2vw,22px)}
 .policy-updated{margin:0;color:#6b6589;font-size:.85rem}
@@ -150,7 +148,7 @@
 .policy-block h3{margin:0 0 4px;font-size:1rem;line-height:1.3}
 .policy-block p,.policy-card > p{margin:0;max-width:72ch;color:#3b3654;line-height:1.6}
 .policy-cookie-button{justify-self:start;background:#bef264;color:#16141d;border:0;cursor:pointer}
-@media(max-width:640px){.footer-privacy{margin-left:0}.footer-privacy + .cookie-prefs{margin-left:0}}
+@media(max-width:640px){.footer-privacy{margin-left:0}.footer-bottom a + .cookie-prefs{margin-left:0}}
 .footer-terms{margin-left:18px;color:inherit}
 .policy-list{margin:0;padding-left:1.2em;display:grid;gap:6px;color:#3b3654;line-height:1.55}
 .policy-table-wrap{overflow-x:auto;border:1px solid #2f235421;border-radius:16px}
@@ -259,3 +257,22 @@
   .photo-hero{min-height:min(135vw,580px)}
   .photo-hero::before{background:linear-gradient(0deg,#110c20f2 0%,#110c20d9 45%,#110c2059 80%,#110c2040 100%)}
 }
+
+/* icerikler.html, en/stories.html: all guests, newest first */
+.stories .page-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;max-width:none}
+.stories .page-intro h1{font-size:clamp(2.6rem,5.4vw,5.1rem);font-weight:700;line-height:.94;letter-spacing:-.055em}
+.stories .page-intro p{margin-top:20px;max-width:36em}
+.story-names{display:flex;flex-wrap:wrap;gap:8px}
+.story-names a{padding:10px 16px;border-radius:99px;background:#fff;color:#1c1830;font-weight:600;font-size:.95rem;box-shadow:inset 0 0 0 1px #1c18301f}
+.story-names a:hover{background:#1c1830;color:#fff;text-decoration:none}
+@media(min-width:901px){
+  .stories .quote-card:first-child{position:relative;display:grid;grid-template:1fr/minmax(0,1fr);min-height:600px;overflow:hidden;border-radius:30px;color:#fff}
+  .stories .quote-card:first-child>*{grid-area:1/1}
+  .stories .quote-card:first-child .quote-photo{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+  .stories .quote-card:first-child .quote-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d0a20eb,#0d0a2099 44%,#0d0a2000 82%)}
+  .stories .quote-card:first-child .quote-body{position:relative;justify-content:flex-end;align-self:end;max-width:900px;padding:clamp(28px,3.6vw,52px)}
+  .stories .quote-card:first-child .quote-text p{font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.04;letter-spacing:-.045em}
+  .stories .quote-card:first-child :is(.quote-summary,.quote-person small){color:#e3def3}
+  .stories .quote-card:first-child .quote-link{color:var(--lime)}
+}
+@media(max-width:900px){.stories .page-intro{grid-template-columns:minmax(0,1fr)}}
