@@ -78,6 +78,8 @@ const TITLES = () => [
   [/^\/stratejiler(?:\?.*)?$/, t("Strategies")],
   [/^\/icerikler(?:\?.*)?$/, t("Originals (title)")],
   [/^\/hakkinda$/, t("About")],
+  [/^\/kaydettiklerim$/, t("Saved")],
+  [/^\/dergi$/, t("Magazine (tab)")],
 ];
 
 export function backLabel(fallback = "/") {

@@ -16,6 +16,10 @@ import { readCard } from "../cards.js";
 import { coverMedia, icon, pattern } from "../art.js";
 import { webShowcase } from "../web-funnel.js";
 import { largeTitle, tabBar } from "../navbar.js";
+import { magazineDoor } from "./magazine.js";
+import { savedCount } from "../saved.js";
+import { weekDoor } from "../week.js";
+import { mountOutreach, outreachBlock } from "../outreach.js";
 import { KICKER, L, TITLE, doneForToday, goalSet, isRestDay, planName, progressBar, series, seriesDays, tape, todayMinutes } from "../series.js";
 
 /** "Pushing my limits": the way into the series, with today's place in it. */
@@ -40,6 +44,20 @@ function seriesDoor() {
           ${st && !st.doneAt ? progressBar(st) : ""}
         </span>
       </a>
+    </section>`;
+}
+
+/** "Your corner": what the person saved and the week's tape, side by side. */
+function corner() {
+  const count = savedCount();
+  const week = webShowcase ? null : weekDoor(); // sessions run in the app only
+  return html`
+    <section class="station-section">
+      <h2>${t("Your corner")}</h2>
+      <div class="mine${week ? "" : " is-single"}">
+        <a class="mine-card" href="#/kaydettiklerim">${icon("heart", "mine-icon")}<strong>${t("Saved")}</strong><span>${count ? t("Items: {n}", { n: count }) : t("Keep what you like with the heart")}</span></a>
+        ${week ? html`<a class="mine-card" href="${week.href}">${icon("week", "mine-icon")}<strong>${t("The week's tape")}</strong><span>${week.text}</span></a>` : ""}
+      </div>
     </section>`;
 }
 
@@ -153,7 +171,13 @@ export function stationView() {
           </div>
         </section>
 
+        ${outreachBlock()}
+
         ${seriesDoor()}
+
+        ${corner()}
+
+        ${magazineDoor()}
 
         <section class="station-section">
           <h2>${t("What do you want to do right now?")}</h2>
@@ -272,7 +296,11 @@ export function stationView() {
         }, 1000);
         timers.push(interval);
       }
-      return () => timers.forEach(id => { clearTimeout(id); clearInterval(id); });
+      const outreachCleanup = mountOutreach(root);
+      return () => {
+        outreachCleanup();
+        timers.forEach(id => { clearTimeout(id); clearInterval(id); });
+      };
     },
   };
 }

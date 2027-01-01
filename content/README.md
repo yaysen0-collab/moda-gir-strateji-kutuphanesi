@@ -101,6 +101,9 @@ The app's **Originals** tab is fed by this file. It is edited by hand. `python c
 ```
 Auditory-tactile rhythm exercise. A full-screen scene opens (`#/ritim/<slug>`): "tick tock" plays for 45 seconds and the person taps the big circle in the middle the moment they hear a sound. The first 15 seconds have one beat per second, the next 30 seconds intervals that vary between 0.55 and 1.65 s (`app/src/tactile-beat.js`). The sound is made on the device; nothing is downloaded. A tap within 450 ms after a sound always counts as a match and enters the reaction time; the early allowance is 250 ms in the steady part and 120 ms in the irregular part. Under the circle each tap's result is written (caught, early, late); on the timeline each sound is marked separately. Earlier or empty taps are counted separately. At the end the match rate, caught and missed beats and the average reaction time are shown; the result is saved nowhere. "×", ESC and back close it; leaving the screen or the app stops the sound and the timers completely. Length and intervals are fixed and take no settings. App versions older than 1.3 do not know this type and do not show the content.
 
+**`added`** (both files, required): the day the piece was added, `"2027-01-15"`. The app's Strategies and Originals
+lists show the newest first by it; the order in the file does not matter there.
+
 **Order:** the home screen shows the first 6 records of both files as "featured". Move the content you want to feature to the top of the file.
 
 ## English (`en/`)
@@ -125,6 +128,7 @@ https://modagir.app/content/en/strategies.json   ← content/en/strategies.json
 https://modagir.app/content/en/articles.json     ← content/en/articles.json
 https://modagir.app/content/es/strategies.json   ← content/es/strategies.json (app only)
 https://modagir.app/content/es/articles.json     ← content/es/articles.json (app only)
+https://modagir.app/content/magazine.json        ← content/magazine.json (site and app)
 ```
 
 On launch the app (`app/src/content.js`, `app/src/remote-content.js`) first shows the bundled or last downloaded
@@ -134,3 +138,24 @@ A strategy with an action type the app does not know (e.g. a new `type` missing 
 shown in that version; the others are unaffected. A schema change (`schemaVersion`) breaks older versions: adding
 a field is fine, changing the meaning of an existing one is not. Content with `"hidden": true` is not published.
 During `npm run dev` remote content is off (you see your local edits); add `?remote=1` to the address to try it.
+
+# Magazine · `magazine.json` (schema 1)
+
+One file for the site and the app: the site's magazine section and `dergi.html` / `en/magazine.html`
+are built from the first issue (`build-web-pages.py`), and the app lists every issue (`#/dergi`) and
+opens it in a page reader (`#/dergi/<id>/<page>`). The highest `number` is the newest: it comes first in the
+list and is the one on the home screen. Each issue has an `id`
+(lower case, digits, `-`; never change it after publishing), a `number`, and a `tr` and an `en` part
+(Spanish readers see the English issue): `label`, `title`, `date`, `summary`, `pdf`, `contents`
+(`page`, `title`, `about`) and `pages` (`src`, `alt`; A4 page images, the first is the cover).
+Paths are relative to the site root; `check-content.py` stops the build if a file is missing.
+`"hidden": true` keeps an issue off the site and out of the app.
+
+**Publishing a new issue (no app update):**
+1. Put the page images in `assets/images/dergi/<folder>/` (webp, A4 ratio) and the PDFs in `assets/dergi/`.
+2. Add the issue at the top of `issues` in `content/magazine.json`, in Turkish and English.
+3. `npm run build`, then `firebase deploy --only hosting`.
+
+The app checks `https://modagir.app/content/magazine.json` on launch and every 30 minutes, and the
+new issue appears on its own. Page images load from modagir.app, so the reader needs a connection;
+without one it says so on each page.

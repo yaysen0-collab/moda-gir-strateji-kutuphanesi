@@ -277,6 +277,11 @@ export function search(query, category) {
     (!category || item.category === category) && terms.every(term => item.searchText.includes(term)));
 }
 
+/** Newest first, by the day each piece was added; on the same day the later one in the file. For the lists only:
+ *  the file's own order still decides the founder's picks and the strategy of the day. */
+export const newestFirst = list => list.map((item, i) => ({ item, i, added: optText(item.added) ? item.added ?? "" : "" }))
+  .sort((a, b) => b.added.localeCompare(a.added) || b.i - a.i).map(row => row.item);
+
 export const paragraphs = body => body.split("\n").map(line => line.trim()).filter(Boolean);
 
 export const reflectAction = item => item.steps.try.actions.find(action => action.type === "reflect");

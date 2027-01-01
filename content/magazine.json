@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "note": "Moda Gir dergisi. Site (build-web-pages.py) ve uygulama (app/src/magazine.js) bu dosyayı okur. Yeni sayı: sayfa görsellerini assets/images/dergi/<sayı>/ altına, PDF'i assets/dergi/ altına koy, sayıyı listenin EN BAŞINA ekle, siteyi yayımla. Uygulama güncelleme gerekmeden yeni sayıyı siteden çeker. Görsel yolları site köküne göredir. Uygulama İspanyolcada İngilizce sayıyı gösterir.",
+  "issues": [
+    {
+      "id": "sayi-0",
+      "number": 0,
+      "tr": {
+        "label": "Sayı 0",
+        "title": "Tanıtım sayısı",
+        "date": "Ocak 2027",
+        "summary": "Moda Gir neden var, uygulama nasıl çalışır ve birinci sayıda seni ne bekliyor.",
+        "pdf": "assets/dergi/moda-gir-tanitim-sayisi.pdf",
+        "contents": [
+          { "page": 2, "title": "Bir kişi bile okusa", "about": "Ayşen Yeşil, Moda Gir’i neden kurdu?" },
+          { "page": 3, "title": "Oku, anla, masanda dene", "about": "Bir araştırmadan bir denemeye" },
+          { "page": 4, "title": "Pes etmek üzereysen", "about": "Ayşen’den bir mektup" },
+          { "page": 6, "title": "Tek iş", "about": "Görev değiştirmenin bedeli" }
+        ],
+        "pages": [
+          { "src": "assets/images/dergi/kapak.webp", "alt": "Kapak: sisin içinde penceresi yanan taş bir ev. Tek bir ışık yeter." },
+          { "src": "assets/images/dergi/kurucudan.webp", "alt": "2. sayfa: Bir kişi bile okusa. Ayşen Yeşil, Moda Gir’i neden kurduğunu anlatıyor." },
+          { "src": "assets/images/dergi/uygulama.webp", "alt": "3. sayfa: Oku, anla, masanda dene. Uygulamadaki dört adım: Keşfet, Anla, Uyarla, Dene." },
+          { "src": "assets/images/dergi/mektup.webp", "alt": "4. sayfa: Pes etmek üzereysen. Ayşen’den bir mektup: bir konuda desteğe ihtiyacın varsa bana yaz, en yakın zamanda dönüş yapacağım." },
+          { "src": "assets/images/dergi/bana-yaz.webp", "alt": "5. sayfa: Bana yaz, iletisim@modagir.app. Kendi cümlelerin olsun yeter." },
+          { "src": "assets/images/dergi/tek-is.webp", "alt": "6. sayfa: Tek iş. Görev değiştirmenin bedeli ve bugün yirmi beş dakika denemek için üç adım." },
+          { "src": "assets/images/dergi/arka-kapak.webp", "alt": "7. sayfa: Birinci sayı yolda. Her sayıda bir konuk, bir araştırma ve o gün deneyebileceğin bir yöntem." },
+          { "src": "assets/images/dergi/uygulama-reklami.webp", "alt": "Arka kapak: Her gün bir durak. Telefonda Moda Gir uygulamasının yürüyüş yolu. Moda Gir App Store’da; ücretsiz, reklamsız, hesapsız." }
+        ]
+      },
+      "en": {
+        "label": "Issue 0",
+        "title": "Preview issue",
+        "date": "January 2027",
+        "summary": "Why Taped In exists, how the app works and what’s waiting in issue one.",
+        "pdf": "assets/dergi/taped-in-preview-issue.pdf",
+        "contents": [
+          { "page": 2, "title": "If even one person reads it", "about": "Why Ayşen Yeşil built Taped In" },
+          { "page": 3, "title": "Read it, then try it at your desk", "about": "From a study to an experiment" },
+          { "page": 4, "title": "If you’re about to give up", "about": "A letter from Ayşen" },
+          { "page": 6, "title": "One task", "about": "What switching tasks costs" }
+        ],
+        "pages": [
+          { "src": "assets/images/dergi/en/cover.webp", "alt": "Cover: a stone hut in the fog with one lit window. One light is enough." },
+          { "src": "assets/images/dergi/en/founder.webp", "alt": "Page 2: If even one person reads it. Ayşen Yeşil on why she built Taped In." },
+          { "src": "assets/images/dergi/en/app.webp", "alt": "Page 3: Read it, then try it at your desk. The four steps in the app: Discover, Understand, Adapt, Try." },
+          { "src": "assets/images/dergi/en/letter.webp", "alt": "Page 4: If you’re about to give up. A letter from Ayşen: if you need support with something, write to me and I’ll get back to you as soon as I can." },
+          { "src": "assets/images/dergi/en/write-to-me.webp", "alt": "Page 5: Write to me, iletisim@modagir.app. All I ask is that the words are your own." },
+          { "src": "assets/images/dergi/en/one-task.webp", "alt": "Page 6: One task. What switching tasks costs, and three steps to try for twenty-five minutes today." },
+          { "src": "assets/images/dergi/en/back-cover.webp", "alt": "Page 7: Issue one is on its way. In every issue: one guest, one study and one method you can try that day." },
+          { "src": "assets/images/dergi/en/app-ad.webp", "alt": "Back cover: One stop a day. A phone with the walking road of the Taped In app. Taped In is on the App Store; free, no ads, no account." }
+        ]
+      }
+    }
+  ]
+}

@@ -3,6 +3,8 @@ import "@fontsource-variable/dm-sans";
 import "./styles/app.css";
 import "./styles/deck-controls.css";
 import "./styles/series.css";
+import "./styles/magazine.css";
+import "./styles/saved.css";
 import "@fontsource/permanent-marker/400.css";
 
 import { html, raw } from "./html.js";
@@ -21,6 +23,12 @@ import { strategiesView } from "./views/strategies.js";
 import { strategyView } from "./views/strategy.js";
 import { articlesView } from "./views/articles.js";
 import { articleView } from "./views/article.js";
+import { issueView, magazineView } from "./views/magazine.js";
+import { refreshMagazine } from "./magazine.js";
+import { connectSaved } from "./saved.js";
+import { savedView } from "./views/saved.js";
+import { weekView } from "./views/week.js";
+import { syncWeekNotice } from "./week.js";
 import { focusView } from "./views/focus.js";
 import { cornerView } from "./views/corner.js";
 import { doneView } from "./views/done.js";
@@ -47,6 +55,12 @@ const ROUTES = [
   [/^\/strateji\/([a-z0-9-]+)(?:\/([1-4]))?$/, (slug, step) => strategyView(slug, Number(step ?? 1))],
   [/^\/icerikler$/, params => articlesView(params)],
   [/^\/icerik\/([a-z0-9-]+)$/, slug => articleView(slug)],
+  // The magazine (views/magazine.js): the issues, and one issue's pages.
+  [/^\/dergi$/, () => magazineView()],
+  [/^\/dergi\/([a-z0-9-]+)(?:\/(\d{1,2}))?$/, (id, page) => issueView(id, Number(page ?? 1))],
+  [/^\/kaydettiklerim$/, () => savedView()],
+  // The week's tape (views/week.js); which week is explained there.
+  [/^\/kaset(?:\/(\d{1,3}|\d{4}-\d\d-\d\d|ornek))?$/, which => (webShowcase ? appOnlyView() : weekView(which))],
   // Focus session, Do Not Disturb setup, the movement tape and the tapping exercise exist only in the iOS app;
   // in a browser these addresses show the "Try it in the app" screen instead.
   [/^\/odak$/, () => (webShowcase ? appOnlyView() : focusView())],
@@ -80,6 +94,8 @@ const TABS = [
     icon: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="8.5" cy="11.5" r="2"/><circle cx="15.5" cy="11.5" r="2"/><path d="M10.5 11.5h3M7 18l1.5-3h7L17 18"/>' },
   { id: "icerikler", href: "#/icerikler", label: t("Originals (title)"),
     icon: '<path d="M3 5.5c3-1.2 6-1 9 1.2 3-2.2 6-2.4 9-1.2v13c-3-1.2-6-1-9 1.2-3-2.2-6-2.4-9-1.2z"/><path d="M12 6.7v13.2"/>' },
+  { id: "dergi", href: "#/dergi", label: t("Magazine (tab)"),
+    icon: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 7h7M8.5 10h4"/><path d="M8.5 13.5h7V18h-7z"/>' },
 ];
 
 const viewRoot = document.getElementById("view");
@@ -196,6 +212,8 @@ document.addEventListener("click", event => {
   navigate(link.getAttribute("href").slice(1), { replace: true });
 });
 
+connectSaved();
+
 window.addEventListener("hashchange", event => {
   const move = onHashChange(event, viewRoot); // saves the old screen's scroll before it is replaced
   render({ back: move.back });
@@ -261,6 +279,16 @@ if (await syncLang()) await new Promise(() => {}); // restarting in the saved la
     scheduleDailyReminder(reminder.time).then(result => { if (result === "scheduled") setSetting("reminderLang", lang); }).catch(() => {});
   }
 }
+// The Sunday evening notice carries the week's total: set again at launch and after every session.
+{
+  let last = getState().history[0]?.endedAt;
+  syncWeekNotice();
+  onChange(state => {
+    if (state.history[0]?.endedAt === last) return;
+    last = state.history[0]?.endedAt;
+    syncWeekNotice();
+  });
+}
 startDecks();
 applyAmbience(); // restore the cassette in/out look from last time
 connectApp({ navigate, render, currentPath });
@@ -280,9 +308,9 @@ setTimeout(preloadTapeSound, 800);
 // Checked after the first screen is up, and again when the app comes back to the front.
 // Browsing screens redraw at once; a strategy being read, a focus session or a form keeps
 // its screen and shows the new content on the next visit.
-const LIVE_UPDATE = /^\/(?:stratejiler|icerikler)?(?:\?.*)?$/;
-const checkContent = () => refreshContent().then(changed => {
-  if (changed && LIVE_UPDATE.test(currentPath())) render({ keepScroll: true });
+const LIVE_UPDATE = /^\/(?:stratejiler|icerikler|dergi)?(?:\?.*)?$/;
+const checkContent = () => Promise.all([refreshContent(), refreshMagazine()]).then(changed => {
+  if (changed.some(Boolean) && LIVE_UPDATE.test(currentPath())) render({ keepScroll: true });
 });
 setTimeout(checkContent, 1500);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkContent(); });

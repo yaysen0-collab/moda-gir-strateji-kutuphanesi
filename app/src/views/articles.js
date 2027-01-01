@@ -1,13 +1,13 @@
-// "Originals" tab, editorial-magazine style: a hero, a showcase card for the first read, then
+// "Originals" tab, editorial-magazine style: a hero, a showcase card for the newest read, then
 // every other read as compact magazine rows or a two-column grid of large covers (the user's choice,
 // remembered).
 import { html } from "../html.js";
 import { t } from "../i18n.js";
-import { articles } from "../content.js";
+import { articles, newestFirst } from "../content.js";
 import { readCard } from "../cards.js";
 import { icon } from "../art.js";
 import { ARTICLES_INTRO } from "./station.js";
-import { largeTitle, tabBar } from "../navbar.js";
+import { barButton, largeTitle, tabBar } from "../navbar.js";
 
 const LAYOUT_KEY = "modagir.readsLayout";
 
@@ -16,11 +16,11 @@ function savedLayout() {
 }
 
 function readsMarkup(layout) {
-  const [lead, ...rest] = articles;
+  const [lead, ...rest] = newestFirst(articles);
   if (!lead) return html`<p class="empty home-section">${t("The first original story is coming here soon.")}</p>`;
   return html`
     <section class="home-section lead-story">
-      <div class="section-head"><h2>${t("Featured")}</h2></div>
+      <div class="section-head"><h2>${t("Newest")}</h2></div>
       ${readCard(lead, "lead")}
     </section>
     ${rest.length ? html`
@@ -44,7 +44,7 @@ export function articlesView() {
     dark: true,
     html: html`
       <div class="screen home" data-scroll>
-        ${tabBar({ title: t("Originals (title)"), overlay: true })}
+        ${tabBar({ title: t("Originals (title)"), overlay: true, actions: barButton({ href: "#/kaydettiklerim", label: t("Saved"), iconSvg: icon("heart") }) })}
         <section class="articles-hero">
           ${largeTitle(t("Originals (title)"))}
           <p class="large-title-sub">${t("Real people,")} <em>${t("real stories.")}</em></p>

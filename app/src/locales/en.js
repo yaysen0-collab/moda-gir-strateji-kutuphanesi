@@ -13,4 +13,5 @@ export default {
   "Feedback (title)": "Feedback",
   "{n} strategies": ({ n }) => `${n} ${plural(n, "strategy", "strategies")}`,
   "{n} reads": ({ n }) => `${n} ${plural(n, "read", "reads")}`,
+  "Magazine (tab)": "Magazine",
 };

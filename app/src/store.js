@@ -11,6 +11,7 @@ const empty = () => ({
   progress: {},   // strategyId -> { step: 1-4 (furthest visited), done, updatedAt }
   history: [],    // finished focus sessions, newest first
   answers: {},    // strategy slug -> worksheet answers, one string per "Kendine sor" prompt
+  saved: [],      // the heart: { kind: "strategy" | "article" | "page", id, at }, newest first (saved.js)
   session: null,  // the running focus session, see timer.js
   series: null,   // the "Pushing my limits" series (series.js)
   seriesPast: [], // closed days of earlier series, oldest first; the calendar shows them (series.js)
@@ -23,6 +24,7 @@ const empty = () => ({
     recentRandom: [], // last random strategies, newest first (content.js randomStrategy)
     reminder: { on: false, time: "09:00" }, // daily focus reminder (views/reminders.js)
     news: { on: false, asked: false, topic: "" }, // a push when a strategy is added (news.js)
+    weekNotice: false, // Sunday evening: "your tape is ready" (week.js syncWeekNotice)
     reminderLang: "", // language the reminder was scheduled in; rescheduled after a language change (main.js)
   },
   filterConsumedAt: 0, // last iOS Focus filter activation that already started a session

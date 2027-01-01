@@ -4,6 +4,7 @@
     {
       "id": "once-malzemeyi-topla-sonra-yola-cik",
       "slug": "once-malzemeyi-topla-sonra-yola-cik",
+      "added": "2026-11-18",
       "title": "Önce Malzemeyi Topla, Sonra Yola Çık (Arşiv Kuralı)",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-01-arsiv.webp", "alt": "Kurdeleyle bağlanmış eski kitaplar, notlar ve bir dolma kalem" },
@@ -56,6 +57,7 @@
     {
       "id": "surekli-yari-dikkat-tuzagi",
       "slug": "surekli-yari-dikkat-tuzagi",
+      "added": "2026-11-18",
       "title": "Sürekli Yarı Dikkat Tuzağı",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-02-dagilan-dikkat.webp", "alt": "Masada dizüstü bilgisayar ve elde telefon" },
@@ -106,6 +108,7 @@
     {
       "id": "odagini-tek-bir-mekana-muhurle-baglama-bagli-bellek",
       "slug": "odagini-tek-bir-mekana-muhurle-baglama-bagli-bellek",
+      "added": "2026-11-19",
       "title": "Odağını Tek Bir Mekâna Mühürle",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-03-tek-mekan.webp", "alt": "Pencere önünde sade bir çalışma masası" },
@@ -158,6 +161,7 @@
     {
       "id": "gunun-ilk-isigiyla-biyolojik-odak-saatini-kur",
       "slug": "gunun-ilk-isigiyla-biyolojik-odak-saatini-kur",
+      "added": "2026-11-19",
       "title": "Günün İlk Işığıyla Biyolojik Odak Saatini Kur",
       "category": "zaman-yonetimi",
       "photo": { "src": "stratejiler/strateji-04-sabah-isigi.webp", "alt": "Sabah ışığında beyaz çarşaflar ve bir fincan" },
@@ -209,6 +213,7 @@
     {
       "id": "zihnini-asiri-yukleme-uc-parcaya-bol",
       "slug": "zihnini-asiri-yukleme-uc-parcaya-bol",
+      "added": "2026-11-19",
       "title": "Zihnini Aşırı Yükleme, 3 Parçaya Böl",
       "category": "disiplin",
       "photo": { "src": "stratejiler/strateji-05-uc-parca.webp", "alt": "Parçalarına ayrılıp düzenle dizilmiş bir fotoğraf makinesi" },
@@ -261,6 +266,7 @@
     {
       "id": "ates-citirtisiyla-sinir-sistemini-sakinlestir",
       "slug": "ates-citirtisiyla-sinir-sistemini-sakinlestir",
+      "added": "2026-11-19",
       "title": "Ateş Çıtırtısıyla Sinir Sistemini Sakinleştir",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-06-ates.webp", "alt": "Gün batımında alevlerin önünde oturan biri" },
@@ -309,6 +315,7 @@
     {
       "id": "en-kuvvetli-aninda-hamle-yap",
       "slug": "en-kuvvetli-aninda-hamle-yap",
+      "added": "2026-11-18",
       "title": "En Kuvvetli Anında Hamle Yap (Tetkik Kuralı)",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-07-hamle.webp", "alt": "Ormanlık tepenin üstünde bir kale" },
@@ -361,6 +368,7 @@
     {
       "id": "bakisini-tek-bir-noktaya-kilitle-gorsel-odak",
       "slug": "bakisini-tek-bir-noktaya-kilitle-gorsel-odak",
+      "added": "2026-11-19",
       "title": "Bakışını Tek Bir Noktaya Kilitle",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-08-tek-nokta.webp", "alt": "Gece mavisinde tek başına yanan deniz feneri" },
@@ -408,6 +416,7 @@
     {
       "id": "dikkat-kalintisini-temizle-ve-geri-don",
       "slug": "dikkat-kalintisini-temizle-ve-geri-don",
+      "added": "2026-11-19",
       "title": "Dikkat Kalıntısını Temizle ve Geri Dön (Bağlam Değiştirme Kuralı)",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-09-baglam.webp", "alt": "Uzayıp giden aydınlık bir yürüyen yol tüneli" },
@@ -460,6 +469,7 @@
     {
       "id": "sureyi-sikistir-odagi-keskinlestir",
       "slug": "sureyi-sikistir-odagi-keskinlestir",
+      "added": "2026-11-18",
       "title": "Süreyi Sıkıştır, Odağı Keskinleştir (Net Bitiş Çizgisi)",
       "category": "zaman-yonetimi",
       "photo": { "src": "stratejiler/strateji-10-parkinson.webp", "alt": "Masada duran analog bir çalar saat" },
@@ -511,6 +521,7 @@
     {
       "id": "acik-donguleri-kapat-zeigarnik-etkisi",
       "slug": "acik-donguleri-kapat-zeigarnik-etkisi",
+      "added": "2026-11-18",
       "title": "Açık Döngüleri Kapat (Zeigarnik Etkisi)",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-11-acik-donguler.webp", "alt": "Ahşap zeminde daktilo, defterler ve gözlük" },
@@ -563,6 +574,7 @@
     {
       "id": "dusunme-ve-uygulamayi-ayirma",
       "slug": "dusunme-ve-uygulamayi-ayirma",
+      "added": "2026-11-18",
       "title": "Düşünme ve Uygulamayı Ayırma (Kurgu Kuralı)",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-12-kurgu.webp", "alt": "Beyaz zeminde eski bir daktilo" },
@@ -613,6 +625,7 @@
     {
       "id": "irade-enerjini-sabaha-sakla",
       "slug": "irade-enerjini-sabaha-sakla",
+      "added": "2026-11-18",
       "title": "Sabahı Önceden Kur, Kararı Alışkanlığa Bırak",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-13-sabah-iradesi.webp", "alt": "Örgü eldivenli ellerde bir fincan kahve" },
@@ -665,6 +678,7 @@
     {
       "id": "dikkat-dagiticiya-20-saniye-engel-koy",
       "slug": "dikkat-dagiticiya-20-saniye-engel-koy",
+      "added": "2026-11-19",
       "title": "Dikkat Dağıtıcıya Engel Koy (Sürtünme Tasarımı)",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-14-surtunme.webp", "alt": "Masada uzakta duran bir telefon" },
@@ -715,6 +729,7 @@
     {
       "id": "uc-dakikalik-tempolu-hareketle-odak-yakiti-pompala",
       "slug": "uc-dakikalik-tempolu-hareketle-odak-yakiti-pompala",
+      "added": "2026-11-20",
       "title": "3 Dakikalık Tempolu Hareketle Zihnini Canlandır",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-15-tempolu-hareket.webp", "alt": "Basamakları koşarak çıkan bacaklar" },
@@ -765,6 +780,7 @@
     {
       "id": "zihnini-yoran-sesi-birak-isitsel-maskeleme",
       "slug": "zihnini-yoran-sesi-birak-isitsel-maskeleme",
+      "added": "2026-11-19",
       "title": "Zihnini Yoran Sesi Bırak, Odak Frekansına Geç",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-16-ses.webp", "alt": "Çalışma masasında beyaz bir hoparlör" },
@@ -813,6 +829,7 @@
     {
       "id": "nefesle-zihinsel-daginikligi-sifirla-fizyolojik-ic-cekis",
       "slug": "nefesle-zihinsel-daginikligi-sifirla-fizyolojik-ic-cekis",
+      "added": "2026-11-19",
       "title": "Nefesle Zihinsel Dağınıklığı Yatıştır (Döngüsel İç Çekiş)",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-17-nefes.webp", "alt": "Denize bakarak oturan bir kişi" },
@@ -865,6 +882,7 @@
     {
       "id": "eger-o-zaman-tetikleyicisi-kur",
       "slug": "eger-o-zaman-tetikleyicisi-kur",
+      "added": "2026-11-18",
       "title": "\"Eğer-O Zaman\" Tetikleyicisi Kur (Uygulama Niyeti)",
       "category": "zaman-yonetimi",
       "photo": { "src": "stratejiler/strateji-18-eger-o-zaman.webp", "alt": "Dağlara doğru uzanan düz bir yol" },
@@ -916,6 +934,7 @@
     {
       "id": "sesli-dusunerek-zihnindeki-sisi-dagit",
       "slug": "sesli-dusunerek-zihnindeki-sisi-dagit",
+      "added": "2026-11-20",
       "title": "Sesli Düşünerek Zihnindeki Sisi Dağıt",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-19-sesli-dusunme.webp", "alt": "Pencere ışığında not yazan bir kadın" },
@@ -969,6 +988,7 @@
     {
       "id": "telefonun-sessiz-varligi-beyin-gocu-etkisi",
       "slug": "telefonun-sessiz-varligi-beyin-gocu-etkisi",
+      "added": "2026-11-19",
       "title": "Telefonu Gözden ve Sesten Uzaklaştır",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-20-telefon.webp", "alt": "Karanlıkta elde tutulan bir telefon" },
@@ -1016,6 +1036,7 @@
     {
       "id": "gelecekteki-kendini-simdiden-bagla-on-taahhut",
       "slug": "gelecekteki-kendini-simdiden-bagla-on-taahhut",
+      "added": "2026-11-19",
       "title": "Gelecekteki Kendini Şimdiden Bağla (Ön Taahhüt)",
       "category": "disiplin",
       "photo": { "src": "stratejiler/strateji-21-on-taahhut.webp", "alt": "Dağlara bakarak kayalıkta oturan bir adam" },
@@ -1068,6 +1089,7 @@
     {
       "id": "90-dakika-calis-20-dakika-dinlendir",
       "slug": "90-dakika-calis-20-dakika-dinlendir",
+      "added": "2026-11-18",
       "title": "90 Dakika Çalış, Ardından Zihnini Dinlendir",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-22-ultradian.webp", "alt": "Geniş bir arazide tek başına bir bank" },
@@ -1127,6 +1149,7 @@
     {
       "id": "zihnini-kagida-aktararak-gorsel-hafizani-devreye-sok",
       "slug": "zihnini-kagida-aktararak-gorsel-hafizani-devreye-sok",
+      "added": "2026-11-20",
       "title": "Zihnini Kâğıda Aktararak Görsel Hafızanı Devreye Sok",
       "category": "ogrenme",
       "photo": { "src": "stratejiler/strateji-23-kagida-aktar.webp", "alt": "Ahşap masada açık bir not defteri" },
@@ -1180,6 +1203,7 @@
     {
       "id": "girdileri-kes-dusuncelerine-bosluk-ac-cevrimdisi-kurali",
       "slug": "girdileri-kes-dusuncelerine-bosluk-ac-cevrimdisi-kurali",
+      "added": "2026-12-04",
       "title": "Girdileri Kes, Düşüncelerine Boşluk Aç",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-24-girdileri-kes.webp", "alt": "Gün ışığı alan bir pencereyle bomboş, sade bir oda" },
@@ -1228,6 +1252,7 @@
     {
       "id": "iyi-giderken-durma-teknigi",
       "slug": "iyi-giderken-durma-teknigi",
+      "added": "2026-11-18",
       "title": "İyi Giderken Dur, Dönüş Notu Bırak",
       "category": "disiplin",
       "photo": { "src": "stratejiler/strateji-25-iyi-giderken-dur.webp", "alt": "Masada not alan eller ve bir fincan kahve" },
@@ -1278,6 +1303,7 @@
     {
       "id": "gozunu-uzaga-cevirerek-zihinsel-yorgunlugu-sifirla",
       "slug": "gozunu-uzaga-cevirerek-zihinsel-yorgunlugu-sifirla",
+      "added": "2026-11-20",
       "title": "Gözünü Uzağa Çevirerek Ekran Yorgunluğunu Azalt",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-26-uzaga-bak.webp", "alt": "Dağlara ve göle uzanan ahşap iskele" },
@@ -1331,6 +1357,7 @@
     {
       "id": "gorevi-degil-zamanini-takvime-muhurle-zaman-bloklama",
       "slug": "gorevi-degil-zamanini-takvime-muhurle-zaman-bloklama",
+      "added": "2026-11-20",
       "title": "Görevi Değil, Zamanını Takvime Mühürle",
       "category": "zaman-yonetimi",
       "photo": { "src": "stratejiler/strateji-27-takvim.webp", "alt": "Siyah beyaz bir saat kadranı" },
@@ -1383,6 +1410,7 @@
     {
       "id": "yeni-bir-uyaran-geldiginde-bes-dakika-bekle",
       "slug": "yeni-bir-uyaran-geldiginde-bes-dakika-bekle",
+      "added": "2026-11-20",
       "title": "Yeni Bir Uyaran Geldiğinde 5 Dakika Bekle",
       "category": "disiplin",
       "photo": { "src": "stratejiler/strateji-28-bekle.webp", "alt": "Sakin denizde uzaktaki küçük bir ada" },
@@ -1436,6 +1464,7 @@
     {
       "id": "dunya-uyanmadan-once-basla-sessiz-sabah-blogu",
       "slug": "dunya-uyanmadan-once-basla-sessiz-sabah-blogu",
+      "added": "2026-12-16",
       "title": "Dünya Uyanmadan Önce Başla (Sessiz Sabah Bloğu)",
       "category": "zaman-yonetimi",
       "photo": { "src": "stratejiler/strateji-29-sessiz-sabah.webp", "alt": "Şafak öncesi pencerenin önünde yanan bir masa lambası ve ters duran telefon" },
@@ -1494,6 +1523,7 @@
     {
       "id": "tek-is-tek-seferde-gorev-degistirme-bedeli",
       "slug": "tek-is-tek-seferde-gorev-degistirme-bedeli",
+      "added": "2026-12-22",
       "title": "Tek İş, Tek Seferde (Görev Değiştirme Bedeli)",
       "category": "odaklanma",
       "photo": { "src": "stratejiler/strateji-30-tek-is.webp", "alt": "Masada kahve eşliğinde kâğıda tek bir işi not eden bir el" },

@@ -138,7 +138,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
    indicator on top + a lavender pill (grows softly once as it appears); a short press-in on touch. */
 .tabbar {
   position: relative; z-index: 2;
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   background: var(--bar-bg); /* older WebKit: a flat background */
   background: color-mix(in srgb, var(--bar-bg) 92%, transparent); border-top: 1px solid var(--line);
   box-shadow: 0 -8px 24px -18px #1b142766;
@@ -149,12 +149,12 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .tab {
   position: relative; min-height: 56px;
   display: grid; place-items: center; align-content: center; gap: 3px;
-  text-decoration: none; font-size: .78rem; font-weight: 600; color: var(--muted);
+  text-decoration: none; font-size: clamp(.64rem, 2.95vw, .78rem); font-weight: 600; color: var(--muted);
   -webkit-tap-highlight-color: transparent;
 }
 .tab:active { transform: scale(.94); }
 .tab svg { position: relative; z-index: 1; width: 24px; height: 24px; transition: transform .18s ease; }
-.tab span { position: relative; z-index: 1; }
+.tab span { position: relative; z-index: 1; white-space: nowrap; }
 .tab[aria-current="page"] { color: var(--purple-ink); font-weight: 800; }
 .tab[aria-current="page"] svg { transform: translateY(-1px); }
 .tab[aria-current="page"]::before {
@@ -364,6 +364,14 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .station-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 28px var(--pad-r) 0 var(--pad-l); }
 .station-section:last-child { padding-bottom: 32px; }
 .station-section > h2, .section-head h2 { font-size: 1.35rem; }
+/* How many people were written to (outreach.js): three plain numbers with thin rules between them. */
+.outreach { gap: 18px; text-align: center; }
+.outreach h2 { text-wrap: balance; }
+.outreach ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.outreach li { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-inline: 8px; }
+.outreach li + li { border-left: 1px solid var(--line); }
+.outreach strong { font-family: var(--display); font-size: clamp(2.1rem, 11vw, 2.9rem); font-weight: 700; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.outreach li span { font-size: .84rem; line-height: 1.35; color: var(--muted); text-wrap: balance; }
 /* The very bottom of home: the "Privacy & Data Security" note, opened with one tap. */
 .station-foot { padding: 28px var(--pad-r) calc(32px + var(--safe-bottom)) var(--pad-l); }
 .privacy-note { border-top: 1px solid var(--line); padding-top: 6px; color: var(--muted); font-size: .9rem; }

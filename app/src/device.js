@@ -197,6 +197,38 @@ export async function cancelSeriesReminder() {
   await LocalNotifications.cancel({ notifications: [{ id: SERIES_NOTIFICATION }] }).catch(() => {});
 }
 
+// The week's tape, Sunday evening (week.js replaces it after every session and decides if there is one to announce).
+const WEEK_NOTIFICATION = 1004;
+let weekVersion = 0;
+
+/** May notifications be shown? Asks the user if they haven't been asked. "granted" | "denied" | "web" | "error" */
+export async function askNotifications() {
+  if (!isNative) return "web";
+  try { return (await notificationsAllowed()) ? "granted" : "denied"; } catch { return "error"; }
+}
+
+/** Never asks for permission: it runs in the background of other things. */
+export async function scheduleWeekNotice(at, title, body, route) {
+  if (!isNative) return;
+  const version = ++weekVersion;
+  try {
+    await LocalNotifications.cancel({ notifications: [{ id: WEEK_NOTIFICATION }] });
+    const { display } = await LocalNotifications.checkPermissions();
+    if (display !== "granted" || version !== weekVersion) return;
+    await LocalNotifications.schedule({
+      notifications: [{ id: WEEK_NOTIFICATION, title, body, schedule: { at, allowWhileIdle: true }, extra: { route } }],
+    });
+  } catch {
+    // Only the notice is lost; the tape is on the home screen all the same.
+  }
+}
+
+export async function cancelWeekNotice() {
+  if (!isNative) return;
+  weekVersion++;
+  await LocalNotifications.cancel({ notifications: [{ id: WEEK_NOTIFICATION }] }).catch(() => {});
+}
+
 // ---------------------------------------------------------------- app lifecycle
 
 /**

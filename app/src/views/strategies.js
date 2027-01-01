@@ -2,12 +2,12 @@
 // a two-column card grid or a compact list (the user's choice, remembered). Scales to any count.
 import { html } from "../html.js";
 import { t } from "../i18n.js";
-import { CATEGORIES, randomStrategy, search, strategies } from "../content.js";
+import { CATEGORIES, newestFirst, randomStrategy, search, strategies } from "../content.js";
 import { getState } from "../store.js";
 import { strategyTile } from "../cards.js";
 import { categoryColor, icon } from "../art.js";
 import { haptic } from "../device.js";
-import { largeTitle, tabBar } from "../navbar.js";
+import { barButton, largeTitle, tabBar } from "../navbar.js";
 import { dontAskNews, shouldAskNews, turnNewsOn } from "../news.js";
 
 let query = ""; // kept for the launch so coming back restores the search
@@ -31,7 +31,7 @@ export function strategiesView(params) {
     tab: "stratejiler",
     html: html`
       <div class="screen list-screen has-nav-bar" data-scroll>
-        ${tabBar({ title: t("Strategies") })}
+        ${tabBar({ title: t("Strategies"), actions: barButton({ href: "#/kaydettiklerim", label: t("Saved"), iconSvg: icon("heart") }) })}
         <header class="list-head">
           ${largeTitle(t("Strategies"))}
           <p class="hint">${t("Research-based focus techniques, each with its source. Once you've read one, start it in a single tap with Try.")}</p>
@@ -72,7 +72,7 @@ export function strategiesView(params) {
       const results = root.querySelector("[data-results]");
 
       const renderGrid = () => {
-        const found = search(query, category);
+        const found = newestFirst(search(query, category));
         grid.className = `grid is-${layout}`;
         grid.innerHTML = found.map(item => strategyTile(item, state, layout).toString()).join("");
         results.textContent = found.length ? t("{n} strategies", { n: found.length }) : t("No strategies match this search.");

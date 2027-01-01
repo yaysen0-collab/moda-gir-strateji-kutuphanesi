@@ -7,7 +7,9 @@ import { BRAND_MARK, t } from "./i18n.js";
 import { isNative } from "./device.js";
 import { APP_STORE_URL, APP_WAITLIST_URL, SUPPORT_EMAIL } from "./app-info.js";
 
-export const webShowcase = !isNative;
+// `npm run dev` with ?app=1 shows the screens as the iPhone app has them (never in a build).
+const previewApp = import.meta.env.DEV && new URLSearchParams(location.search).has("app");
+export const webShowcase = !isNative && !previewApp;
 
 export const APP_TRY_TITLE = t("Try This Strategy in the Taped In App");
 export const APP_TRY_TEXT =

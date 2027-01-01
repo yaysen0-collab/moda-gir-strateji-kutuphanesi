@@ -31,14 +31,15 @@ export const barButton = ({ href, label, iconSvg }) =>
  * `always`: show the title from the start (settings-like screens) instead of after the heading scrolls away.
  * `dark`: light text on the dark reading screens. `overlay`: floats transparent over a full-bleed cover until
  * the page heading scrolls under it. `extra`: markup appended inside (e.g. reading progress).
+ * `side`: a button at the right end (the heart).
  */
-export function detailBar({ fallback = "/", title = "", always = false, dark = false, overlay = false, extra = "" }) {
+export function detailBar({ fallback = "/", title = "", always = false, dark = false, overlay = false, extra = "", side = "" }) {
   const label = backLabel(fallback);
   return html`
     <header class="topbar detail-bar${dark ? " detail-bar--dark" : ""}${overlay ? " detail-bar--overlay" : ""}${always ? " has-title" : ""}" data-detail-bar>
       <a class="nav-back" href="#${fallback}" data-nav-back aria-label="${t("Back: {label}", { label })}">${CHEVRON}<span class="nav-back-label" data-label="${label}">${label}</span></a>
       <p class="detail-title" ${always ? "" : html`aria-hidden="true"`}>${title}</p>
-      <span class="detail-side" aria-hidden="true"></span>
+      <span class="detail-side">${side}</span>
       ${extra}
     </header>`;
 }

@@ -6,6 +6,7 @@ content/strategies.json (strategies) and content/articles.json (originals).
 The schema is described in content/README.md.
 """
 import argparse
+from datetime import date
 import json
 from pathlib import Path
 import re
@@ -122,9 +123,18 @@ def validate_action(action, where):
     text(action["label"], f"{where}.label", 60)
 
 
+def added_date(item, where):
+    """The day the piece was added; the app lists the newest first."""
+    try:
+        check(date.fromisoformat(item.get("added") or "").isoformat() == item["added"], f"{where}.added", "must be YYYY-MM-DD.")
+    except (TypeError, ValueError):
+        check(False, f"{where}.added", 'is required: the day it was added, e.g. "2027-01-15".')
+
+
 def validate_strategy(item, where, content_dir):
     keys(item, where, ("id", "slug", "title", "category", "summary", "minutes", "person",
-                       "source", "intents", "cover", "sample", "steps"), optional=("theme", "accentColor", "photo"))
+                       "source", "intents", "cover", "sample", "steps"), optional=("theme", "accentColor", "photo", "added"))
+    added_date(item, where)
     text(item["id"], f"{where}.id", 64)
     check(isinstance(item["slug"], str) and SLUG.fullmatch(item["slug"]), f"{where}.slug",
           "must hold only lowercase letters, digits and hyphens.")
@@ -213,7 +223,8 @@ def validate_articles(document, strategy_slugs):
     for index, item in enumerate(articles):
         where = f"articles[{index}]"
         keys(item, where, ("id", "slug", "kind", "title", "person", "summary", "minutes",
-                           "sections", "source", "relatedStrategy", "sample"), optional=("accentColor", "role", "try", "hidden", "cover"))
+                           "sections", "source", "relatedStrategy", "sample"), optional=("accentColor", "role", "try", "hidden", "cover", "added"))
+        added_date(item, where)
         text(item["id"], f"{where}.id", 64)
         check(isinstance(item["slug"], str) and SLUG.fullmatch(item["slug"]), f"{where}.slug",
               "must hold only lowercase letters, digits and hyphens.")
@@ -271,6 +282,54 @@ def validate_articles(document, strategy_slugs):
     return len(articles)
 
 
+MAGAZINE = CONTENT / "magazine.json"
+MAGAZINE_LANGS = ("tr", "en")  # Spanish shows the English issue
+PAGE_IMAGE = re.compile(r"assets/images/dergi/[a-z0-9/-]+\.(?:webp|jpg|png)")
+
+
+def validate_magazine(document):
+    """The magazine (content/magazine.json): the site and the app read it; the app fetches it from the site."""
+    keys(document, "magazine.json", ("schemaVersion", "issues"), optional=("note",))
+    check(document["schemaVersion"] == SCHEMA_VERSION, "magazine.json schemaVersion", f"must be {SCHEMA_VERSION}.")
+    issues = document["issues"]
+    check(isinstance(issues, list) and issues, "magazine.json issues", "must be a non-empty list (newest first).")
+    seen, numbers = set(), set()
+    for index, issue in enumerate(issues):
+        where = f"magazine.json issues[{index}]"
+        keys(issue, where, ("id", "number") + MAGAZINE_LANGS, optional=("hidden",))
+        check(isinstance(issue["id"], str) and SLUG.fullmatch(issue["id"]) is not None, f"{where}.id", "must be lowercase-with-hyphens.")
+        check(issue["id"] not in seen, f"{where}.id", "duplicate id.")
+        seen.add(issue["id"])
+        integer(issue["number"], f"{where}.number", 0, 999)
+        check(issue["number"] not in numbers, f"{where}.number", "duplicate number (issues are ordered by it).")
+        numbers.add(issue["number"])
+        for lang in MAGAZINE_LANGS:
+            part, at = issue[lang], f"{where}.{lang}"
+            keys(part, at, ("label", "title", "date", "summary", "pdf", "contents", "pages"))
+            text(part["label"], f"{at}.label", 30)
+            text(part["title"], f"{at}.title", 80)
+            text(part["date"], f"{at}.date", 30)
+            text(part["summary"], f"{at}.summary", 300)
+            pdf = part["pdf"]
+            check(pdf is None or (isinstance(pdf, str) and re.fullmatch(r"assets/dergi/[a-z0-9-]+\.pdf", pdf) is not None and (ROOT / pdf).is_file()),
+                  f"{at}.pdf", "must be null or assets/dergi/<name>.pdf that exists.")
+            check(isinstance(part["contents"], list), f"{at}.contents", "must be a list.")
+            for i, row in enumerate(part["contents"]):
+                keys(row, f"{at}.contents[{i}]", ("page", "title", "about"))
+                integer(row["page"], f"{at}.contents[{i}].page", 1, len(part["pages"]))
+                text(row["title"], f"{at}.contents[{i}].title", 80)
+                text(row["about"], f"{at}.contents[{i}].about", 120)
+            pages = part["pages"]
+            check(isinstance(pages, list) and 1 <= len(pages) <= 80, f"{at}.pages", "must be a list of 1 to 80 pages (the first is the cover).")
+            for i, page in enumerate(pages):
+                keys(page, f"{at}.pages[{i}]", ("src", "alt"))
+                src = page["src"]
+                check(isinstance(src, str) and PAGE_IMAGE.fullmatch(src) is not None and (ROOT / src).is_file(),
+                      f"{at}.pages[{i}].src", "must be assets/images/dergi/<name>.webp|jpg|png that exists.")
+                text(page["alt"], f"{at}.pages[{i}].alt", 400)
+    return len(issues)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Validates the Taped In content.")
     parser.add_argument("--check", action="store_true", help="validate strategies.json + articles.json (the default)")
@@ -281,7 +340,8 @@ if __name__ == "__main__":
         slugs = {item["slug"] for item in strategies["strategies"]}
         article_doc = json.loads(ARTICLES.read_text(encoding="utf-8"))
         articles = validate_articles(article_doc, slugs)
-        print(f"Content valid · {count} strategies, {articles} originals.")
+        issues = validate_magazine(json.loads(MAGAZINE.read_text(encoding="utf-8")))
+        print(f"Content valid · {count} strategies, {articles} originals, {issues} magazine issue(s).")
         # Placeholders written for the design must not ship under the "founder's own stories" banner.
         samples = [a["title"] for a in article_doc["articles"] if a["sample"]]
         samples += [s["title"] for s in strategies["strategies"] if s["sample"]]

@@ -1,4 +1,5 @@
 import { html } from "../html.js";
+import { saveButton } from "../saved.js";
 import { endRunningSession } from "../ask.js";
 import { BRAND, LOCALE, t } from "../i18n.js";
 import { CATEGORIES, STEPS, bySlug, paragraphs, sourceLinkLabel, strategies } from "../content.js";
@@ -261,7 +262,7 @@ export function strategyView(slug, startStep = 1) {
     dark: true,
     html: html`
       <div class="reader" data-reader>
-        ${detailBar({ fallback: "/", title: item.title, dark: true, extra: html`
+        ${detailBar({ fallback: "/", title: item.title, dark: true, side: saveButton("strategy", item.id), extra: html`
           <div class="read-progress" aria-hidden="true">
             ${STEPS.map((s, i) => html`<i class="${i < progress.step || progress.done ? "on" : ""}" data-progress="${i + 1}"></i>`)}
           </div>` })}

@@ -3,6 +3,7 @@
 // or the tapping exercise (views/beat.js),
 // otherwise a linked strategy's fixed bottom button leads straight to "04 Dene".
 import { html } from "../html.js";
+import { saveButton } from "../saved.js";
 import { endRunningSession } from "../ask.js";
 import { t } from "../i18n.js";
 import { articleBySlug, bySlug, paragraphs } from "../content.js";
@@ -43,7 +44,7 @@ export function articleView(slug) {
     dark: true,
     html: html`
       <div class="reader reader-article">
-        ${detailBar({ fallback: "/icerikler", title: item.title, dark: true, overlay: true })}
+        ${detailBar({ fallback: "/icerikler", title: item.title, dark: true, overlay: true, side: saveButton("article", item.id) })}
 
         <div class="reader-scroll" data-scroll>
           <header class="reader-hero article-hero story-hero${item.coverUrl ? " has-photo" : ""}" style="${accentStyle(item)}">
