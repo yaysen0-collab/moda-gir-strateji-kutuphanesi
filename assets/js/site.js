@@ -244,6 +244,50 @@ if (newsletterForm) {
   }
 }
 
+// ---------------------------------------------------------------- outreach totals (home page)
+// The page carries the last known numbers; the live ones come from the tracking sheet when the block gets near.
+const outreach = document.querySelector("[data-outreach]");
+if (outreach) {
+  const figures = [...outreach.querySelectorAll("[data-total]")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const totals = Object.fromEntries(figures.map((figure) => [figure.dataset.total, Number(figure.textContent)]));
+  const count = (figure, from) => {
+    const to = totals[figure.dataset.total], begin = performance.now();
+    const run = figure.run = {};
+    const step = (now) => {
+      if (figure.run !== run) return; // newer numbers took over
+      const part = still ? 1 : Math.min(1, Math.max(0, now - begin) / 1100);
+      figure.textContent = Math.round(from + (to - from) * (1 - (1 - part) ** 3)).toLocaleString(document.documentElement.lang);
+      if (part < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  let seen = false;
+  const near = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    near.disconnect();
+    const url = window.MODA_GIR_SETTINGS?.OUTREACH_URL;
+    if (!url) return;
+    fetch(url, { credentials: "omit", referrerPolicy: "no-referrer" }).then((answer) => answer.json()).then((live) => {
+      if (!figures.every(({ dataset }) => Number.isInteger(live[dataset.total]) && live[dataset.total] >= 0)) return;
+      for (const figure of figures) {
+        const before = totals[figure.dataset.total];
+        totals[figure.dataset.total] = live[figure.dataset.total];
+        if (seen && before !== live[figure.dataset.total]) count(figure, before);
+        else if (!seen) figure.textContent = live[figure.dataset.total].toLocaleString(document.documentElement.lang);
+      }
+    }).catch(() => {}); // the numbers in the page stay
+  }, { rootMargin: "800px" });
+  near.observe(outreach);
+  const shown = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    shown.disconnect();
+    seen = true;
+    if (!still) figures.forEach((figure) => count(figure, 0));
+  }, { threshold: .5 });
+  shown.observe(outreach);
+}
+
 // ---------------------------------------------------------------- contact form (/iletisim, /en/contact)
 const contactForm = document.querySelector("[data-contact-form]");
 if (contactForm) {

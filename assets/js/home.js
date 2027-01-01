@@ -2,6 +2,8 @@
 // Closed, it floats between the title and the table of contents. Scrolling, dragging, a click or the buttons open it
 // until it fills the screen and turn its pages: each leaf bends like paper. Wide screens show spreads, tall screens
 // single pages. The magnifier brings the text closer.
+// On touch screens and narrow windows scrolling has nothing to do with it: the cover is one screen of the page, and opened,
+// the magazine is a reader over the whole screen ("reader" below) where a finger can only turn pages.
 // Without WebGL, or with "reduce motion", nothing here runs: the page shows the cover and the pages in a row.
 (() => {
   const intro = document.querySelector("[data-intro]");
@@ -258,7 +260,12 @@ in vec2 at; void main(){ gl_Position = vec4(at * 4. - 1., 0., 1.); }`, SHADOW_FR
     // Past its place in the scroll a leaf turns by itself.
     function move(scrolled, seconds) {
       const { turning } = book, before = turning.map(leaf => leaf.t);
+      // Single pages, closed from further on: only the cover comes back over the open page; the leaves between are then
+      // put back unseen. Opened again in the middle of that, they are put back at once.
+      const settled = leaf => { const t = scrolled > FIRST + turning.indexOf(leaf) * EVERY ? 1 : 0; Object.assign(leaf, { t, home: t, goal: t, speed: 0, held: null, hint: 0 }); };
+      if (book.shutting && (scrolled || turning[0].t < .01)) { book.shutting = false; turning.slice(1).forEach(settled); book.changed = true; }
       turning.forEach((leaf, i) => {
+        if (book.shutting && i) return;
         leaf.goal = scrolled > FIRST + i * EVERY ? 1 : i ? 0 : .09 * clamp(scrolled / FIRST); // the cover lifts at the first scroll
         // The edge under the pointer lifts a little; a held leaf follows the hand.
         if (leaf.hint > 0) leaf.goal = Math.max(leaf.goal, leaf.hint);
@@ -282,11 +289,11 @@ in vec2 at; void main(){ gl_Position = vec4(at * 4. - 1., 0., 1.); }`, SHADOW_FR
       });
       // A leaf can't pass the ones before it. Opening, the later leaf waits; closing, the earlier one.
       const apart = (leaf, next) => leaf.home > next.home ? .6 : .1;
-      for (let i = 1; i < turning.length; i++) {
+      for (let i = 1; i < turning.length && !book.shutting; i++) {
         const leaf = turning[i - 1], next = turning[i], most = leaf.t === 1 ? 1 : Math.max(0, leaf.t - apart(leaf, next));
         if (leaf.goal >= .5 && next.t > most && next.t - most < .15) { next.t = most; next.speed = most && Math.min(next.speed, leaf.speed); }
       }
-      for (let i = turning.length - 1; i--;) {
+      for (let i = book.shutting ? 0 : turning.length - 1; i--;) {
         const leaf = turning[i], next = turning[i + 1], least = next.t ? Math.min(1, next.t + apart(leaf, next)) : 0;
         if (leaf.t < least) { leaf.t = least; leaf.speed = Math.max(leaf.speed, next.speed); }
         if (next.t > 0 && leaf.t < 1) leaf.corner = mix(leaf.corner, next.corner, .3);
@@ -415,6 +422,9 @@ in vec2 at; void main(){ gl_Position = vec4(at * 4. - 1., 0., 1.); }`, SHADOW_FR
   // The magnifier: on or off, where the reader looks (-1 to 1) and where the page was scrolled to.
   const look = { on: false, x: -1, y: -1, at: 0 };
   const magnifier = bar.querySelector("[data-look]");
+  // The reader: "at" is the opening it shows (a value of stops()), "opened" while it covers the page.
+  const narrow = matchMedia("(pointer: coarse), (max-width: 1060px)");
+  let reader = narrow.matches, at = 0, opened = false;
 
   // An element's place inside the pinned view (not affected by transforms).
   const place = element => {
@@ -425,28 +435,75 @@ in vec2 at; void main(){ gl_Position = vec4(at * 4. - 1., 0., 1.); }`, SHADOW_FR
   function layout() {
     width = view.clientWidth;
     height = view.clientHeight;
+    const index = at ? stops().indexOf(at) : 0, single = book.single;
     book.fit(width, height, place(cover));
-    intro.style.height = `${(FIRST + (book.turning.length - 1) * EVERY + REST + 1.25) * height}px`;
-    anchor.style.top = `${stops()[1] * height}px`;
+    // A phone turned on its side goes from single pages to spreads: stay at the same page.
+    if (index && single !== book.single) at = stops()[clamp(single ? Math.floor((index + 1) / 2) : 2 * index - 1, 1, book.turning.length)];
+    intro.classList.toggle("is-reader", reader);
+    intro.style.height = reader ? opened ? intro.style.height : "" : `${(FIRST + (book.turning.length - 1) * EVERY + REST + 1.25) * height}px`;
+    anchor.style.top = reader ? 0 : `${stops()[1] * height}px`;
     run();
   }
   const stops = () => [0, ...book.turning.map((_, i) => FIRST + i * EVERY + REST)];
-  const scrolled = () => -intro.getBoundingClientRect().top / height;
-  // To another opening: the page itself stays still, so the scroll position can jump and the leaf turns by itself.
-  function go(at) {
-    if (at === undefined) return;
-    scrollTo({ top: scrollY + (at - scrolled()) * height, behavior: "instant" });
-    shown = look.at = at;
-    if (!at) magnify(false);
+  const scrolled = () => reader ? at : -intro.getBoundingClientRect().top / height;
+  // The reader covers the page and the page under it stands still. The title and the cover keep their place on the screen.
+  function showReader(on) {
+    if (on === opened) return;
+    const top = intro.getBoundingClientRect().top, tall = hero.offsetHeight;
+    opened = on;
+    if (on) intro.style.height = `${intro.offsetHeight}px`;
+    hero.style.inset = on ? `${top}px 0 auto` : "";
+    hero.style.height = on ? `${tall}px` : "";
+    intro.classList.toggle("is-open", on);
+    document.documentElement.classList.toggle("is-reading", on);
+    if (!on) history.scrollRestoration = "auto";
+    layout();
+  }
+  // The phone's own "back" closes the reader instead of leaving the page.
+  const shut = () => {
+    at = 0;
+    magnify(false);
+    // A leaf still in the air lands at once.
+    if (book.single) { book.shutting = true; for (const leaf of book.turning.slice(1)) Object.assign(leaf, { t: Math.round(leaf.goal), speed: 0, held: null, hint: 0 }); }
+    shown = 0;
     run();
+  };
+  const closeReader = () => { if (history.state?.magazine) history.back(); else shut(); };
+  addEventListener("popstate", () => { if (at) shut(); });
+  narrow.addEventListener("change", () => { at = 0; showReader(false); reader = narrow.matches; layout(); });
+  // To another opening: the page itself stays still, so the scroll position can jump and the leaf turns by itself.
+  function go(to) {
+    if (to === undefined) return;
+    if (!to) magnify(false);
+    if (!reader) scrollTo({ top: scrollY + (to - scrolled()) * height, behavior: "instant" });
+    else if (!to) return closeReader();
+    else {
+      if (!opened) {
+        history.scrollRestoration = "manual"; // the page stays where it is on the way back
+        if (!history.state?.magazine) history.pushState({ magazine: 1 }, "");
+        showReader(true);
+        setTimeout(beckon, 1500);
+      }
+      at = to;
+    }
+    shown = look.at = to;
+    run();
+  }
+  // Just opened, the corner of the page lifts for a moment: it can be turned with a finger.
+  function beckon() {
+    const leaf = opened && !grip && !look.on && ahead();
+    if (!leaf || leaf === book.leaves[0]) return;
+    Object.assign(leaf, { hint: .2, corner: 1 });
+    setTimeout(() => { leaf.hint = 0; }, 800);
   }
   function turn(direction) {
     const all = stops(), here = scrolled();
-    go(direction > 0 ? all.find(at => at > here + .05) : all.findLast(at => at < here - .05));
+    go(direction > 0 ? all.find(stop => stop > here + .05) : all.findLast(stop => stop < here - .05));
   }
-  function magnify(on) {
+  function magnify(on, place = { x: -1, y: -1 }) {
     if (on === look.on) return;
-    Object.assign(look, { on, at: scrolled() }, on && { x: -1, y: -1 });
+    Object.assign(look, { on, at: scrolled() }, on && place);
+    if (on && !book.close.on) Object.assign(book.close, place);
     magnifier.setAttribute("aria-pressed", String(on));
     view.classList.toggle("is-close", on);
     run();
@@ -461,7 +518,7 @@ in vec2 at; void main(){ gl_Position = vec4(at * 4. - 1., 0., 1.); }`, SHADOW_FR
     lean.x += (pointer.x - lean.x) * .05;
     lean.y += (pointer.y - lean.y) * .05;
     if (goal > .02) fetchPapers();
-    document.body.classList.toggle("in-magazine", goal > FIRST && goal < intro.offsetHeight / height - .4);
+    document.body.classList.toggle("in-magazine", goal > FIRST && (reader || goal < intro.offsetHeight / height - .4));
     // Scrolling on puts the magnifier away.
     if (look.on && Math.abs(goal - look.at) > .12) magnify(false);
     const { close } = book, on = close.on + ((look.on ? 1 : 0) - close.on) * .16;
@@ -479,6 +536,7 @@ in vec2 at; void main(){ gl_Position = vec4(at * 4. - 1., 0., 1.); }`, SHADOW_FR
     }
     book.step(shown, seconds);
     const first = book.leaves[0].t;
+    if (opened && !at && first < .01) showReader(false);
     if (book.ready && book.changed) book.draw();
     if (book.ready) cover.classList.add("is-drawn");
     // Closed, it floats.
@@ -524,7 +582,12 @@ in vec2 at; void main(){ gl_Position = vec4(at * 4. - 1., 0., 1.); }`, SHADOW_FR
     fetchPapers();
   });
   magnifier.addEventListener("click", () => magnify(!look.on));
-  bar.addEventListener("click", event => { const button = event.target.closest("[data-leaf]"); if (button) turn(+button.dataset.leaf); });
+  bar.addEventListener("click", event => {
+    const button = event.target.closest("[data-leaf]");
+    if (button) turn(+button.dataset.leaf);
+    else if (event.target.closest("[data-shut]")) go(0);
+    else if (event.target.closest("a[href^='#']")) { at = 0; showReader(false); } // the link leads to a place on the page
+  });
   // "Open the magazine" and the table of contents.
   hero.addEventListener("click", event => {
     const link = event.target.closest("[data-page]");
@@ -541,7 +604,21 @@ in vec2 at; void main(){ gl_Position = vec4(at * 4. - 1., 0., 1.); }`, SHADOW_FR
   });
 
   // Pages turn by dragging them, or with a click.
-  let grip = null;
+  // In the reader a finger may start anywhere. A tap at the sides turns the page, in the middle it brings the text closer;
+  // so do two fingers moving apart.
+  let grip = null, pinch = null;
+  const fingers = new Map();
+  const apart = () => { const [a, b] = fingers.values(); return Math.hypot(a.x - b.x, a.y - b.y); };
+  const anywhere = event => opened && !event.target.closest("a, button") && { x: event.clientX / width, y: clamp(event.clientY / height), off: true };
+  // The place on the page to bring closer, from -1 to 1.
+  const closer = ({ x, y }) => ({ x: clamp((book.single ? x * 2 - 1 : x) * 1.25, -1, 1), y: clamp((y * 2 - 1) * 1.25, -1, 1) });
+  // Browsers that don't stop scrolling for touch-action stop it here.
+  let begun = null;
+  view.addEventListener("touchstart", event => { begun = event.touches[0]; }, { passive: true });
+  view.addEventListener("touchmove", event => {
+    const now = event.touches[0];
+    if (event.cancelable && (opened || Math.abs(now.clientX - begun.clientX) > Math.abs(now.clientY - begun.clientY))) event.preventDefault();
+  }, { passive: false });
   const spot = event => {
     if (!book.now || event.target.closest("a, button")) return null;
     const box = view.getBoundingClientRect(), { spine, middle, w, h } = book.now;
@@ -549,8 +626,9 @@ in vec2 at; void main(){ gl_Position = vec4(at * 4. - 1., 0., 1.); }`, SHADOW_FR
     const left = book.single || book.leaves[0].t < .5 ? 0 : -1;
     return x > left - .06 && x < (book.closes && book.leaves.at(-1).t > .5 ? .02 : 1.06) && y > -.04 && y < 1.06 ? { x, y } : null;
   };
-  const ahead = () => book.turning.find(leaf => leaf.t < .5);
-  const behind = () => book.leaves.findLast(leaf => leaf.t >= .5);
+  // Where they are going counts, so the next page can be turned while this one is still in the air.
+  const ahead = () => book.turning.find(leaf => leaf.goal < .5);
+  const behind = () => book.turning.findLast(leaf => leaf.goal >= .5);
   function hint(at) {
     for (const leaf of book.leaves) leaf.hint = 0;
     if (!at || grip || look.on) return;
@@ -559,12 +637,28 @@ in vec2 at; void main(){ gl_Position = vec4(at * 4. - 1., 0., 1.); }`, SHADOW_FR
     if (at.x < -.72 && before) { before.hint = -.17; before.corner = at.y > .5 ? 1 : -1; }
   }
   view.addEventListener("pointerdown", event => {
-    const at = event.button ? null : spot(event);
+    const finger = event.pointerType === "touch", at = event.button ? null : spot(event) || finger && anywhere(event);
+    if (finger && opened) {
+      if (event.isPrimary) fingers.clear();
+      fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (fingers.size === 2) {
+        if (grip?.leaf) grip.leaf.held = null; // the page falls back to where it was
+        grip = null;
+        pinch = { from: apart(), at: at || { x: .5, y: .5 } };
+      }
+      if (fingers.size > 1) return;
+    }
     if (!at) return;
-    if (event.pointerType !== "touch") event.preventDefault(); // no text selection while dragging
-    grip = { ...at, id: event.pointerId, from: event.clientX, down: event.clientY, leaf: null, speed: 0, last: event.clientX, time: event.timeStamp, look: look.on && { ...look } };
+    if (!finger) event.preventDefault(); // no text selection while dragging
+    if (finger) for (const leaf of book.leaves) leaf.hint = 0;
+    grip = { ...at, finger, id: event.pointerId, from: event.clientX, down: event.clientY, leaf: null, speed: 0, last: event.clientX, time: event.timeStamp, look: look.on && { ...look } };
   });
   view.addEventListener("pointermove", event => {
+    if (fingers.has(event.pointerId)) fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pinch) {
+      if (fingers.size === 2 && Math.abs(apart() / pinch.from - 1) > .15) { magnify(apart() > pinch.from, closer(pinch.at)); pinch.from = apart(); }
+      return;
+    }
     if (!grip || event.pointerId !== grip.id) {
       const at = event.pointerType === "touch" ? null : spot(event);
       hint(at);
@@ -581,13 +675,13 @@ in vec2 at; void main(){ gl_Position = vec4(at * 4. - 1., 0., 1.); }`, SHADOW_FR
       return;
     }
     if (!grip.leaf) {
-      if (Math.abs(moved) < 6) return;
+      if (Math.abs(moved) < (grip.finger ? 9 : 6) || grip.finger && Math.abs(moved) < Math.abs(event.clientY - grip.down) * .7) return;
       // On a spread the side decides which leaf it is, on a single page the direction does.
       const forward = book.single ? moved < 0 : grip.x > 0;
       const leaf = forward ? ahead() : behind();
       hint(null);
       if (!leaf) { grip = null; return; }
-      Object.assign(grip, { leaf, forward, span: book.single ? .55 : Math.max(.4, Math.abs(grip.x)) });
+      Object.assign(grip, { leaf, forward, from: event.clientX, start: forward ? 1 : book.single ? .05 : -1, span: book.single ? forward ? .55 : .8 : Math.max(.4, Math.abs(grip.x)) });
       leaf.corner = clamp((grip.y - .5) * 3, -1, 1);
       view.setPointerCapture(event.pointerId);
       view.style.cursor = "grabbing";
@@ -595,11 +689,14 @@ in vec2 at; void main(){ gl_Position = vec4(at * 4. - 1., 0., 1.); }`, SHADOW_FR
     const passed = Math.max(1, event.timeStamp - grip.time);
     grip.speed = mix(grip.speed, (event.clientX - grip.last) / passed, .5);
     grip.last = event.clientX; grip.time = event.timeStamp;
-    grip.leaf.held = book.turnAt(clamp((grip.forward ? 1 : -1) + moved / book.now.w / grip.span, -1, 1), grip.leaf, clamp(grip.y - .5, -.5, .5));
+    grip.leaf.held = book.turnAt(clamp(grip.start + (event.clientX - grip.from) / book.now.w / grip.span, -1, 1), grip.leaf, clamp(grip.y - .5, -.5, .5));
   });
   const release = event => {
+    fingers.delete(event.pointerId);
+    if (pinch) { if (!fingers.size) pinch = null; return; }
     if (!grip || event.pointerId !== grip.id) return;
-    const { leaf, x, forward, speed } = grip, { slid } = grip, close = grip.look;
+    const { leaf, x, y, off, forward, finger, slid } = grip, close = grip.look, down = event.clientY - grip.down, across = event.clientX - grip.from;
+    const speed = event.timeStamp - grip.time > 90 ? 0 : grip.speed; // stopped before letting go
     grip = null;
     view.style.cursor = "";
     if (close) { if (!slid && event.type === "pointerup") magnify(false); return; }
@@ -607,10 +704,20 @@ in vec2 at; void main(){ gl_Position = vec4(at * 4. - 1., 0., 1.); }`, SHADOW_FR
       if (event.type !== "pointerup") return;
       hint(null);
       fetchPapers();
+      // In the reader a swipe up or down turns the page too: nobody has to find out which way it goes.
+      if (opened && finger) {
+        if (Math.abs(down) > 36) return turn(down < 0 ? 1 : -1);
+        const side = book.single ? x * 2 - 1 : x;
+        if (Math.abs(side) > .5) turn(side);
+        else if (!off) magnify(true, closer({ x, y }));
+        return;
+      }
       turn(book.single ? (x > .3 || book.leaves[0].t < .5 ? 1 : -1) : x > 0 ? 1 : -1);
       return;
     }
-    const over = event.type === "pointercancel" ? !forward : Math.abs(speed) > .45 ? speed < 0 : leaf.held > .5;
+    // A finger has turned the page after a fifth of the screen, or with a flick.
+    const over = event.type === "pointercancel" ? !forward : Math.abs(speed) > (finger ? .25 : .45) ? speed < 0
+      : finger ? forward === Math.abs(across) > width * .2 : leaf.held > .5;
     leaf.held = null;
     go(stops()[book.leaves.indexOf(leaf) + (over ? 1 : 0)]);
   };

@@ -580,7 +580,7 @@ EN_ARTICLES = {
 # ---------------------------------------------------------------- the first screen of both home pages: the magazine (assets/js/home.js turns the pages)
 MAGAZINE = {
     'tr': {'id': 'dergi', 'news': '#bulten', 'title': ('Moda Gir', 'dergi oluyor'), 'text': 'Odaklanma bilimi artık bir dergide. Tanıtım sayısını şimdi oku, birinci sayı yolda.',
-           'open': 'Dergiyi aç', 'tell': 'Birinci sayıyı haber ver', 'button': 'Çıkınca haber ver', 'look': 'Sayfayı büyüt', 'previous': 'Önceki sayfa', 'next': 'Sonraki sayfa', 'mute': 'Sayfa sesini kapat', 'pdf': 'PDF<span> olarak oku</span>', 'app': 'App Store’da aç',
+           'open': 'Dergiyi aç', 'tell': 'Birinci sayıyı haber ver', 'button': 'Çıkınca haber ver', 'look': 'Sayfayı büyüt', 'shut': 'Dergiyi kapat', 'previous': 'Önceki sayfa', 'next': 'Sonraki sayfa', 'mute': 'Sayfa sesini kapat', 'pdf': 'PDF<span> olarak oku</span>', 'app': 'App Store’da aç',
            'page_title': ('Tanıtım sayısı', 'elinin altında'), 'page_text': 'Kapağa dokun, sayfaları çevir. Yazıyı yakından okumak için büyütece bas.', 'page_second': 'PDF olarak oku',
            'file': 'assets/dergi/moda-gir-tanitim-sayisi.pdf', 'folder': 'assets/images/dergi/', 'contents': 'Bu sayıda', 'list': [
         (2, 'Bir kişi bile okusa', 'Ayşen Yeşil, Moda Gir’i neden kurdu?'), (3, 'Oku, anla, masanda dene', 'Bir araştırmadan bir denemeye'),
@@ -594,7 +594,7 @@ MAGAZINE = {
         ('arka-kapak', '7. sayfa: Birinci sayı yolda. Her sayıda bir konuk, bir araştırma ve o gün deneyebileceğin bir yöntem.'),
         ('uygulama-reklami', 'Arka kapak: Her gün bir durak. Telefonda Moda Gir uygulamasının yürüyüş yolu. Moda Gir App Store’da; ücretsiz, reklamsız, hesapsız.')]},
     'en': {'id': 'magazine', 'news': '#newsletter', 'title': ('Taped In is', 'becoming', 'a magazine'), 'text': 'The science of focus, now in a magazine. Read the preview issue today; issue one is on its way.',
-           'open': 'Open the magazine', 'tell': 'Tell me when it’s out', 'button': 'Tell me when it’s out', 'look': 'Enlarge the page', 'previous': 'Previous page', 'next': 'Next page', 'mute': 'Turn off the page sound', 'pdf': '<span>Read as </span>PDF', 'app': 'Get the app',
+           'open': 'Open the magazine', 'tell': 'Tell me when it’s out', 'button': 'Tell me when it’s out', 'look': 'Enlarge the page', 'shut': 'Close the magazine', 'previous': 'Previous page', 'next': 'Next page', 'mute': 'Turn off the page sound', 'pdf': '<span>Read as </span>PDF', 'app': 'Get the app',
            'page_title': ('The preview issue,', 'yours to read'), 'page_text': 'Tap the cover and turn the pages. Use the magnifier to bring the text closer.', 'page_second': 'Read as PDF',
            'file': 'assets/dergi/taped-in-preview-issue.pdf', 'folder': 'assets/images/dergi/en/', 'contents': 'In this issue', 'list': [
         (2, 'If even one person reads it', 'Why Ayşen Yeşil built Taped In'), (3, 'Read it, then try it at your desk', 'From a study to an experiment'),
@@ -626,7 +626,7 @@ def magazine_html(lang, own_page=False):
 <div class="cover"><img src="{up}{c['folder']}{c['pages'][0][0]}.webp" width="1620" height="2292" alt=""{'' if own_page else ' fetchpriority="high"'}></div>
 <div class="intro-list"><h2>{c['contents']}</h2><ol>{rows}</ol></div></div></div>
 <div class="mag-pages">{pages}</div>
-<div class="mag-bar"><button type="button" data-leaf="-1" aria-label="{c['previous']}">←</button><button type="button" data-leaf="1" aria-label="{c['next']}">→</button><button type="button" data-look aria-pressed="false" aria-label="{c['look']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0zM20 20l-4.3-4.3M8.5 11h5"/><path class="on" d="M11 8.5v5"/></svg></button><button type="button" data-quiet aria-pressed="false" aria-label="{c['mute']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button><a href="{up}{c['file']}" target="_blank" rel="noopener">{c['pdf']}</a><a class="mag-news" href="{c['news']}">{c['button']}</a><a class="mag-app" href="{e(app_config()[0] or '#')}" target="_blank" rel="noopener">{c['app']}</a></div>
+<div class="mag-bar"><button type="button" data-leaf="-1" aria-label="{c['previous']}">←</button><button type="button" data-leaf="1" aria-label="{c['next']}">→</button><button type="button" data-look aria-pressed="false" aria-label="{c['look']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0zM20 20l-4.3-4.3M8.5 11h5"/><path class="on" d="M11 8.5v5"/></svg></button><button type="button" data-quiet aria-pressed="false" aria-label="{c['mute']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button><a href="{up}{c['file']}" target="_blank" rel="noopener">{c['pdf']}</a><a class="mag-news" href="{c['news']}">{c['button']}</a><a class="mag-app" href="{e(app_config()[0] or '#')}" target="_blank" rel="noopener">{c['app']}</a><button type="button" data-shut aria-label="{c['shut']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 </div><span class="intro-anchor" id="{c['id']}"></span></section>"""
 
 def en_home(strategies, articles):
@@ -639,6 +639,7 @@ def en_home(strategies, articles):
     body = f"""{magazine_html('en')}
 <div class="topic-band"><div class="wrap"><strong>Explore by topic</strong>
 <div class="topic-links">{topics}</div></div></div>
+{home_outreach('en')}
 {home_picks('en')}
 {home_tales('en')}
 <section class="manifesto" id="manifesto" aria-label="Manifesto"><div class="wrap manifesto-inner"><p class="eyebrow">Manifesto</p><blockquote>“There’s plenty of advice about focus. We tell you what the research shows, <em>and what it doesn’t</em>.”</blockquote>
@@ -858,6 +859,19 @@ def site_content(lang):
     strategies, articles = load()
     return (strategies, articles) if lang == 'tr' else load_en(strategies, articles)
 
+# Outreach totals shown until the live ones arrive (site.js reads them from the tracking sheet, see OUTREACH_URL).
+OUTREACH = {'sent': 279, 'yes': 14, 'no': 68}
+OUTREACH_COPY = {
+    'tr': {'title': 'Odaklanmanın yolunu tek tek soruyoruz', 'sent': 'kişiye mail atıldı', 'yes': 'olumlu', 'no': 'olumsuz ya da sonuçsuz'},
+    'en': {'title': 'We ask people how they focus, one by one', 'sent': 'people emailed', 'yes': 'positive', 'no': 'declined or no result'},
+}
+
+def home_outreach(lang):
+    """How many people were written to and how it went, under the topic band."""
+    c = OUTREACH_COPY[lang]
+    items = ''.join(f'<li class="is-{key}"><strong data-total="{key}">{value}</strong><span>{c[key]}</span></li>' for key, value in OUTREACH.items())
+    return f'<section class="outreach" data-outreach aria-labelledby="outreach-title"><div class="wrap"><h2 id="outreach-title">{c["title"]}</h2><ul>{items}</ul></div></section>'
+
 def home_picks(lang):
     """Five photo strips; the one under the pointer opens (home.css). On phones they are swiped sideways."""
     c = HOME_COPY[lang]
@@ -917,10 +931,10 @@ def stories_page(lang):
 # assets/js/site.js adds Esc, closing and hiding while scrolling down. Styles: assets/css/nav.css.
 NAV_COPY = {
     'tr': {'strategies': 'Stratejiler', 'stories': 'Hikâyeler', 
-           'menu': 'Menü', 'label': 'Ana menü', 'list': 'stratejiler.html', 'topic': 'stratejiler.html?kategori=', 'story_list': 'icerikler.html',
+           'menu': 'Menü', 'shut': 'Kapat', 'label': 'Ana menü', 'list': 'stratejiler.html', 'topic': 'stratejiler.html?kategori=', 'story_list': 'icerikler.html',
            'links': [('dergi.html', 'Dergi'), ('hakkimizda.html', 'Hakkımızda')], 'more': [('iletisim.html', 'İletişim'), ('index.html#bulten', 'Bülten')]},
     'en': {'strategies': 'Strategies', 'stories': 'Stories', 
-           'menu': 'Menu', 'label': 'Main menu', 'list': 'en/strategies.html', 'topic': 'en/strategies.html#', 'story_list': 'en/stories.html',
+           'menu': 'Menu', 'shut': 'Close', 'label': 'Main menu', 'list': 'en/strategies.html', 'topic': 'en/strategies.html#', 'story_list': 'en/stories.html',
            'links': [('en/magazine.html', 'Magazine'), ('en/about.html', 'About')], 'more': [('en/contact.html', 'Contact'), ('en.html#newsletter', 'Newsletter')]},
 }
 
@@ -945,7 +959,7 @@ def nav_html(lang, prefix, current, switch):
     sheet_key = '' if on_timer else timer_key(timer, 'a', f'href="{prefix}{timer["path"]}"', 'nav-emergency')
     return (f'<header id="ust" class="nav"><div class="nav-bar">{web.brand(lang, prefix)}<nav class="nav-links" aria-label="{c["label"]}">'
             f'{"".join(map(link, main))}</nav><div class="nav-tools">{key}{switch}'
-            f'<details class="nav-menu"><summary>{c["menu"]}</summary><div class="nav-sheet"><nav aria-label="{c["label"]}">'
+            f'<details class="nav-menu"><summary><span>{c["menu"]}</span><span>{c["shut"]}</span></summary><div class="nav-sheet"><nav aria-label="{c["label"]}">'
             f'{"".join(map(link, [*main, *c["more"]]))}</nav>{sheet_key}'
             f'<div class="nav-topics">{nav_topics(lang, prefix)}</div></div></details></div></div></header>')
 
@@ -1439,7 +1453,8 @@ def pages():
     home=output['index.html']
     # The two short rows are rebuilt each time: the picks replace the old section, the stories follow them.
     home=re.sub(r'<section class="section paper" id="ozgun-icerikler">[\s\S]*?</section>\s*','',home,count=1)
-    home,found=re.subn(r'<section class="section dark featured[^"]*">[\s\S]*?</section>',lambda _:home_picks('tr')+'\n'+home_tales('tr'),home,count=1)
+    home=re.sub(r'<section class="outreach"[\s\S]*?</section>\s*','',home)
+    home,found=re.subn(r'<section class="section dark featured[^"]*">[\s\S]*?</section>',lambda _:home_outreach('tr')+'\n'+home_picks('tr')+'\n'+home_tales('tr'),home,count=1)
     if not found:
         raise SystemExit('The "Öne çıkan stratejiler" section was not found on the home page.')
     home,found=re.subn(r'<section class="intro[^>]*>[\s\S]*?<span class="intro-anchor"[^>]*></span></section>',lambda _:magazine_html('tr'),home,count=1)

@@ -5,6 +5,11 @@ window.MODA_GIR_SETTINGS = {
   // page as { email, source } JSON. When empty, the request opens ready in the mail app.
   NEWSLETTER_FORM_URL: "https://script.google.com/macros/s/AKfycbzwCLit8BtAgXM4fPh2DdbN7yaVuxswba1ThZE2FSmhWXPyQPJh5tmFXRv2qWPNof2Y3Q/exec",
 
+  // Outreach totals on the home page: the Apps Script of the tracking sheet (tools/outreach-totals.gs), which returns
+  // { sent, yes, no } and nothing else. When empty or unreachable, the numbers written in the page stay.
+  // Visitors' browsers then ask Google for the totals: the privacy text has to say so.
+  OUTREACH_URL: "",
+
   // Contact form: a form service that accepts JSON (e.g. https://formspree.io/f/xxxx).
   // When empty, the message opens ready in the mail app. If you fill it in, update the privacy text too.
   CONTACT_FORM_URL: "",
