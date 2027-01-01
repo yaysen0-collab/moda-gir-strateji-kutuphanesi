@@ -1,6 +1,7 @@
 // Google Apps Script for the outreach tracking sheet: gives the home page the three totals, and nothing else.
 // No name, company, address or note ever leaves the sheet.
-// Setup: open the sheet > Extensions > Apps Script, paste this file, then Deploy > New deployment > Web app,
+// Setup: open the sheet > Extensions > Apps Script, add this as a new script file next to what is
+// already there (the sheet has an e-mail checking script: never replace it), then Deploy > New deployment > Web app,
 // "Execute as: Me", "Who has access: Anyone". The address ending in /exec goes into OUTREACH_URL (assets/js/settings.js).
 const TOTALS = { sent: "Mail Atıldı", yes: "İlgileniyor / Onaylandı", no: "Pas Geçilen / Olumsuz" };
 
