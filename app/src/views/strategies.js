@@ -8,7 +8,7 @@ import { strategyTile } from "../cards.js";
 import { categoryColor, icon } from "../art.js";
 import { haptic } from "../device.js";
 import { barButton, largeTitle, tabBar } from "../navbar.js";
-import { dontAskNews, shouldAskNews, turnNewsOn } from "../news.js";
+import { connectNewsAsk, newsAsk } from "../news-ask.js";
 
 let query = ""; // kept for the launch so coming back restores the search
 const LAYOUT_KEY = "modagir.strategiesLayout";
@@ -49,13 +49,7 @@ export function strategiesView(params) {
           ${chip("", t("All"))}
           ${topics.map(key => chip(key, CATEGORIES[key]))}
         </div>
-        ${shouldAskNews() ? html`
-          <aside class="news-ask" data-news-ask>
-            ${icon("bell", "news-ask-icon")}
-            <p data-news-text role="status">${t("Want to know when a new strategy is added?")}</p>
-            <button type="button" class="button primary" data-news-yes>${t("Notify me")}</button>
-            <button type="button" class="news-ask-x" data-news-no aria-label="${t("Don't show again")}">×</button>
-          </aside>` : ""}
+        ${newsAsk("news")}
         <div class="results-head">
           <p class="results" data-results role="status"></p>
           <div class="view-switch" role="group" aria-label="${t("View")}">
@@ -79,18 +73,7 @@ export function strategiesView(params) {
         root.querySelectorAll(".chip[data-category]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.category === category)));
       };
 
-      const ask = root.querySelector("[data-news-ask]");
-      ask?.querySelector("[data-news-no]").addEventListener("click", () => { dontAskNews(); ask.remove(); });
-      ask?.querySelector("[data-news-yes]").addEventListener("click", async event => {
-        event.target.disabled = true;
-        const result = await turnNewsOn();
-        dontAskNews();
-        ask.querySelector("[data-news-yes]").remove();
-        ask.querySelector("[data-news-text]").textContent = result === "on" ? t("✓ On · we'll let you know when a new strategy arrives.")
-          : result === "denied" ? t("Notifications are off. You can turn them on in Settings › Taped In › Notifications.")
-          : t("Couldn't turn it on. Check your connection and try again.");
-        if (result === "on") haptic("success");
-      });
+      connectNewsAsk(root);
 
       input.addEventListener("input", () => { query = input.value; renderGrid(); });
       root.querySelector(".view-switch").addEventListener("click", event => {

@@ -24,6 +24,7 @@
 		B2C0DE010000000000000005 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = B2C0DE010000000000000006 /* Localizable.strings */; };
 		A1D0F0010000000000000007 /* WidgetBridgePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0F0010000000000000008 /* WidgetBridgePlugin.swift */; };
 		A1D0F0010000000000000A07 /* OrientationPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0F0010000000000000A08 /* OrientationPlugin.swift */; };
+		A1D0F0010000000000000A17 /* ReaderPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0F0010000000000000A18 /* ReaderPlugin.swift */; };
 		E1D6E70000000000000000B1 /* ModaGirWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1D6E70000000000000000A1 /* ModaGirWidget.swift */; };
 		E1D6E70000000000000000B2 /* ModaGirWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E1D6E70000000000000000A4 /* ModaGirWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
@@ -76,6 +77,7 @@
 		B2C0DE01000000000000000A /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A1D0F0010000000000000008 /* WidgetBridgePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridgePlugin.swift; sourceTree = "<group>"; };
 		A1D0F0010000000000000A08 /* OrientationPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrientationPlugin.swift; sourceTree = "<group>"; };
+		A1D0F0010000000000000A18 /* ReaderPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderPlugin.swift; sourceTree = "<group>"; };
 		E1D6E70000000000000000A5 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		E1D6E70000000000000000A1 /* ModaGirWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModaGirWidget.swift; sourceTree = "<group>"; };
 		E1D6E70000000000000000A2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -132,6 +134,7 @@
 				A1D0F0010000000000000002 /* MainViewController.swift */,
 				A1D0F0010000000000000008 /* WidgetBridgePlugin.swift */,
 				A1D0F0010000000000000A08 /* OrientationPlugin.swift */,
+				A1D0F0010000000000000A18 /* ReaderPlugin.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -279,6 +282,7 @@
 				A1D0F0010000000000000001 /* MainViewController.swift in Sources */,
 				A1D0F0010000000000000007 /* WidgetBridgePlugin.swift in Sources */,
 				A1D0F0010000000000000A07 /* OrientationPlugin.swift in Sources */,
+				A1D0F0010000000000000A17 /* ReaderPlugin.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

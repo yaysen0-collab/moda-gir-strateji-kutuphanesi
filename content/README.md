@@ -159,3 +159,8 @@ Paths are relative to the site root; `check-content.py` stops the build if a fil
 The app checks `https://modagir.app/content/magazine.json` on launch and every 30 minutes, and the
 new issue appears on its own. Page images load from modagir.app, so the reader needs a connection;
 without one it says so on each page.
+
+Adding an issue also tells the people who asked for it: when a new issue `id` reaches `main`, the workflow
+`new-strategy-notification.yml` waits until the issue is on modagir.app and sends one notification
+(`node send-notification.mjs sayi-1` shows the text without sending). In the app an issue can be downloaded for
+reading offline; a page image that gets a new file name counts as not downloaded yet.

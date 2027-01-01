@@ -1,5 +1,5 @@
-# New strategy notification (send-notification.mjs).
-# Runs by itself when a new strategy reaches main: waits until the strategy shows up on modagir.app (at most 40 min),
+# New strategy / new magazine issue notification (send-notification.mjs).
+# Runs by itself when a new strategy or a new magazine issue reaches main: waits until it shows up on modagir.app (at most 40 min),
 # then sends it to everyone who turned notifications on. Can also be run by hand: Actions › "New strategy notification" › Run workflow.
 # Secret: FIREBASE_SERVICE_ACCOUNT (Firebase › Project settings › Service accounts › Generate new private key, the file's contents).
 name: New strategy notification
@@ -7,11 +7,11 @@ name: New strategy notification
 on:
   push:
     branches: [main]
-    paths: ["content/strategies.json"]
+    paths: ["content/strategies.json", "content/magazine.json"]
   workflow_dispatch:
     inputs:
       slug:
-        description: "The strategy's slug (the last part of modagir.app/stratejiler/…)"
+        description: "The strategy's slug (the last part of modagir.app/stratejiler/…) or the magazine issue's id (e.g. sayi-1)"
         required: true
       send:
         description: "Really send (when off, only shows the text)"

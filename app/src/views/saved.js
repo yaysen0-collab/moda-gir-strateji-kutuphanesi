@@ -6,6 +6,7 @@ import { getState } from "../store.js";
 import { readCard, strategyTile } from "../cards.js";
 import { detailBar } from "../navbar.js";
 import { saveButton, savedItems } from "../saved.js";
+import { pageUrl } from "../downloads.js";
 
 const group = (title, rows, className = "") => (rows.length ? html`
   <section class="saved-group"><h2>${title}</h2><div class="saved-list ${className}">${rows}</div></section>` : "");
@@ -28,7 +29,7 @@ export function savedView() {
         ${group(t("Originals (title)"), article.map(item => html`<div class="saved-row">${readCard(item, "line")}${saveButton("article", item.id)}</div>`))}
         ${group(t("Magazine pages"), page.map(({ id, issue, number, page: sheet, title }) => html`
           <div class="saved-row saved-page">
-            <a href="#/dergi/${id}"><img src="${sheet.src}" alt="${sheet.alt}" loading="lazy" decoding="async"><span><b>${t("Page {n}", { n: number })}</b><small>${title ? `${title} · ` : ""}${issue.label}</small></span></a>
+            <a href="#/dergi/${id}"><img src="${pageUrl(sheet.src)}" data-remote="${sheet.src}" alt="${sheet.alt}" loading="lazy" decoding="async"><span><b>${t("Page {n}", { n: number })}</b><small>${title ? `${title} · ` : ""}${issue.label}</small></span></a>
             ${saveButton("page", id)}
           </div>`), "is-pages")}
       </div>`,

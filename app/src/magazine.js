@@ -1,7 +1,8 @@
 // The Moda Gir magazine (content/magazine.json), newest issue first.
 // The app ships the file, then checks https://modagir.app/content/magazine.json in the background
 // (remote-content.js), so an issue published on the site appears here without an App Store update.
-// Page images are never bundled: they load from the site (assets/images/dergi/…), like the site's own reader.
+// Page images are never bundled: they load from the site (assets/images/dergi/…), like the site's own reader,
+// or from the phone once the issue is downloaded (downloads.js).
 // Turkish shows the Turkish issue; English and Spanish show the English one.
 import bundled from "@content/magazine.json";
 import { lang } from "./i18n.js";
@@ -61,10 +62,10 @@ let checking = null;
 let checkedAt = 0;
 
 /** Looks for a newer magazine on the site (at most every 30 minutes). Resolves to true when it changed. Never rejects. */
-export function refreshMagazine() {
+export function refreshMagazine({ force = false } = {}) {
   if (!remoteEnabled) return Promise.resolve(false);
   if (checking) return checking;
-  if (Date.now() - checkedAt < RECHECK_MS) return Promise.resolve(false);
+  if (!force && Date.now() - checkedAt < RECHECK_MS) return Promise.resolve(false);
   checkedAt = Date.now();
   checking = fetchContent(NAME, usable)
     .then(doc => {

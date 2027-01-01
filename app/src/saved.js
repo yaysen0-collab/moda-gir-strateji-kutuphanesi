@@ -37,10 +37,10 @@ export function pointSaveButton(button, id) {
   button.setAttribute("aria-label", label(on));
 }
 
-/** A short note at the bottom of the screen saying what was saved. */
+/** A short note at the bottom of the screen, e.g. what was saved. */
 let note = null;
 let noteTimer = 0;
-function tell(text) {
+export function tell(text, ms = 1800) {
   if (!note?.isConnected) {
     note = Object.assign(document.createElement("p"), { className: "save-note" });
     note.setAttribute("role", "status");
@@ -49,7 +49,7 @@ function tell(text) {
   note.textContent = text;
   note.classList.add("is-on");
   clearTimeout(noteTimer);
-  noteTimer = setTimeout(() => note.classList.remove("is-on"), 1800);
+  noteTimer = setTimeout(() => note.classList.remove("is-on"), ms);
 }
 
 /** One listener for every heart in the app (main.js). */

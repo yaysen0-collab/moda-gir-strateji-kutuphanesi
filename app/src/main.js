@@ -25,6 +25,7 @@ import { articlesView } from "./views/articles.js";
 import { articleView } from "./views/article.js";
 import { issueView, magazineView } from "./views/magazine.js";
 import { refreshMagazine } from "./magazine.js";
+import { prepareDownloads } from "./downloads.js";
 import { connectSaved } from "./saved.js";
 import { savedView } from "./views/saved.js";
 import { weekView } from "./views/week.js";
@@ -267,6 +268,7 @@ document.addEventListener("touchend", endSwipe);
 document.addEventListener("touchcancel", endSwipe);
 
 await loadState();
+await prepareDownloads();
 // Home screen widget: the running session and the language, kept in step with every change.
 syncWidget(getState().session, lang);
 onChange(state => syncWidget(state.session, lang));

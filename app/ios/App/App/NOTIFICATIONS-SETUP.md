@@ -2,7 +2,8 @@
 
 Code: `src/news.js` (turning on/off, opening the strategy on tap), `send-notification.mjs` (sending),
 `.github/workflows/new-strategy-notification.yml` (runs by itself when a new strategy reaches main). No accounts and no contact list:
-the phone subscribes to the `yeni-tr` / `yeni-en` / `yeni-es` topic.
+the phone subscribes to the `yeni-tr` / `yeni-en` / `yeni-es` topic (strategies) and, with its own switch,
+`dergi-tr` / `dergi-en` / `dergi-es` (a new magazine issue, sent when it is added to `content/magazine.json`).
 
 1. **Apple › Keys › +**: name "Moda Gir Bildirim", **Apple Push Notifications service (APNs)** › Configure:
    Sandbox & Production, Team Scoped › Register › download the `.p8` file (it downloads only once), note the Key ID.

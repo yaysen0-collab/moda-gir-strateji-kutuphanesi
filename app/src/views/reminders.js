@@ -11,7 +11,7 @@ import { pick, t } from "../i18n.js";
 import { getState, setSetting } from "../store.js";
 import { cancelDailyReminder, haptic, scheduleDailyReminder } from "../device.js";
 import { lang } from "../i18n.js";
-import { newsOn, turnNewsOff, turnNewsOn } from "../news.js";
+import { NEWS_TEXT, newsOn, turnNewsOff, turnNewsOn } from "../news.js";
 
 export const SIRI_URL = "modagir://basla";
 
@@ -23,13 +23,17 @@ const STATUS = {
   off: () => t("Off. Turn it on to get one notification at the time you choose."),
 };
 
-const NEWS_STATUS = {
-  on: () => t("✓ On · we'll let you know when a new strategy arrives."),
-  off: () => t("Off. Turn it on to be notified only when a new strategy is added."),
-  denied: STATUS.denied,
-  error: () => t("Couldn't turn it on. Check your connection and try again."),
-  web: STATUS.web,
-};
+/** A switch for one kind of news: "news" (strategies) | "issues" (the magazine). */
+const newsGroup = (kind, { title, about, label }) => html`
+  <section class="group">
+    <h2>${title}</h2>
+    <p>${about}</p>
+    <label class="check">
+      <input type="checkbox" data-news-on="${kind}" ${newsOn(kind) ? html`checked` : ""}>
+      <span>${label}</span>
+    </label>
+    <p class="save-status" role="status" data-news-status>${NEWS_TEXT[kind][newsOn(kind) ? "on" : "off"]}</p>
+  </section>`;
 
 export function remindersView() {
   const { reminder } = getState().settings;
@@ -58,15 +62,16 @@ export function remindersView() {
           <p class="save-status" role="status" data-reminder-status>${reminder.on ? STATUS.scheduled(reminder.time) : STATUS.off()}</p>
         </section>
 
-        <section class="group">
-          <h2>${t("Tell me about new strategies")}</h2>
-          <p>${t("You get a single notification when a new strategy is added; tap it to open that strategy. No account needed.")}</p>
-          <label class="check">
-            <input type="checkbox" data-news-on ${newsOn() ? html`checked` : ""}>
-            <span>${t("Notify me about new strategies")}</span>
-          </label>
-          <p class="save-status" role="status" data-news-status>${NEWS_STATUS[newsOn() ? "on" : "off"]()}</p>
-        </section>
+        ${newsGroup("news", {
+          title: t("Tell me about new strategies"),
+          about: t("You get a single notification when a new strategy is added; tap it to open that strategy. No account needed."),
+          label: t("Notify me about new strategies"),
+        })}
+        ${newsGroup("issues", {
+          title: t("Tell me about new issues"),
+          about: t("You get a single notification when a new issue of the magazine is out; tap it to open that issue. No account needed."),
+          label: t("Notify me about new issues"),
+        })}
 
         <section class="group siri-card">
           <h2>${t("Start from the Lock Screen / with Siri")}</h2>
@@ -122,18 +127,20 @@ export function remindersView() {
       onBox.addEventListener("change", apply);
       timeBox.addEventListener("change", () => { if (onBox.checked) apply(); else setSetting("reminder", { on: false, time: timeBox.value || "09:00" }); });
 
-      const newsBox = root.querySelector("[data-news-on]");
-      const newsStatus = root.querySelector("[data-news-status]");
-      newsBox.addEventListener("change", async () => {
-        newsBox.disabled = true;
-        newsStatus.textContent = t("Setting up…");
-        let result = "off";
-        if (newsBox.checked) result = await turnNewsOn(); else await turnNewsOff();
-        newsBox.disabled = false;
-        newsBox.checked = result === "on";
-        newsStatus.textContent = NEWS_STATUS[result]();
-        if (result === "on") haptic("success");
-      });
+      for (const box of root.querySelectorAll("[data-news-on]")) {
+        const kind = box.dataset.newsOn;
+        const newsStatus = box.closest(".group").querySelector("[data-news-status]");
+        box.addEventListener("change", async () => {
+          box.disabled = true;
+          newsStatus.textContent = t("Setting up…");
+          let result = "off";
+          if (box.checked) result = await turnNewsOn(kind); else await turnNewsOff(kind);
+          box.disabled = false;
+          box.checked = result === "on";
+          newsStatus.textContent = NEWS_TEXT[kind][result];
+          if (result === "on") haptic("success");
+        });
+      }
 
       root.querySelector("[data-copy-url]").addEventListener("click", async () => {
         const copyStatus = root.querySelector("[data-copy-status]");

@@ -12,6 +12,7 @@ const empty = () => ({
   history: [],    // finished focus sessions, newest first
   answers: {},    // strategy slug -> worksheet answers, one string per "Kendine sor" prompt
   saved: [],      // the heart: { kind: "strategy" | "article" | "page", id, at }, newest first (saved.js)
+  downloads: {},  // magazine issue id -> page image addresses kept on the phone (downloads.js)
   session: null,  // the running focus session, see timer.js
   series: null,   // the "Pushing my limits" series (series.js)
   seriesPast: [], // closed days of earlier series, oldest first; the calendar shows them (series.js)
@@ -24,6 +25,8 @@ const empty = () => ({
     recentRandom: [], // last random strategies, newest first (content.js randomStrategy)
     reminder: { on: false, time: "09:00" }, // daily focus reminder (views/reminders.js)
     news: { on: false, asked: false, topic: "" }, // a push when a strategy is added (news.js)
+    issues: { on: false, asked: false, topic: "" }, // the same for a new magazine issue (news.js)
+    zoomHint: false, // the magazine's "double-tap to zoom" note was shown
     weekNotice: false, // Sunday evening: "your tape is ready" (week.js syncWeekNotice)
     reminderLang: "", // language the reminder was scheduled in; rescheduled after a language change (main.js)
   },

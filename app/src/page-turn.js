@@ -143,7 +143,14 @@ export function pageTurner(track, { start, canDrag, onTurn }) {
   fit();
   rest();
 
+  /** A second finger came down: the sheet being turned falls back. */
+  const cancel = () => {
+    if (!drag) return;
+    drag = null;
+    if (turn) rest();
+  };
+
   const step = by => { hurry(); go(page + by); }; // fast taps each count
 
-  return { go, step, hurry, stop() { cancelAnimationFrame(frame); sizes.disconnect(); } };
+  return { go, step, hurry, cancel, stop() { cancelAnimationFrame(frame); sizes.disconnect(); } };
 }

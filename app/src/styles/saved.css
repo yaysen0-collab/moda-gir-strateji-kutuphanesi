@@ -61,7 +61,7 @@
 
 .save-note {
   position: fixed; z-index: 60; left: 50%; bottom: calc(var(--safe-bottom) + 92px); margin: 0; padding: 10px 18px; border-radius: 999px;
-  background: #f3ede1; color: #121110; font-size: .92rem; font-weight: 700; white-space: nowrap; pointer-events: none;
+  background: #f3ede1; color: #121110; font-size: .92rem; font-weight: 700; width: max-content; max-width: calc(100vw - 40px); text-align: center; pointer-events: none;
   opacity: 0; transform: translate(-50%, 8px); transition: opacity .18s ease, transform .18s ease;
 }
 .save-note.is-on { opacity: 1; transform: translate(-50%, 0); }

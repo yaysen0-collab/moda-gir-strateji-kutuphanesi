@@ -1,20 +1,41 @@
-// "Tell me when a new strategy arrives": a push notification when a strategy is added. Off until the user turns it on.
-// No account and no list of people: the phone joins a topic ("yeni-tr" | "yeni-en" | "yeni-es", its language) at
-// Firebase Cloud Messaging, and one message to the topic reaches everyone in it (send-notification.mjs in the repo root).
-// Turning it off leaves the topic and deletes the phone's notification token. iPhone app only.
+// "Tell me when a new strategy / a new magazine issue arrives": a push notification. Two switches, both off until
+// the user turns them on. No account and no list of people: the phone joins a topic in its language
+// ("yeni-tr" for strategies, "dergi-tr" for the magazine; also -en, -es) at Firebase Cloud Messaging, and one
+// message to the topic reaches everyone in it (send-notification.mjs in the repo root). Turning a switch off leaves
+// its topic; with both off the phone's notification token is deleted. iPhone app only.
 import { Capacitor, registerPlugin } from "@capacitor/core";
-import { lang } from "./i18n.js";
+import { lang, t } from "./i18n.js";
 import { getState, setSetting } from "./store.js";
 import { refreshContent, strategies } from "./content.js";
+import { issueById, refreshMagazine } from "./magazine.js";
 
 // Registered by name, not imported from @capacitor-firebase/messaging: its web half would pull in the Firebase web SDK.
 const Push = registerPlugin("FirebaseMessaging");
 const isIos = Capacitor.getPlatform() === "ios";
-const topic = `yeni-${lang}`;
-const ROUTE = /^\/(?:strateji\/[a-z0-9-]+(?:\/[1-4])?|stratejiler)$/;
+// Setting name in the store -> topic name.
+const TOPICS = { news: `yeni-${lang}`, issues: `dergi-${lang}` };
+const KINDS = Object.keys(TOPICS);
+const ROUTE = /^\/(?:strateji\/[a-z0-9-]+(?:\/[1-4])?|stratejiler|dergi(?:\/[a-z0-9-]+)?)$/;
 
-export const newsAvailable = isIos;
-export const newsOn = () => Boolean(getState().settings.news.on);
+const DENIED = t("Notifications are off. You can turn them on in Settings › Taped In › Notifications.");
+const ERROR = t("Couldn't turn it on. Check your connection and try again.");
+const WEB = t("Reminders work in the Taped In iPhone app.");
+export const NEWS_TEXT = {
+  news: {
+    ask: t("Want to know when a new strategy is added?"),
+    on: t("✓ On · we'll let you know when a new strategy arrives."),
+    off: t("Off. Turn it on to be notified only when a new strategy is added."),
+    denied: DENIED, error: ERROR, web: WEB,
+  },
+  issues: {
+    ask: t("Want to know when a new issue is out?"),
+    on: t("✓ On · we'll let you know when a new issue is out."),
+    off: t("Off. Turn it on to be notified only when a new issue is out."),
+    denied: DENIED, error: ERROR, web: WEB,
+  },
+};
+
+export const newsOn = kind => Boolean(getState().settings[kind].on);
 
 /** The token can be asked for only after iOS has answered Apple's registration, a moment after launch. */
 async function token() {
@@ -28,56 +49,70 @@ async function token() {
   }
 }
 
-/** Resolves to "on" | "denied" (notifications not allowed) | "error" | "web". */
-export async function turnNewsOn() {
+/** `kind`: "news" | "issues". Resolves to "on" | "denied" (notifications not allowed) | "error" | "web". */
+export async function turnNewsOn(kind) {
   if (!isIos) return "web";
+  const topic = TOPICS[kind];
   try {
     const { receive } = await Push.requestPermissions();
     if (receive !== "granted") return "denied";
     await token();
-    const { topic: old } = getState().settings.news;
+    const { topic: old } = getState().settings[kind];
     if (old && old !== topic) await Push.unsubscribeFromTopic({ topic: old }).catch(() => {});
     await Push.subscribeToTopic({ topic });
-    setSetting("news", { on: true, asked: true, topic });
+    setSetting(kind, { on: true, asked: true, topic });
     return "on";
   } catch {
     return "error";
   }
 }
 
-export async function turnNewsOff() {
-  setSetting("news", { ...getState().settings.news, on: false, asked: true });
-  if (isIos) await leave();
+export async function turnNewsOff(kind) {
+  setSetting(kind, { ...getState().settings[kind], on: false, asked: true });
+  if (isIos) await leave(kind);
 }
 
-/** Off for good once the token is gone: nothing can reach the phone. Without internet the topic stays noted and the next start tries again. */
-async function leave() {
-  const { topic: old } = getState().settings.news;
-  if (old) await Push.unsubscribeFromTopic({ topic: old }).catch(() => {});
-  if (newsOn()) return; // turned on again meanwhile
+/**
+ * Leaves the topic. With every switch off the token goes too: nothing can reach the phone then.
+ * Without internet the topic stays noted and the next start tries again (connectNews).
+ */
+async function leave(kind) {
+  const { topic: old } = getState().settings[kind];
   try {
-    await Push.deleteToken();
-    if (!newsOn()) setSetting("news", { on: false, asked: true, topic: "" });
+    if (KINDS.some(newsOn)) { // the token is still needed
+      if (old) await Push.unsubscribeFromTopic({ topic: old });
+    } else {
+      if (old) await Push.unsubscribeFromTopic({ topic: old }).catch(() => {});
+      if (KINDS.some(newsOn)) return; // turned on again meanwhile
+      await Push.deleteToken();
+    }
+    if (!newsOn(kind)) setSetting(kind, { on: false, asked: true, topic: "" });
   } catch { /* connectNews tries again */ }
 }
 
-/** The one-time question on the strategies screen (views/strategies.js). */
-export const shouldAskNews = () => isIos && !getState().settings.news.asked;
-export const dontAskNews = () => setSetting("news", { ...getState().settings.news, asked: true });
+/** The one-time question on the Strategies and Magazine tabs (news-ask.js). */
+export const shouldAskNews = kind => isIos && !getState().settings[kind].asked;
+export const dontAskNews = kind => setSetting(kind, { ...getState().settings[kind], asked: true });
 
-/** Call once at start: opens the strategy of a tapped notification and follows a language change. */
-export function connectNews({ navigate }) {
+/** What a tapped notification opens: it is newer than the app, so it is fetched first and doesn't open as "not found". */
+async function arrival(route) {
+  const [, section, id] = route.split("/");
+  if (!id) return route;
+  const known = section === "dergi" ? () => issueById.has(id) : () => strategies.some(s => s.slug === id);
+  if (!known()) await (section === "dergi" ? refreshMagazine({ force: true }) : refreshContent({ force: true }));
+  return known() ? route : section === "dergi" ? "/dergi" : "/stratejiler";
+}
+
+/** Call once at start: opens what a tapped notification is about and follows a language change. */
+export async function connectNews({ navigate }) {
   if (!isIos) return;
   Push.addListener("notificationActionPerformed", async ({ notification }) => {
     const route = notification?.data?.route;
-    if (!ROUTE.test(route ?? "")) return;
-    // The strategy is newer than the app: fetch it first, so it opens instead of "not found".
-    const slug = route.split("/")[2];
-    const known = () => !slug || strategies.some(s => s.slug === slug);
-    if (!known()) await refreshContent({ force: true });
-    navigate(known() ? route : "/stratejiler");
+    if (ROUTE.test(route ?? "")) navigate(await arrival(route));
   });
-  const { on, topic: old } = getState().settings.news;
-  if (on && old !== topic) turnNewsOn();
-  else if (!on && old) leave(); // turned off without internet
+  for (const kind of KINDS) {
+    const { on, topic: old } = getState().settings[kind];
+    if (on && old !== TOPICS[kind]) await turnNewsOn(kind);
+    else if (!on && old) await leave(kind); // turned off without internet
+  }
 }

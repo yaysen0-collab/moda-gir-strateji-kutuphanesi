@@ -22,6 +22,16 @@
 .issue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; }
 .issue-card--tile { flex-direction: column; gap: 10px; padding: 0; background: none; border: 0; box-shadow: none; color: var(--ink); }
 .issue-card--tile .issue-card-cover { width: 100%; }
+.issue-cell { display: grid; align-content: start; gap: 10px; }
+.issue-download {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 700 .9rem var(--sans); font-variant-numeric: tabular-nums;
+}
+.issue-download-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.issue-download.is-done { background: none; color: var(--muted); }
+.issue-download:disabled { opacity: .75; }
+.issue-note { margin: 16px 0 0; font-size: .9rem; line-height: 1.45; color: var(--muted); }
 .issue-card--tile .issue-card-text small { color: var(--muted); }
 .issue-card--tile .issue-card-read { color: var(--purple-ink); }
 
@@ -65,10 +75,6 @@
 .mag-page.is-offline img { visibility: hidden; }
 .mag-page.is-offline .mag-offline { display: block; }
 
-.mag-reader.is-zoomed .mag-track { touch-action: auto; }
-.mag-reader.is-zoomed .mag-stage { width: 100% !important; height: 100% !important; }
-.mag-reader.is-zoomed .mag-page { overflow: auto; -webkit-overflow-scrolling: touch; }
-.mag-reader.is-zoomed .mag-page img { width: 220%; max-width: none; height: auto; }
 
 .mag-bar { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 10px 10px; flex-wrap: wrap; }
 .mag-pill {
