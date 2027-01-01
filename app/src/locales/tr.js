@@ -425,7 +425,6 @@ export default {
   "Taped In Magazine": "Moda Gir Dergi",
   "All issues": "Tüm sayılar",
   "Read the issue": "Sayıyı oku",
-  "The science of focus on pages you can read slowly. Every new issue appears here on its own.": "Odaklanma bilimi, yavaş okunacak sayfalarda. Her yeni sayı kendiliğinden burada görünür.",
   "Close the magazine": "Dergiyi kapat",
   "Pages": "Sayfalar",
   "Connect to the internet to see this page.": "Bu sayfayı görmek için internete bağlan.",
@@ -480,7 +479,7 @@ export default {
   "Back to my tape": "Kasetime dön",
   "Tell me on Sunday evening": "Pazar akşamı haber ver",
   "See an example": "Örneği gör",
-  // magazine downloads, read aloud, new issue notices
+  // magazine downloads, new issue notices
   "Want to know when a new issue is out?": "Yeni sayı çıkınca haber verelim mi?",
   "✓ On · we'll let you know when a new issue is out.": "✓ Açık · yeni sayı çıkınca haber vereceğiz.",
   "Off. Turn it on to be notified only when a new issue is out.": "Kapalı. Açınca yalnızca yeni sayı çıktığında bildirim gelir.",
@@ -497,8 +496,10 @@ export default {
   "Remove": "Kaldır",
   "Downloaded. You can read it without internet now.": "İndirildi. Artık internetsiz de okuyabilirsin.",
   "Couldn't download it. Check your connection and try again.": "İndirilemedi. Bağlantını kontrol edip tekrar dene.",
-  "Listen": "Dinle",
-  "Stop listening": "Dinlemeyi bitir",
-  "Couldn't read it aloud on this phone.": "Bu telefonda sesli okunamadı.",
   "Double-tap or spread two fingers to zoom in": "Yakınlaştırmak için çift dokun ya da iki parmağını aç",
+  "Taped In Magazine (masthead)": "Moda Gir Dergisi",
+  "In every issue: a guest, a study and a method you can try that same day.": "Her sayıda bir konuk, bir araştırma ve o gün deneyebileceğin bir yöntem.",
+  "Read the latest issue": "Son sayıyı oku",
+  "Issues": "Sayılar",
+  "Close the contents": "İçindekileri kapat",
 };

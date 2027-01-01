@@ -9,7 +9,7 @@ import { ask } from "../ask.js";
 import { downloadIssue, downloadState, onDownload, pagesFetched, pageUrl, removeIssue } from "../downloads.js";
 import { connectNewsAsk, newsAsk } from "../news-ask.js";
 import { webShowcase } from "../web-funnel.js";
-import { pointSaveButton, saveButton, tell } from "../saved.js";
+import { hush, pointSaveButton, saveButton, tell } from "../saved.js";
 import { haptic } from "../device.js";
 import { icon } from "../art.js";
 import { largeTitle, tabBar } from "../navbar.js";
@@ -17,9 +17,11 @@ import { pageTurner } from "../page-turn.js";
 import { pageZoom } from "../page-zoom.js";
 import { getState, setSetting } from "../store.js";
 import { notFoundView } from "./not-found.js";
+import sunsetUrl from "../assets/dergi-gun-batimi.webp";
 
+const CLOSE = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>');
 const MAGAZINE_NAME = t("Taped In Magazine");
-const MAGAZINE_LINE = t("Grab a coffee, turn the page"); // the headline on the home screen and the magazine tab
+const MAGAZINE_LINE = t("Grab a coffee, turn the page"); // the headline on the home screen, a line under the name on the magazine tab
 
 /** A cover that opens the issue; used on the home screen and in the list. */
 export function issueCover(issue, variant = "tile") {
@@ -63,17 +65,22 @@ function downloadButton(issue) {
 }
 
 export function magazineView() {
+  const [latest] = issues;
   return {
     tab: "dergi",
     dark: true,
     html: html`
       <div class="screen home magazine-list" data-scroll>
         ${tabBar({ title: t("Magazine (tab)"), overlay: true })}
-        <section class="articles-hero">
-          ${largeTitle(MAGAZINE_LINE)}
-          <p class="home-lead">${t("The science of focus on pages you can read slowly. Every new issue appears here on its own.")}</p>
+        <section class="magazine-hero">
+          <img src="${sunsetUrl}" alt="" decoding="async">
+          ${largeTitle(t("Taped In Magazine (masthead)"))}
+          <p class="magazine-hero-line">${MAGAZINE_LINE}.</p>
+          <p class="magazine-hero-about">${t("In every issue: a guest, a study and a method you can try that same day.")}</p>
+          ${latest ? html`<a class="magazine-hero-read" href="#/dergi/${latest.id}">${t("Read the latest issue")} ${icon("arrow", "dnd-arrow")}</a>` : ""}
         </section>
         <section class="home-section">
+          <div class="section-head"><h2>${t("Issues")}</h2></div>
           ${newsAsk("issues")}
           <div class="issue-grid">${issues.map(issue => html`
             <div class="issue-cell">${issueCover(issue, "tile")}${webShowcase ? "" : downloadButton(issue)}</div>`)}</div>
@@ -121,7 +128,7 @@ export function issueView(id, startPage = 1) {
     html: html`
       <div class="mag-reader" data-reader>
         <header class="mag-top">
-          <button type="button" class="mag-icon" data-close aria-label="${t("Close the magazine")}">${raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>')}</button>
+          <button type="button" class="mag-icon" data-close aria-label="${t("Close the magazine")}">${CLOSE}</button>
           <p class="mag-title"><small>${MAGAZINE_NAME}</small><strong>${issue.label} · ${issue.title}</strong></p>
           <span class="mag-count" aria-live="polite" data-count>${first} / ${total}</span>
           ${saveButton("page", `${issue.id}/${first}`)}
@@ -144,8 +151,12 @@ export function issueView(id, startPage = 1) {
           <button type="button" class="mag-icon" data-step="1" aria-label="${t("Next page")}">→</button>
         </nav>
         ${issue.contents.length ? html`
+          <div class="mag-sheet-back" data-sheet-close hidden></div>
           <div class="mag-sheet" data-sheet hidden>
-            <h2>${t("In this issue")}</h2>
+            <header>
+              <h2>${t("In this issue")}</h2>
+              <button type="button" class="mag-icon" data-sheet-close aria-label="${t("Close the contents")}">${CLOSE}</button>
+            </header>
             <ol>${issue.contents.map(row => html`
               <li><button type="button" data-go="${row.page}"><b>${row.page}</b><span><strong>${row.title}</strong>${row.about ? html`<small>${row.about}</small>` : ""}</span></button></li>`)}
             </ol>
@@ -183,17 +194,36 @@ export function issueView(id, startPage = 1) {
       }
       const toggleSheet = open => {
         if (!sheet) return;
+        if (open) hush();
         sheet.hidden = !open;
+        root.querySelector(".mag-sheet-back").hidden = !open;
+        sheet.style.transform = "";
         contents?.setAttribute("aria-expanded", String(open));
       };
+      // The list also follows a finger pulling it down, and closes.
+      let pull = null;
+      sheet?.addEventListener("touchstart", event => { pull = sheet.scrollTop <= 0 ? { y: event.touches[0].clientY, by: 0 } : null; }, { passive: true });
+      sheet?.addEventListener("touchmove", event => {
+        if (!pull) return;
+        pull.by = Math.max(0, event.touches[0].clientY - pull.y);
+        if (sheet.scrollTop > 0) pull = null;
+        else sheet.style.transform = `translateY(${pull.by}px)`;
+      }, { passive: true });
+      const letGo = () => {
+        if (pull?.by > 70) toggleSheet(false); else if (sheet) sheet.style.transform = "";
+        pull = null;
+      };
+      sheet?.addEventListener("touchend", letGo);
+      sheet?.addEventListener("touchcancel", letGo);
 
       // The heart is for the page the reader just turned to, even while the sheet is still moving.
       root.querySelector("[data-save]").addEventListener("click", () => turner.hurry());
 
       root.addEventListener("click", event => {
-        const target = event.target.closest("button");
+        const target = event.target.closest("button, [data-sheet-close]");
         if (!target) return;
-        if (target.matches("[data-close]")) back("/dergi");
+        if (target.matches("[data-sheet-close]")) toggleSheet(false);
+        else if (target.matches("[data-close]")) back("/dergi");
         else if (target.matches("[data-step]")) { zoom.reset(); turner.step(Number(target.dataset.step)); }
         else if (target.matches("[data-contents]")) toggleSheet(sheet.hidden);
         else if (target.matches("[data-go]")) { toggleSheet(false); zoom.reset(); turner.go(Number(target.dataset.go)); }

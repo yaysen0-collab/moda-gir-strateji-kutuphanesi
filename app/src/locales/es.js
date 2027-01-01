@@ -430,7 +430,6 @@ export default {
   "Taped In Magazine": "Revista Taped In",
   "All issues": "Todos los números",
   "Read the issue": "Leer el número",
-  "The science of focus on pages you can read slowly. Every new issue appears here on its own.": "La ciencia del foco en páginas para leer con calma. Cada número nuevo aparece aquí solo.",
   "Close the magazine": "Cerrar la revista",
   "Pages": "Páginas",
   "Connect to the internet to see this page.": "Conéctate a internet para ver esta página.",
@@ -485,7 +484,7 @@ export default {
   "Back to my tape": "Volver a mi cinta",
   "Tell me on Sunday evening": "Avísame el domingo por la tarde",
   "See an example": "Ver un ejemplo",
-  // magazine downloads, read aloud, new issue notices
+  // magazine downloads, new issue notices
   "Want to know when a new issue is out?": "¿Te avisamos cuando salga un nuevo número?",
   "✓ On · we'll let you know when a new issue is out.": "✓ Activado · te avisaremos cuando salga un nuevo número.",
   "Off. Turn it on to be notified only when a new issue is out.": "Desactivado. Actívalo para recibir un aviso solo cuando salga un nuevo número.",
@@ -502,8 +501,10 @@ export default {
   "Remove": "Quitar",
   "Downloaded. You can read it without internet now.": "Descargado. Ya puedes leerlo sin internet.",
   "Couldn't download it. Check your connection and try again.": "No se pudo descargar. Revisa tu conexión e inténtalo de nuevo.",
-  "Listen": "Escuchar",
-  "Stop listening": "Dejar de escuchar",
-  "Couldn't read it aloud on this phone.": "No se pudo leer en voz alta en este teléfono.",
   "Double-tap or spread two fingers to zoom in": "Toca dos veces o separa dos dedos para ampliar",
+  "Taped In Magazine (masthead)": "Revista Taped In",
+  "In every issue: a guest, a study and a method you can try that same day.": "En cada número: un invitado, un estudio y un método que puedes probar ese mismo día.",
+  "Read the latest issue": "Leer el último número",
+  "Issues": "Números",
+  "Close the contents": "Cerrar el índice",
 };

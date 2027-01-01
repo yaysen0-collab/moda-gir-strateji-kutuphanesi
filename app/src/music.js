@@ -4,7 +4,6 @@ import { isAmbience, isDeckPaused } from "./cassette.js";
 import { levels, showMuted } from "./deck-controls.js";
 import { isPlaying as ambientPlaying, onAmbientChange } from "./ambient.js";
 import { currentSession, isOpen, isPaused } from "./timer.js";
-import { isReading, onReadingChange } from "./read-aloud.js";
 import { getState, setSetting } from "./store.js";
 import { createMusic } from "./tape-music.js";
 
@@ -27,7 +26,7 @@ function wanted() {
 /** Brings the music in line with the app. `delay`: seconds for the tape to click into place first. */
 export function syncMusic({ delay = 0 } = {}) {
   const want = wanted();
-  if (want && soundOn() && !document.hidden && !ambientPlaying() && !isReading()) music.play(delay);
+  if (want && soundOn() && !document.hidden && !ambientPlaying()) music.play(delay);
   else if (!isAmbience() && !forSession) music.stop();
   else music.pause();
   showMuted(!soundOn() || (onTimer() && !tapeRuns() && !forSession));
@@ -48,5 +47,4 @@ export function toggleSound() {
 export const musicTransport = { next: () => music.next(), back: () => music.back(), stop: () => music.stop(), levels: () => music.applyLevels(), meter: () => music.meter() };
 
 onAmbientChange(() => syncMusic());
-onReadingChange(() => syncMusic());
 document.addEventListener("visibilitychange", () => syncMusic());

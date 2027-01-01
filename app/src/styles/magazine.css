@@ -84,14 +84,16 @@
 .mag-pill[aria-pressed="true"], .mag-pill[aria-expanded="true"] { background: #f3ede1; color: #121110; }
 
 .mag-sheet {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; max-height: 70%; overflow-y: auto;
-  padding: 20px calc(var(--safe-right) + 20px) calc(var(--safe-bottom) + 76px) calc(var(--safe-left) + 20px);
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; max-height: 70%; overflow-y: auto; overscroll-behavior: contain;
+  padding: 12px calc(var(--safe-right) + 20px) calc(var(--safe-bottom) + 24px) calc(var(--safe-left) + 20px);
   background: #1a1816; border-top: 1px solid #ffffff1f; border-radius: 20px 20px 0 0; box-shadow: 0 -20px 40px -20px #000;
 }
-.mag-sheet[hidden] { display: none; }
-.mag-sheet h2 { font-family: var(--display); font-size: 1.2rem; margin-bottom: 10px; }
+.mag-sheet[hidden], .mag-sheet-back[hidden] { display: none; }
+.mag-sheet-back { position: absolute; inset: 0; z-index: 6; background: #0000008c; }
+.mag-sheet header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.mag-sheet h2 { font-family: var(--display); font-size: 1.2rem; margin: 0; }
 .mag-sheet ol { list-style: none; display: grid; gap: 4px; padding: 0; margin: 0; }
-.mag-sheet button {
+.mag-sheet li button {
   width: 100%; display: flex; gap: 14px; align-items: flex-start; padding: 12px 4px; text-align: left;
   border: 0; border-bottom: 1px solid #ffffff12; background: none; color: inherit; font: inherit;
 }
@@ -99,4 +101,20 @@
 .mag-sheet span { display: grid; gap: 2px; }
 .mag-sheet small { color: #bdb5a6; font-size: .84rem; line-height: 1.35; }
 
-.magazine-list .large-title { text-wrap: balance; }
+/* The magazine tab opens like a cover: a photograph, the name in the magazine's own serif, what is inside. */
+.magazine-list { --navbar-bg: #1a1210eb; }
+.magazine-hero {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+  min-height: min(62vh, 520px); padding: calc(var(--safe-top) + var(--bar-h) + 40px) var(--pad-r) 28px var(--pad-l);
+  background: #1a1210; color: #f6efe2;
+}
+.magazine-hero > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 54% 50%; }
+.magazine-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #140d0cf5 0%, #140d0cd1 34%, #140d0c33 68%, #140d0c59 100%); }
+.magazine-hero .large-title { font: 500 clamp(2.9rem, 14.5vw, 4.4rem)/.96 "Bodoni Moda", Didot, Georgia, serif; letter-spacing: -.025em; text-wrap: balance; max-width: 8ch; }
+.magazine-hero-line { margin: 16px 0 0; font: 500 1.3rem/1.25 "Bodoni Moda", Didot, Georgia, serif; }
+.magazine-hero-about { margin: 8px 0 0; max-width: 34ch; line-height: 1.45; color: #e6dccb; }
+.magazine-hero-read {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 20px; padding: 0 22px; border-radius: 999px;
+  background: #f6efe2; color: #1a1210; font-weight: 700; text-decoration: none;
+}
+.magazine-hero-read:active { transform: scale(.98); }

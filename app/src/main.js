@@ -6,6 +6,7 @@ import "./styles/series.css";
 import "./styles/magazine.css";
 import "./styles/saved.css";
 import "@fontsource/permanent-marker/400.css";
+import "@fontsource/bodoni-moda/500.css"; // the magazine's own serif
 
 import { html, raw } from "./html.js";
 import { back, currentPath, navigate, onHashChange, restoreScroll } from "./nav.js";

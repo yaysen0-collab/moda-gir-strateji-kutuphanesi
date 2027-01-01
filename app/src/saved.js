@@ -52,6 +52,9 @@ export function tell(text, ms = 1800) {
   noteTimer = setTimeout(() => note.classList.remove("is-on"), ms);
 }
 
+/** Takes the note away early, when something else needs its place. */
+export const hush = () => note?.classList.remove("is-on");
+
 /** One listener for every heart in the app (main.js). */
 export function connectSaved() {
   document.addEventListener("click", event => {

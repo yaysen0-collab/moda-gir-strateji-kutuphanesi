@@ -14,4 +14,5 @@ export default {
   "{n} strategies": ({ n }) => `${n} ${plural(n, "strategy", "strategies")}`,
   "{n} reads": ({ n }) => `${n} ${plural(n, "read", "reads")}`,
   "Magazine (tab)": "Magazine",
+  "Taped In Magazine (masthead)": "Taped In Magazine",
 };

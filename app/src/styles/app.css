@@ -1645,29 +1645,6 @@ body.gaze-open { overflow: hidden; }
 .story-hero-text { display: grid; gap: 12px; }
 .hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
 .story-hero h1 { text-wrap: balance; }
-/* "Listen" and its player over the bottom button (views/article.js, read-aloud.js) */
-.listen-button {
-  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 13px; border-radius: 999px;
-  border: 1px solid #ffffff59; background: #0b071699; color: #fff; font: 700 .92rem var(--sans);
-}
-.listen-button .read-badge-icon { width: 18px; height: 18px; }
-.listen-button[aria-pressed="true"] { background: #fff; color: #140c24; }
-.listen-button[aria-pressed="true"] .read-badge-icon { stroke: currentColor; }
-.listen-bar {
-  position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 8px var(--pad-r) 8px var(--pad-l);
-  background: #17102a; color: #fff; border-top: 1px solid #ffffff1f;
-}
-.listen-bar[hidden] { display: none; }
-.listen-bar:last-child { padding-bottom: calc(var(--safe-bottom) + 8px); }
-.listen-bar p { flex: 1; min-width: 0; display: grid; gap: 1px; margin: 0; line-height: 1.25; }
-.listen-bar b { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.listen-bar small { font-size: .8rem; color: #cfc8f5; font-variant-numeric: tabular-nums; }
-.listen-bar button { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; }
-.listen-bar [data-listen-toggle] { background: var(--lime); color: #140c24; }
-.listen-bar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.listen-bar [data-listen-toggle] svg path[d$="z"] { fill: currentColor; }
-.paper-sheet .is-spoken { color: var(--ink); background: color-mix(in srgb, var(--accent-c, var(--purple)) 14%, transparent); box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent-c, var(--purple)) 14%, transparent); border-radius: 4px; }
-.paper-sheet .flow-card .is-spoken { color: inherit; }
 .story-hero .summary { color: #ece8fb; }
 
 /* --- the paper page rising over the cover --- */
