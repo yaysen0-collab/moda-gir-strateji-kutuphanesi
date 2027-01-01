@@ -2,7 +2,8 @@
 // the user turns them on. No account and no list of people: the phone joins a topic in its language
 // ("yeni-tr" for strategies, "dergi-tr" for the magazine; also -en, -es) at Firebase Cloud Messaging, and one
 // message to the topic reaches everyone in it (send-notification.mjs in the repo root). Turning a switch off leaves
-// its topic; with both off the phone's notification token is deleted. iPhone app only.
+// its topic; with both off the phone's notification token is deleted. In the app only; on Android only in a build made with the
+// Firebase file (android/app/google-services.json), which vite.config.js looks for.
 import { Capacitor, registerPlugin } from "@capacitor/core";
 import { lang, t } from "./i18n.js";
 import { getState, setSetting } from "./store.js";
@@ -11,7 +12,9 @@ import { issueById, refreshMagazine } from "./magazine.js";
 
 // Registered by name, not imported from @capacitor-firebase/messaging: its web half would pull in the Firebase web SDK.
 const Push = registerPlugin("FirebaseMessaging");
-const isIos = Capacitor.getPlatform() === "ios";
+const isAndroid = Capacitor.getPlatform() === "android";
+/** Whether this app can receive pushes at all. Without it the switches and the questions are not shown. */
+export const canPush = Capacitor.getPlatform() === "ios" || (isAndroid && __ANDROID_PUSH__);
 // Setting name in the store -> topic name.
 const TOPICS = { news: `yeni-${lang}`, issues: `dergi-${lang}` };
 const KINDS = Object.keys(TOPICS);
@@ -51,12 +54,14 @@ async function token() {
 
 /** `kind`: "news" | "issues". Resolves to "on" | "denied" (notifications not allowed) | "error" | "web". */
 export async function turnNewsOn(kind) {
-  if (!isIos) return "web";
+  if (!canPush) return "web";
   const topic = TOPICS[kind];
   try {
     const { receive } = await Push.requestPermissions();
     if (receive !== "granted") return "denied";
     await token();
+    // The channel named in AndroidManifest.xml: what the phone's notification settings call these.
+    if (isAndroid) await Push.createChannel({ id: "yenilikler", name: t("New strategies and issues"), importance: 3 }).catch(() => {});
     const { topic: old } = getState().settings[kind];
     if (old && old !== topic) await Push.unsubscribeFromTopic({ topic: old }).catch(() => {});
     await Push.subscribeToTopic({ topic });
@@ -69,7 +74,7 @@ export async function turnNewsOn(kind) {
 
 export async function turnNewsOff(kind) {
   setSetting(kind, { ...getState().settings[kind], on: false, asked: true });
-  if (isIos) await leave(kind);
+  if (canPush) await leave(kind);
 }
 
 /**
@@ -91,7 +96,7 @@ async function leave(kind) {
 }
 
 /** The one-time question on the Strategies and Magazine tabs (news-ask.js). */
-export const shouldAskNews = kind => isIos && !getState().settings[kind].asked;
+export const shouldAskNews = kind => canPush && !getState().settings[kind].asked;
 export const dontAskNews = kind => setSetting(kind, { ...getState().settings[kind], asked: true });
 
 /** What a tapped notification opens: it is newer than the app, so it is fetched first and doesn't open as "not found". */
@@ -105,7 +110,7 @@ async function arrival(route) {
 
 /** Call once at start: opens what a tapped notification is about and follows a language change. */
 export async function connectNews({ navigate }) {
-  if (!isIos) return;
+  if (!canPush) return;
   Push.addListener("notificationActionPerformed", async ({ notification }) => {
     const route = notification?.data?.route;
     if (ROUTE.test(route ?? "")) navigate(await arrival(route));

@@ -1,4 +1,6 @@
 // Silencing the phone during focus sessions ("04 Dene" → one tap).
+//   Android: the FocusMode plugin (android/…/FocusModePlugin.java) switches Do Not Disturb on once the user has
+//            allowed it, and off again when the session pauses or ends, even if the app is closed.
 //   iOS:     no public API exists. We run the user's "Moda Gir Odak" shortcut via
 //            x-callback-url, and a Focus filter can start a session when a Focus turns on.
 //   Web:     the user is asked to switch it on by hand.
@@ -51,6 +53,7 @@ function settleShortcut(failed) {
 }
 const RETURN_URL = "modagir://odak";
 const FILTER_WINDOW_MS = 15 * 60_000;
+const isAndroid = platform === "android";
 
 export async function getSilenceStatus() {
   try {
@@ -59,6 +62,29 @@ export async function getSilenceStatus() {
     return { platform: "web" };
   }
 }
+
+/** Whether starting a session turns Do Not Disturb on by itself on this phone. */
+export const silencesSessions = () => {
+  const { iosShortcut, dndReady } = getState().settings;
+  return platform === "ios" ? Boolean(iosShortcut) : isAndroid && dndReady;
+};
+
+/** Android: what the phone says now. The user may have changed the permission or Do Not Disturb in the system. */
+async function syncAndroid() {
+  const { permission, exact, dndOn } = await getSilenceStatus();
+  const ready = permission === "granted";
+  if (getState().settings.dndReady !== ready) setSetting("dndReady", ready);
+  if (exact != null && getState().settings.alarmsReady !== exact) {
+    setSetting("alarmsReady", exact);
+    window.dispatchEvent(new Event("modagir:alarms")); // the running session's alarm is set again (timer.js), its pill redrawn
+  }
+  if (dndOn === false && dndActive()) markDnd(false);
+}
+
+/** Android: "on" | "already-on" | "needs-permission" | "manual". `until`: switches itself off then, also if the app is closed. */
+const androidOn = until => FocusMode.enable({ until }).then(({ state }) => state, () => "manual");
+/** Opens the system screen where Do Not Disturb access is allowed. Resolves true if it opened. */
+export const askSilencePermission = () => FocusMode.requestPermission().then(() => true, () => false);
 
 /** Shows `state` on the running session's card, unless a newer session replaced it meanwhile. */
 function report(startedAt, state) {
@@ -73,7 +99,15 @@ export async function silenceOn(session, { resumed = false } = {}) {
   if (!session?.silence) return;
   const { startedAt } = session;
 
-  if (platform === "ios") {
+  if (isAndroid) {
+    if (dndActive()) return; // switched on before, for longer (quickSilence): it stays as it is
+    // "Acil Durum" and a stopwatch have no end.
+    const until = session.open || session.stopwatch ? Date.now() + QUICK_SILENCE_MINUTES * 60_000 : session.endAt;
+    const state = await androidOn(until);
+    const live = getState().session;
+    if (live?.startedAt !== startedAt || live.pausedRemaining != null || live.pausedElapsed != null) { await silenceOff(); return; }
+    report(startedAt, state);
+  } else if (platform === "ios") {
     if (resumed) return; // the shortcut already set the Focus for the whole session
     if (!getState().settings.iosShortcut) return report(startedAt, "ios-setup");
     try {
@@ -93,8 +127,13 @@ export async function silenceOn(session, { resumed = false } = {}) {
   }
 }
 
-/** Called when a session pauses or ends. Nothing to undo on iOS: the shortcut's Focus ends on its own timer. */
-export async function silenceOff() {}
+/**
+ * Called when a session pauses or ends. Nothing to undo on iOS: the shortcut's Focus ends on its own timer.
+ * Android undoes only what the app itself switched on for the session.
+ */
+export async function silenceOff() {
+  if (isAndroid && !dndActive()) await FocusMode.restore().catch(() => {});
+}
 
 // ---------------------------------------------------------------- Do Not Disturb without a timer (the "silence" action)
 
@@ -107,11 +146,12 @@ export const quickSilenceState = slug => (quick?.slug === slug ? quick.state : n
 
 /**
  * Turns Do Not Disturb on without starting a focus session.
- * Resolves to "shortcut" | "ios-setup" | "shortcut-error" | "manual".
+ * Resolves to "shortcut" | "ios-setup" | "shortcut-error" | "manual"; on Android also "on" | "already-on" | "needs-permission".
  */
 export async function quickSilence(slug) {
   let state = "manual";
-  if (platform === "ios") {
+  if (isAndroid) state = await androidOn(Date.now() + QUICK_SILENCE_MINUTES * 60_000);
+  else if (platform === "ios") {
     if (!getState().settings.iosShortcut) state = "ios-setup";
     else {
       try {
@@ -123,7 +163,7 @@ export async function quickSilence(slug) {
     }
   }
   quick = { slug, state };
-  if (state === "shortcut") markDnd(true);
+  if (state === "shortcut" || state === "on") markDnd(true);
   return state;
 }
 
@@ -142,7 +182,8 @@ export function dndActive() {
 
 /** Switches it off again: the row on the home screen (shown only while it is on) and the result screen. */
 export async function dndOff() {
-  if (platform === "ios" && getState().settings.iosShortcut) {
+  if (isAndroid) await FocusMode.disable().catch(() => {});
+  else if (platform === "ios" && getState().settings.iosShortcut) {
     // The shortcut keeps Do Not Disturb on for "input" minutes: 0 minutes ends it now.
     await runShortcut("0", "modagir://ana").catch(() => {});
   }
@@ -189,6 +230,12 @@ export async function connectSilence(app) {
   if (platform === "web") return;
 
   const onForeground = async () => {
+    if (isAndroid) {
+      await syncAndroid();
+      // Back from the settings, where the permission may just have been given.
+      const { session } = getState();
+      if (session?.silenceState === "needs-permission" && getState().settings.dndReady) await silenceOn(session, { resumed: true });
+    }
     const minutes = await focusFilterRequest();
     if (minutes) app.startFocus(minutes);
     // Only the home screen shows things that may have changed meanwhile (Do Not Disturb, the session). Every other
@@ -200,7 +247,7 @@ export async function connectSilence(app) {
   // Coming back from Shortcuts: modagir://odak[/sessiz][?errorMessage=…]
   App.addListener("appUrlOpen", ({ url }) => {
     const parsed = new URL(url);
-    // The home screen widget (ios/App/ModaGirWidget):
+    // The home screen widget (ios/App/ModaGirWidget, android/…/ModaGirWidget.java):
     //   modagir://focus  → the clock: the session already running, or a new one that starts at once;
     //   modagir://random → a random strategy, a different one each time, like the home screen's "rastgele bir moda sok".
     if (parsed.host === "focus") {
@@ -242,6 +289,7 @@ export async function connectSilence(app) {
     app.navigate(parsed.pathname === "/sessiz" ? "/odak/sessiz" : "/odak");
   });
 
+  if (isAndroid) await syncAndroid();
   const minutes = await focusFilterRequest();
   if (minutes) app.startFocus(minutes);
 }

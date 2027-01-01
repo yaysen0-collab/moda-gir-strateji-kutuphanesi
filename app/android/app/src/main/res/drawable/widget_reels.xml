@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two cassette reels joined by tape. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="39dp"
+    android:height="18dp"
+    android:viewportWidth="39"
+    android:viewportHeight="18">
+    <path android:pathData="M9,16.2H30" android:strokeColor="#8CBEF264" android:strokeWidth="1.5" />
+    <path
+        android:pathData="M2,9a7,7 0,1 0,14 0a7,7 0,1 0,-14 0M23,9a7,7 0,1 0,14 0a7,7 0,1 0,-14 0"
+        android:strokeColor="@color/lime"
+        android:strokeWidth="2" />
+    <path
+        android:pathData="M6.5,9a2.5,2.5 0,1 0,5 0a2.5,2.5 0,1 0,-5 0M27.5,9a2.5,2.5 0,1 0,5 0a2.5,2.5 0,1 0,-5 0"
+        android:strokeColor="@color/lime"
+        android:strokeWidth="1.6" />
+</vector>

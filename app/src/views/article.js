@@ -8,10 +8,10 @@ import { endRunningSession } from "../ask.js";
 import { t } from "../i18n.js";
 import { articleBySlug, bySlug, paragraphs } from "../content.js";
 import { accentStyle, coverMedia, icon, safeLink } from "../art.js";
-import { getState } from "../store.js";
 import { startSession } from "../timer.js";
 import { hasPlaces } from "../places.js";
-import { haptic, platform } from "../device.js";
+import { haptic } from "../device.js";
+import { silencesSessions } from "../silence.js";
 import { prepareAudio } from "../tactile-beat.js";
 import { appCtaBar, appTryCard, webShowcase } from "../web-funnel.js";
 import { notFoundView } from "./not-found.js";
@@ -22,7 +22,7 @@ const QUOTE = /^\s*[“"‘«]/;
 
 /** Same wording as a strategy's focus button: whether the phone will also be silenced. */
 function focusMeta(action) {
-  const silences = action.silence && platform === "ios" && getState().settings.iosShortcut;
+  const silences = action.silence && silencesSessions();
   return silences ? t("{n} min · turns on Do Not Disturb", { n: action.minutes }) : t("{n}-minute focus", { n: action.minutes });
 }
 

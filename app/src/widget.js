@@ -1,11 +1,16 @@
-// Home screen widget (iOS WidgetKit, ios/App/ModaGirWidget): the app shares the running session and
-// its language through the App Group (WidgetBridgePlugin.swift); the widget draws the running time itself.
+// Home screen widget (iOS WidgetKit, ios/App/ModaGirWidget; Android, android/…/ModaGirWidget.java): the app shares
+// the running session and its language (WidgetBridgePlugin.swift, WidgetPlugin.java); the widget draws the running time itself.
 // Sent only when something the widget shows changes. On the web, or on an app build without the
 // plugin, this does nothing.
 import { Capacitor, registerPlugin } from "@capacitor/core";
 
 const Widget = registerPlugin("ModaGirWidget");
 let last = null;
+
+/** Android only: { can: this launcher can add it from inside the app, added: it is on the home screen }. */
+export const widgetStatus = () => Widget.status().catch(() => ({ can: false, added: false }));
+/** Android only: the system's own "add to home screen" card. */
+export const addWidget = () => Widget.add().then(() => true, () => false);
 
 /** `session`: the store's session (or null); `lang`: "tr" | "en" | "es". */
 export function syncWidget(session, lang) {

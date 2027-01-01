@@ -1,6 +1,6 @@
-// Device features behind one interface: Capacitor plugins inside the iOS
-// app, browser APIs when running as a web page (npm run dev).
-import { Capacitor, SystemBars, SystemBarsStyle } from "@capacitor/core";
+// Device features behind one interface: Capacitor plugins inside the iPhone and
+// Android apps, browser APIs when running as a web page (npm run dev).
+import { Capacitor, SystemBars, SystemBarsStyle, registerPlugin } from "@capacitor/core";
 import { Haptics, ImpactStyle, NotificationType } from "@capacitor/haptics";
 import { KeepAwake } from "@capacitor-community/keep-awake";
 import { LocalNotifications } from "@capacitor/local-notifications";
@@ -10,7 +10,7 @@ import { CapacitorCalendar } from "@ebarooni/capacitor-calendar";
 import { BRAND, lang, t } from "./i18n.js";
 
 export const isNative = Capacitor.isNativePlatform();
-export const platform = Capacitor.getPlatform(); // "ios" | "web"
+export const platform = Capacitor.getPlatform(); // "ios" | "android" | "web"
 
 // ---------------------------------------------------------------- keep the screen on
 
@@ -84,8 +84,33 @@ export function setSystemBars(dark) {
   barsDark = dark;
   SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
 }
+// Android rebuilds the window when the user changes the text size in the settings, and may forget the colour.
+if (platform === "android") document.addEventListener("visibilitychange", () => {
+  const dark = barsDark;
+  if (document.visibilityState !== "visible" || dark === null) return;
+  barsDark = null;
+  setSystemBars(dark);
+});
 
 // ---------------------------------------------------------------- notifications
+
+// Android sorts notifications into channels the user can tune one by one, shows long text only when asked to, and
+// would throw the user into its settings for an exact alarm that isn't allowed; on the iPhone nothing is added.
+const channels = () => [
+  { id: "odak", name: t("End of a focus session"), importance: 4, vibration: true },
+  { id: "hatirlatici", name: t("Reminders (channel)"), importance: 3 },
+];
+async function schedule(notification, { channelId = "hatirlatici", wanted = () => true } = {}) {
+  if (platform === "android") {
+    const { exact_alarm: exact } = await LocalNotifications.checkExactNotificationSetting().catch(() => ({}));
+    notification = { ...notification, channelId, largeBody: notification.body, isExactNotification: exact === "granted" };
+    if (!wanted()) return; // cancelled while asking
+  }
+  await LocalNotifications.schedule({ notifications: [notification] });
+}
+
+/** Android 12+: the system screen where alarms on the minute are allowed. Resolves true if it opened. */
+export const openAlarmSettings = () => LocalNotifications.changeExactNotificationSetting().then(() => true, () => false);
 
 const FOCUS_NOTIFICATION = 1001;
 // Bumped by every schedule/cancel, so a slow schedule (e.g. waiting on the permission
@@ -108,15 +133,13 @@ export async function scheduleFocusEnd(endAt, body) {
   try {
     await LocalNotifications.cancel({ notifications: [{ id: FOCUS_NOTIFICATION }] });
     if (!(await notificationsAllowed()) || version !== reminderVersion) return;
-    await LocalNotifications.schedule({
-      notifications: [{
-        id: FOCUS_NOTIFICATION,
-        title: t("Tape finished"),
-        body,
-        schedule: { at: new Date(endAt), allowWhileIdle: true },
-        extra: { route: "/odak" },
-      }],
-    });
+    await schedule({
+      id: FOCUS_NOTIFICATION,
+      title: t("Tape finished"),
+      body,
+      schedule: { at: new Date(endAt), allowWhileIdle: true },
+      extra: { route: "/odak" },
+    }, { channelId: "odak", wanted: () => version === reminderVersion });
   } catch {
     // The in-app timer still finishes the session; only the reminder is lost.
   }
@@ -143,14 +166,12 @@ export async function scheduleDailyReminder(time) {
   try {
     await LocalNotifications.cancel({ notifications: [{ id: DAILY_NOTIFICATION }] });
     if (!(await notificationsAllowed())) return "denied";
-    await LocalNotifications.schedule({
-      notifications: [{
-        id: DAILY_NOTIFICATION,
-        title: t("Taped In · Daily focus"),
-        body: t("Today's strategy is ready. Tap to jump straight to the Try step, and let's get through the first 30 seconds together."),
-        schedule: { on: { hour, minute }, allowWhileIdle: true },
-        extra: { route: DAILY_ROUTE },
-      }],
+    await schedule({
+      id: DAILY_NOTIFICATION,
+      title: t("Taped In · Daily focus"),
+      body: t("Today's strategy is ready. Tap to jump straight to the Try step, and let's get through the first 30 seconds together."),
+      schedule: { on: { hour, minute }, allowWhileIdle: true },
+      extra: { route: DAILY_ROUTE },
     });
     return "scheduled";
   } catch {
@@ -176,15 +197,13 @@ export async function scheduleSeriesReminder(at, title, body) {
     await LocalNotifications.cancel({ notifications: [{ id: SERIES_NOTIFICATION }] });
     if (!(await notificationsAllowed())) return "denied";
     if (version !== seriesVersion) return "scheduled";
-    await LocalNotifications.schedule({
-      notifications: [{
-        id: SERIES_NOTIFICATION,
-        title,
-        body,
-        schedule: { at: new Date(at), allowWhileIdle: true },
-        extra: { route: "/seri/gun" },
-      }],
-    });
+    await schedule({
+      id: SERIES_NOTIFICATION,
+      title,
+      body,
+      schedule: { at: new Date(at), allowWhileIdle: true },
+      extra: { route: "/seri/gun" },
+    }, { wanted: () => version === seriesVersion });
     return "scheduled";
   } catch {
     return "error";
@@ -215,9 +234,7 @@ export async function scheduleWeekNotice(at, title, body, route) {
     await LocalNotifications.cancel({ notifications: [{ id: WEEK_NOTIFICATION }] });
     const { display } = await LocalNotifications.checkPermissions();
     if (display !== "granted" || version !== weekVersion) return;
-    await LocalNotifications.schedule({
-      notifications: [{ id: WEEK_NOTIFICATION, title, body, schedule: { at, allowWhileIdle: true }, extra: { route } }],
-    });
+    await schedule({ id: WEEK_NOTIFICATION, title, body, schedule: { at, allowWhileIdle: true }, extra: { route } }, { wanted: () => version === weekVersion });
   } catch {
     // Only the notice is lost; the tape is on the home screen all the same.
   }
@@ -238,6 +255,7 @@ export async function cancelWeekNotice() {
 export function connectApp(app) {
   if (!isNative) return;
 
+  if (platform === "android") for (const channel of channels()) LocalNotifications.createChannel(channel).catch(() => {});
   LocalNotifications.addListener("localNotificationActionPerformed", ({ notification }) => {
     const route = notification.extra?.route;
     if (route) app.navigate(route);
@@ -298,6 +316,14 @@ async function nativeCalendarEditor({ title, description, start, minutes }) {
   return "native";
 }
 
+// Android: the phone's calendar app opens on its "new event" screen, filled in; no calendar permission is needed
+// (android/…/NativeCalendarPlugin.java).
+const AndroidCalendar = registerPlugin("NativeCalendar");
+async function androidCalendarEditor({ title, description, start, minutes }) {
+  await AndroidCalendar.insert({ title, description, begin: start.getTime(), end: start.getTime() + minutes * 60_000 });
+  return "native";
+}
+
 /** iOS fallback: the .ics file goes to the share sheet ("Takvim'e Ekle" / Calendar). */
 async function shareCalendarFile(event, body) {
   const { uri } = await Filesystem.writeFile({
@@ -309,8 +335,8 @@ async function shareCalendarFile(event, body) {
 
 /**
  * Starts a real calendar entry and resolves to how it was handed over:
- *   "native"   iOS: saved from the built-in Calendar editor
- *   "shared"   iOS: permission denied or editor failed; the .ics file went to the share sheet
+ *   "native"   iOS: saved from the built-in Calendar editor; Android: the calendar app is open, filled in
+ *   "shared"   permission denied or no editor; the .ics file went to the share sheet
  *   "download" web: the .ics file was downloaded; opening it adds the event
  * Rejects (CalendarCancelled) if the user cancelled the editor, or if the share sheet was dismissed.
  */
@@ -318,7 +344,7 @@ export async function saveCalendarEvent(event) {
   const body = calendarFile(event);
   if (isNative) {
     try {
-      return await nativeCalendarEditor(event);
+      return await (platform === "android" ? androidCalendarEditor : nativeCalendarEditor)(event);
     } catch (error) {
       if (error instanceof CalendarCancelled) throw error;
       return shareCalendarFile(event, body);

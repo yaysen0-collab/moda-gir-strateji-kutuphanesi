@@ -13,6 +13,12 @@ function remind(session) {
   scheduleFocusEnd(session.endAt, title ? `${title} · ${text}` : text);
 }
 
+// Android: alarms on the minute were just allowed or refused in the settings (silence.js).
+globalThis.addEventListener?.("modagir:alarms", () => {
+  const session = currentSession();
+  if (session && !isPaused(session) && remainingMs(session) > 0) remind(session);
+});
+
 export const currentSession = () => getState().session;
 
 /** An emergency session ("Acil Durum") counts up and has no length; like a stopwatch, it can be paused. */

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Moda Gir</string>
+    <string name="widget_description">İlk 30 saniyeyi kır, işe başla.</string>
+    <string name="widget_ritual">Günün başlangıç ritüeli</string>
+    <string name="widget_rule">30 saniye kuralı:</string>
+    <string name="widget_just_start">Sadece başla.</string>
+    <string name="widget_random">Rastgele Odak</string>
+    <string name="widget_start">Odak Başlat</string>
+</resources>

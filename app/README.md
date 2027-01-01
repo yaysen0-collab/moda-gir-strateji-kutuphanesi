@@ -22,6 +22,29 @@ npm run icons     # makes the icon and splash screen from assets/icon-only.png a
 
 To try the phone layout in a browser, turn on device mode in the developer tools (e.g. 390×844).
 
+## Android app
+
+The same web code in `android/` (Capacitor, Java, Android 8+), in Turkish and English only for now (`LANGS` in `src/i18n.js`); on a phone in another language it opens in English. Wording that differs from the iPhone is in `src/locales/android.js`.
+
+- **Own plugins** (`android/app/src/main/java/com/modagir/app/`): `FocusMode*` (Do Not Disturb during a session), `NativeCalendarPlugin`, `OrientationPlugin`, `WidgetPlugin` + `ModaGirWidget` (home screen widget).
+- **Build:** JDK 21 and the Android SDK. `npm run android` builds, syncs and opens Android Studio; or `npx vite build && npx cap sync android`, then in `android/`: `./gradlew assembleDebug` (to try it) or `./gradlew bundleRelease -PbuildNumber=2` (the `.aab` for Google Play; the number must grow with every upload, the version name comes from `package.json`).
+- **Signing:** the upload key never goes into git. Make it once, keep a copy in a safe place, and describe it in `android/keystore.properties` (git-ignored):
+
+  ```text
+  keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
+  ```
+
+  ```text
+  storeFile=C:/path/outside/the/repo/upload.jks
+  storePassword=…
+  keyAlias=upload
+  keyPassword=…
+  ```
+
+  Without that file `bundleRelease` still builds, unsigned.
+- **Push notifications** need `android/app/google-services.json` (Firebase console → project `modagir-69ff6` → add an Android app `com.modagir.app`; git-ignored). Without it the app works and the switches for new strategies and issues stay hidden.
+- **Google Play texts and form answers:** `store-assets/google-play-metinleri.md`.
+
 ## Structure
 
 | File | Role |

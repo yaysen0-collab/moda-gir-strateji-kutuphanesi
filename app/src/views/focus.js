@@ -7,7 +7,8 @@ import {
   pauseSession, remainingMs, resumeSession,
 } from "../timer.js";
 import { haptic, keepAwake } from "../device.js";
-import { acknowledgeSilenceForGood, dndActive, dndOff, silenceAcknowledged } from "../silence.js";
+import { getState } from "../store.js";
+import { acknowledgeSilenceForGood, askSilencePermission, dndActive, dndOff, silenceAcknowledged } from "../silence.js";
 import { MUTE_WORDS, deck, playTapeSound } from "../cassette.js";
 import { muteButton } from "../deck-controls.js";
 import { segmentClock, showSegments } from "../segments.js";
@@ -36,6 +37,10 @@ function silencePill(session) {
     action = html`<a class="silence-pill-main" href="#/odak/sessiz">${moon}<span>${t("Turn on Focus automatically: set up the Shortcut ›")}</span></a>`;
   } else if (state === "shortcut-error") {
     action = html`<a class="silence-pill-main" href="#/odak/sessiz">${moon}<span>${t("Shortcut didn't run · check it ›")}</span></a>`;
+  } else if (state === "needs-permission") {
+    action = html`<button type="button" class="silence-pill-main" data-silence-allow>${moon}<span>${t("Turn on Do Not Disturb automatically: allow it ›")}</span></button>`;
+  } else if (state === "on" && !getState().settings.alarmsReady) { // Android only
+    action = html`<a class="silence-pill-main" href="#/odak/sessiz">${moon}<span>${t("To end on the minute: allow alarms ›")}</span></a>`;
   } else if (state === "manual") {
     action = html`<button type="button" class="silence-pill-main" data-silence-ack>${moon}<span>${t("I've silenced my phone ✓")}</span></button>`;
   }
@@ -258,9 +263,11 @@ function runningView(session) {
         app.render({ keepScroll: true });
       };
       root.querySelector("[data-silence-ack]")?.addEventListener("click", forgetHint);
+      root.querySelector("[data-silence-allow]")?.addEventListener("click", () => { haptic(); askSilencePermission(); });
       root.querySelector("[data-silence-dismiss]")?.addEventListener("click", forgetHint);
       const onSilence = () => app.render({ keepScroll: true });
       window.addEventListener("modagir:silence", onSilence);
+      window.addEventListener("modagir:alarms", onSilence);
 
       // Tape Lock Mode: the full-screen shield, showing only the time left.
       holdShield();
@@ -300,6 +307,7 @@ function runningView(session) {
         clearInterval(interval);
         document.removeEventListener("visibilitychange", onVisible);
         window.removeEventListener("modagir:silence", onSilence);
+        window.removeEventListener("modagir:alarms", onSilence);
         keepAwake(false);
       };
     },

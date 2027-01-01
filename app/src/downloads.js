@@ -1,9 +1,9 @@
 // Magazine issues kept on the phone, to read without a connection. The page images go into the app's own
-// Library folder (Library/dergi/<issue>/…); store.js `downloads` notes which ones are there. iPhone app only:
+// Library folder (Library/dergi/<issue>/…); store.js `downloads` notes which ones are there. In the app only:
 // in the browser preview the button works, but the pages still come from the site.
 import { Capacitor } from "@capacitor/core";
 import { Directory, Filesystem } from "@capacitor/filesystem";
-import { isNative } from "./device.js";
+import { isNative, platform } from "./device.js";
 import { getState, update } from "./store.js";
 
 const FOLDER = "dergi";
@@ -59,6 +59,8 @@ export async function downloadIssue(issue) {
   tell(issue.id);
   const list = issue.pages.map(page => page.src);
   try {
+    // Android's download doesn't make the folder itself. It fails if the folder is there already: that is fine.
+    if (platform === "android") await Filesystem.mkdir({ path: `${FOLDER}/${issue.id}`, directory: Directory.Library, recursive: true }).catch(() => {});
     for (const [i, src] of list.entries()) {
       if (isNative) {
         await Filesystem.downloadFile({ url: src, path: `${FOLDER}/${issue.id}/${fileOf(src)}`, directory: Directory.Library, readTimeout: 30_000 });

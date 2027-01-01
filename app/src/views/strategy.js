@@ -7,9 +7,9 @@ import { accentStyle, cover, icon, safeLink, themeOf } from "../art.js";
 import { categoryBadge } from "../cards.js";
 import { clearAnswers, getState, markDone, setAnswer, visit } from "../store.js";
 import { formatElapsed, startSession } from "../timer.js";
-import { CalendarCancelled, googleCalendarUrl, haptic, isNative, platform, saveCalendarEvent } from "../device.js";
+import { CalendarCancelled, googleCalendarUrl, haptic, isNative, saveCalendarEvent } from "../device.js";
 import { deck, deckState, isAmbience, toggleAmbience } from "../cassette.js";
-import { SHORTCUT_NAME, quickSilence, quickSilenceState } from "../silence.js";
+import { SHORTCUT_NAME, quickSilence, quickSilenceState, silencesSessions } from "../silence.js";
 import { closeGaze, openGaze } from "../gaze.js";
 import { SQUAT_FIGURE, moveMeta } from "../move.js";
 import {
@@ -39,7 +39,12 @@ const BACK_TO_DESK = t("move your phone out of sight and get back to your desk."
 function silenceStatus(state) {
   switch (state) {
     case "shortcut":
+    case "on":
       return html`<strong>${t("Do Not Disturb on")}</strong> — ${BACK_TO_DESK}<small>${t("It turns itself off after 3 hours.")}</small>`;
+    case "already-on":
+      return html`<strong>${t("Do Not Disturb on")}</strong> — ${BACK_TO_DESK}<small>${t("It was already on; we leave it as it is.")}</small>`;
+    case "needs-permission":
+      return html`${t("To turn it on in one tap, allow Taped In to control Do Not Disturb once.")} <a href="#/odak/sessiz">${t("Allow →")}</a>`;
     case "ios-setup":
       return html`${t("To turn it on in one tap, set up the “{name}” shortcut once.", { name: SHORTCUT_NAME })} <a href="#/odak/sessiz">${t("Set up →")}</a>
         <small>${t("For now, turn on Do Not Disturb from Control Center, then put your phone down.")}</small>`;
@@ -111,8 +116,7 @@ const CALENDAR_NEXT = {
 
 /** Whether starting a session will try to silence the phone on this device. */
 function silencesPhone(action) {
-  if (!action.silence) return false;
-  return platform === "ios" && Boolean(getState().settings.iosShortcut);
+  return Boolean(action.silence) && silencesSessions();
 }
 
 function focusMeta(action) {
@@ -395,7 +399,7 @@ export function strategyView(slug, startStep = 1) {
         const state = await quickSilence(item.slug);
         silenceStatusLine.innerHTML = String(silenceStatus(state));
         silenceButton.disabled = false;
-        haptic(state === "shortcut" ? "success" : "light");
+        haptic(state === "shortcut" || state === "on" ? "success" : "light");
       };
       silenceButton?.addEventListener("click", runSilence);
       root.querySelector("[data-gaze-open]")?.addEventListener("click", startGaze);

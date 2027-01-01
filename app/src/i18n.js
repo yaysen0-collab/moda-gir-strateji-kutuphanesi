@@ -9,11 +9,14 @@
 // function of the same values (plurals). Strategy and article texts come from content/{,en/,es/}*.json.
 import { Capacitor } from "@capacitor/core";
 import { Preferences } from "@capacitor/preferences";
+import ANDROID from "./locales/android.js";
 import EN from "./locales/en.js";
 import ES from "./locales/es.js";
 import TR from "./locales/tr.js";
 
-export const LANGS = ["tr", "en", "es"];
+const isAndroid = Capacitor.getPlatform() === "android";
+/** The Android app is in Turkish and English for now; a phone in Spanish gets English. */
+export const LANGS = isAndroid ? ["tr", "en"] : ["tr", "en", "es"];
 const KEY = "modagir.lang";
 
 const deviceLang = (navigator.languages?.[0] || navigator.language || "tr").toLowerCase();
@@ -30,7 +33,7 @@ function detect() {
     const saved = localStorage.getItem(KEY);
     if (LANGS.includes(saved)) return saved;
   } catch { /* storage blocked: fall back to the device language */ }
-  return deviceLang.startsWith("tr") ? "tr" : /^es\b/.test(deviceLang) ? "es" : "en";
+  return deviceLang.startsWith("tr") ? "tr" : LANGS.includes("es") && /^es\b/.test(deviceLang) ? "es" : "en";
 }
 
 export const lang = detect();
@@ -88,7 +91,7 @@ export async function setLang(next) {
 
 const fill = (text, vars) => (vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match)) : text);
 
-const TEXTS = pick({ tr: TR, en: EN, es: ES });
+const TEXTS = { ...pick({ tr: TR, en: EN, es: ES }), ...(isAndroid && ANDROID[lang]) };
 const missing = new Set();
 
 /** Translates an English UI string (see the note above); a missing translation falls back to English. */

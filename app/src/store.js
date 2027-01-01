@@ -19,6 +19,8 @@ const empty = () => ({
   settings: {
     iosShortcut: false, sound: true, tapeMode: false, // see silence.js, cassette.js
     shortcutName: "", // the user's own Do Not Disturb shortcut name (silence.js userShortcutName)
+    dndReady: false, // Android: the user allowed the app to control Do Not Disturb (silence.js)
+    alarmsReady: true, // Android: alarms may ring on the minute; false → a session may end late in the background (silence.js)
     dnd: { on: false, until: 0 }, // Do Not Disturb switched on by the app (silence.js)
     welcomed: false, // the first-launch "this is not a timer" card was dismissed
     silenceAck: false, // the user confirmed silencing by hand / dismissed the hint: don't ask again

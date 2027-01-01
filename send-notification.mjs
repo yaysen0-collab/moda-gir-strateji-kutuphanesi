@@ -49,6 +49,7 @@ const message = (topic, notification, route, id) => ({
     headers: { "apns-collapse-id": id.slice(0, 60), "apns-expiration": String(Math.floor(Date.now() / 1000) + 2 * 86_400) },
     payload: { aps: { sound: "default" } },
   },
+  android: { collapse_key: id.slice(0, 60), ttl: `${2 * 86_400}s`, notification: { tag: id.slice(0, 60) } },
 });
 const messages = [];
 if (picked.length) for (const lang of LANGS) {

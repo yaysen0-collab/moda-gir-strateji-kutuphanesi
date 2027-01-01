@@ -7,11 +7,18 @@
     "contentInset": "never",
     "scrollEnabled": false
   },
+  "android": {
+    "backgroundColor": "#1c1539"
+  },
   "plugins": {
     "SystemBars": {
       "insetsHandling": "css",
       "initialViewportFitValueHint": "cover",
       "style": "LIGHT"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_moda_gir",
+      "iconColor": "#4936b9"
     },
     "FirebaseMessaging": {
       "presentationOptions": [

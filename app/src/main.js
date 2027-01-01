@@ -16,7 +16,8 @@ import { currentSession, finishSession, isPaused, remainingMs, startEmergency, s
 import { connectSilence } from "./silence.js";
 import { silenceSetupView } from "./views/silence-setup.js";
 import { loadState } from "./store.js";
-import { connectApp, focusHeading, setSystemBars } from "./device.js";
+import { App } from "@capacitor/app";
+import { connectApp, focusHeading, platform, setSystemBars } from "./device.js";
 import { applyAmbience, isAmbience, preloadTapeSound, startDecks } from "./cassette.js";
 import { syncMusic } from "./music.js";
 import { stationView } from "./views/station.js";
@@ -158,7 +159,8 @@ export function render({ keepScroll = false, back: goingBack = false } = {}) {
   // `arrived`: the screen was just opened (not an in-place re-render of the same screen).
   const viewCleanup = view.mount?.(viewRoot, { render, navigate, arrived: !keepScroll && path !== lastPath }) ?? null;
   const barsCleanup = connectBars(viewRoot);
-  cleanup = () => { barsCleanup(); viewCleanup?.(); };
+  const clockCleanup = view.dark && !view.immersive ? followDarkTop() : null;
+  cleanup = () => { barsCleanup(); clockCleanup?.(); viewCleanup?.(); };
 
   if (keepScroll) {
     viewRoot.querySelectorAll("[data-scroll]").forEach((el, i) => { el.scrollTop = scrollers[i] ?? 0; });
@@ -171,6 +173,17 @@ export function render({ keepScroll = false, back: goingBack = false } = {}) {
   }
   lastPath = path;
   syncMusic(); // the cassette's music: some screens need quiet
+}
+
+/** The Magazine tab has a dark top over a light page and no bar: once the top has scrolled away, the phone's clock turns dark too. */
+function followDarkTop() {
+  const scroller = viewRoot.querySelector("[data-scroll]");
+  const top = scroller?.querySelector(".magazine-hero");
+  if (!top) return null;
+  const update = () => setSystemBars(isAmbience() || top.getBoundingClientRect().bottom > 24);
+  scroller.addEventListener("scroll", update, { passive: true });
+  requestAnimationFrame(update); // a screen returned to may already be scrolled
+  return () => scroller.removeEventListener("scroll", update);
 }
 
 // Screen change: a short (~200 ms) fade with a slight slide; a pushed screen (strategy, reading,
@@ -221,14 +234,35 @@ window.addEventListener("hashchange", event => {
   render({ back: move.back });
 });
 
-// Edge swipe back (iOS): a drag from the left edge of a screen that has a back button follows the
+// Android's own back (the gesture or the button at the bottom). An open card, lock screen or page list decides for
+// itself what "back" means (they all listen for Escape); then one screen back, a tab leads to Home, and Home leaves the app.
+if (platform === "android") {
+  App.addListener("backButton", () => {
+    if (document.querySelector(".welcome")) { App.minimizeApp(); return; } // the first-launch card has one way on
+    if (overlayOpen() || viewRoot.querySelector(".mag-reader, .beat-screen")) {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+      return;
+    }
+    // A running session keeps running; its own arrow leads back to where it began.
+    const leave = viewRoot.querySelector(".focus-run-top a");
+    if (leave) { leave.click(); return; }
+    const path = currentPath();
+    const backLink = viewRoot.querySelector("[data-nav-back]");
+    if (backLink) back(backLink.getAttribute("href").slice(1));
+    else if (path === "/") App.minimizeApp();
+    else if (TABS.some(tab => tab.href === `#${path.split("?")[0]}`)) navigate("/", { replace: true });
+    else back("/");
+  });
+}
+
+// Edge swipe back (iOS; Android has its own gesture): a drag from the left edge of a screen that has a back button follows the
 // finger; let go past a third of the width (or with a quick flick) and it goes back, else it settles.
 const EDGE = 24;
 let swipe = null;
 const overlayOpen = () => document.querySelector(".guide, .shield, .gaze, .welcome");
 document.addEventListener("touchstart", event => {
   const touch = event.touches[0];
-  if (event.touches.length !== 1 || touch.clientX > EDGE || overlayOpen() || !viewRoot.querySelector("[data-nav-back]")) return;
+  if (platform === "android" || event.touches.length !== 1 || touch.clientX > EDGE || overlayOpen() || !viewRoot.querySelector("[data-nav-back]")) return;
   swipe = { x: touch.clientX, y: touch.clientY, at: Date.now(), dx: 0, moving: false };
 }, { passive: true });
 document.addEventListener("touchmove", event => {

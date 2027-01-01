@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="icon_background">#241A57</color>
+    <color name="plum">#1C1539</color>
+    <color name="violet">#4936B9</color>
+    <color name="lime">#BEF264</color>
+    <color name="lime_ink">#141C07</color>
+    <color name="soft_ink">#CFC6F7</color>
+</resources>

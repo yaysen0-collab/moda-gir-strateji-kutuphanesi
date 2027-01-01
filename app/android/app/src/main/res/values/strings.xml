@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Taped In</string>
+    <string name="widget_description">Break the first 30 seconds and get started.</string>
+    <!-- Only the picture in the widget picker uses these; the widget itself follows the app's language (ModaGirWidget.java). -->
+    <string name="widget_ritual">Today\'s starting ritual</string>
+    <string name="widget_rule">The 30-second rule:</string>
+    <string name="widget_just_start">Just start.</string>
+    <string name="widget_random">Random Focus</string>
+    <string name="widget_start">Start Focus</string>
+</resources>

@@ -2,9 +2,9 @@ import { html } from "../html.js";
 import { detailBar } from "../navbar.js";
 import { LOCALE, pick, t } from "../i18n.js";
 import { getState } from "../store.js";
-import { platform } from "../device.js";
+import { openAlarmSettings, platform } from "../device.js";
 import {
-  SHORTCUT_NAME, getSilenceStatus, setShortcutInstalled, testShortcut, userShortcutName,
+  SHORTCUT_NAME, askSilencePermission, getSilenceStatus, setShortcutInstalled, testShortcut, userShortcutName,
 } from "../silence.js";
 
 const dateFormat = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
@@ -69,6 +69,30 @@ function iosSections(status) {
     </section>`;
 }
 
+// Android has no shortcut to build: two permissions, each given once on a system screen.
+function androidSections({ permission, exact }) {
+  const allowed = permission === "granted";
+  return html`
+    <section class="group">
+      <h2>${t("1. Do Not Disturb during a session")}</h2>
+      <p>${t("Allow it once: Do Not Disturb turns on when a focus session starts and off again when it ends. Alarms and the people you marked as priority still get through.")}</p>
+      <p class="status-line ${allowed ? "ok" : ""}">${allowed ? t("✓ Allowed · it turns on with every session.") : t("Not allowed yet.")}</p>
+      ${allowed ? "" : html`<p class="hint">${t("On the screen that opens, find Taped In and turn the switch on, then come back.")}</p>`}
+      <div class="row-actions">
+        <button type="button" class="button ${allowed ? "ghost" : "primary"}" data-allow>${allowed ? t("Change the permission") : t("Allow Do Not Disturb")}</button>
+      </div>
+      <p class="save-status" data-allow-status role="status"></p>
+    </section>
+
+    <section class="group">
+      <h2>${t("2. End on the minute")}</h2>
+      <p>${t("To save battery, Android may end a session in the background a few minutes late: the notification arrives late and Do Not Disturb stays on a little longer. Allow alarms and both happen on the minute.")}</p>
+      <p class="status-line ${exact ? "ok" : ""}">${exact ? t("✓ Allowed · your session ends on the minute.") : t("Not allowed yet.")}</p>
+      ${exact ? "" : html`<div class="row-actions"><button type="button" class="button ghost" data-allow-alarms>${t("Allow Alarms")}</button></div>`}
+      <a class="setup-link" href="#/hatirlatici">${t("Daily reminder and home screen widget ›")}</a>
+    </section>`;
+}
+
 function webSection() {
   return html`
     <section class="group">
@@ -91,9 +115,14 @@ export function silenceSetupView() {
       getSilenceStatus().then(status => {
         if (!active) return;
         const content = root.querySelector("[data-content]");
-        const body = platform === "ios" ? iosSections(status) : webSection();
+        const body = platform === "ios" ? iosSections(status) : platform === "android" ? androidSections(status) : webSection();
         content.innerHTML = body.toString();
 
+        content.querySelector("[data-allow]")?.addEventListener("click", async () => {
+          if (await askSilencePermission()) return;
+          content.querySelector("[data-allow-status]").textContent = t("Couldn't open the settings. Look for “Do Not Disturb access” in your phone's settings.");
+        });
+        content.querySelector("[data-allow-alarms]")?.addEventListener("click", openAlarmSettings);
         content.querySelector("[data-installed]")?.addEventListener("change", event => {
           setShortcutInstalled(event.target.checked);
         });

@@ -2,13 +2,13 @@
 // Reached from the small icon at the top right of the home screen and from its footer.
 import { html } from "../html.js";
 import { detailBar } from "../navbar.js";
-import { BRAND, BRAND_MARK, lang, setLang, t } from "../i18n.js";
+import { BRAND, BRAND_MARK, LANGS, lang, setLang, t } from "../i18n.js";
 import { APP_VERSION, PRIVACY_POLICY, PRIVACY_URL, SUPPORT_EMAIL, TAGLINE, TERMS_URL } from "../app-info.js";
 import { icon } from "../art.js";
 import { webShowcase } from "../web-funnel.js";
 
 // Each language is named in itself, so it can be found whatever the current language is.
-const LANGUAGES = [["tr", "Türkçe"], ["en", "English"], ["es", "Español"]];
+const LANGUAGES = [["tr", "Türkçe"], ["en", "English"], ["es", "Español"]].filter(([code]) => LANGS.includes(code));
 
 export function aboutView() {
   return {
